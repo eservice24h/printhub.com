@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech & Print Hub | Graphic Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f172a;
+      --primary-light: #1e293b;
+      --accent: #0f766e;
+      --accent-hover: #0d5e57;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --notice-bg: #fffbeb;
+      --notice-border: #f59e0b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Hind Siliguri', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* উপরের বার ও নিচের ফুটার একই কালার */
+    header, footer {
+      background: var(--primary);
+      color: #e2e8f0;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .brand h1 {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .brand span {
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+    }
+
+    .nav-links a.admin-link {
+      background: rgba(15, 118, 110, 0.35);
+      border: 1px solid #0f766e;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .nav-links a.admin-link:hover {
+      background: #0f766e;
+    }
+
+    /* SVG হ্যামবার্গার মেনু বাটন (মোবাইলে) */
+    .mobile-menu-btn {
+      display: none;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* মূল কন্টেইনার */
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 18px 16px 20px;
+    }
+
+    /* টিকিট ট্র্যাকার (একদম উপরে) */
+    .tracker-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tracker-text h3 {
+      font-size: 17px;
+      color: #0369a1;
+    }
+
+    .tracker-text p {
+      font-size: 13.5px;
+      color: #0c4a6e;
+    }
+
+    .tracker-form {
+      display: flex;
+      gap: 8px;
+      flex: 1;
+      max-width: 420px;
+    }
+
+    .tracker-form input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid #7dd3fc;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .tracker-form button {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 0 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #trackResult {
+      width: 100%;
+      font-size: 14px;
+      font-weight: 600;
+      color: #0369a1;
+      display: none;
+    }
+
+    /* লাইভ ঘড়ি ও নোটিশ */
+    .top-strip {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .clock-box {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff;
+      padding: 14px;
+      border-radius: 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .clock-time {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .clock-date {
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .notice-box {
+      background: var(--notice-bg);
+      border: 1px solid #fde68a;
+      border-left: 5px solid var(--notice-border);
+      padding: 14px 16px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .notice-box h3 {
+      font-size: 15px;
+      color: #b45309;
+      margin-bottom: 2px;
+    }
+
+    .notice-box p {
+      font-size: 14px;
+      color: #451a03;
+    }
+
+    /* হিরো সেকশন (দুই কলাম: লেখা + নিজের ছবি) */
+    .hero {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 22px;
+      text-align: center;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 20px;
+      align-items: center;
+      text-align: left;
+      max-width: 960px;
+      margin: 0 auto 20px;
+    }
+
+    .hero-text h2 {
+      font-size: 26px;
+      color: var(--primary);
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .hero-text p {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .hero-image {
+      text-align: center;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+      display: inline-block;
+    }
+
+    .search-box {
+      max-width: 560px;
+      margin: 0 auto 18px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .search-box input {
+      flex: 1;
+      padding: 12px 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-box button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0 22px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cta-box {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 12px;
+      padding: 16px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      transition: 0.2s;
+      margin-bottom: 6px;
+    }
+
+    .cta-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .cta-note {
+      font-size: 13px;
+      color: #065f46;
+    }
+
+    /* সেকশন হেডার */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 26px 0 14px;
+    }
+
+    .section-header h3 {
+      font-size: 20px;
+      color: var(--primary);
+    }
+
+    /* কুইক শর্টকাট */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .quick-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .quick-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .quick-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    /* ৩টি সহজ ধাপ */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .step-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .step-card h4 {
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .step-card p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* পরিসংখ্যান */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    .stat-box {
+      background: var(--primary);
+      color: #fff;
+      padding: 18px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .stat-box h4 {
+      font-size: 24px;
+      color: #2dd4bf;
+    }
+
+    .stat-box p {
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    /* যোগাযোগ ব্যানার */
+    .contact-banner {
+      margin-top: 26px;
+      background: var(--primary-light);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .contact-banner h3 {
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .contact-banner p {
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-wa {
+      background: #22c55e;
+      color: #fff;
+      text-decoration: none;
+      text-align: center;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .btn-outline {
+      border: 1px solid #475569;
+      color: #fff;
+      text-decoration: none;
+      text-align: center;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    /* ভাসমান WhatsApp বাটন */
+    .floating-wa {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #22c55e;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.45);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ফুটারের এক কোণায় Operated by Istiake Mahin */
+    footer {
+      padding: 18px 16px;
+      font-size: 13px;
+      margin-top: 26px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .operated-by {
+      font-size: 12.5px;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    .operated-by strong {
+      color: #2dd4bf;
+    }
+
+    /* মোবাইল রেসপনসিভ */
+    @media (max-width: 768px) {
+      .brand h1 { font-size: 18px; }
+      .brand span { font-size: 10px; }
+      .mobile-menu-btn { display: flex; }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--primary);
+        padding: 10px 16px 14px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      }
+      .nav-links.show { display: flex; }
+      .nav-links a { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .nav-links a:last-child { border-bottom: none; margin-top: 6px; text-align: center; }
+
+      .hero-split { grid-template-columns: 1fr; text-align: center; }
+      .hero-image img { max-width: 240px; }
+      .top-strip, .steps-grid, .contact-banner { grid-template-columns: 1fr; }
+      .quick-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: 1fr; }
+      .tracker-form { max-width: 100%; width: 100%; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- হেডার -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <h1>Tech & Print Hub</h1>
+        <span>Graphic Studio</span>
+      </a>
+
+      <!-- SVG হ্যামবার্গার মেনু বাটন (মোবাইলে) -->
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="nav-links" id="mainNav">
+        <a href="index.html" class="active">হোম পেজ</a>
+        <a href="digital-eservice.html">ডিজিটাল ই-সার্ভিস</a>
+        <a href="design-printing.html">ডিজাইন ও প্রিন্টিং</a>
+        <a href="tools.html">ফ্রি টুলস</a>
+        <a href="contact.html">যোগাযোগ</a>
+        <a href="admin.html" class="admin-link">🔒 অ্যাডমিন প্যানেল</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- টিকিট স্ট্যাটাস ট্র্যাকার (একদম উপরে) -->
+    <div class="tracker-box">
+      <div class="tracker-text">
+        <h3>🔎 আপনার আবেদনের অবস্থা (Status) জানুন</h3>
+        <p>আবেদনের পর প্রাপ্ত টিকিট নম্বরটি লিখুন (যেমন: GS2026-5789)</p>
+      </div>
+      <div class="tracker-form">
+        <input type="text" id="trackInput" placeholder="Ticket No (GS2026-XXXX)" />
+        <button onclick="trackTicket()">চেক করুন</button>
+      </div>
+      <div id="trackResult"></div>
+    </div>
+
+    <!-- লাইভ ঘড়ি ও নোটিশ -->
+    <div class="top-strip">
+      <div class="clock-box">
+        <div class="clock-time" id="liveTime">00:00:00</div>
+        <div class="clock-date" id="liveDate">লোড হচ্ছে...</div>
+      </div>
+      <div class="notice-box">
+        <h3>📢 নোটিশ বোর্ড</h3>
+        <p id="noticeText">স্বাগতম! আমাদের সকল ডিজাইন, প্রিন্টিং ও অনলাইন সার্ভিস নিয়মিত চালু রয়েছে। কোনো লগইন ছাড়াই সরাসরি আপনার প্রয়োজনীয় সেবার জন্য আবেদন করতে পারবেন।</p>
+      </div>
+    </div>
+
+    <!-- হিরো সেকশন (গুছিয়ে লেখা বার্তা + নিজের আপলোড করা ছবি) -->
+    <section class="hero">
+      <div class="hero-split">
+        <div class="hero-text">
+          <h2>ডিজাইন, প্রিন্টিং এবং অনলাইনের সকল কাজ এখন এক প্ল্যাটফর্মে।</h2>
+          <p>কোনো ঝামেলা বা অ্যাকাউন্ট ছাড়াই সরকারি ও অনলাইন আবেদন, গ্রাফিক্স ডিজাইন, অফসেট প্রিন্টিং এবং প্রয়োজনীয় সকল ফ্রি টুলস ব্যবহার করুন—দ্রুত, নিরাপদ ও নির্ভরযোগ্যভাবে।</p>
+        </div>
+
+        <div class="hero-image">
+          <img src="hero-ai.jpg" alt="Tech & Print Hub" />
+        </div>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="serviceSearch" placeholder="কাজ বা টুলের নাম লিখুন (যেমন: এনআইডি, পাসপোর্ট, ছবি, বয়স)..." onkeyup="filterCards()" />
+        <button onclick="filterCards()">খুঁজুন</button>
+      </div>
+
+      <div class="cta-box">
+        <a href="digital-eservice.html" class="cta-btn">ডিজিটাল সকল সার্ভিসের জন্য সরাসরি আবেদন করুন →</a>
+        <div class="cta-note">আপনার আবেদন প্রেরণের পর অটোমেটিক একটি <strong>Ticket No (GS2026-XXXX)</strong> তৈরি হবে এবং অ্যাডমিন দেখা মাত্রই আপনার সাথে যোগাযোগ করবেন।</div>
+      </div>
+    </section>
+
+    <!-- কুইক শর্টকাট -->
+    <div class="section-header">
+      <h3>সরাসরি শুরু করুন</h3>
+    </div>
+    <div class="quick-grid">
+      <a href="digital-eservice.html" class="quick-card searchable">
+        <div class="quick-icon">📝</div><span>সরাসরি আবেদন ফরম</span>
+      </a>
+      <a href="tools.html#photo-resize" class="quick-card searchable">
+        <div class="quick-icon">🖼️</div><span>চাকরির ছবি (৩০০×৩০০)</span>
+      </a>
+      <a href="tools.html#pdf-tools" class="quick-card searchable">
+        <div class="quick-icon">📄</div><span>পিডিএফ একত্র ও কম্প্রেস</span>
+      </a>
+      <a href="tools.html#calculators" class="quick-card searchable">
+        <div class="quick-icon">📅</div><span>বয়স ও জমি ক্যালকুলেটর</span>
+      </a>
+    </div>
+
+    <!-- কীভাবে আবেদন করবেন -->
+    <div class="section-header">
+      <h3>কীভাবে সেবা গ্রহণ করবেন?</h3>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">১</div>
+        <h4>সার্ভিস বেছে নিন</h4>
+        <p>আপনার প্রয়োজনীয় ডিজিটাল সেবা, ডিজাইন বা প্রিন্টিং কাজটি তালিকা থেকে সিলেক্ট করুন।</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">২</div>
+        <h4>ফরম পূরণ ও টিকিট নিন</h4>
+        <p>সাধারণ ফরম পূরণ করে জমা দিলেই সাথে সাথে একটি অটো টিকিট নম্বর (GS2026-XXXX) পাবেন।</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">৩</div>
+        <h4>কাজ বুঝে নিন</h4>
+        <p>অ্যাডমিন আপনার আবেদন দেখামাত্রই ফোন/WhatsApp-এ যোগাযোগ করে কাজ সম্পন্ন করবেন।</p>
+      </div>
+    </div>
+
+    <!-- পরিসংখ্যান -->
+    <div class="stats-grid">
+      <div class="stat-box"><h4>১০০০+</h4><p>সফলভাবে সম্পন্ন কাজ</p></div>
+      <div class="stat-box"><h4>৫০+</h4><p>ডিজিটাল সেবা ও ফ্রি টুলস</p></div>
+      <div class="stat-box"><h4>২৪/৭</h4><p>অনলাইন আবেদন ও সাপোর্ট</p></div>
+    </div>
+
+    <!-- যোগাযোগ ব্যানার -->
+    <section class="contact-banner">
+      <div>
+        <h3>যেকোনো জরুরি সহায়তায় যোগাযোগ করুন</h3>
+        <p>📞 হেল্পলাইন: +8809638457046</p>
+        <p>📧 ইমেইল: graphicstudio2026@gmail.com</p>
+        <p>📍 পলাশ বিআইডিসি মোড়ের দক্ষিণ পাশে, ভাগ্যেরপাড়া, পলাশ-১৬১০, নরসিংদী।</p>
+      </div>
+      <div class="contact-actions">
+        <a href="https://wa.me/8801781230028" target="_blank" class="btn-wa">WhatsApp-এ সরাসরি মেসেজ করুন</a>
+        <a href="contact.html" class="btn-outline">বিস্তারিত ঠিকানা ও FAQ দেখুন</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ভাসমান WhatsApp বাটন -->
+  <a href="https://wa.me/8801781230028" target="_blank" class="floating-wa">💬 WhatsApp</a>
+
+  <!-- ফুটার (নিচে এক কোণায় Operated by Istiake Mahin) -->
+  <footer>
+    <div class="footer-inner">
+      <div>© ২০২৬ Tech & Print Hub (Graphic Studio)</div>
+      <div class="operated-by">Operated by <strong>Istiake Mahin</strong></div>
+    </div>
+  </footer>
+
+  <script>
+    // মোবাইল হ্যামবার্গার মেনু টগল
+    function toggleMobileMenu() {
+      document.getElementById("mainNav").classList.toggle("show");
+    }
+
+    window.addEventListener('click', function(e) {
+      const nav = document.getElementById("mainNav");
+      const btn = document.querySelector(".mobile-menu-btn");
+      if (!nav.contains(e.target) && !btn.contains(e.target)) {
+        nav.classList.remove("show");
+      }
+    });
+
+    // লাইভ বাংলা ঘড়ি ও তারিখ
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('liveTime').textContent = now.toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+      document.getElementById('liveDate').textContent = now.toLocaleDateString('bn-BD', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // সার্চ ফিল্টার
+    function filterCards() {
+      const input = document.getElementById('serviceSearch').value.toLowerCase();
+      document.querySelectorAll('.searchable').forEach(card => {
+        card.style.display = card.innerText.toLowerCase().includes(input) ? '' : 'none';
+      });
+    }
+
+    // টিকিট ট্র্যাকার
+    function trackTicket() {
+      const ticket = document.getElementById('trackInput').value.trim().toUpperCase();
+      const res = document.getElementById('trackResult');
+      if (!ticket) {
+        res.style.display = 'block';
+        res.textContent = '⚠️ অনুগ্রহ করে একটি সঠিক টিকিট নম্বর লিখুন (যেমন: GS2026-5789)।';
+        return;
+      }
+      res.style.display = 'block';
+      res.textContent = `⏳ টিকিট নম্বর "${ticket}" এর স্ট্যাটাস দেখার জন্য Google Sheet ব্যাকএন্ড কানেক্ট করুন।`;
+    }
+  </script>
+
+</body>
+</html>
