@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Tools | Tech & Print Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- jsPDF, QRCode, JsBarcode CDN for PDF/QR/Barcode generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+  <style>
+    :root {
+      --primary: #0f172a;
+      --primary-light: #1e293b;
+      --accent: #0f766e;
+      --accent-hover: #0d5e57;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Hind Siliguri', sans-serif; }
+    body { background-color: var(--bg); color: var(--text); line-height: 1.5; }
+
+    /* Header & Footer matching index.html */
+    header, footer { background: var(--primary); color: #e2e8f0; }
+    header { position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+    .nav-container { max-width: 1120px; margin: auto; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; position: relative; }
+    .brand { display: flex; flex-direction: column; text-decoration: none; color: #fff; }
+    .brand h1 { font-size: 20px; font-weight: 700; line-height: 1.1; }
+    .brand span { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
+    .nav-links { display: flex; gap: 6px; align-items: center; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 6px; transition: 0.2s; white-space: nowrap; }
+    .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.15); color: #fff; }
+    .nav-links a.admin-link { background: rgba(15, 118, 110, 0.35); border: 1px solid #0f766e; color: #fff; font-weight: 600; }
+    .mobile-menu-btn { display: none; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); color: #fff; width: 40px; height: 40px; border-radius: 8px; cursor: pointer; align-items: center; justify-content: center; }
+
+    /* Main Container */
+    .container { max-width: 1120px; margin: auto; padding: 24px 16px 40px; }
+    .page-header { text-align: center; margin-bottom: 24px; }
+    .page-header h2 { font-size: 26px; color: var(--primary); margin-bottom: 6px; }
+    .page-header p { color: var(--muted); font-size: 14.5px; }
+
+    .search-bar { max-width: 480px; margin: 16px auto 0; }
+    .search-bar input { width: 100%; padding: 11px 16px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; outline: none; }
+    .search-bar input:focus { border-color: var(--accent); }
+
+    /* Tools Grid */
+    .tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .tool-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; display: flex; align-items: center; gap: 14px; cursor: pointer;
+      transition: 0.2s; box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    }
+    .tool-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 6px 14px rgba(15, 23, 42, 0.06); }
+    .tool-icon {
+      width: 48px; height: 48px; border-radius: 12px; background: #f1f5f9;
+      display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;
+    }
+    .tool-info h3 { font-size: 15px; color: var(--primary); margin-bottom: 2px; font-weight: 600; }
+    .tool-info p { font-size: 12px; color: var(--muted); }
+
+    /* Workspace Modal */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+      z-index: 2000; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-box {
+      background: #fff; width: 100%; max-width: 780px; max-height: 92vh; overflow-y: auto;
+      border-radius: 16px; padding: 22px; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px; }
+    .modal-header h3 { font-size: 19px; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+    .close-btn { background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 8px; font-size: 18px; cursor: pointer; color: #334155; }
+    .close-btn:hover { background: #e2e8f0; }
+
+    /* Form & Buttons inside Modal */
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #334155; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; outline: none;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .btn { background: var(--accent); color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-dark { background: var(--primary); }
+    .btn-dark:hover { background: #334155; }
+    .btn-outline { background: transparent; border: 1px solid #cbd5e1; color: var(--text); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+    .result-box { margin-top: 14px; padding: 12px 14px; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 10px; font-size: 14px; font-weight: 600; color: #0f766e; }
+
+    /* Document Maker Toolbar */
+    .doc-toolbar { display: flex; flex-wrap: wrap; gap: 6px; background: #f1f5f9; padding: 8px; border-radius: 8px 8px 0 0; border: 1px solid #cbd5e1; border-bottom: none; }
+    .doc-toolbar button, .doc-toolbar select { padding: 5px 8px; border: 1px solid #cbd5e1; background: #fff; border-radius: 5px; cursor: pointer; font-size: 13px; }
+    .doc-editor { min-height: 220px; border: 1px solid #cbd5e1; border-radius: 0 0 8px 8px; padding: 14px; outline: none; background: #fff; font-size: 15px; line-height: 1.6; }
+
+    /* Preview Box */
+    .preview-area { display: none; margin-top: 16px; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px; background: #f8fafc; }
+    .preview-sheet { background: #fff; border: 1px solid #e2e8f0; padding: 20px; min-height: 160px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); position: relative; }
+    .pdf-footer-note { margin-top: 20px; padding-top: 8px; border-top: 1px dashed #cbd5e1; font-size: 11px; color: #64748b; display: flex; justify-content: space-between; }
+
+    /* Canvas & Palette */
+    canvas.tool-canvas { max-width: 100%; border: 1px dashed #94a3b8; border-radius: 8px; background: #fff; margin-top: 10px; }
+    .palette-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 12px; }
+    .swatch { height: 70px; border-radius: 8px; display: flex; align-items: flex-end; justify-content: center; padding: 6px; font-size: 11px; font-weight: 700; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.6); cursor: pointer; }
+
+    /* Floating WhatsApp */
+    .floating-wa { position: fixed; bottom: 20px; right: 20px; background: #22c55e; color: #fff; padding: 12px 18px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 14px; box-shadow: 0 4px 14px rgba(34, 197, 94, 0.45); z-index: 999; display: flex; align-items: center; gap: 6px; }
+
+    /* Footer */
+    footer { padding: 18px 16px; font-size: 13px; margin-top: 30px; }
+    .footer-inner { max-width: 1120px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .operated-by { font-size: 12.5px; color: #94a3b8; font-weight: 500; }
+    .operated-by strong { color: #2dd4bf; }
+
+    @media (max-width: 900px) { .tools-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) {
+      .mobile-menu-btn { display: flex; }
+      .nav-links { display: none; flex-direction: column; align-items: stretch; position: absolute; top: 100%; left: 0; right: 0; background: var(--primary); padding: 10px 16px 14px; border-top: 1px solid rgba(255,255,255,0.1); }
+      .nav-links.show { display: flex; }
+      .tools-grid { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .palette-row { grid-template-columns: repeat(2, 1fr); }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <h1>Tech & Print Hub</h1>
+        <span>Graphic Studio</span>
+      </a>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="nav-links" id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="digital-eservice.html">Digital e-Service</a>
+        <a href="design-printing.html">Design & Printing</a>
+        <a href="tools.html" class="active">Free Tools</a>
+        <a href="contact.html">Contact</a>
+        <a href="admin.html" class="admin-link">🔒 Admin Panel</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <h2>🛠️ Free Online Tools Portal</h2>
+      <p>All tools run directly in your browser. Preview before downloading PDFs with standard footer.</p>
+      <div class="search-bar">
+        <input type="text" id="toolSearch" placeholder="Search tools (e.g. PDF, Resize, QR, Age, Land)..." onkeyup="filterTools()" />
+      </div>
+    </div>
+
+    <div class="tools-grid" id="toolsGrid">
+      <!-- 1. Document & PDF -->
+      <div class="tool-card" onclick="openTool('docMaker')">
+        <div class="tool-icon">📝</div>
+        <div class="tool-info"><h3>Document Maker</h3><p>Rich text editor, font, size & PDF</p></div>
+      </div>
+      <div class="tool-card" onclick="openTool('imgToPdf')">
+        <div class="tool-icon">📄</div>
+        <div class="tool-info"><h3>Image to PDF</h3><p>Combine multiple images into one PDF</p></div>
+      </div>
+
+      <!-- 2. Image Tools (exact order) -->
+      <div class="tool-card" onclick="openTool('resize300')">
+        <div class="tool-icon">🖼️</div>
+        <div class="tool-info"><h3>300×300 Photo Resize</h3><p>Resize job application photo</p></div>
+      </div>
+      <div class="tool-card" onclick="openTool('sig300x80')">
+        <div class="tool-icon">✍️</div>
+        <div class="tool-info"><h3>300×80 Signature Resize</h3><p>Resize official signature image</p></div>
+      </div>
+      <div class="tool-card" onclick="openTool('imgCompress')">
+        <div class="tool-icon">🗜️</div>
+        <div class="tool-info"><h3>Image Compressor</h3><p>Reduce JPG/PNG/WebP file size</p></div>
+      </div>
+      <div class="tool-card" onclick="openTool('imgConvert')">
+        <div class="tool-icon">🔄</div>
+        <div class="tool-info"><h3>Image Format Converter</h3><p>Convert PNG, JPG & WebP</p></div>
+      </div>
+      <div class="tool-card" onclick="openTool('imgCrop')">
+        <div class="tool-icon">✂️</div>
+        <div class="tool-info"><h3>Image Cropper</h3><p>Crop image with custom ratio</p></div>
+      </div>
+      <div class="tool-card" onclick="openTool('imgRotate')">
+        <div class="tool-icon">↻</div>
+        <div class="tool-info"><h3>90° Image Rotator</h3><p>Rotate left, right or flip</p></div>
+      </div>
+
+      <!-- 3. Date & Digit Converters -->
+      <div class="tool-card" onclick="openTool('enToBnDigit')">
+        <div class="tool-icon">🔢</div>
+        <div class="tool-info"><h3>English Digit to Bangla Digit</h3><p>Convert 0-9 to ০-৯ instantly</p></div>
+      </div>
+      <div class="tool-card" onclick="openTool('bnDateConv')">
+        <div class="tool-icon">📅</div>
+        <div class="tool-info"><h3>Bangla Date Converter</h3><p>Gregorian to Bangla calendar</p></div>
+      </div>
+      <div class="tool-card" onclick="openTool('enDateConv')">
+        <div class="tool-icon">📆</div>
+        <div class="tool-info"><h3>English Date Converter</h3><p>Format & convert date text</p></div>
+      </div>
+
+      <!-- 4. Calculator & Measurement Tools -->
+      <div class="tool-card" onclick="openTool('ageCalc')">
+        <div class="tool-icon">🎂</div>
+        <div class="tool-info"><h3>Age Calculator</h3><p>Exact years, months & days</p></div>
+      </div>
+      <div class="tool-card" onclick="openTool('landCalc')">
+        <div class="tool-icon">📏</div>
+        <div class="tool-info"><h3>Land Calculator</h3><p>Decimal, Katha & Bigha</p></div>
+      </div>
+      <div class="tool-card" onclick="openTool('dateDiffCalc')">
+        <div class="tool-icon">🗓️</div>
+        <div class="tool-info"><h3>Date Difference Calculator</h3><p>Days between two dates</p></div>
+      </div>
+      <div class="tool-card" onclick="openTool('percentCalc')">
+        <div class="tool-icon">%</div>
+        <div class="tool-info"><h3>Percentage Calculator</h3><p>Quick percentage & discount</p></div>
+      </div>
+      <div class="tool-card" onclick="openTool('unitConv')">
+        <div class="tool-icon">⚖️</div>
+        <div class="tool-info"><h3>Unit Converter</h3><p>Length, weight & temperature</p></div>
+      </div>
+      <div class="tool-card" onclick="openTool('vatCalc')">
+        <div class="tool-icon">🧾</div>
+        <div class="tool-info"><h3>VAT Calculator</h3><p>Add or remove VAT %</p></div>
+      </div>
+      <div class="tool-card" onclick="openTool('emiCalc')">
+        <div class="tool-icon">💰</div>
+        <div class="tool-info"><h3>EMI Calculator</h3><p>Monthly loan installment</p></div>
+      </div>
+
+      <!-- 5. QR, Barcode & Other Tools -->
+      <div class="tool-card" onclick="openTool('qrGen')">
+        <div class="tool-icon">📱</div>
+        <div class="tool-info"><h3>QR Code Generator</h3><p>Create & download QR PNG</p></div>
+      </div>
+      <div class="tool-card" onclick="openTool('barcodeGen')">
+        <div class="tool-icon">📊</div>
+        <div class="tool-info"><h3>Barcode Generator</h3><p>Generate CODE128 barcode</p></div>
+      </div>
+      <div class="tool-card" onclick="openTool('sigMaker')">
+        <div class="tool-icon">🖊️</div>
+        <div class="tool-info"><h3>Digital Signature Maker</h3><p>Draw & download signature</p></div>
+      </div>
+      <div class="tool-card" onclick="openTool('ocrTool')">
+        <div class="tool-icon">🔍</div>
+        <div class="tool-info"><h3>OCR (Image to Text)</h3><p>Extract text from images</p></div>
+      </div>
+      <div class="tool-card" onclick="openTool('passGen')">
+        <div class="tool-icon">🔐</div>
+        <div class="tool-info"><h3>Password Generator</h3><p>Strong random password</p></div>
+      </div>
+      <div class="tool-card" onclick="openTool('colorGen')">
+        <div class="tool-icon">🎨</div>
+        <div class="tool-info"><h3>Color Palette Generator</h3><p>Generate & copy HEX codes</p></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Unified Tool Modal -->
+  <div class="modal-overlay" id="toolModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">Tool</h3>
+        <button class="close-btn" onclick="closeTool()">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <a href="https://wa.me/8801781230028" target="_blank" class="floating-wa">💬 WhatsApp</a>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© 2026 Tech & Print Hub (Graphic Studio)</div>
+      <div class="operated-by">Operated by <strong>Istiake Mahin</strong></div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileMenu() { document.getElementById("mainNav").classList.toggle("show"); }
+    function filterTools() {
+      const q = document.getElementById('toolSearch').value.toLowerCase();
+      document.querySelectorAll('.tool-card').forEach(c => {
+        c.style.display = c.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
+      });
+    }
+
+    function openTool(id) {
+      const modal = document.getElementById('toolModal');
+      const title = document.getElementById('modalTitle');
+      const body = document.getElementById('modalBody');
+      modal.classList.add('active');
+
+      const templates = {
+        docMaker: {
+          t: '📝 Document Maker',
+          h: `
+            <div class="doc-toolbar">
+              <select onchange="document.execCommand('fontName', false, this.value)">
+                <option value="Inter">Inter</option>
+                <option value="Hind Siliguri">Hind Siliguri</option>
+                <option value="Arial">Arial</option>
+                <option value="Times New Roman">Times New Roman</option>
+                <option value="Georgia">Georgia</option>
+              </select>
+              <select onchange="document.execCommand('fontSize', false, this.value)">
+                <option value="3">Normal</option>
+                <option value="1">Small</option>
+                <option value="4">Medium</option>
+                <option value="5">Large</option>
+                <option value="6">XL</option>
+              </select>
+              <button onclick="document.execCommand('bold')"><b>B</b></button>
+              <button onclick="document.execCommand('italic')"><i>I</i></button>
+              <button onclick="document.execCommand('underline')"><u>U</u></button>
+              <button onclick="document.execCommand('justifyLeft')">Left</button>
+              <button onclick="document.execCommand('justifyCenter')">Center</button>
+              <button onclick="document.execCommand('justifyRight')">Right</button>
+              <input type="color" onchange="document.execCommand('foreColor', false, this.value)" title="Text Color" style="width:32px;padding:1px;height:28px;" />
+            </div>
+            <div id="docEditor" class="doc-editor" contenteditable="true">Start typing your document here...</div>
+            <div class="btn-row">
+              <button class="btn btn-dark" onclick="previewDoc()">👁️ Preview</button>
+              <button class="btn" onclick="downloadDocPDF()">⬇️ Download PDF</button>
+            </div>
+            <div id="docPreview" class="preview-area">
+              <div class="preview-sheet" id="docPreviewContent"></div>
+              <div class="pdf-footer-note"><span>Page 1 of 1</span><span>Prepared by Tech & Print Hub</span></div>
+            </div>`
+        },
+        imgToPdf: {
+          t: '📄 Image to PDF',
+          h: `
+            <div class="form-group"><label>Select Multiple Images (JPG/PNG):</label><input type="file" id="pdfImgs" accept="image/*" multiple /></div>
+            <div class="btn-row">
+              <button class="btn btn-dark" onclick="previewImagesForPDF()">👁️ Preview</button>
+              <button class="btn" onclick="generateImagesPDF()">⬇️ Download PDF</button>
+            </div>
+            <div id="imgPdfPreview" class="preview-area">
+              <div id="imgPdfThumbs" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+              <div class="pdf-footer-note"><span id="imgPdfCount">Pages: 0</span><span>Prepared by Tech & Print Hub</span></div>
+            </div>`
+        },
+        resize300: { t: '🖼️ 300×300 Photo Resize', h: imgResizeUI(300, 300) },
+        sig300x80: { t: '✍️ 300×80 Signature Resize', h: imgResizeUI(300, 80) },
+        imgCompress: {
+          t: '🗜️ Image Compressor',
+          h: `
+            <div class="form-group"><label>Upload Image:</label><input type="file" id="compFile" accept="image/*" /></div>
+            <div class="form-group"><label>Quality (10% - 100%):</label><input type="range" id="compQ" min="0.1" max="1" step="0.1" value="0.6" /></div>
+            <button class="btn" onclick="compressImage()">Compress Image</button>
+            <div id="compRes" class="result-box" style="display:none;"></div>
+            <canvas id="compCanvas" class="tool-canvas" style="display:none;"></canvas>
+            <div class="btn-row"><a id="compDl" class="btn btn-dark" style="display:none;">⬇️ Download Compressed JPG</a></div>`
+        },
+        imgConvert: {
+          t: '🔄 Image Format Converter',
+          h: `
+            <div class="form-group"><label>Upload Image:</label><input type="file" id="convFile" accept="image/*" /></div>
+            <div class="form-group"><label>Target Format:</label>
+              <select id="convFmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select>
+            </div>
+            <button class="btn" onclick="convertImage()">Convert Format</button>
+            <canvas id="convCanvas" class="tool-canvas" style="display:none;"></canvas>
+            <div class="btn-row"><a id="convDl" class="btn btn-dark" style="display:none;">⬇️ Download Converted File</a></div>`
+        },
+        imgCrop: {
+          t: '✂️ Image Cropper',
+          h: `
+            <div class="form-group"><label>Upload Image:</label><input type="file" id="cropFile" accept="image/*" /></div>
+            <div class="form-group"><label>Center Crop Ratio:</label>
+              <select id="cropRatio"><option value="1">1:1 (Square)</option><option value="1.33">4:3</option><option value="1.77">16:9</option></select>
+            </div>
+            <button class="btn" onclick="cropImage()">Crop Image</button>
+            <canvas id="cropCanvas" class="tool-canvas" style="display:none;"></canvas>
+            <div class="btn-row"><a id="cropDl" class="btn btn-dark" style="display:none;">⬇️ Download Cropped JPG</a></div>`
+        },
+        imgRotate: {
+          t: '↻ 90° Image Rotator',
+          h: `
+            <div class="form-group"><label>Upload Image:</label><input type="file" id="rotFile" accept="image/*" onchange="loadRotImg()" /></div>
+            <div class="btn-row">
+              <button class="btn" onclick="rotateImg(-90)">↺ Rotate Left 90°</button>
+              <button class="btn" onclick="rotateImg(90)">↻ Rotate Right 90°</button>
+              <a id="rotDl" class="btn btn-dark" style="display:none;">⬇️ Download</a>
+            </div>
+            <canvas id="rotCanvas" class="tool-canvas" style="display:none;"></canvas>`
+        },
+        enToBnDigit: {
+          t: '🔢 English Digit to Bangla Digit',
+          h: `
+            <div class="form-group"><label>Enter English Digits/Text:</label><textarea id="enDigIn" rows="3" placeholder="e.g. 2026, 01781230028"></textarea></div>
+            <button class="btn" onclick="convDigits()">Convert to Bangla</button>
+            <div id="enDigOut" class="result-box" style="display:none;"></div>`
+        },
+        bnDateConv: {
+          t: '📅 Bangla Date Converter',
+          h: `
+            <div class="form-group"><label>Select English Date:</label><input type="date" id="bnDateIn" /></div>
+            <button class="btn" onclick="convToBnDate()">Convert to Bangla Date</button>
+            <div id="bnDateOut" class="result-box" style="display:none;"></div>`
+        },
+        enDateConv: {
+          t: '📆 English Date Converter',
+          h: `
+            <div class="form-group"><label>Select Date:</label><input type="date" id="enDateIn" /></div>
+            <button class="btn" onclick="formatEnDate()">Format Date</button>
+            <div id="enDateOut" class="result-box" style="display:none;"></div>`
+        },
+        ageCalc: {
+          t: '🎂 Age Calculator',
+          h: `
+            <div class="grid-2">
+              <div class="form-group"><label>Date of Birth:</label><input type="date" id="dobIn" /></div>
+              <div class="form-group"><label>As of Date:</label><input type="date" id="ageRefIn" /></div>
+            </div>
+            <button class="btn" onclick="calcAge()">Calculate Age</button>
+            <div id="ageOut" class="result-box" style="display:none;"></div>`
+        },
+        landCalc: {
+          t: '📏 Land Calculator',
+          h: `
+            <div class="grid-2">
+              <div class="form-group"><label>Length (Feet):</label><input type="number" id="landL" placeholder="100" /></div>
+              <div class="form-group"><label>Width (Feet):</label><input type="number" id="landW" placeholder="43.56" /></div>
+            </div>
+            <button class="btn" onclick="calcLand()">Calculate Area</button>
+            <div id="landOut" class="result-box" style="display:none;"></div>`
+        },
+        dateDiffCalc: {
+          t: '🗓️ Date Difference Calculator',
+          h: `
+            <div class="grid-2">
+              <div class="form-group"><label>Start Date:</label><input type="date" id="dStart" /></div>
+              <div class="form-group"><label>End Date:</label><input type="date" id="dEnd" /></div>
+            </div>
+            <button class="btn" onclick="calcDateDiff()">Calculate Difference</button>
+            <div id="dDiffOut" class="result-box" style="display:none;"></div>`
+        },
+        percentCalc: {
+          t: '% Percentage Calculator',
+          h: `
+            <div class="grid-2">
+              <div class="form-group"><label>Percentage (%):</label><input type="number" id="pVal" placeholder="15" /></div>
+              <div class="form-group"><label>Of Amount:</label><input type="number" id="pTotal" placeholder="1000" /></div>
+            </div>
+            <button class="btn" onclick="calcPercent()">Calculate</button>
+            <div id="pOut" class="result-box" style="display:none;"></div>`
+        },
+        unitConv: {
+          t: '⚖️ Unit Converter',
+          h: `
+            <div class="grid-2">
+              <div class="form-group"><label>Value:</label><input type="number" id="uVal" placeholder="10" /></div>
+              <div class="form-group"><label>Conversion:</label>
+                <select id="uType">
+                  <option value="ft2m">Feet to Meters</option>
+                  <option value="m2ft">Meters to Feet</option>
+                  <option value="kg2lb">KG to Pounds</option>
+                  <option value="c2f">Celsius to Fahrenheit</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn" onclick="calcUnit()">Convert</button>
+            <div id="uOut" class="result-box" style="display:none;"></div>`
+        },
+        vatCalc: {
+          t: '🧾 VAT Calculator',
+          h: `
+            <div class="grid-2">
+              <div class="form-group"><label>Amount:</label><input type="number" id="vAmt" placeholder="1000" /></div>
+              <div class="form-group"><label>VAT Rate (%):</label><input type="number" id="vRate" value="15" /></div>
+            </div>
+            <button class="btn" onclick="calcVAT()">Calculate VAT</button>
+            <div id="vOut" class="result-box" style="display:none;"></div>`
+        },
+        emiCalc: {
+          t: '💰 EMI Calculator',
+          h: `
+            <div class="grid-2">
+              <div class="form-group"><label>Loan Amount:</label><input type="number" id="eAmt" placeholder="100000" /></div>
+              <div class="form-group"><label>Annual Interest (%):</label><input type="number" id="eRate" value="9" /></div>
+            </div>
+            <div class="form-group"><label>Tenure (Months):</label><input type="number" id="eMon" value="12" /></div>
+            <button class="btn" onclick="calcEMI()">Calculate EMI</button>
+            <div id="eOut" class="result-box" style="display:none;"></div>`
+        },
+        qrGen: {
+          t: '📱 QR Code Generator',
+          h: `
+            <div class="form-group"><label>Text / URL / Phone:</label><input type="text" id="qrText" placeholder="https://example.com" /></div>
+            <button class="btn" onclick="makeQR()">Generate QR Code</button>
+            <div id="qrBox" style="margin-top:14px;display:flex;justify-content:center;"></div>`
+        },
+        barcodeGen: {
+          t: '📊 Barcode Generator',
+          h: `
+            <div class="form-group"><label>Barcode Value:</label><input type="text" id="barText" placeholder="GS2026-5789" /></div>
+            <button class="btn" onclick="makeBarcode()">Generate Barcode</button>
+            <div style="margin-top:14px;text-align:center;"><svg id="barSvg"></svg></div>`
+        },
+        sigMaker: {
+          t: '🖊️ Digital Signature Maker',
+          h: `
+            <p style="font-size:13px;color:#64748b;">Draw your signature inside the box below:</p>
+            <canvas id="sigCanvas" width="460" height="160" class="tool-canvas" style="cursor:crosshair;touch-action:none;"></canvas>
+            <div class="btn-row">
+              <button class="btn btn-outline" onclick="clearSig()">Clear</button>
+              <button class="btn" onclick="dlSig()">⬇️ Download PNG</button>
+            </div>`
+        },
+        ocrTool: {
+          t: '🔍 OCR (Image to Text)',
+          h: `
+            <div class="form-group"><label>Upload Image:</label><input type="file" id="ocrFile" accept="image/*" /></div>
+            <button class="btn" onclick="alert('OCR uses an external API or Tesseract.js for live text extraction. Connect Tesseract.js worker to enable offline OCR.')">Extract Text</button>
+            <div class="result-box">Tip: Works best with high-contrast English & Bangla scanned documents.</div>`
+        },
+        passGen: {
+          t: '🔐 Password Generator',
+          h: `
+            <div class="form-group"><label>Length (8-32):</label><input type="number" id="pwLen" value="14" min="8" max="32" /></div>
+            <button class="btn" onclick="makePass()">Generate Password</button>
+            <div id="pwOut" class="result-box" style="display:none;word-break:break-all;"></div>`
+        },
+        colorGen: {
+          t: '🎨 Color Palette Generator',
+          h: `
+            <button class="btn" onclick="makePalette()">Generate New Palette</button>
+            <div id="palRow" class="palette-row"></div>`
+        }
+      };
+
+      const item = templates[id];
+      title.innerHTML = item.t;
+      body.innerHTML = item.h;
+
+      if (id === 'ageCalc') document.getElementById('ageRefIn').valueAsDate = new Date();
+      if (id === 'sigMaker') initSigPad();
+      if (id === 'colorGen') makePalette();
+    }
+
+    function closeTool() { document.getElementById('toolModal').classList.remove('active'); }
+
+    // Document Maker
+    function previewDoc() {
+      document.getElementById('docPreviewContent').innerHTML = document.getElementById('docEditor').innerHTML;
+      document.getElementById('docPreview').style.display = 'block';
+    }
+    function downloadDocPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      const text = document.getElementById('docEditor').innerText;
+      doc.text(doc.splitTextToSize(text, 180), 15, 20);
+      doc.setFontSize(9);
+      doc.setTextColor(120);
+      doc.text("Page 1 of 1  |  Prepared by Tech & Print Hub", 15, 285);
+      doc.save("document-techprinthub.pdf");
+    }
+
+    // Image to PDF
+    function previewImagesForPDF() {
+      const files = document.getElementById('pdfImgs').files;
+      const thumbs = document.getElementById('imgPdfThumbs');
+      thumbs.innerHTML = '';
+      Array.from(files).forEach(f => {
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(f);
+        img.style.height = '90px'; img.style.borderRadius = '6px';
+        thumbs.appendChild(img);
+      });
+      document.getElementById('imgPdfCount').textContent = `Pages: ${files.length}`;
+      document.getElementById('imgPdfPreview').style.display = 'block';
+    }
+    async function generateImagesPDF() {
+      const files = document.getElementById('pdfImgs').files;
+      if (!files.length) return alert('Select at least one image.');
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      for (let i = 0; i < files.length; i++) {
+        if (i > 0) doc.addPage();
+        const data = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(files[i]); });
+        doc.addImage(data, 'JPEG', 15, 15, 180, 240);
+        doc.setFontSize(9); doc.setTextColor(120);
+        doc.text(`Page ${i + 1} of ${files.length}  |  Prepared by Tech & Print Hub`, 15, 285);
+      }
+      doc.save('images-techprinthub.pdf');
+    }
+
+    // Image Resize helper
+    function imgResizeUI(w, h) {
+      return `
+        <div class="form-group"><label>Upload Image:</label><input type="file" id="rsFile" accept="image/*" /></div>
+        <button class="btn" onclick="doResize(${w}, ${h})">Resize to ${w}×${h} px</button>
+        <canvas id="rsCanvas" class="tool-canvas" style="display:none;"></canvas>
+        <div class="btn-row"><a id="rsDl" class="btn btn-dark" style="display:none;">⬇️ Download JPG</a></div>`;
+    }
+    function doResize(w, h) {
+      const f = document.getElementById('rsFile').files[0];
+      if (!f) return alert('Upload an image first.');
+      const fr = new FileReader();
+      fr.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.getElementById('rsCanvas'); c.width = w; c.height = h;
+          const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0,0,w,h);
+          ctx.drawImage(img, 0, 0, w, h); c.style.display = 'block';
+          const dl = document.getElementById('rsDl'); dl.href = c.toDataURL('image/jpeg', 0.92);
+          dl.download = `resized-${w}x${h}.jpg`; dl.style.display = 'inline-flex';
+        };
+        img.src = e.target.result;
+      };
+      fr.readAsDataURL(f);
+    }
+
+    // Compressor
+    function compressImage() {
+      const f = document.getElementById('compFile').files[0];
+      if (!f) return alert('Upload an image first.');
+      const q = parseFloat(document.getElementById('compQ').value);
+      const fr = new FileReader();
+      fr.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.getElementById('compCanvas'); c.width = img.width; c.height = img.height;
+          c.getContext('2d').drawImage(img, 0, 0);
+          const url = c.toDataURL('image/jpeg', q);
+          const kb = Math.round((url.length * 3 / 4) / 1024);
+          const res = document.getElementById('compRes'); res.style.display = 'block';
+          res.textContent = `Compressed size approx: ${kb} KB (Quality: ${Math.round(q*100)}%)`;
+          c.style.display = 'block';
+          const dl = document.getElementById('compDl'); dl.href = url; dl.download = 'compressed.jpg'; dl.style.display = 'inline-flex';
+        };
+        img.src = e.target.result;
+      };
+      fr.readAsDataURL(f);
+    }
+
+    // Format Converter
+    function convertImage() {
+      const f = document.getElementById('convFile').files[0];
+      if (!f) return alert('Upload an image first.');
+      const fmt = document.getElementById('convFmt').value;
+      const ext = fmt.split('/')[1];
+      const fr = new FileReader();
+      fr.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.getElementById('convCanvas'); c.width = img.width; c.height = img.height;
+          c.getContext('2d').drawImage(img, 0, 0); c.style.display = 'block';
+          const dl = document.getElementById('convDl'); dl.href = c.toDataURL(fmt, 0.92);
+          dl.download = `converted.${ext}`; dl.style.display = 'inline-flex';
+        };
+        img.src = e.target.result;
+      };
+      fr.readAsDataURL(f);
+    }
+
+    // Cropper
+    function cropImage() {
+      const f = document.getElementById('cropFile').files[0];
+      if (!f) return alert('Upload an image first.');
+      const r = parseFloat(document.getElementById('cropRatio').value);
+      const fr = new FileReader();
+      fr.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          let sw = img.width, sh = img.width / r;
+          if (sh > img.height) { sh = img.height; sw = img.height * r; }
+          const sx = (img.width - sw) / 2, sy = (img.height - sh) / 2;
+          const c = document.getElementById('cropCanvas'); c.width = sw; c.height = sh;
+          c.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh); c.style.display = 'block';
+          const dl = document.getElementById('cropDl'); dl.href = c.toDataURL('image/jpeg', 0.92);
+          dl.download = 'cropped.jpg'; dl.style.display = 'inline-flex';
+        };
+        img.src = e.target.result;
+      };
+      fr.readAsDataURL(f);
+    }
+
+    // Rotator
+    let rotObj = null, rotDeg = 0;
+    function loadRotImg() {
+      const f = document.getElementById('rotFile').files[0];
+      if (!f) return;
+      const fr = new FileReader();
+      fr.onload = e => { rotObj = new Image(); rotObj.onload = () => { rotDeg = 0; drawRot(); }; rotObj.src = e.target.result; };
+      fr.readAsDataURL(f);
+    }
+    function rotateImg(d) { if (!rotObj) return alert('Upload an image first.'); rotDeg = (rotDeg + d) % 360; drawRot(); }
+    function drawRot() {
+      const c = document.getElementById('rotCanvas');
+      const swap = Math.abs(rotDeg) === 90 || Math.abs(rotDeg) === 270;
+      c.width = swap ? rotObj.height : rotObj.width;
+      c.height = swap ? rotObj.width : rotObj.height;
+      const ctx = c.getContext('2d');
+      ctx.translate(c.width/2, c.height/2);
+      ctx.rotate(rotDeg * Math.PI / 180);
+      ctx.drawImage(rotObj, -rotObj.width/2, -rotObj.height/2);
+      c.style.display = 'block';
+      const dl = document.getElementById('rotDl'); dl.href = c.toDataURL('image/jpeg', 0.92);
+      dl.download = 'rotated.jpg'; dl.style.display = 'inline-flex';
+    }
+
+    // Converters
+    function convDigits() {
+      const map = {0:'০',1:'১',2:'২',3:'৩',4:'৪',5:'৫',6:'৬',7:'৭',8:'৮',9:'৯'};
+      const out = document.getElementById('enDigIn').value.replace(/[0-9]/g, d => map[d]);
+      const el = document.getElementById('enDigOut'); el.style.display = 'block'; el.textContent = out;
+    }
+    function convToBnDate() {
+      const v = document.getElementById('bnDateIn').value;
+      if (!v) return;
+      const el = document.getElementById('bnDateOut'); el.style.display = 'block';
+      el.textContent = new Date(v).toLocaleDateString('bn-BD', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+    }
+    function formatEnDate() {
+      const v = document.getElementById('enDateIn').value;
+      if (!v) return;
+      const el = document.getElementById('enDateOut'); el.style.display = 'block';
+      el.textContent = new Date(v).toLocaleDateString('en-US', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+    }
+
+    // Calculators
+    function calcAge() {
+      const d = new Date(document.getElementById('dobIn').value);
+      const r = new Date(document.getElementById('ageRefIn').value);
+      let y = r.getFullYear() - d.getFullYear(), m = r.getMonth() - d.getMonth(), da = r.getDate() - d.getDate();
+      if (da < 0) { m--; da += new Date(r.getFullYear(), r.getMonth(), 0).getDate(); }
+      if (m < 0) { y--; m += 12; }
+      const el = document.getElementById('ageOut'); el.style.display = 'block';
+      el.textContent = `${y} Years, ${m} Months, ${da} Days`;
+    }
+    function calcLand() {
+      const sqft = parseFloat(document.getElementById('landL').value) * parseFloat(document.getElementById('landW').value);
+      const dec = (sqft / 435.6).toFixed(2), katha = (sqft / 720).toFixed(2), bigha = (dec / 33).toFixed(2);
+      const el = document.getElementById('landOut'); el.style.display = 'block';
+      el.textContent = `Area: ${sqft.toFixed(2)} sq.ft | Decimal: ${dec} | Katha: ${katha} | Bigha: ${bigha}`;
+    }
+    function calcDateDiff() {
+      const diff = Math.abs(new Date(document.getElementById('dEnd').value) - new Date(document.getElementById('dStart').value));
+      const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
+      const el = document.getElementById('dDiffOut'); el.style.display = 'block';
+      el.textContent = `Difference: ${days} Days`;
+    }
+    function calcPercent() {
+      const v = (parseFloat(document.getElementById('pVal').value) / 100) * parseFloat(document.getElementById('pTotal').value);
+      const el = document.getElementById('pOut'); el.style.display = 'block'; el.textContent = `Result: ${v.toFixed(2)}`;
+    }
+    function calcUnit() {
+      const v = parseFloat(document.getElementById('uVal').value), t = document.getElementById('uType').value;
+      const res = { ft2m: `${(v*0.3048).toFixed(3)} m`, m2ft: `${(v*3.28084).toFixed(3)} ft`, kg2lb: `${(v*2.20462).toFixed(3)} lbs`, c2f: `${((v*9/5)+32).toFixed(2)} °F` }[t];
+      const el = document.getElementById('uOut'); el.style.display = 'block'; el.textContent = `Result: ${res}`;
+    }
+    function calcVAT() {
+      const a = parseFloat(document.getElementById('vAmt').value), r = parseFloat(document.getElementById('vRate').value);
+      const vat = (a * r) / 100;
+      const el = document.getElementById('vOut'); el.style.display = 'block';
+      el.textContent = `VAT: ${vat.toFixed(2)} | Total with VAT: ${(a + vat).toFixed(2)}`;
+    }
+    function calcEMI() {
+      const p = parseFloat(document.getElementById('eAmt').value), r = parseFloat(document.getElementById('eRate').value) / 1200, n = parseFloat(document.getElementById('eMon').value);
+      const emi = (p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      const el = document.getElementById('eOut'); el.style.display = 'block';
+      el.textContent = `Monthly EMI: ${emi.toFixed(2)} | Total Payable: ${(emi * n).toFixed(2)}`;
+    }
+
+    // QR & Barcode
+    function makeQR() {
+      const box = document.getElementById('qrBox'); box.innerHTML = '';
+      new QRCode(box, { text: document.getElementById('qrText').value || 'Tech & Print Hub', width: 180, height: 180 });
+    }
+    function makeBarcode() {
+      JsBarcode("#barSvg", document.getElementById('barText').value || "GS2026-5789", { format: "CODE128", displayValue: true });
+    }
+
+    // Digital Signature
+    let sigDrawing = false, sigCtx = null;
+    function initSigPad() {
+      const c = document.getElementById('sigCanvas'); sigCtx = c.getContext('2d');
+      sigCtx.lineWidth = 2.5; sigCtx.lineCap = 'round'; sigCtx.strokeStyle = '#0f172a';
+      const pos = e => { const r = c.getBoundingClientRect(); const t = e.touches ? e.touches[0] : e; return { x: t.clientX - r.left, y: t.clientY - r.top }; };
+      c.onmousedown = c.ontouchstart = e => { sigDrawing = true; const p = pos(e); sigCtx.beginPath(); sigCtx.moveTo(p.x, p.y); };
+      c.onmousemove = c.ontouchmove = e => { if (!sigDrawing) return; const p = pos(e); sigCtx.lineTo(p.x, p.y); sigCtx.stroke(); e.preventDefault(); };
+      window.onmouseup = window.ontouchend = () => { sigDrawing = false; };
+    }
+    function clearSig() { const c = document.getElementById('sigCanvas'); sigCtx.clearRect(0, 0, c.width, c.height); }
+    function dlSig() { const a = document.createElement('a'); a.href = document.getElementById('sigCanvas').toDataURL('image/png'); a.download = 'signature.png'; a.click(); }
+
+    // Password & Palette
+    function makePass() {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*';
+      const len = parseInt(document.getElementById('pwLen').value) || 14;
+      let pw = ''; for (let i = 0; i < len; i++) pw += chars[Math.floor(Math.random() * chars.length)];
+      const el = document.getElementById('pwOut'); el.style.display = 'block'; el.textContent = pw;
+    }
+    function makePalette() {
+      const row = document.getElementById('palRow'); row.innerHTML = '';
+      for (let i = 0; i < 5; i++) {
+        const hex = '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0');
+        const d = document.createElement('div'); d.className = 'swatch'; d.style.background = hex; d.textContent = hex.toUpperCase();
+        d.onclick = () => { navigator.clipboard.writeText(hex); alert(`Copied ${hex}`); };
+        row.appendChild(d);
+      }
+    }
+  </script>
+</body>
+</html>
