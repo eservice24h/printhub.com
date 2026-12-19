@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apply | Tech & Print Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --primary:#0f172a; --accent:#0f766e; --accent-hover:#0d5e57; --bg:#f8fafc; --card:#fff; --text:#1e293b; --muted:#64748b; --border:#e2e8f0; }
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter','Hind Siliguri',sans-serif; }
+    body { background:var(--bg); color:var(--text); line-height:1.6; }
+    header, footer { background:var(--primary); color:#e2e8f0; }
+    header { position:sticky; top:0; z-index:1000; box-shadow:0 2px 10px rgba(0,0,0,0.15); }
+    .nav-container { max-width:1120px; margin:auto; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+    .brand { display:flex; flex-direction:column; text-decoration:none; color:#fff; }
+    .brand h1 { font-size:20px; font-weight:700; line-height:1.1; }
+    .brand span { font-size:11px; color:#cbd5e1; margin-top:2px; }
+    .nav-links { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+    .nav-links a, .nav-links button.nav-logout-btn { color:#e2e8f0; text-decoration:none; font-size:14px; padding:6px 10px; border-radius:6px; border:none; background:transparent; cursor:pointer; }
+    .nav-links a.active { background:rgba(255,255,255,0.15); color:#fff; }
+    .nav-links a.admin-link { background:rgba(15,118,110,0.35); border:1px solid #0f766e; color:#fff; font-weight:600; }
+    .container { max-width:760px; margin:auto; padding:26px 16px 44px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; box-shadow:0 4px 14px rgba(15,23,42,0.04); }
+    .card h2 { font-size:23px; color:var(--primary); margin-bottom:4px; }
+    .card p.sub { font-size:14px; color:var(--muted); margin-bottom:18px; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .form-group { margin-bottom:14px; }
+    .form-group label { display:block; font-size:13.5px; font-weight:600; color:#334155; margin-bottom:5px; }
+    .form-group input, .form-group select, .form-group textarea { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:9px; font-size:14px; outline:none; }
+    .btn { background:var(--accent); color:#fff; border:none; padding:11px 20px; border-radius:10px; font-size:15px; font-weight:700; cursor:pointer; text-decoration:none; display:inline-block; }
+    .btn-outline { background:#fff; color:var(--primary); border:1px solid #cbd5e1; }
+    .ticket-box { display:none; margin-top:18px; padding:16px; border-radius:12px; background:#ecfdf5; border:1px solid #6ee7b7; color:#065f46; }
+    .ticket-code { font-size:22px; font-weight:700; color:var(--primary); margin:6px 0; }
+    footer { padding:16px; font-size:13px; margin-top:30px; }
+    .footer-inner { max-width:1120px; margin:auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    .footer-inner strong { color:#2dd4bf; }
+    @media (max-width:768px) { .form-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand"><h1>Tech & Print Hub</h1><span>Graphic Studio</span></a>
+      <nav class="nav-links" id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="digital-eservice.html">Digital e-Service</a>
+        <a href="design-printing.html">Design & Printing</a>
+        <a href="tools.html">Free Tools</a>
+        <a href="apply.html" class="active">Apply</a>
+        <a href="contact.html">Contact</a>
+        <a href="admin-login.html" class="admin-link" id="navAdminAuthLink">Admin Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>সরাসরি আবেদন ফরম</h2>
+      <p class="sub">ফরম জমা দিলে অটোমেটিক <strong>GS2026-XXXX</strong> Ticket No তৈরি হবে এবং Google Sheet-এ সেভ হবে।</p>
+      <form id="applyForm" onsubmit="submitApplication(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="appName">আবেদনকারীর নাম</label>
+            <input type="text" id="appName" required />
+          </div>
+          <div class="form-group">
+            <label for="appPhone">মোবাইল / WhatsApp</label>
+            <input type="tel" id="appPhone" required />
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="appEmail">ইমেইল (ঐচ্ছিক)</label>
+            <input type="email" id="appEmail" placeholder="example@gmail.com" />
+          </div>
+          <div class="form-group">
+            <label for="appCategory">সেবার ক্যাটাগরি</label>
+            <select id="appCategory">
+              <option value="Digital e-Service">Digital e-Service</option>
+              <option value="Design & Printing">Design & Printing</option>
+              <option value="Custom Order">Custom Order</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="appDetails">সমস্যার / কাজের বিবরণ</label>
+          <input type="text" id="appDetails" required />
+        </div>
+        <div class="form-group">
+          <label for="appNote">অতিরিক্ত নোট</label>
+          <textarea id="appNote" rows="3"></textarea>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="submit" class="btn" id="applyBtn">আবেদন জমা দিন ও Ticket No নিন</button>
+          <a href="index.html" class="btn btn-outline">← Home</a>
+        </div>
+      </form>
+
+      <div class="ticket-box" id="ticketBox">
+        <div>✅ আপনার Ticket No:</div>
+        <div class="ticket-code" id="ticketCode">GS2026-0000</div>
+        <div id="ticketSummary"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© ২০২৬ Tech & Print Hub (Graphic Studio)</div>
+      <div>Operated by <strong>Istiake Mahin</strong></div>
+    </div>
+  </footer>
+
+  <script>
+    const STATE_KEY = "tph_admin_state_v1";
+    const BACKEND_URL = "https://script.google.com/macros/s/AKfycbx_1aLQGxcELfqG9gDB3FPf_QArGSlKlFnzSA30dw02hHjByXkyxVlEHjrbWG9q6YT98Q/exec";
+
+    async function submitApplication(e) {
+      e.preventDefault();
+      const btn = document.getElementById("applyBtn");
+      btn.disabled = true;
+
+      const name = document.getElementById("appName").value.trim();
+      const phone = document.getElementById("appPhone").value.trim();
+      const email = document.getElementById("appEmail").value.trim();
+      const category = document.getElementById("appCategory").value;
+      const details = document.getElementById("appDetails").value.trim();
+      const note = document.getElementById("appNote").value.trim();
+      const ticket = "GS2026-" + Math.floor(1000 + Math.random() * 9000);
+
+      const record = {
+        ticket, name, phone, email, category,
+        service: `${category}: ${details}`,
+        note, status: "Pending", createdAt: new Date().toISOString()
+      };
+
+      try {
+        const st = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
+        st.tickets = [record, ...(Array.isArray(st.tickets) ? st.tickets : [])];
+        localStorage.setItem(STATE_KEY, JSON.stringify(st));
+      } catch (_) {}
+
+      try {
+        await fetch(BACKEND_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "ticket", ticket: record })
+        });
+      } catch (_) {}
+
+      document.getElementById("ticketCode").textContent = ticket;
+      document.getElementById("ticketSummary").textContent = `নাম: ${name} | ফোন: ${phone} | সেবা: ${record.service}`;
+      document.getElementById("ticketBox").style.display = "block";
+      document.getElementById("applyForm").reset();
+      btn.disabled = false;
+    }
+  </script>
+  <script src="admin-bar.js?v=20261219b"></script>
+</body>
+</html>
