@@ -7,91 +7,60 @@
   <title>Admin Dashboard | Tech & Print Hub</title>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --primary: #0f172a;
-      --accent: #0f766e;
-      --accent-hover: #0d5e57;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Hind Siliguri', sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; }
-
-    header, footer { background: var(--primary); color: #e2e8f0; }
-    header { position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
-    .nav-container { max-width: 1120px; margin: auto; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .brand { display: flex; flex-direction: column; text-decoration: none; color: #fff; }
-    .brand h1 { font-size: 20px; font-weight: 700; line-height: 1.1; }
-    .brand span { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
-    .nav-links { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 6px; transition: 0.2s; }
-    .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.15); color: #fff; }
-    .nav-links a.admin-link { background: var(--accent); color: #fff; font-weight: 600; }
-
-    .container { max-width: 1120px; margin: auto; padding: 20px 16px 40px; }
-
-    .top-bar {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px 18px; display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 12px; margin-bottom: 16px;
-    }
-    .top-bar h2 { font-size: 21px; color: var(--primary); }
-    .top-bar p { font-size: 13px; color: var(--muted); }
-    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .clock-pill { background: var(--primary); color: #fff; padding: 7px 12px; border-radius: 9px; font-size: 13px; font-weight: 700; }
-
-    .btn { background: var(--accent); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
-    .btn:hover { background: var(--accent-hover); }
-    .btn-outline { background: #fff; color: var(--text); border: 1px solid #cbd5e1; }
-    .btn-danger { background: #dc2626; color: #fff; }
-    .btn-danger:hover { background: #b91c1c; }
-
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .tab-btn { background: #fff; color: var(--text); border: 1px solid #cbd5e1; padding: 8px 14px; border-radius: 9px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
-    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-
-    .panel { display: none; }
-    .panel.active { display: block; }
-
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
-    .stat-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
-    .stat-card span { font-size: 12px; color: var(--muted); }
-    .stat-card strong { display: block; font-size: 24px; color: var(--primary); margin-top: 4px; }
-
-    .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
-    .card h3 { font-size: 17px; color: var(--primary); margin-bottom: 10px; }
-
-    .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
-    input, select, textarea { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; outline: none; }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
-
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13.5px; }
-    th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; }
-    th { background: #f1f5f9; color: var(--primary); }
-
-    footer { padding: 16px; font-size: 13px; margin-top: 30px; }
-    .footer-inner { max-width: 1120px; margin: auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-    .footer-inner strong { color: #2dd4bf; }
-
-    @media (max-width: 820px) { .stats { grid-template-columns: repeat(2, 1fr); } .form-grid { grid-template-columns: 1fr; } }
+    :root { --primary:#0f172a; --accent:#0f766e; --accent-hover:#0d5e57; --bg:#f8fafc; --card:#fff; --text:#1e293b; --muted:#64748b; --border:#e2e8f0; }
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter','Hind Siliguri',sans-serif; }
+    body { background:var(--bg); color:var(--text); line-height:1.5; }
+    header, footer { background:var(--primary); color:#e2e8f0; }
+    header { position:sticky; top:0; z-index:1000; box-shadow:0 2px 10px rgba(0,0,0,0.15); }
+    .nav-container { max-width:1120px; margin:auto; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+    .brand { display:flex; flex-direction:column; text-decoration:none; color:#fff; }
+    .brand h1 { font-size:20px; font-weight:700; line-height:1.1; }
+    .brand span { font-size:11px; color:#cbd5e1; margin-top:2px; }
+    .nav-links { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+    .nav-links a { color:#e2e8f0; text-decoration:none; font-size:14px; padding:6px 10px; border-radius:6px; }
+    .nav-links a.active, .nav-links a.admin-link { background:var(--accent); color:#fff; font-weight:600; }
+    .container { max-width:1120px; margin:auto; padding:20px 16px 40px; }
+    .top-bar { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
+    .top-bar h2 { font-size:21px; color:var(--primary); }
+    .top-bar p { font-size:13px; color:var(--muted); }
+    .top-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .clock-pill { background:var(--primary); color:#fff; padding:7px 12px; border-radius:9px; font-size:13px; font-weight:700; }
+    .btn { background:var(--accent); color:#fff; border:none; padding:8px 14px; border-radius:8px; font-size:13.5px; font-weight:600; cursor:pointer; }
+    .btn:hover { background:var(--accent-hover); }
+    .btn-outline { background:#fff; color:var(--text); border:1px solid #cbd5e1; }
+    .btn-danger { background:#dc2626; color:#fff; }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+    .tab-btn { background:#fff; color:var(--text); border:1px solid #cbd5e1; padding:8px 14px; border-radius:9px; font-size:13.5px; font-weight:600; cursor:pointer; }
+    .tab-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .panel { display:none; }
+    .panel.active { display:block; }
+    .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px; }
+    .stat-card { background:#fff; border:1px solid var(--border); border-radius:12px; padding:16px; }
+    .stat-card span { font-size:12px; color:var(--muted); }
+    .stat-card strong { display:block; font-size:24px; color:var(--primary); margin-top:4px; }
+    .card { background:#fff; border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:16px; }
+    .card h3 { font-size:17px; color:var(--primary); margin-bottom:10px; }
+    .form-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:12px; }
+    input, select, textarea { width:100%; padding:9px 11px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; outline:none; }
+    table { width:100%; border-collapse:collapse; margin-top:12px; font-size:13px; }
+    th, td { border:1px solid var(--border); padding:8px 9px; text-align:left; }
+    th { background:#f1f5f9; color:var(--primary); }
+    footer { padding:16px; font-size:13px; margin-top:30px; }
+    .footer-inner { max-width:1120px; margin:auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    .footer-inner strong { color:#2dd4bf; }
+    @media (max-width:820px) { .stats { grid-template-columns:repeat(2,1fr); } .form-grid { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
   <header>
     <div class="nav-container">
-      <a href="index.html" class="brand">
-        <h1>Tech & Print Hub</h1>
-        <span>Graphic Studio</span>
-      </a>
+      <a href="index.html" class="brand"><h1>Tech & Print Hub</h1><span>Graphic Studio</span></a>
       <nav class="nav-links" id="mainNav">
         <a href="index.html">Home</a>
         <a href="digital-eservice.html">Digital e-Service</a>
         <a href="design-printing.html">Design & Printing</a>
         <a href="tools.html">Free Tools</a>
+        <a href="apply.html">Apply</a>
         <a href="contact.html">Contact</a>
         <a href="admin.html" class="active admin-link">Admin Dashboard</a>
       </nav>
@@ -106,106 +75,90 @@
       </div>
       <div class="top-actions">
         <span class="clock-pill" id="bnClock">--:--:--</span>
-        <button class="btn btn-outline" onclick="syncToSheet()">Sync Sheet</button>
         <button class="btn btn-danger" onclick="logoutAdmin()">Logout</button>
       </div>
     </div>
 
     <div class="tabs">
       <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview', this)">Overview</button>
-      <button class="tab-btn" data-tab="tickets" onclick="switchTab('tickets', this)">Tickets</button>
-      <button class="tab-btn" data-tab="sectors" onclick="switchTab('sectors', this)">Sectors</button>
-      <button class="tab-btn" data-tab="voters" onclick="switchTab('voters', this)">Voter Slips</button>
-      <button class="tab-btn" id="tabBtnOperators" data-tab="operators" onclick="switchTab('operators', this)">Operators</button>
+      <button class="tab-btn" data-tab="tickets" onclick="switchTab('tickets', this)">Tickets & Receipts</button>
+      <button class="tab-btn" data-tab="staff" id="tabBtnStaff" onclick="switchTab('staff', this)">Staff & Roles</button>
     </div>
 
     <section class="panel active" id="tab-overview">
       <div class="stats">
         <div class="stat-card"><span>Total Tickets</span><strong id="stTotal">0</strong></div>
-        <div class="stat-card"><span>Pending Tickets</span><strong id="stPending">0</strong></div>
+        <div class="stat-card"><span>Pending</span><strong id="stPending">0</strong></div>
         <div class="stat-card"><span>Completed</span><strong id="stDone">0</strong></div>
-        <div class="stat-card"><span>Voter Records</span><strong id="stVoters">0</strong></div>
+        <div class="stat-card"><span>Staff Accounts</span><strong id="stStaff">0</strong></div>
       </div>
-
       <div class="card">
-        <h3>Homepage Notice Board</h3>
+        <h3>Homepage Notice</h3>
         <textarea id="noticeInput" rows="3"></textarea>
-        <div style="margin-top:10px;">
-          <button class="btn" onclick="saveNotice()">Update Notice</button>
-        </div>
+        <div style="margin-top:10px;"><button class="btn" onclick="saveNotice()">Save Notice</button></div>
       </div>
     </section>
 
     <section class="panel" id="tab-tickets">
       <div class="card">
-        <h3>Create / Track Ticket</h3>
+        <h3>Ticket Status & Receipt Update</h3>
         <div class="form-grid">
-          <input type="text" id="tName" placeholder="Customer Name" />
-          <input type="text" id="tPhone" placeholder="Phone / WhatsApp" />
-          <input type="text" id="tService" placeholder="Service (e.g. NID / Banner)" />
+          <input type="text" id="upTicketNo" placeholder="Ticket No (e.g. GS2026-1001)" />
+          <select id="upStatus">
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+          <input type="text" id="upReceiptNo" placeholder="Receipt No (e.g. RCP-2026-002)" />
         </div>
-        <button class="btn" onclick="addTicket()">Add Ticket</button>
+        <div class="form-grid">
+          <input type="number" id="upTotalFee" placeholder="Total Fee (BDT)" />
+          <input type="number" id="upPaidAmt" placeholder="Paid Amount (BDT)" />
+          <input type="date" id="upReceiptDate" />
+        </div>
+        <button class="btn" onclick="updateTicketAndReceipt()">Update Ticket & Receipt</button>
 
         <table>
           <thead>
-            <tr><th>Ticket</th><th>Name</th><th>Phone</th><th>Service</th><th>Status</th><th>Action</th></tr>
+            <tr><th>Ticket</th><th>Name</th><th>Phone</th><th>Service</th><th>Status</th><th>Fee / Paid</th><th>Receipt</th></tr>
           </thead>
           <tbody id="ticketRows"></tbody>
         </table>
       </div>
     </section>
 
-    <section class="panel" id="tab-sectors">
+    <section class="panel" id="tab-staff">
       <div class="card">
-        <h3>Sector Items (e-Service / Printing / Tools)</h3>
+        <h3>Create Staff Account (Super Admin Only)</h3>
         <div class="form-grid">
-          <select id="secKey">
-            <option value="eservices">Digital e-Service</option>
-            <option value="printing">Design & Printing</option>
-            <option value="tools">Free Tools</option>
+          <input type="text" id="stName" placeholder="Full Name" />
+          <input type="email" id="stEmail" placeholder="staff@example.com" />
+          <input type="password" id="stPass" placeholder="Password" />
+        </div>
+        <div class="form-grid">
+          <select id="stCategory">
+            <option value="Operator">Operator</option>
+            <option value="Designer">Designer</option>
+            <option value="Accounts">Accounts</option>
+            <option value="Verifier">Verifier</option>
+            <option value="Super Admin">Super Admin</option>
           </select>
-          <input type="text" id="secName" placeholder="Item Title" />
-          <input type="text" id="secFee" placeholder="Fee / Note" />
+          <input type="text" id="stDesignation" placeholder="Designation (e.g. Graphic Designer)" />
+          <input type="text" id="stLocation" value="Palash, Narsingdi" placeholder="Operation Location" />
         </div>
-        <button class="btn" onclick="addSectorItem()">Save Sector Item</button>
-        <div id="sectorList" style="margin-top:14px;font-size:14px;"></div>
-      </div>
-    </section>
-
-    <section class="panel" id="tab-voters">
-      <div class="card">
-        <h3>Voter Slip Records</h3>
         <div class="form-grid">
-          <input type="text" id="vName" placeholder="Voter Name" />
-          <input type="text" id="vWard" placeholder="Ward / Center" />
-          <input type="text" id="vSerial" placeholder="Serial No" />
+          <input type="text" id="stHub" value="Tech & Print Hub" placeholder="Branch / Hub" />
+          <input type="text" id="stSectors" value="tickets,voters" placeholder="Allowed Sectors" />
+          <button class="btn" onclick="createStaffAccount()">Create & Sync to Sheet</button>
         </div>
-        <button class="btn" onclick="addVoter()">Add Voter</button>
-        <table>
-          <thead><tr><th>Name</th><th>Ward / Center</th><th>Serial</th></tr></thead>
-          <tbody id="voterRows"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="panel" id="tab-operators">
-      <div class="card">
-        <h3>Create Operator Account</h3>
-        <div class="form-grid">
-          <input type="text" id="opName" placeholder="Operator Name" />
-          <input type="email" id="opEmail" placeholder="operator@example.com" />
-          <input type="password" id="opPass" placeholder="Temporary Password" />
-        </div>
-        <div class="form-grid" style="grid-template-columns: 1fr;">
-          <input type="text" id="opSectors" value="tickets,voters,notices" placeholder="Allowed Sectors (e.g. tickets,voters,notices)" />
-        </div>
-        <button class="btn" onclick="createOperator()">Add Operator</button>
 
         <table>
           <thead>
-            <tr><th>Name</th><th>Email</th><th>Sectors</th><th>Status</th><th>Action</th></tr>
+            <tr><th>ID</th><th>Name</th><th>Email</th><th>Category</th><th>Designation</th><th>Location</th><th>Status</th></tr>
           </thead>
-          <tbody id="operatorRows"></tbody>
+          <tbody id="staffRows"></tbody>
         </table>
       </div>
     </section>
@@ -221,35 +174,26 @@
   <script>
     const SESSION_KEY = "tph_admin_session_v1";
     const STATE_KEY = "tph_admin_state_v1";
-    const BACKEND_URL = "https://script.google.com/macros/s/AKfycbwoV4K6mmUo15Au6E-ojEj38p8Wuw1R8bmOmN5NnillTEoQrLj_VLD1xdEEe-5Aagyt/exec";
+    const BACKEND_URL = "https://script.google.com/macros/s/AKfycbx_1aLQGxcELfqG9gDB3FPf_QArGSlKlFnzSA30dw02hHjByXkyxVlEHjrbWG9q6YT98Q/exec";
 
     function readSession() {
       try {
         const raw = sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY);
         if (!raw) return null;
         const s = JSON.parse(raw);
-        if (!s || (!s.loggedIn && !s.token)) return null;
+        if (!s || !s.token) return null;
         if (s.expiresAt && Date.now() > Number(s.expiresAt)) return null;
         return s;
       } catch (_) { return null; }
     }
 
     const session = readSession();
-    const role = (session && session.role) || "Super Admin";
-    const allowedSectors = Array.isArray(session && session.sectors) ? session.sectors : ["overview", "tickets", "sectors", "voters", "operators"];
+    if (!session) location.replace("admin-login.html?next=admin.html");
 
-    if (!session) {
-      location.replace("admin-login.html?next=admin.html");
-    } else {
-      document.getElementById("sessionInfo").textContent = `Signed in as ${session.email || session.user} (${role})`;
-      if (role !== "Super Admin") {
-        document.querySelectorAll(".tab-btn").forEach(btn => {
-          const t = btn.dataset.tab;
-          if (t === "operators" || (!allowedSectors.includes(t) && t !== "tickets")) {
-            btn.style.display = "none";
-          }
-        });
-      }
+    const role = (session && session.role) || "Operator";
+    document.getElementById("sessionInfo").textContent = `Signed in as ${session.email || session.user} (${role})`;
+    if (role !== "Super Admin") {
+      document.getElementById("tabBtnStaff").style.display = "none";
     }
 
     function logoutAdmin() {
@@ -258,152 +202,103 @@
       location.replace("admin-login.html");
     }
 
-    function loadState() {
+    let state = (() => {
       try {
         const d = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
         return {
-          notice: d.notice || "স্বাগতম! আমাদের সকল ডিজাইন, প্রিন্টিং ও অনলাইন সার্ভিস নিয়মিত চালু রয়েছে।",
+          notice: d.notice || "",
           tickets: Array.isArray(d.tickets) ? d.tickets : [],
-          voters: Array.isArray(d.voters) ? d.voters : [],
-          eservices: Array.isArray(d.eservices) ? d.eservices : [],
-          printing: Array.isArray(d.printing) ? d.printing : [],
-          tools: Array.isArray(d.tools) ? d.tools : [],
-          operators: Array.isArray(d.operators) ? d.operators : []
+          staff: Array.isArray(d.staff) ? d.staff : []
         };
-      } catch (_) {
-        return { notice: "", tickets: [], voters: [], eservices: [], printing: [], tools: [], operators: [] };
-      }
-    }
-
-    let state = loadState();
+      } catch (_) { return { notice: "", tickets: [], staff: [] }; }
+    })();
 
     function saveLocal() {
       localStorage.setItem(STATE_KEY, JSON.stringify(state));
       renderAll();
     }
 
-    async function syncToSheet() {
-      saveLocal();
-      if (!session || !session.token) return alert("লোকালি সেভ হয়েছে।");
-      try {
-        const res = await fetch(BACKEND_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "sync", token: session.token, state })
-        });
-        const data = await res.json();
-        alert(data.ok ? "Google Sheets-এর সাথে সিঙ্ক হয়েছে।" : (data.error || "সিঙ্ক করা যায়নি।"));
-      } catch (_) {
-        alert("লোকালি সেভ হয়েছে (নেটওয়ার্ক/ব্যাকএন্ড পাওয়া যায়নি)।");
-      }
-    }
-
     function switchTab(id, btn) {
+      if (id === "staff" && role !== "Super Admin") return;
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
       btn.classList.add("active");
       document.getElementById("tab-" + id).classList.add("active");
+      if (id === "staff") loadStaffList();
     }
 
     function saveNotice() {
       state.notice = document.getElementById("noticeInput").value.trim();
       saveLocal();
-      alert("নোটিশ আপডেট হয়েছে।");
+      alert("Notice saved locally.");
     }
 
-    function addTicket() {
-      const name = document.getElementById("tName").value.trim();
-      const phone = document.getElementById("tPhone").value.trim();
-      const service = document.getElementById("tService").value.trim() || "General";
-      if (!name) return alert("Customer Name দিন।");
-      const code = "GS2026-" + Math.floor(1000 + Math.random() * 9000);
-      state.tickets.unshift({ ticket: code, name, phone, service, status: "Pending" });
-      document.getElementById("tName").value = "";
-      document.getElementById("tPhone").value = "";
-      document.getElementById("tService").value = "";
-      saveLocal();
+    async function updateTicketAndReceipt() {
+      const ticket_no = document.getElementById("upTicketNo").value.trim();
+      const status = document.getElementById("upStatus").value;
+      const receipt_no = document.getElementById("upReceiptNo").value.trim();
+      const total_fee = Number(document.getElementById("upTotalFee").value || 0);
+      const paid_amount = Number(document.getElementById("upPaidAmt").value || 0);
+      const receipt_date = document.getElementById("upReceiptDate").value || new Date().toISOString().slice(0, 10);
+      if (!ticket_no) return alert("Ticket No দিন।");
+
+      const res = await fetch(BACKEND_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "update_ticket",
+          token: session.token,
+          ticket_no, status, receipt_no, receipt_date, total_fee, paid_amount
+        })
+      });
+      const data = await res.json();
+      alert(data.ok ? "Sheet-এ Ticket ও Receipt আপডেট হয়েছে।" : (data.error || "আপডেট হয়নি।"));
     }
 
-    function cycleStatus(idx) {
-      const order = ["Pending", "In Progress", "Completed"];
-      const cur = state.tickets[idx].status || "Pending";
-      state.tickets[idx].status = order[(order.indexOf(cur) + 1) % order.length];
-      saveLocal();
+    async function createStaffAccount() {
+      if (role !== "Super Admin") return alert("শুধু Super Admin অ্যাকাউন্ট তৈরি করতে পারবেন।");
+      const payload = {
+        action: "create_staff",
+        token: session.token,
+        name: document.getElementById("stName").value.trim(),
+        email: document.getElementById("stEmail").value.trim().toLowerCase(),
+        password: document.getElementById("stPass").value,
+        category: document.getElementById("stCategory").value,
+        designation: document.getElementById("stDesignation").value.trim(),
+        operation_location: document.getElementById("stLocation").value.trim(),
+        branch_hub: document.getElementById("stHub").value.trim(),
+        allowed_sectors: document.getElementById("stSectors").value.trim()
+      };
+      if (!payload.name || !payload.email || !payload.password) return alert("Name, Email ও Password দিন।");
+
+      const res = await fetch(BACKEND_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!data.ok) return alert(data.error || "তৈরি করা যায়নি।");
+      document.getElementById("stName").value = "";
+      document.getElementById("stEmail").value = "";
+      document.getElementById("stPass").value = "";
+      alert(`Staff তৈরি হয়েছে (${data.staff_id}) এবং Staff_Roles শিটে সেভ হয়েছে।`);
+      loadStaffList();
     }
 
-    function deleteTicket(idx) {
-      state.tickets.splice(idx, 1);
-      saveLocal();
-    }
-
-    function addSectorItem() {
-      const key = document.getElementById("secKey").value;
-      const name = document.getElementById("secName").value.trim();
-      const fee = document.getElementById("secFee").value.trim() || "Custom";
-      if (!name) return alert("Item Title দিন।");
-      state[key].unshift({ name, fee, active: true });
-      document.getElementById("secName").value = "";
-      document.getElementById("secFee").value = "";
-      saveLocal();
-    }
-
-    function addVoter() {
-      const name = document.getElementById("vName").value.trim();
-      const ward = document.getElementById("vWard").value.trim();
-      const serial = document.getElementById("vSerial").value.trim();
-      if (!name) return alert("Voter Name দিন।");
-      state.voters.unshift({ name, ward, serial });
-      document.getElementById("vName").value = "";
-      document.getElementById("vWard").value = "";
-      document.getElementById("vSerial").value = "";
-      saveLocal();
-    }
-
-    async function createOperator() {
-      if (role !== "Super Admin") return alert("শুধু Super Admin অপারেটর তৈরি করতে পারবেন।");
-
-      const name = document.getElementById("opName").value.trim();
-      const email = document.getElementById("opEmail").value.trim().toLowerCase();
-      const password = document.getElementById("opPass").value;
-      const sectors = document.getElementById("opSectors").value.trim() || "tickets,voters";
-
-      if (!name || !email || !password) return alert("Name, Email এবং Password দিন।");
-
-      let synced = false;
-      let errMsg = "";
-      if (session && session.token) {
-        try {
-          const res = await fetch(BACKEND_URL, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({
-              action: "create_operator",
-              token: session.token,
-              name,
-              email,
-              password,
-              allowed_sectors: sectors
-            })
-          });
-          const data = await res.json();
-          synced = !!(data && data.ok);
-          if (!synced && data && data.error) errMsg = data.error;
-        } catch (_) {}
-      }
-
-      state.operators.unshift({ name, email, sectors, status: "Active" });
-      document.getElementById("opName").value = "";
-      document.getElementById("opEmail").value = "";
-      document.getElementById("opPass").value = "";
-      saveLocal();
-      alert(synced ? "Operator Google Sheet-এ তৈরি হয়েছে।" : ("লোকালি সেভ হয়েছে। " + errMsg));
-    }
-
-    function toggleOperatorStatus(idx) {
+    async function loadStaffList() {
       if (role !== "Super Admin") return;
-      const cur = state.operators[idx].status;
-      state.operators[idx].status = cur === "Active" ? "Suspended" : "Active";
-      saveLocal();
+      try {
+        const res = await fetch(BACKEND_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "list_staff", token: session.token })
+        });
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.staff)) {
+          state.staff = data.staff;
+          saveLocal();
+        }
+      } catch (_) {}
     }
 
     function renderAll() {
@@ -411,52 +306,39 @@
       document.getElementById("stTotal").textContent = state.tickets.length;
       document.getElementById("stPending").textContent = state.tickets.filter(t => t.status === "Pending").length;
       document.getElementById("stDone").textContent = state.tickets.filter(t => t.status === "Completed").length;
-      document.getElementById("stVoters").textContent = state.voters.length;
+      document.getElementById("stStaff").textContent = state.staff.length;
 
-      document.getElementById("ticketRows").innerHTML = state.tickets.map((t, i) => `
+      document.getElementById("ticketRows").innerHTML = state.tickets.map(t => `
         <tr>
           <td><strong>${t.ticket}</strong></td>
           <td>${t.name}</td>
           <td>${t.phone || "-"}</td>
-          <td>${t.service}</td>
-          <td>${t.status}</td>
-          <td>
-            <button class="btn" style="padding:4px 8px;font-size:12px;" onclick="cycleStatus(${i})">Next</button>
-            <button class="btn btn-danger" style="padding:4px 8px;font-size:12px;" onclick="deleteTicket(${i})">Del</button>
-          </td>
+          <td>${t.service || "-"}</td>
+          <td>${t.status || "Pending"}</td>
+          <td>${t.total_fee || 0} / ${t.paid_amount || 0}</td>
+          <td>${t.receipt_no || "-"}</td>
         </tr>
-      `).join("") || `<tr><td colspan="6">কোনো টিকিট নেই।</td></tr>`;
+      `).join("") || `<tr><td colspan="7">লোকাল ক্যাশে কোনো টিকিট নেই (Sheet-এ অ্যাপেন্ড হচ্ছে)।</td></tr>`;
 
-      document.getElementById("voterRows").innerHTML = state.voters.map(v => `
-        <tr><td>${v.name}</td><td>${v.ward || "-"}</td><td>${v.serial || "-"}</td></tr>
-      `).join("") || `<tr><td colspan="3">কোনো রেকর্ড নেই।</td></tr>`;
-
-      document.getElementById("operatorRows").innerHTML = (state.operators || []).map((op, i) => `
+      document.getElementById("staffRows").innerHTML = state.staff.map(s => `
         <tr>
-          <td>${op.name}</td>
-          <td>${op.email}</td>
-          <td>${op.sectors}</td>
-          <td>${op.status}</td>
-          <td>
-            <button class="btn btn-outline" style="padding:4px 8px;font-size:12px;" onclick="toggleOperatorStatus(${i})">
-              ${op.status === "Active" ? "Suspend" : "Activate"}
-            </button>
-          </td>
+          <td>${s.staff_id || ""}</td>
+          <td>${s.name || ""}</td>
+          <td>${s.email || ""}</td>
+          <td>${s.category || ""}</td>
+          <td>${s.designation || ""}</td>
+          <td>${s.operation_location || ""}</td>
+          <td>${s.status || ""}</td>
         </tr>
-      `).join("") || `<tr><td colspan="5">কোনো Operator নেই।</td></tr>`;
-
-      const secHtml = ["eservices", "printing", "tools"].map(k =>
-        `<div><strong>${k}:</strong> ${(state[k] || []).map(x => `${x.name} (${x.fee})`).join(", ") || "Empty"}</div>`
-      ).join("<br>");
-      document.getElementById("sectorList").innerHTML = secHtml;
+      `).join("") || `<tr><td colspan="7">কোনো স্টাফ লোড হয়নি।</td></tr>`;
     }
 
     setInterval(() => {
-      document.getElementById("bnClock").textContent = new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
+      document.getElementById("bnClock").textContent = new Date().toLocaleTimeString("bn-BD", { hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:true });
     }, 1000);
-
     renderAll();
+    if (role === "Super Admin") loadStaffList();
   </script>
-  <script src="admin-bar.js?v=20261219"></script>
+  <script src="admin-bar.js?v=20261219b"></script>
 </body>
 </html>
