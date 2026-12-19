@@ -1,1 +1,278 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>সার্ভার রক্ষণাবেক্ষণ — Tech &amp; Print Hub / Graphic Studio</title>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --brand-dark: #0f172a;
+      --brand-accent: #0f766e;
+      --brand-accent-hover: #115e59;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --badge-bg: #f0fdfa;
+      --badge-border: #99f6e4;
+      --whatsapp: #16a34a;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: var(--brand-dark);
+      color: #ffffff;
+      padding: 16px 24px;
+      border-bottom: 3px solid var(--brand-accent);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.2px;
+    }
+
+    .brand span {
+      color: #5eead4;
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-left: 6px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #fbbf24;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 18px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 620px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.12);
+    }
+
+    .icon-wrap {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 20px;
+      border-radius: 18px;
+      background: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      color: var(--brand-accent);
+      display: grid;
+      place-items: center;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.35;
+      margin-bottom: 12px;
+      color: var(--brand-dark);
+    }
+
+    .message {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .meta-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .meta-box strong {
+      color: var(--text-main);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--brand-accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-accent-hover);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #ffffff;
+    }
+
+    .btn-whatsapp:hover {
+      filter: brightness(0.94);
+    }
+
+    footer {
+      background: var(--brand-dark);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 16px 20px;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 28px 20px;
+      }
+      h1 {
+        font-size: 1.32rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">Tech &amp; Print Hub <span>Graphic Studio</span></div>
+      <div class="status-pill">
+        <span class="dot" aria-hidden="true"></span>
+        <span>রক্ষণাবেক্ষণ চলছে</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="maintenance-title">
+      <div class="icon-wrap" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+        </svg>
+      </div>
+
+      <h1 id="maintenance-title">সার্ভার রক্ষণাবেক্ষণ ও আপডেটের কাজ চলছে</h1>
+      <p class="message">
+        সাময়িক অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখিত। খুব শীঘ্রই সেবাটি পুনরায় চালু হবে।
+      </p>
+
+      <div class="meta-box">
+        <div>অবস্থা: <strong>আপডেট চলমান</strong></div>
+        <div>বর্তমান সময়: <strong id="live-clock">--:--:--</strong></div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" onclick="window.location.reload()">
+          আবার চেষ্টা করুন
+        </button>
+        <a
+          class="btn btn-whatsapp"
+          href="https://wa.me/8801781230028"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp-এ যোগাযোগ
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Operated by Istiake Mahin &bull; Tech &amp; Print Hub (Graphic Studio)
+  </footer>
+
+  <script>
+    function updateClock() {
+      const el = document.getElementById("live-clock");
+      if (!el) return;
+      const now = new Date();
+      el.textContent = now.toLocaleTimeString("bn-BD", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
