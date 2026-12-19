@@ -6,335 +6,60 @@
   <title>Contact | Tech & Print Hub</title>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --primary: #0f172a;
-      --primary-light: #1e293b;
-      --accent: #0f766e;
-      --accent-hover: #0d5e57;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Hind Siliguri', sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; }
-
-    header, footer { background: var(--primary); color: #e2e8f0; }
-    header { position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
-    .nav-container { max-width: 1120px; margin: auto; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; position: relative; }
-    .brand { display: flex; flex-direction: column; text-decoration: none; color: #fff; }
-    .brand h1 { font-size: 20px; font-weight: 700; line-height: 1.1; }
-    .brand span { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
-    .nav-links { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .nav-links a, .nav-links button.nav-logout-btn { color: #e2e8f0; text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 6px; transition: 0.2s; white-space: nowrap; border: none; background: transparent; cursor: pointer; }
-    .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.15); color: #fff; }
-    .nav-links a.admin-link { background: rgba(15, 118, 110, 0.35); border: 1px solid #0f766e; color: #fff; font-weight: 600; }
-    .nav-links a.admin-link:hover { background: #0f766e; }
-    .nav-links button.nav-logout-btn { background: #dc2626; color: #fff; font-weight: 600; border: 1px solid #f87171; }
-    .nav-links button.nav-logout-btn:hover { background: #b91c1c; }
-    .mobile-menu-btn { display: none; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); color: #fff; width: 40px; height: 40px; border-radius: 8px; cursor: pointer; align-items: center; justify-content: center; }
-
-    .container { max-width: 1120px; margin: auto; padding: 24px 16px 40px; }
-    .page-header { text-align: center; margin-bottom: 24px; }
-    .page-header h2 { font-size: 26px; color: var(--primary); margin-bottom: 6px; }
-    .page-header p { color: var(--muted); font-size: 14.5px; }
-
-    .contact-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
-    .info-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 18px; display: flex; align-items: center; gap: 14px;
-      box-shadow: 0 2px 6px rgba(15,23,42,0.03);
-    }
-    .info-icon {
-      width: 46px; height: 46px; border-radius: 12px; background: #f0fdfa; color: var(--accent);
-      border: 1px solid #ccfbf1; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .info-icon svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .info-value a, .info-value span { font-size: 15px; font-weight: 700; color: var(--primary); text-decoration: none; word-break: break-word; }
-    .info-value a:hover { color: var(--accent); }
-
-    .main-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; margin-bottom: 24px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; box-shadow: 0 2px 8px rgba(15,23,42,0.03); }
-    .card h3 { font-size: 19px; color: var(--primary); margin-bottom: 6px; }
-    .card p.sub { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
-
-    .form-group { margin-bottom: 13px; }
-    .form-group label { display: block; font-size: 13.5px; font-weight: 600; color: #334155; margin-bottom: 5px; }
-    .form-group input, .form-group select, .form-group textarea {
-      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 14px; outline: none; background: #fff;
-    }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); }
-
-    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
-    .btn { background: var(--accent); color: #fff; border: none; padding: 11px 18px; border-radius: 10px; font-size: 14.5px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
-    .btn:hover { background: var(--accent-hover); }
-    .btn-wa { background: #22c55e; color: #fff; }
-    .btn-wa:hover { background: #16a34a; }
-
-    .ticket-alert { display: none; margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: #f0fdfa; border: 1px solid #99f6e4; color: #0f766e; font-size: 14px; font-weight: 600; }
-
-    .meta-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; font-size: 14px; }
-    .meta-list li { display: flex; gap: 10px; align-items: flex-start; }
-    .meta-list strong { color: var(--primary); min-width: 96px; }
-
-    .map-wrap { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); height: 240px; }
-    .map-wrap iframe { width: 100%; height: 100%; border: 0; }
-
-    .faq-section h3 { font-size: 20px; color: var(--primary); margin-bottom: 12px; }
-    .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
-    .faq-q { width: 100%; background: #fff; border: none; padding: 14px 16px; text-align: left; font-size: 15px; font-weight: 600; color: var(--primary); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-    .faq-a { display: none; padding: 0 16px 14px; font-size: 14px; color: var(--muted); border-top: 1px solid #f1f5f9; padding-top: 10px; }
-    .faq-item.open .faq-a { display: block; }
-
-    .floating-wa { position: fixed; bottom: 20px; right: 20px; background: #22c55e; color: #fff; padding: 12px 18px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 14px; box-shadow: 0 4px 14px rgba(34, 197, 94, 0.45); z-index: 999; }
-
-    footer { padding: 18px 16px; font-size: 13px; margin-top: 30px; }
-    .footer-inner { max-width: 1120px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .operated-by { font-size: 12.5px; color: #94a3b8; font-weight: 500; }
-    .operated-by strong { color: #2dd4bf; }
-
-    @media (max-width: 900px) { .contact-cards, .main-grid { grid-template-columns: 1fr; } }
-    @media (max-width: 768px) {
-      .mobile-menu-btn { display: flex; }
-      .nav-links {
-        display: none; flex-direction: column; align-items: stretch;
-        position: absolute; top: 100%; left: 0; right: 0; background: var(--primary);
-        padding: 10px 16px 14px; border-top: 1px solid rgba(255,255,255,0.1);
-      }
-      .nav-links.show { display: flex; }
-      .nav-links a, .nav-links button.nav-logout-btn { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: center; }
-      .nav-links > :last-child { border-bottom: none; margin-top: 6px; }
-      .footer-inner { flex-direction: column; text-align: center; }
-    }
+    :root { --primary:#0f172a; --accent:#0f766e; --bg:#f8fafc; --card:#fff; --text:#1e293b; --muted:#64748b; --border:#e2e8f0; }
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter','Hind Siliguri',sans-serif; }
+    body { background:var(--bg); color:var(--text); line-height:1.6; }
+    header, footer { background:var(--primary); color:#e2e8f0; }
+    header { position:sticky; top:0; z-index:1000; box-shadow:0 2px 10px rgba(0,0,0,0.15); }
+    .nav-container { max-width:1120px; margin:auto; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:12px; position:relative; }
+    .brand { display:flex; flex-direction:column; text-decoration:none; color:#fff; flex-shrink:0; }
+    .brand h1 { font-size:20px; font-weight:700; line-height:1.1; }
+    .brand span { font-size:11px; color:#cbd5e1; margin-top:2px; }
+    .nav-links { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-left:auto; }
+    .nav-links a { color:#e2e8f0; text-decoration:none; font-size:14px; padding:6px 11px; border-radius:6px; white-space:nowrap; }
+    .nav-links a:hover, .nav-links a.active { background:rgba(255,255,255,0.15); color:#fff; }
+    .container { max-width:960px; margin:auto; padding:26px 16px 46px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; box-shadow:0 4px 14px rgba(15,23,42,0.04); margin-bottom:18px; }
+    .contact-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:12px; }
+    .info-tile { display:flex; align-items:center; gap:12px; padding:14px; background:#f8fafc; border:1px solid var(--border); border-radius:12px; text-decoration:none; color:var(--primary); font-weight:600; }
+    .icon-box { width:40px; height:40px; border-radius:10px; background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px; }
+    .meta-box { margin-top:16px; padding:14px; background:#f0fdfa; border:1px solid #99f6e4; border-radius:12px; font-size:14px; color:#0f766e; }
+    footer { padding:18px 16px; font-size:13px; margin-top:30px; }
+    .footer-inner { max-width:1120px; margin:auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    .footer-inner strong { color:#2dd4bf; }
+    @media (max-width:860px) { .nav-links { overflow-x:auto; flex-wrap:nowrap; max-width:100%; scrollbar-width:none; } .nav-links::-webkit-scrollbar { display:none; } }
+    @media (max-width:640px) { .contact-grid { grid-template-columns:1fr; } .footer-inner { flex-direction:column; text-align:center; } }
   </style>
 </head>
 <body>
-
   <header>
     <div class="nav-container">
-      <a href="index.html" class="brand">
-        <h1>Tech & Print Hub</h1>
-        <span>Graphic Studio</span>
-      </a>
-      <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
+      <a href="index.html" class="brand"><h1>Tech & Print Hub</h1><span>Graphic Studio</span></a>
       <nav class="nav-links" id="mainNav">
         <a href="index.html">Home</a>
         <a href="digital-eservice.html">Digital e-Service</a>
         <a href="design-printing.html">Design & Printing</a>
         <a href="tools.html">Free Tools</a>
-        <a href="contact.html" class="active">Contact</a>
-        <a href="admin-login.html" class="admin-link" id="navAdminAuthLink">Admin Login</a>
+        <a href="apply.html" id="navApplyLink">Application/Tracking</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <div class="page-header">
-      <h2>যোগাযোগ ও সহায়তা</h2>
-      <p>সরাসরি ফরম পূরণ করে টিকিট নিন অথবা ফোন, WhatsApp ও ইমেইলে যোগাযোগ করুন।</p>
-    </div>
-
-    <div class="contact-cards">
-      <div class="info-card">
-        <div class="info-icon">
-          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        </div>
-        <div class="info-value"><a href="tel:+8809638457046">+8809638457046</a></div>
+    <section class="card">
+      <h2 style="font-size:24px;color:var(--primary);">যোগাযোগ (Contact)</h2>
+      <p style="font-size:14px;color:var(--muted);">গ্রাফিক্স ডিজাইন, অফসেট প্রিন্টিং ও অনলাইন সেবার জন্য সরাসরি যোগাযোগ করুন।</p>
+      <div class="contact-grid">
+        <a href="tel:+8809638457046" class="info-tile"><span class="icon-box">📞</span><span>+8809638457046</span></a>
+        <a href="https://wa.me/8801781230028" target="_blank" class="info-tile"><span class="icon-box">💬</span><span>+880 1781-230028</span></a>
+        <a href="mailto:graphicstudio2026@gmail.com" class="info-tile"><span class="icon-box">✉️</span><span>graphicstudio2026@gmail.com</span></a>
+        <a href="https://www.facebook.com" target="_blank" class="info-tile"><span class="icon-box">f</span><span>Facebook Page</span></a>
       </div>
-
-      <div class="info-card">
-        <div class="info-icon">
-          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        </div>
-        <div class="info-value"><a href="mailto:graphicstudio2026@gmail.com">graphicstudio2026@gmail.com</a></div>
-      </div>
-
-      <div class="info-card">
-        <div class="info-icon">
-          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-        </div>
-        <div class="info-value"><a href="https://wa.me/8801781230028" target="_blank">+880 1781-230028</a></div>
-      </div>
-    </div>
-
-    <div class="main-grid">
-      <section class="card">
-        <h3>সরাসরি inquiry / আবেদন পাঠান</h3>
-        <p class="sub">সার্ভিস সিলেক্ট করলে অটোমেটিক একটি <strong>GS2026-XXXX</strong> টিকিট নম্বর তৈরি হবে।</p>
-
-        <form id="inquiryForm" onsubmit="submitInquiry(event)">
-          <div class="form-group">
-            <label for="inqName">আপনার নাম</label>
-            <input type="text" id="inqName" placeholder="পূর্ণ নাম লিখুন" required />
-          </div>
-
-          <div class="form-group">
-            <label for="inqPhone">মোবাইল / WhatsApp নম্বর</label>
-            <input type="tel" id="inqPhone" placeholder="017XXXXXXXX" required />
-          </div>
-
-          <div class="form-group">
-            <label for="inqService">সেবার ধরন</label>
-            <select id="inqService" onchange="toggleServiceDetail()">
-              <option value="Digital e-Service">Digital e-Service</option>
-              <option value="Design & Printing">Design & Printing</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label id="inqDetailLabel" for="inqDetail">ই-সার্ভিসের বিবরণ</label>
-            <input type="text" id="inqDetail" placeholder="যেমন: জন্ম নিবন্ধন, এনআইডি সংশোধন, ভিসা বা আবেদন" required />
-          </div>
-
-          <div class="form-group">
-            <label for="inqNote">অতিরিক্ত নোট (ঐচ্ছিক)</label>
-            <textarea id="inqNote" rows="3" placeholder="সাইজ, কপি সংখ্যা বা জরুরি নির্দেশনা লিখুন..."></textarea>
-          </div>
-
-          <div class="btn-row">
-            <button type="submit" class="btn">টিকিট তৈরি ও পাঠান</button>
-            <a href="https://wa.me/8801781230028" target="_blank" class="btn btn-wa">WhatsApp-এ পাঠান</a>
-          </div>
-
-          <div id="ticketAlert" class="ticket-alert"></div>
-        </form>
-      </section>
-
-      <section class="card">
-        <h3>স্টুডিও ঠিকানা ও সময়সূচি</h3>
-        <p class="sub">সরাসরি অফিসে এসে অথবা অনলাইনে সেবা নিতে পারেন।</p>
-
-        <ul class="meta-list">
-          <li><strong>ঠিকানা:</strong> <span>পলাশ বিআইডিসি মোড়ের দক্ষিণ পাশে, ভাগ্যেরপাড়া, পলাশ-১৬১০, নরসিংদী।</span></li>
-          <li><strong>অফিস সময়:</strong> <span>প্রতিদিন সকাল ৯:৩০ AM – রাত ৯:৩০ PM</span></li>
-          <li><strong>অনলাইন সেবা:</strong> <span>২৪ ঘণ্টা খোলা</span></li>
-          <li><strong>Facebook:</strong> <a href="https://www.facebook.com" target="_blank" style="color:var(--accent);font-weight:600;text-decoration:none;">Tech & Print Hub Page</a></li>
-        </ul>
-
-        <div class="map-wrap">
-          <iframe
-            src="https://www.google.com/maps?q=Palash,Narsingdi,Bangladesh&output=embed"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            title="Palash Narsingdi Map"></iframe>
-        </div>
-      </section>
-    </div>
-
-    <section class="faq-section">
-      <h3>সাধারণ জিজ্ঞাসা (FAQ)</h3>
-
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">আবেদন করার পর কীভাবে কাজ ট্র্যাক করব? <span>+</span></button>
-        <div class="faq-a">ফরম জমা দেওয়ার পর প্রাপ্ত <strong>GS2026-XXXX</strong> টিকিট নম্বরটি Home পেজের Status Tracker-এ লিখে সার্চ করলে সর্বশেষ অবস্থা জানতে পারবেন।</div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">ডিজাইন ও প্রিন্টিংয়ের জন্য কি ফাইল আগে পাঠাতে হবে? <span>+</span></button>
-        <div class="faq-a">হ্যাঁ, WhatsApp বা ইমেইলে লোগো, ছবি বা টেক্সট পাঠালে প্রুফ দেখে প্রিন্ট শুরু করা হয়।</div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">অনলাইন ই-সার্ভিসের জন্য কি অ্যাকাউন্ট তৈরি করতে হবে? <span>+</span></button>
-        <div class="faq-a">না, কোনো রেজিস্ট্রেশন ছাড়াই সরাসরি ফরম পূরণ করে আবেদন করতে পারবেন।</div>
-      </div>
+      <div class="meta-box"><strong>ঠিকানা:</strong> পলাশ, নরসিংদী • <strong>সময়:</strong> প্রতিদিন সকাল ৯:৩০ AM – রাত ৯:৩০ PM (অনলাইন সেবা ২৪ ঘণ্টা)</div>
     </section>
   </main>
 
-  <a href="https://wa.me/8801781230028" target="_blank" class="floating-wa">WhatsApp</a>
-
-  <footer>
-    <div class="footer-inner">
-      <div>© ২০২৬ Tech & Print Hub (Graphic Studio)</div>
-      <div class="operated-by">Operated by <strong>Istiake Mahin</strong></div>
-    </div>
-  </footer>
-
-  <script>
-    const STATE_KEY = "tph_admin_state_v1";
-    const BACKEND_URL = "https://script.google.com/macros/s/AKfycbwoV4K6mmUo15Au6E-ojEj38p8Wuw1R8bmOmN5NnillTEoQrLj_VLD1xdEEe-5Aagyt/exec";
-
-    function toggleMobileMenu() {
-      document.getElementById("mainNav").classList.toggle("show");
-    }
-
-    window.addEventListener("click", function (e) {
-      const nav = document.getElementById("mainNav");
-      const btn = document.querySelector(".mobile-menu-btn");
-      if (nav && btn && !nav.contains(e.target) && !btn.contains(e.target)) {
-        nav.classList.remove("show");
-      }
-    });
-
-    function toggleServiceDetail() {
-      const sel = document.getElementById("inqService").value;
-      const lbl = document.getElementById("inqDetailLabel");
-      const inp = document.getElementById("inqDetail");
-      if (sel === "Design & Printing") {
-        lbl.textContent = "ডিজাইন ও প্রিন্টিংয়ের বিবরণ";
-        inp.placeholder = "যেমন: ব্যানার, ভিজিটিং কার্ড, ক্যাশ মেমো, ফটো ফ্রেম বা সিল";
-      } else {
-        lbl.textContent = "ই-সার্ভিসের বিবরণ";
-        inp.placeholder = "যেমন: জন্ম নিবন্ধন, এনআইডি সংশোধন, ভিসা বা আবেদন";
-      }
-    }
-
-    function toggleFaq(btn) {
-      const item = btn.closest(".faq-item");
-      item.classList.toggle("open");
-      const sign = btn.querySelector("span");
-      if (sign) sign.textContent = item.classList.contains("open") ? "−" : "+";
-    }
-
-    async function submitInquiry(e) {
-      e.preventDefault();
-      const name = document.getElementById("inqName").value.trim();
-      const phone = document.getElementById("inqPhone").value.trim();
-      const category = document.getElementById("inqService").value;
-      const detail = document.getElementById("inqDetail").value.trim();
-      const note = document.getElementById("inqNote").value.trim();
-
-      const ticket = "GS2026-" + Math.floor(1000 + Math.random() * 9000);
-      const record = {
-        ticket,
-        name,
-        phone,
-        service: `${category}: ${detail}`,
-        note,
-        status: "Pending",
-        createdAt: new Date().toISOString()
-      };
-
-      try {
-        const st = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
-        st.tickets = [record, ...(Array.isArray(st.tickets) ? st.tickets : [])];
-        localStorage.setItem(STATE_KEY, JSON.stringify(st));
-      } catch (_) {}
-
-      try {
-        await fetch(BACKEND_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "ticket", ticket: record })
-        });
-      } catch (_) {}
-
-      const box = document.getElementById("ticketAlert");
-      box.style.display = "block";
-      box.innerHTML = `✅ আপনার টিকিট তৈরি হয়েছে: <strong>${ticket}</strong> — আমরা শীঘ্রই ${phone} নম্বরে যোগাযোগ করব।`;
-      document.getElementById("inquiryForm").reset();
-      toggleServiceDetail();
-    }
-  </script>
-
-  <script src="admin-bar.js?v=20261219"></script>
+  <footer><div class="footer-inner"><div>© ২০২৬ Tech & Print Hub (Graphic Studio)</div><div>Operated by <strong>Istiake Mahin</strong></div></div></footer>
+  <script src="admin-bar.js?v=20261220e"></script>
 </body>
 </html>
