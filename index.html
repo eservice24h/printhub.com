@@ -79,9 +79,10 @@
       display: flex;
       gap: 6px;
       align-items: center;
+      flex-wrap: wrap;
     }
 
-    .nav-links a {
+    .nav-links a, .nav-links button.nav-logout-btn {
       color: #e2e8f0;
       text-decoration: none;
       font-size: 14px;
@@ -89,6 +90,9 @@
       border-radius: 6px;
       transition: 0.2s;
       white-space: nowrap;
+      border: none;
+      background: transparent;
+      cursor: pointer;
     }
 
     .nav-links a:hover, .nav-links a.active {
@@ -105,6 +109,17 @@
 
     .nav-links a.admin-link:hover {
       background: #0f766e;
+    }
+
+    .nav-links button.nav-logout-btn {
+      background: #dc2626;
+      color: #fff;
+      font-weight: 600;
+      border: 1px solid #f87171;
+    }
+
+    .nav-links button.nav-logout-btn:hover {
+      background: #b91c1c;
     }
 
     .mobile-menu-btn {
@@ -351,8 +366,8 @@
         box-shadow: 0 10px 20px rgba(0,0,0,0.2);
       }
       .nav-links.show { display: flex; }
-      .nav-links a { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); }
-      .nav-links a:last-child { border-bottom: none; margin-top: 6px; text-align: center; }
+      .nav-links a, .nav-links button.nav-logout-btn { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: center; }
+      .nav-links > :last-child { border-bottom: none; margin-top: 6px; }
 
       .hero-split { grid-template-columns: 1fr; text-align: center; }
       .hero-image img { max-width: 240px; }
@@ -386,7 +401,7 @@
         <a href="design-printing.html">Design & Printing</a>
         <a href="tools.html">Free Tools</a>
         <a href="contact.html">Contact</a>
-        <a href="admin-login.html" class="admin-link">Admin Login</a>
+        <a href="admin-login.html" class="admin-link" id="navAdminAuthLink">Admin Login</a>
       </nav>
     </div>
   </header>
@@ -506,7 +521,6 @@
     setInterval(updateClock, 1000);
     updateClock();
 
-    // লোকাল স্টোরেজ থেকে আপডেট করা নোটিশ লোড
     try {
       const st = JSON.parse(localStorage.getItem("tph_admin_state_v1") || "{}");
       if (st.notice) {
