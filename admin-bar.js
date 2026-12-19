@@ -1,7 +1,12 @@
 (function () {
   const SESSION_KEYS = ["tph_admin_session", "tph_admin_session_v1", "tph_user_session_v1"];
-  const LOGIN_URL = "admin-login.html";
-  const PROFILE_URL = "profile.html";
+
+  const LOGIN_URL =
+    document.querySelector('a[href*="admin-login"]')?.getAttribute("href") || "admin-login.html";
+  const PROFILE_URL =
+    document.querySelector('a[href*="profile"]')?.getAttribute("href") || "profile.html";
+  const ADMIN_URL =
+    document.querySelector('a[href*="admin.html"]')?.getAttribute("href") || "admin.html";
 
   function getSession() {
     for (const k of SESSION_KEYS) {
@@ -26,24 +31,30 @@
 
   const session = getSession();
   const nav = document.querySelector("#mainNav, .nav-links");
-  if (!nav) return;
-
-  // হেডারের সাধারণ লিংকগুলো লুকিয়ে ৩-ডট মেনুতে নেওয়া হবে
-  nav.style.display = "none";
-
-  const headerContainer = nav.parentElement || document.querySelector("header .nav-container") || document.querySelector("header");
+  const headerContainer =
+    document.querySelector("header .nav-container") ||
+    (nav ? nav.parentElement : null) ||
+    document.querySelector("header");
   if (!headerContainer) return;
 
   headerContainer.querySelectorAll("[data-tph-dots-wrap]").forEach((el) => el.remove());
+
+  if (nav) {
+    nav
+      .querySelectorAll(
+        'a[href="contact.html"], a[href="admin-login.html"], a[href="profile.html"], .nav-logout-btn'
+      )
+      .forEach((el) => el.remove());
+  }
 
   if (!document.getElementById("tphDotsStyle")) {
     const st = document.createElement("style");
     st.id = "tphDotsStyle";
     st.textContent = `
-      .tph-dots-wrap { position:relative; display:inline-flex; align-items:center; gap:8px; }
+      .tph-dots-wrap { position:relative; display:inline-flex; align-items:center; gap:8px; flex-shrink:0; }
       .tph-avatar-btn { width:34px; height:34px; border-radius:999px; background:#0f766e; color:#fff; border:2px solid #2dd4bf; font-weight:700; font-size:13px; display:inline-flex; align-items:center; justify-content:center; text-decoration:none; }
       .tph-dots-btn { width:38px; height:38px; border-radius:8px; background:rgba(255,255,255,0.14); color:#fff; border:1px solid rgba(255,255,255,0.22); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
-      .tph-dots-menu { display:none; position:absolute; top:calc(100% + 8px); right:0; min-width:210px; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px; box-shadow:0 12px 28px rgba(0,0,0,0.35); z-index:2000; flex-direction:column; gap:2px; }
+      .tph-dots-menu { display:none; position:absolute; top:calc(100% + 8px); right:0; min-width:215px; max-width:calc(100vw - 24px); background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px; box-shadow:0 12px 28px rgba(0,0,0,0.35); z-index:2000; flex-direction:column; gap:2px; }
       .tph-dots-menu.open { display:flex; }
       .tph-dots-menu a, .tph-dots-menu button { width:100%; text-align:left; background:transparent; border:none; color:#e2e8f0; text-decoration:none; padding:9px 12px; border-radius:7px; font-size:14px; cursor:pointer; }
       .tph-dots-menu a:hover { background:rgba(255,255,255,0.12); color:#fff; }
@@ -70,7 +81,7 @@
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "tph-dots-btn";
-  btn.setAttribute("aria-label", "Menu");
+  btn.setAttribute("aria-label", "More Menu");
   btn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg>`;
 
   const menu = document.createElement("div");
@@ -89,6 +100,7 @@
   if (!session) {
     addLink(LOGIN_URL, "Admin Login");
   } else {
+    addLink(ADMIN_URL, "Admin Panel");
     addLink(PROFILE_URL, "Profile");
     const logoutBtn = document.createElement("button");
     logoutBtn.type = "button";
