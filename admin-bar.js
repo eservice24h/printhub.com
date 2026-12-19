@@ -1,7 +1,7 @@
 (function () {
-  const SESSION_KEYS = ["tph_admin_session", "tph_admin_session_v1"];
+  const SESSION_KEYS = ["tph_admin_session", "tph_admin_session_v1", "tph_user_session_v1"];
   const LOGIN_URL = "admin-login.html";
-  const DASHBOARD_URL = "admin.html";
+  const PROFILE_URL = "profile.html";
 
   function getSession() {
     for (const k of SESSION_KEYS) {
@@ -25,41 +25,92 @@
   }
 
   const session = getSession();
-  const pageName = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   const nav = document.querySelector("#mainNav, .nav-links");
+  if (!nav) return;
 
-  if (nav) {
-    nav.querySelectorAll('[data-admin-nav], .nav-logout-btn, a[href*="admin-login.html"]').forEach((el) => el.remove());
+  // হেডারের সাধারণ লিংকগুলো লুকিয়ে ৩-ডট মেনুতে নেওয়া হবে
+  nav.style.display = "none";
 
-    if (!session) {
-      const loginLink = document.createElement("a");
-      loginLink.href = LOGIN_URL;
-      loginLink.dataset.adminNav = "login";
-      loginLink.className = "admin-link";
-      loginLink.textContent = "Admin Login";
-      nav.appendChild(loginLink);
-      return;
-    }
+  const headerContainer = nav.parentElement || document.querySelector("header .nav-container") || document.querySelector("header");
+  if (!headerContainer) return;
 
-    if (pageName !== "admin.html") {
-      const panelLink = document.createElement("a");
-      panelLink.href = DASHBOARD_URL;
-      panelLink.dataset.adminNav = "panel";
-      panelLink.className = "admin-link";
-      panelLink.textContent = "Admin Panel";
-      nav.appendChild(panelLink);
-    }
+  headerContainer.querySelectorAll("[data-tph-dots-wrap]").forEach((el) => el.remove());
 
+  if (!document.getElementById("tphDotsStyle")) {
+    const st = document.createElement("style");
+    st.id = "tphDotsStyle";
+    st.textContent = `
+      .tph-dots-wrap { position:relative; display:inline-flex; align-items:center; gap:8px; }
+      .tph-avatar-btn { width:34px; height:34px; border-radius:999px; background:#0f766e; color:#fff; border:2px solid #2dd4bf; font-weight:700; font-size:13px; display:inline-flex; align-items:center; justify-content:center; text-decoration:none; }
+      .tph-dots-btn { width:38px; height:38px; border-radius:8px; background:rgba(255,255,255,0.14); color:#fff; border:1px solid rgba(255,255,255,0.22); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+      .tph-dots-menu { display:none; position:absolute; top:calc(100% + 8px); right:0; min-width:210px; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px; box-shadow:0 12px 28px rgba(0,0,0,0.35); z-index:2000; flex-direction:column; gap:2px; }
+      .tph-dots-menu.open { display:flex; }
+      .tph-dots-menu a, .tph-dots-menu button { width:100%; text-align:left; background:transparent; border:none; color:#e2e8f0; text-decoration:none; padding:9px 12px; border-radius:7px; font-size:14px; cursor:pointer; }
+      .tph-dots-menu a:hover { background:rgba(255,255,255,0.12); color:#fff; }
+      .tph-dots-menu button.logout-item { color:#fca5a5; font-weight:700; }
+      .tph-dots-menu button.logout-item:hover { background:rgba(220,38,38,0.22); color:#fff; }
+    `;
+    document.head.appendChild(st);
+  }
+
+  const wrap = document.createElement("div");
+  wrap.className = "tph-dots-wrap";
+  wrap.setAttribute("data-tph-dots-wrap", "1");
+
+  if (session) {
+    const label = String(session.email || session.user || "A").trim().charAt(0).toUpperCase() || "A";
+    const avatar = document.createElement("a");
+    avatar.href = PROFILE_URL;
+    avatar.className = "tph-avatar-btn";
+    avatar.title = "Profile";
+    avatar.textContent = label;
+    wrap.appendChild(avatar);
+  }
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "tph-dots-btn";
+  btn.setAttribute("aria-label", "Menu");
+  btn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg>`;
+
+  const menu = document.createElement("div");
+  menu.className = "tph-dots-menu";
+
+  const addLink = (href, text) => {
+    const a = document.createElement("a");
+    a.href = href;
+    a.textContent = text;
+    menu.appendChild(a);
+  };
+
+  addLink("apply.html", "Application/Tracking");
+  addLink("contact.html", "Contact");
+
+  if (!session) {
+    addLink(LOGIN_URL, "Admin Login");
+  } else {
+    addLink(PROFILE_URL, "Profile");
     const logoutBtn = document.createElement("button");
     logoutBtn.type = "button";
-    logoutBtn.dataset.adminNav = "logout";
-    logoutBtn.className = "nav-logout-btn";
+    logoutBtn.className = "logout-item";
     logoutBtn.textContent = "Logout";
-    logoutBtn.style.cssText = "background:#dc2626;color:#fff;border:1px solid #f87171;padding:6px 11px;border-radius:6px;font-size:13.5px;font-weight:700;cursor:pointer;";
     logoutBtn.addEventListener("click", () => {
       clearSession();
       location.replace(LOGIN_URL);
     });
-    nav.appendChild(logoutBtn);
+    menu.appendChild(logoutBtn);
   }
+
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    menu.classList.toggle("open");
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!wrap.contains(e.target)) menu.classList.remove("open");
+  });
+
+  wrap.appendChild(btn);
+  wrap.appendChild(menu);
+  headerContainer.appendChild(wrap);
 })();
