@@ -11,12 +11,13 @@
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Hind Siliguri', sans-serif; }
     body { min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); }
     header, footer { background: var(--primary); color: #e2e8f0; }
+    header { position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
     .nav-container { max-width: 1180px; margin: auto; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; position: relative; }
     .brand { display: flex; flex-direction: column; text-decoration: none; color: #fff; }
     .brand h1 { font-size: 20px; font-weight: 700; line-height: 1.1; }
     .brand span { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
-    .nav-links { display: flex; gap: 6px; align-items: center; }
-    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
+    .nav-links { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 6px; white-space: nowrap; transition: 0.2s; }
     .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.15); color: #fff; }
     .nav-links a.admin-link { background: var(--accent); border: 1px solid #14b8a6; color: #fff; font-weight: 600; }
     .mobile-menu-btn { display: none; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); color: #fff; width: 40px; height: 40px; border-radius: 8px; cursor: pointer; align-items: center; justify-content: center; }
@@ -104,6 +105,7 @@
         <a href="design-printing.html">Design & Printing</a>
         <a href="tools.html">Free Tools</a>
         <a href="contact.html">Contact</a>
+        <a href="admin-login.html">Admin Login</a>
         <a href="admin.html" class="admin-link active">Admin Dashboard</a>
       </nav>
     </div>
