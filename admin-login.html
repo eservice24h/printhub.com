@@ -7,84 +7,48 @@
   <title>Admin Login | Tech & Print Hub</title>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --primary: #0f172a;
-      --accent: #0f766e;
-      --accent-hover: #0d5e57;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --danger: #dc2626;
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Hind Siliguri', sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
-
-    header { background: var(--primary); color: #e2e8f0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
-    .nav-container { max-width: 1120px; margin: auto; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .brand { display: flex; flex-direction: column; text-decoration: none; color: #fff; }
-    .brand h1 { font-size: 20px; font-weight: 700; line-height: 1.1; }
-    .brand span { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
-    .nav-links { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 6px; transition: 0.2s; }
-    .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.15); color: #fff; }
-
-    main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 28px 16px; }
-    .login-card {
-      width: 100%; max-width: 440px; background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 26px; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
-    }
-    .badge {
-      display: inline-block; background: #fef2f2; color: var(--danger); border: 1px solid #fecaca;
-      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
-    }
-    .login-card h2 { font-size: 22px; color: var(--primary); margin-bottom: 4px; }
-    .login-card p.sub { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
-
-    .form-group { margin-bottom: 14px; }
-    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #334155; }
-    .form-group input, .form-group select {
-      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 14px; outline: none;
-    }
-    .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
-
-    .row-check { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); margin-bottom: 16px; flex-wrap: wrap; }
-    .row-check label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
-
-    .btn-login {
-      width: 100%; background: var(--accent); color: #fff; border: none; padding: 11px 16px;
-      border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; transition: 0.2s;
-    }
-    .btn-login:hover { background: var(--accent-hover); }
-
-    .msg { display: none; margin-top: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13px; font-weight: 600; }
-    .msg.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
-    .msg.ok { display: block; background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
-
-    .helper-note {
-      margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border);
-      font-size: 12.5px; color: var(--muted); line-height: 1.5;
-    }
-    .helper-note code { background: #f1f5f9; padding: 2px 6px; border-radius: 5px; color: var(--primary); }
-
-    footer { background: var(--primary); color: #94a3b8; padding: 14px 16px; text-align: center; font-size: 12.5px; }
-    footer strong { color: #2dd4bf; }
+    :root { --primary:#0f172a; --accent:#0f766e; --accent-hover:#0d5e57; --bg:#f8fafc; --card:#fff; --text:#1e293b; --muted:#64748b; --border:#e2e8f0; --danger:#dc2626; }
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter','Hind Siliguri',sans-serif; }
+    body { background:var(--bg); color:var(--text); min-height:100vh; display:flex; flex-direction:column; }
+    header { background:var(--primary); color:#e2e8f0; position:sticky; top:0; z-index:1000; box-shadow:0 2px 10px rgba(0,0,0,0.15); }
+    .nav-container { max-width:1120px; margin:auto; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .brand { display:flex; flex-direction:column; text-decoration:none; color:#fff; }
+    .brand h1 { font-size:20px; font-weight:700; line-height:1.1; }
+    .brand span { font-size:11px; color:#cbd5e1; margin-top:2px; }
+    .nav-links { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+    .nav-links a { color:#e2e8f0; text-decoration:none; font-size:14px; padding:6px 10px; border-radius:6px; }
+    .nav-links a:hover, .nav-links a.active { background:rgba(255,255,255,0.15); color:#fff; }
+    main { flex:1; display:flex; align-items:center; justify-content:center; padding:28px 16px; }
+    .login-card { width:100%; max-width:440px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:26px; box-shadow:0 12px 30px rgba(15,23,42,0.08); }
+    .badge { display:inline-block; background:#fef2f2; color:var(--danger); border:1px solid #fecaca; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; margin-bottom:10px; }
+    .login-card h2 { font-size:22px; color:var(--primary); margin-bottom:4px; }
+    .login-card p.sub { font-size:13.5px; color:var(--muted); margin-bottom:18px; }
+    .form-group { margin-bottom:14px; }
+    .form-group label { display:block; font-size:13px; font-weight:600; margin-bottom:5px; color:#334155; }
+    .form-group input, .form-group select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:9px; font-size:14px; outline:none; }
+    .form-group input:focus, .form-group select:focus { border-color:var(--accent); }
+    .row-check { display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:13px; color:var(--muted); margin-bottom:16px; flex-wrap:wrap; }
+    .row-check label { display:flex; align-items:center; gap:6px; cursor:pointer; }
+    .btn-login { width:100%; background:var(--accent); color:#fff; border:none; padding:11px 16px; border-radius:10px; font-size:15px; font-weight:700; cursor:pointer; }
+    .btn-login:hover { background:var(--accent-hover); }
+    .msg { display:none; margin-top:12px; padding:10px 12px; border-radius:9px; font-size:13px; font-weight:600; }
+    .msg.err { display:block; background:#fef2f2; color:#991b1b; border:1px solid #fecaca; }
+    .msg.ok { display:block; background:#f0fdfa; color:#0f766e; border:1px solid #99f6e4; }
+    .helper-note { margin-top:16px; padding-top:14px; border-top:1px dashed var(--border); font-size:12.5px; color:var(--muted); line-height:1.5; }
+    footer { background:var(--primary); color:#94a3b8; padding:14px 16px; text-align:center; font-size:12.5px; }
+    footer strong { color:#2dd4bf; }
   </style>
 </head>
 <body>
   <header>
     <div class="nav-container">
-      <a href="index.html" class="brand">
-        <h1>Tech & Print Hub</h1>
-        <span>Graphic Studio</span>
-      </a>
+      <a href="index.html" class="brand"><h1>Tech & Print Hub</h1><span>Graphic Studio</span></a>
       <nav class="nav-links" id="mainNav">
         <a href="index.html">Home</a>
         <a href="digital-eservice.html">Digital e-Service</a>
         <a href="design-printing.html">Design & Printing</a>
         <a href="tools.html">Free Tools</a>
+        <a href="apply.html">Apply</a>
         <a href="contact.html">Contact</a>
         <a href="admin-login.html" class="active" id="navAdminAuthLink">Admin Login</a>
       </nav>
@@ -95,49 +59,44 @@
     <div class="login-card">
       <span class="badge">AUTHORIZED ACCESS ONLY</span>
       <h2>Admin Sign In</h2>
-      <p class="sub">Tech & Print Hub অ্যাডমিন প্যানেল ও সেক্টর কন্ট্রোলে প্রবেশ করুন।</p>
-
+      <p class="sub">Tech & Print Hub প্যানেল ও সেক্টর কন্ট্রোলে প্রবেশ করুন।</p>
       <form id="loginForm" onsubmit="handleLogin(event)">
         <div class="form-group">
-          <label for="adminEmail">Admin / Operator Email</label>
-          <input type="text" id="adminEmail" value="graphicstudio2026@gmail.com" required />
+          <label for="adminUser">User ID / Staff Email</label>
+          <input type="text" id="adminUser" value="graphicstudio" required />
         </div>
-
         <div class="form-group">
           <label for="adminPass">Password</label>
           <input type="password" id="adminPass" placeholder="••••••••" required />
         </div>
-
         <div class="form-group">
-          <label for="adminRole">Requested Role</label>
+          <label for="adminRole">Role</label>
           <select id="adminRole">
             <option value="Super Admin">Super Admin</option>
             <option value="Operator">Operator</option>
+            <option value="Designer">Designer</option>
+            <option value="Accounts">Accounts</option>
+            <option value="Verifier">Verifier</option>
           </select>
         </div>
-
         <div class="row-check">
           <label><input type="checkbox" id="rememberMe" checked /> ২৪ ঘণ্টা সেশন মনে রাখুন</label>
           <a href="index.html" style="color:var(--accent);text-decoration:none;font-weight:600;">← Home</a>
         </div>
-
         <button type="submit" class="btn-login" id="loginBtn">Login to Admin Panel</button>
         <div id="loginMsg" class="msg"></div>
       </form>
-
       <div class="helper-note">
-        <strong>Apps Script Sync:</strong> Google Sheet-এর <code>Operators</code> ট্যাব ও <code>SUPER_ADMIN_HASH</code> দিয়ে সার্ভার থেকে রোল ও পারমিশন যাচাই হবে।
+        <strong>Staff_Roles Sync:</strong> Super Admin ও ৫ ক্যাটাগরির স্টাফ লগইন Apps Script থেকে যাচাই হয়।
       </div>
     </div>
   </main>
 
-  <footer>
-    © 2026 Tech & Print Hub (Graphic Studio) — Operated by <strong>Istiake Mahin</strong>
-  </footer>
+  <footer>© 2026 Tech & Print Hub (Graphic Studio) — Operated by <strong>Istiake Mahin</strong></footer>
 
   <script>
     const SESSION_KEY = "tph_admin_session_v1";
-    const BACKEND_URL = "https://script.google.com/macros/s/AKfycbwoV4K6mmUo15Au6E-ojEj38p8Wuw1R8bmOmN5NnillTEoQrLj_VLD1xdEEe-5Aagyt/exec";
+    const BACKEND_URL = "https://script.google.com/macros/s/AKfycbx_1aLQGxcELfqG9gDB3FPf_QArGSlKlFnzSA30dw02hHjByXkyxVlEHjrbWG9q6YT98Q/exec";
 
     function showMsg(type, text) {
       const el = document.getElementById("loginMsg");
@@ -147,7 +106,7 @@
 
     async function handleLogin(e) {
       e.preventDefault();
-      const email = document.getElementById("adminEmail").value.trim().toLowerCase();
+      const userId = document.getElementById("adminUser").value.trim().toLowerCase();
       const pass = document.getElementById("adminPass").value;
       const requestedRole = document.getElementById("adminRole").value;
       const remember = document.getElementById("rememberMe").checked;
@@ -161,38 +120,34 @@
         const res = await fetch(BACKEND_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "login", email, password: pass, role: requestedRole })
+          body: JSON.stringify({ action: "login", user: userId, email: userId, password: pass, role: requestedRole })
         });
         const data = await res.json();
-
         if (!data || !data.ok || !data.token) {
-          showMsg("err", (data && data.error) || "ভুল ইমেইল বা পাসওয়ার্ড।");
+          showMsg("err", (data && data.error) || "ভুল User ID/Email বা Password।");
           btn.disabled = false;
           btn.textContent = "Login to Admin Panel";
           return;
         }
-
         const sessionPayload = {
           loggedIn: true,
-          user: email,
-          email,
+          user: userId,
+          email: userId,
           role: data.role || requestedRole,
           sectors: Array.isArray(data.sectors) ? data.sectors : ["tickets", "voters"],
           token: data.token,
           expiresAt: Date.now() + (remember ? 24 * 60 * 60 * 1000 : 2 * 60 * 60 * 1000)
         };
-
         localStorage.removeItem(SESSION_KEY);
         sessionStorage.removeItem(SESSION_KEY);
         (remember ? localStorage : sessionStorage).setItem(SESSION_KEY, JSON.stringify(sessionPayload));
-
-        showMsg("ok", "লগইন সফল! Admin Panel-এ নিয়ে যাওয়া হচ্ছে...");
+        showMsg("ok", "লগইন সফল! Dashboard-এ নিয়ে যাওয়া হচ্ছে...");
         setTimeout(() => {
           const next = new URLSearchParams(location.search).get("next") || "admin.html";
           location.replace(next);
-        }, 400);
+        }, 350);
       } catch (_) {
-        showMsg("err", "সার্ভারের সাথে সংযোগ করা যায়নি। Web App deployment চেক করুন।");
+        showMsg("err", "সার্ভারের সাথে সংযোগ করা যায়নি।");
         btn.disabled = false;
         btn.textContent = "Login to Admin Panel";
       }
