@@ -27,15 +27,17 @@
     /* Header & Footer */
     header, footer { background: var(--primary); color: #e2e8f0; }
     header { position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
-    .nav-container { max-width: 1120px; margin: auto; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; position: relative; }
+    .nav-container { max-width: 1120px; margin: auto; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; position: relative; }
     .brand { display: flex; flex-direction: column; text-decoration: none; color: #fff; }
     .brand h1 { font-size: 20px; font-weight: 700; line-height: 1.1; }
     .brand span { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
-    .nav-links { display: flex; gap: 6px; align-items: center; }
-    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 6px; transition: 0.2s; white-space: nowrap; }
+    .nav-links { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .nav-links a, .nav-links button.nav-logout-btn { color: #e2e8f0; text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 6px; transition: 0.2s; white-space: nowrap; border: none; background: transparent; cursor: pointer; }
     .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.15); color: #fff; }
     .nav-links a.admin-link { background: rgba(15, 118, 110, 0.35); border: 1px solid #0f766e; color: #fff; font-weight: 600; }
     .nav-links a.admin-link:hover { background: #0f766e; }
+    .nav-links button.nav-logout-btn { background: #dc2626; color: #fff; font-weight: 600; border: 1px solid #f87171; }
+    .nav-links button.nav-logout-btn:hover { background: #b91c1c; }
     .mobile-menu-btn { display: none; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); color: #fff; width: 40px; height: 40px; border-radius: 8px; cursor: pointer; align-items: center; justify-content: center; }
 
     /* Main Container */
@@ -142,8 +144,10 @@
     @media (max-width: 900px) { .tools-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 640px) {
       .mobile-menu-btn { display: flex; }
-      .nav-links { display: none; flex-direction: column; align-items: stretch; position: absolute; top: 100%; left: 0; right: 0; background: var(--primary); padding: 10px 16px 14px; border-top: 1px solid rgba(255,255,255,0.1); }
+      .nav-links { display: none; flex-direction: column; align-items: stretch; position: absolute; top: 100%; left: 0; right: 0; background: var(--primary); padding: 10px 16px 14px; border-top: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
       .nav-links.show { display: flex; }
+      .nav-links a, .nav-links button.nav-logout-btn { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: center; }
+      .nav-links > :last-child { border-bottom: none; margin-top: 6px; }
       .tools-grid { grid-template-columns: 1fr; }
       .grid-2 { grid-template-columns: 1fr; }
       .palette-row { grid-template-columns: repeat(2, 1fr); }
@@ -172,7 +176,7 @@
         <a href="design-printing.html">Design & Printing</a>
         <a href="tools.html" class="active">Free Tools</a>
         <a href="contact.html">Contact</a>
-        <a href="admin-login.html" class="admin-link">Admin Login</a>
+        <a href="admin-login.html" class="admin-link" id="navAdminAuthLink">Admin Login</a>
       </nav>
     </div>
   </header>
@@ -211,6 +215,14 @@
 
   <script>
     function toggleMobileMenu() { document.getElementById("mainNav").classList.toggle("show"); }
+    window.addEventListener('click', function(e) {
+      const nav = document.getElementById("mainNav");
+      const btn = document.querySelector(".mobile-menu-btn");
+      if (nav && btn && !nav.contains(e.target) && !btn.contains(e.target)) {
+        nav.classList.remove("show");
+      }
+    });
+
     function filterTools() {
       const q = document.getElementById('toolSearch').value.toLowerCase();
       document.querySelectorAll('.tool-card').forEach(c => {
@@ -271,14 +283,12 @@
       { id: 'colorGen', name: 'Color Palette Generator', desc: 'Generate & copy HEX codes', icon: icons.palette }
     ];
 
-    // Render grid with SVG icons
     document.getElementById('toolsGrid').innerHTML = toolList.map(t => `
       <div class="tool-card" onclick="openTool('${t.id}')">
         <div class="tool-icon">${t.icon}</div>
         <div class="tool-info"><h3>${t.name}</h3><p>${t.desc}</p></div>
       </div>`).join('');
 
-    // Interactive Crop/Zoom State (300x300 & 300x80)
     let cropState = { img: null, targetW: 300, targetH: 300, scale: 1, minScale: 1, offX: 0, offY: 0, dragging: false, startX: 0, startY: 0 };
 
     function cropperUI(w, h) {
@@ -410,7 +420,6 @@
       a.click();
     }
 
-    // Open Tool Modal
     function openTool(id) {
       const modal = document.getElementById('toolModal');
       const title = document.getElementById('modalTitle');
@@ -592,7 +601,6 @@
 
     function closeTool() { document.getElementById('toolModal').classList.remove('active'); }
 
-    // QR Code (vCard + Text + PNG Download)
     let qrMode = 'vcard';
     function switchQrTab(mode) {
       qrMode = mode;
@@ -630,7 +638,6 @@
       a.click();
     }
 
-    // Barcode + PNG Download
     function makeBarcode() {
       const val = document.getElementById('barText').value.trim() || "GS2026-5789";
       JsBarcode("#barSvg", val, { format: "CODE128", displayValue: true, width: 2, height: 70 });
@@ -655,7 +662,6 @@
       img.src = 'data:image/svg+xml;base64,' + svg64;
     }
 
-    // Document Maker & Image to PDF
     function previewDoc() { document.getElementById('docPreviewContent').innerHTML = document.getElementById('docEditor').innerHTML; document.getElementById('docPreview').style.display = 'block'; }
     function downloadDocPDF() {
       const { jsPDF } = window.jspdf; const doc = new jsPDF();
@@ -680,7 +686,6 @@
       doc.save('images-techprinthub.pdf');
     }
 
-    // Other Image Tools
     function compressImage() {
       const f = document.getElementById('compFile').files[0]; if (!f) return alert('Upload an image first.');
       const q = parseFloat(document.getElementById('compQ').value), fr = new FileReader();
@@ -704,7 +709,6 @@
     function rotateImg(d) { if (!rotObj) return alert('Upload an image first.'); rotDeg = (rotDeg + d) % 360; drawRot(); }
     function drawRot() { const c = document.getElementById('rotCanvas'), swap = Math.abs(rotDeg) === 90 || Math.abs(rotDeg) === 270; c.width = swap ? rotObj.height : rotObj.width; c.height = swap ? rotObj.width : rotObj.height; const ctx = c.getContext('2d'); ctx.translate(c.width/2, c.height/2); ctx.rotate(rotDeg * Math.PI / 180); ctx.drawImage(rotObj, -rotObj.width/2, -rotObj.height/2); c.style.display = 'block'; const dl = document.getElementById('rotDl'); dl.href = c.toDataURL('image/jpeg', 0.92); dl.download = 'rotated.jpg'; dl.style.display = 'inline-flex'; }
 
-    // Converters & Calculators
     function convDigits() { const map = {0:'০',1:'১',2:'২',3:'৩',4:'৪',5:'৫',6:'৬',7:'৭',8:'৮',9:'৯'}; const el = document.getElementById('enDigOut'); el.style.display = 'block'; el.textContent = document.getElementById('enDigIn').value.replace(/[0-9]/g, d => map[d]); }
     function convToBnDate() { const v = document.getElementById('bnDateIn').value; if (!v) return; const el = document.getElementById('bnDateOut'); el.style.display = 'block'; el.textContent = new Date(v).toLocaleDateString('bn-BD', { weekday:'long', day:'numeric', month:'long', year:'numeric' }); }
     function formatEnDate() { const v = document.getElementById('enDateIn').value; if (!v) return; const el = document.getElementById('enDateOut'); el.style.display = 'block'; el.textContent = new Date(v).toLocaleDateString('en-US', { weekday:'long', day:'numeric', month:'long', year:'numeric' }); }
@@ -716,7 +720,6 @@
     function calcVAT() { const a = parseFloat(document.getElementById('vAmt').value), vat = a*parseFloat(document.getElementById('vRate').value)/100; const el = document.getElementById('vOut'); el.style.display = 'block'; el.textContent = `VAT: ${vat.toFixed(2)} | Total with VAT: ${(a+vat).toFixed(2)}`; }
     function calcEMI() { const p = parseFloat(document.getElementById('eAmt').value), r = parseFloat(document.getElementById('eRate').value)/1200, n = parseFloat(document.getElementById('eMon').value); const emi = (p*r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1); const el = document.getElementById('eOut'); el.style.display = 'block'; el.textContent = `Monthly EMI: ${emi.toFixed(2)} | Total Payable: ${(emi*n).toFixed(2)}`; }
 
-    // Signature, Password & Palette
     let sigDrawing = false, sigCtx = null;
     function initSigPad() {
       const c = document.getElementById('sigCanvas'); sigCtx = c.getContext('2d');
