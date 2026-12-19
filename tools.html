@@ -35,6 +35,7 @@
     .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 6px; transition: 0.2s; white-space: nowrap; }
     .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.15); color: #fff; }
     .nav-links a.admin-link { background: rgba(15, 118, 110, 0.35); border: 1px solid #0f766e; color: #fff; font-weight: 600; }
+    .nav-links a.admin-link:hover { background: #0f766e; }
     .mobile-menu-btn { display: none; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); color: #fff; width: 40px; height: 40px; border-radius: 8px; cursor: pointer; align-items: center; justify-content: center; }
 
     /* Main Container */
@@ -171,7 +172,7 @@
         <a href="design-printing.html">Design & Printing</a>
         <a href="tools.html" class="active">Free Tools</a>
         <a href="contact.html">Contact</a>
-        <a href="admin.html" class="admin-link">Admin Panel</a>
+        <a href="admin-login.html" class="admin-link">Admin Login</a>
       </nav>
     </div>
   </header>
@@ -730,5 +731,7 @@
     function makePass() { const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*', len = parseInt(document.getElementById('pwLen').value)||14; let pw = ''; for (let i=0; i<len; i++) pw += chars[Math.floor(Math.random()*chars.length)]; const el = document.getElementById('pwOut'); el.style.display = 'block'; el.textContent = pw; }
     function makePalette() { const row = document.getElementById('palRow'); row.innerHTML = ''; for (let i=0; i<5; i++) { const hex = '#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0'); const d = document.createElement('div'); d.className = 'swatch'; d.style.background = hex; d.textContent = hex.toUpperCase(); d.onclick = () => { navigator.clipboard.writeText(hex); alert(`Copied ${hex}`); }; row.appendChild(d); } }
   </script>
+
+  <script src="admin-bar.js"></script>
 </body>
 </html>
