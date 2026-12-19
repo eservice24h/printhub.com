@@ -1,317 +1,476 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>Admin Login | Tech & Print Hub</title>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --primary: #0f172a;
-      --accent: #0f766e;
-      --accent-hover: #0d5e57;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Login | Tech & Print Hub (Graphic Studio)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0f172a;
+            --navy-light: #1e293b;
+            --accent: #0f766e;
+            --accent-hover: #0d9488;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #e2e8f0;
+            --danger-bg: #fef2f2;
+            --danger-text: #b91c1c;
+            --ok-bg: #ecfdf5;
+            --ok-text: #065f46;
+            --wa: #25d366;
+        }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Hind Siliguri', sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    header, footer { background: var(--primary); color: #e2e8f0; }
-    header { position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
-    .nav-container { max-width: 1120px; margin: auto; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: relative; }
-    .brand { display: flex; flex-direction: column; text-decoration: none; color: #fff; flex-shrink: 0; }
-    .brand h1 { font-size: 20px; font-weight: 700; line-height: 1.1; }
-    .brand span { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
+        body {
+            font-family: 'Inter', 'Hind Siliguri', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.6;
+        }
 
-    .nav-links { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-left: auto; }
-    .nav-links a {
-      color: #e2e8f0; text-decoration: none; font-size: 14px; padding: 6px 11px; border-radius: 6px;
-      transition: 0.2s; white-space: nowrap;
-    }
-    .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.15); color: #fff; }
+        /* Header Bar (matches index.html, tools.html, contact.html, admin.html) */
+        header {
+            background: var(--navy);
+            color: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
 
-    main { flex: 1; max-width: 1020px; width: 100%; margin: auto; padding: 28px 16px 44px; }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            position: relative;
+        }
 
-    .login-top-meta {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-      margin-bottom: 16px;
-    }
-    .live-time-pill {
-      background: var(--primary); color: #fff; padding: 8px 14px; border-radius: 999px;
-      font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px;
-    }
-    .live-time-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: #2dd4bf; }
+        .brand {
+            text-decoration: none;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
 
-    .split-card {
-      display: grid; grid-template-columns: 0.95fr 1.05fr;
-      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
-      overflow: hidden; box-shadow: 0 12px 32px rgba(15,23,42,0.08);
-    }
+        .brand-title { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.3px; line-height: 1.2; }
+        .brand-sub { font-size: 0.78rem; color: #94a3b8; font-weight: 500; }
 
-    .side-info {
-      background: linear-gradient(160deg, #0f172a 0%, #113a37 100%);
-      color: #e2e8f0; padding: 32px 28px; display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .side-badge {
-      display: inline-block; background: rgba(45, 212, 191, 0.16); color: #5eead4;
-      border: 1px solid rgba(94, 234, 212, 0.35); padding: 4px 12px; border-radius: 999px;
-      font-size: 12px; font-weight: 700; margin-bottom: 14px;
-    }
-    .side-info h2 { font-size: 25px; color: #fff; line-height: 1.25; margin-bottom: 10px; }
-    .side-info p { font-size: 14px; color: #cbd5e1; }
-    .warning-box {
-      margin-top: 20px; padding: 14px; border-radius: 12px;
-      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);
-      font-size: 13px; color: #f8fafc;
-    }
-    .side-foot { margin-top: 22px; display: flex; align-items: center; }
-    .lock-icon-badge {
-      width: 40px; height: 40px; border-radius: 12px;
-      background: rgba(45, 212, 191, 0.14);
-      border: 1px solid rgba(94, 234, 212, 0.35);
-      color: #5eead4;
-      display: inline-flex; align-items: center; justify-content: center;
-    }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            list-style: none;
+            margin-left: auto;
+        }
 
-    .form-side { padding: 32px 28px; }
-    .form-side h3 { font-size: 22px; color: var(--primary); margin-bottom: 4px; }
-    .form-side p.sub { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
 
-    .form-group { margin-bottom: 14px; }
-    .form-group label { display: block; font-size: 13.5px; font-weight: 600; color: #334155; margin-bottom: 5px; }
-    .form-group input {
-      width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14.5px; outline: none;
-    }
-    .form-group input:focus { border-color: var(--accent); }
+        .nav-links a:hover { color: #ffffff; background: var(--navy-light); }
+        .nav-links a.active { color: #ffffff; background: var(--accent); }
 
-    .captcha-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .captcha-code {
-      background: var(--primary); color: #2dd4bf; letter-spacing: 3px; font-weight: 700;
-      padding: 10px 14px; border-radius: 10px; font-size: 16px; user-select: none; min-width: 104px; text-align: center;
-    }
-    .captcha-refresh {
-      background: #f1f5f9; color: var(--primary); border: 1px solid #cbd5e1;
-      padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
-    }
-    .captcha-row input { flex: 1; min-width: 130px; }
+        /* Main Area */
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 36px 16px 60px;
+        }
 
-    .btn {
-      width: 100%; background: var(--accent); color: #fff; border: none; padding: 12px 18px;
-      border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 4px;
-    }
-    .btn:hover { background: var(--accent-hover); }
+        .login-wrap { width: 100%; max-width: 450px; }
 
-    .err-box {
-      display: none; margin-top: 12px; padding: 10px 12px; border-radius: 9px;
-      background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; font-size: 13.5px; font-weight: 600;
-    }
+        .portal-banner {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--accent) 100%);
+            color: #ffffff;
+            border-radius: 14px 14px 0 0;
+            padding: 22px 24px;
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
+        }
 
-    footer { padding: 16px; font-size: 13px; }
-    .footer-inner { max-width: 1120px; margin: auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-    .footer-inner strong { color: #2dd4bf; }
+        .portal-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 
-    @media (max-width: 860px) {
-      .split-card { grid-template-columns: 1fr; }
-      .nav-links { overflow-x: auto; flex-wrap: nowrap; max-width: 100%; scrollbar-width: none; }
-      .nav-links::-webkit-scrollbar { display: none; }
-    }
-    @media (max-width: 768px) {
-      header .nav-links,
-      header #mainNav,
-      header .menu-toggle,
-      header .hamburger {
-        display: none !important;
-      }
-    }
-    @media (max-width: 640px) {
-      .footer-inner { flex-direction: column; text-align: center; }
-    }
-  </style>
+        .lock-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.14);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .portal-warning {
+            background: rgba(15, 23, 42, 0.42);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 9px;
+            padding: 10px 12px;
+            font-size: 0.88rem;
+            line-height: 1.5;
+        }
+
+        .login-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-top: none;
+            border-radius: 0 0 14px 14px;
+            padding: 26px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        }
+
+        .login-card h1 { font-size: 1.35rem; color: var(--navy); margin-bottom: 4px; }
+        .login-subtitle { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
+
+        .field { margin-bottom: 14px; }
+        .field label { display: block; font-size: 0.88rem; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+        .field input, .field select {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: #f8fafc;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+
+        .field input:focus, .field select:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: #ffffff;
+        }
+
+        .captcha-row { display: flex; gap: 10px; align-items: center; margin-bottom: 16px; }
+        .captcha-code {
+            padding: 10px 14px;
+            background: var(--navy);
+            color: #ffffff;
+            font-weight: 700;
+            letter-spacing: 4px;
+            border-radius: 8px;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .icon-btn {
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: #f8fafc;
+            cursor: pointer;
+            font-size: 1rem;
+            color: var(--navy);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.98rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-primary:hover { background: var(--accent-hover); }
+
+        .msg-box {
+            display: none;
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .msg-box.err { display: block; background: var(--danger-bg); color: var(--danger-text); }
+        .msg-box.ok { display: block; background: var(--ok-bg); color: var(--ok-text); }
+
+        .admin-account-note {
+            margin-top: 14px;
+            padding: 14px 16px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            border-radius: 12px;
+            font-size: 0.88rem;
+            color: var(--muted);
+            line-height: 1.55;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+        }
+
+        .admin-account-note strong {
+            color: var(--navy);
+            display: block;
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+
+        .admin-account-note a { color: var(--accent); font-weight: 600; text-decoration: none; }
+        .admin-account-note a:hover { text-decoration: underline; }
+
+        /* Footer Bar */
+        footer {
+            background: var(--navy);
+            color: #cbd5e1;
+            padding: 24px 20px;
+            margin-top: auto;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.88rem;
+        }
+
+        .footer-right { color: #94a3b8; font-weight: 500; }
+        .footer-right strong { color: #ffffff; }
+
+        /* Floating WhatsApp Button */
+        .floating-wa {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 58px;
+            height: 58px;
+            background-color: var(--wa);
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px rgba(37, 211, 102, 0.45);
+            z-index: 999;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .floating-wa:hover { transform: scale(1.08); box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none !important; }
+            .footer-container { flex-direction: column; text-align: center; }
+        }
+    </style>
 </head>
 <body>
 
-  <header>
-    <div class="nav-container">
-      <a href="index.html" class="brand">
-        <h1>Tech & Print Hub</h1>
-        <span>Graphic Studio</span>
-      </a>
-      <nav class="nav-links" id="mainNav">
-        <a href="index.html">Home</a>
-        <a href="digital-eservice.html">Digital e-Service</a>
-        <a href="design-printing.html">Design & Printing</a>
-        <a href="tools.html">Free Tools</a>
-        <a href="apply.html" id="navApplyLink">Application/Tracking</a>
-      </nav>
-    </div>
-  </header>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <span class="brand-title">Tech &amp; Print Hub</span>
+                <span class="brand-sub">Graphic Studio</span>
+            </a>
 
-  <main>
-    <div class="login-top-meta">
-      <span style="font-size:13.5px;color:var(--muted);font-weight:600;">Portal Access Gate</span>
-      <div class="live-time-pill" aria-live="polite">
-        <span class="dot"></span>
-        <span id="liveLoginClock">লোড হচ্ছে...</span>
-      </div>
-    </div>
-
-    <section class="split-card">
-      <div class="side-info">
-        <div>
-          <span class="side-badge">RESTRICTED ACCESS</span>
-          <h2>Admin & Staff Portal</h2>
-          <p>Tech & Print Hub (Graphic Studio) এর টিকিট, রিসিট, ফরম পাবলিশিং ও স্টাফ অ্যাকাউন্ট পরিচালনার পোর্টাল।</p>
-          <div class="warning-box">
-            <strong>⚠️ সতর্কতা:</strong> এই পোর্টালটি শুধুমাত্র অনুমোদিত প্রশাসনিক ব্যবহারের জন্য। অননুমোদিত প্রবেশ বা অপব্যবহার সম্পূর্ণ নিষিদ্ধ।
-          </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="digital-eservice.html">Digital e-Service</a></li>
+                <li><a href="design-printing.html">Design &amp; Printing</a></li>
+                <li><a href="tools.html">Free Tools</a></li>
+                <li><a href="apply.html" id="navApplyLink">Application/Tracking</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="active">Admin Login</a></li>
+            </ul>
         </div>
-        <div class="side-foot" aria-label="Secured Portal">
-          <span class="lock-icon-badge" title="Authorized Access Only">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-            </svg>
-          </span>
-        </div>
-      </div>
+    </header>
 
-      <div class="form-side">
-        <h3>Admin Login</h3>
-        <p class="sub">আপনার অ্যাডমিন বা স্টাফ অ্যাকাউন্ট দিয়ে সাইন ইন করুন।</p>
-
-        <form onsubmit="handleAdminLogin(event)">
-          <div class="form-group">
-            <label for="loginUser">Username / Email</label>
-            <input type="text" id="loginUser" placeholder="graphicstudio" required />
-          </div>
-
-          <div class="form-group">
-            <label for="loginPass">Password</label>
-            <input type="password" id="loginPass" required />
-          </div>
-
-          <div class="form-group">
-            <label for="captchaInput">Security Captcha (4 digits)</label>
-            <div class="captcha-row">
-              <div class="captcha-code" id="captchaCode">A73B</div>
-              <button type="button" class="captcha-refresh" onclick="generateCaptcha()">↻</button>
-              <input type="text" id="captchaInput" maxlength="4" placeholder="কোড লিখুন" required />
+    <main>
+        <section class="login-wrap" id="loginGate">
+            <div class="portal-banner">
+                <div class="portal-top">
+                    <div class="lock-badge" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div style="font-size:1.18rem; font-weight:700; line-height:1.25;">প্রশাসনিক পোর্টাল</div>
+                        <div style="font-size:0.8rem; color:#cbd5e1;">Tech &amp; Print Hub (Graphic Studio)</div>
+                    </div>
+                </div>
+                <div class="portal-warning">
+                    ⚠️ সতর্কতা: এই পোর্টালটি শুধুমাত্র অনুমোদিত প্রশাসনিক ব্যবহারের জন্য।
+                </div>
             </div>
-          </div>
 
-          <button type="submit" class="btn" id="loginBtn">Sign In</button>
-          <div class="err-box" id="errBox"></div>
-        </form>
-      </div>
-    </section>
-  </main>
+            <div class="login-card">
+                <h1>প্রশাসনিক লগইন</h1>
+                <p class="login-subtitle">প্রশাসনিক লগইনের জন্য আগে অ্যাকাউন্টের ধরণ নির্বাচন করুন।</p>
 
-  <footer>
-    <div class="footer-inner">
-      <div>© ২০২৬ Tech & Print Hub (Graphic Studio)</div>
-      <div>Operated by <strong>Istiake Mahin</strong></div>
-    </div>
-  </footer>
+                <form id="adminLoginForm" autocomplete="off">
+                    <div class="field">
+                        <label for="loginCategory">Account Type (অ্যাকাউন্টের ধরণ)</label>
+                        <select id="loginCategory" required>
+                            <option value="" selected disabled>-- ধরণ নির্বাচন করুন --</option>
+                            <option value="Super Admin">Super Admin (শুধুমাত্র ১ জন)</option>
+                            <option value="Operator">Operator</option>
+                            <option value="Designer">Designer</option>
+                            <option value="Accounts">Accounts</option>
+                            <option value="Verifier">Verifier</option>
+                        </select>
+                    </div>
 
-  <script>
-    const BACKEND_URL = "https://script.google.com/macros/s/AKfycbx_1aLQGxcELfqG9gDB3FPf_QArGSlKlFnzSA30dw02hHjByXkyxVlEHjrbWG9q6YT98Q/exec";
-    const SESSION_KEYS = ["tph_admin_session", "tph_admin_session_v1", "tph_user_session_v1"];
+                    <div class="field">
+                        <label for="loginIdentifier">Username / Email</label>
+                        <input id="loginIdentifier" name="tph_admin_user" type="text" value="" required
+                               placeholder="ইউজারনেম বা ইমেইল লিখুন"
+                               autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    </div>
 
-    let currentCaptcha = "";
+                    <div class="field">
+                        <label for="loginPassword">Password</label>
+                        <input id="loginPassword" name="tph_admin_pass" type="password" value="" required
+                               placeholder="পাসওয়ার্ড লিখুন" autocomplete="new-password">
+                    </div>
 
-    function generateCaptcha() {
-      const letters = "ABCDEFGHJKLMNPQRSTUVWXYZ";
-      const digits = "23456789";
-      const chars = [
-        letters[Math.floor(Math.random() * letters.length)],
-        letters[Math.floor(Math.random() * letters.length)],
-        digits[Math.floor(Math.random() * digits.length)],
-        digits[Math.floor(Math.random() * digits.length)]
-      ];
-      for (let i = chars.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [chars[i], chars[j]] = [chars[j], chars[i]];
-      }
-      currentCaptcha = chars.join("");
-      document.getElementById("captchaCode").textContent = currentCaptcha;
-    }
-    generateCaptcha();
+                    <div class="captcha-row">
+                        <div class="captcha-code" id="captchaCode">----</div>
+                        <button type="button" class="icon-btn" id="refreshCaptchaBtn" title="নতুন ক্যাপচা">↻</button>
+                        <input id="captchaInput" type="text" maxlength="4" required placeholder="Captcha" autocomplete="off"
+                               style="flex:1; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-family:inherit;">
+                    </div>
 
-    function updateLoginClock() {
-      const now = new Date();
-      const d = now.toLocaleDateString("bn-BD", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Dhaka" });
-      const t = now.toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true, timeZone: "Asia/Dhaka" });
-      document.getElementById("liveLoginClock").textContent = `${d} • ${t}`;
-    }
-    updateLoginClock();
-    setInterval(updateLoginClock, 1000);
+                    <button type="submit" class="btn-primary">Sign In</button>
+                    <div class="msg-box" id="loginMsg"></div>
+                </form>
+            </div>
 
-    async function handleAdminLogin(e) {
-      e.preventDefault();
-      const btn = document.getElementById("loginBtn");
-      const err = document.getElementById("errBox");
-      err.style.display = "none";
+            <div class="admin-account-note">
+                <strong>Administrative Account</strong>
+                প্রশাসনিক অ্যাকাউন্ট সংক্রান্ত যেকোনো প্রয়োজনে নিচে উল্লেখিত ইমেইল ঠিকানায় সরাসরি যোগাযোগ করুন।<br>
+                Email: <a href="mailto:techprinthub2022@gmail.com?subject=Administrative%20Account%20Request">techprinthub2022@gmail.com</a><br>
+                Subject: <span style="color:var(--navy); font-weight:600;">Administrative Account Request</span>
+            </div>
+        </section>
+    </main>
 
-      const enteredCaptcha = document.getElementById("captchaInput").value.trim().toUpperCase();
-      if (enteredCaptcha !== currentCaptcha) {
-        err.textContent = "ক্যাপচা কোড সঠিক নয়। আবার চেষ্টা করুন।";
-        err.style.display = "block";
-        generateCaptcha();
-        return;
-      }
+    <footer>
+        <div class="footer-container">
+            <div>&copy; 2026 Tech &amp; Print Hub (Graphic Studio). All rights reserved.</div>
+            <div class="footer-right">Operated by <strong>Istiake Mahin</strong></div>
+        </div>
+    </footer>
 
-      btn.disabled = true;
-      btn.textContent = "যাচাই করা হচ্ছে...";
+    <a href="https://wa.me/8801781230028?text=Hello%20Tech%20%26%20Print%20Hub%2C%20I%20would%20like%20to%20inquire%20about%20a%20service."
+       class="floating-wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.96 1.38-.51.08-1.15.11-1.85-.11-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.59-1.2-3.04s.76-2.16 1.03-2.45c.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.38 1.47.29.15.46.12.63-.07.17-.2.74-.86.93-1.15.2-.29.39-.24.66-.15.27.1 1.71.81 2 .96.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
+        </svg>
+    </a>
 
-      const identifier = document.getElementById("loginUser").value.trim();
-      const password = document.getElementById("loginPass").value;
+    <script>
+        const API_URL = 'YOUR_APPS_SCRIPT_WEB_APP_URL';
+        const SESSION_KEY = 'tph_admin_session_v1';
+        const ALLOWED_REDIRECTS = ['admin.html', 'contact.html', 'tools.html', 'index.html', 'apply.html'];
 
-      try {
-        const res = await fetch(BACKEND_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "login", identifier, password })
-        });
-        const data = await res.json();
+        let captchaValue = '';
 
-        if (data && data.ok) {
-          const session = {
-            loggedIn: true,
-            token: data.token || "session-ok",
-            user: data.user || identifier,
-            email: data.email || identifier,
-            role: data.role || "Admin",
-            sectors: data.sectors || [],
-            expiresAt: Date.now() + 12 * 60 * 60 * 1000
-          };
-          SESSION_KEYS.forEach((k) => {
-            localStorage.setItem(k, JSON.stringify(session));
-            sessionStorage.setItem(k, JSON.stringify(session));
-          });
-          const nextPage = new URLSearchParams(location.search).get("next") || "admin.html";
-          location.replace(nextPage);
-          return;
+        function getRedirectTarget() {
+            const params = new URLSearchParams(window.location.search);
+            const next = (params.get('next') || '').trim();
+            return ALLOWED_REDIRECTS.includes(next) ? next : 'admin.html';
         }
 
-        err.textContent = (data && data.error) || "ভুল Username বা Password।";
-        err.style.display = "block";
-        generateCaptcha();
-      } catch (_) {
-        err.textContent = "সার্ভারের সাথে সংযোগ করা যাচ্ছে না।";
-        err.style.display = "block";
-        generateCaptcha();
-      }
+        function generateCaptcha() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            captchaValue = Array.from({ length: 4 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+            document.getElementById('captchaCode').textContent = captchaValue;
+        }
 
-      btn.disabled = false;
-      btn.textContent = "Sign In";
-    }
-  </script>
+        function resetLoginForm() {
+            document.getElementById('loginCategory').value = '';
+            document.getElementById('loginIdentifier').value = '';
+            document.getElementById('loginPassword').value = '';
+            document.getElementById('captchaInput').value = '';
+            generateCaptcha();
+        }
 
-  <script src="admin-bar.js?v=20261220f"></script>
+        function setMsg(text, isError = true) {
+            const el = document.getElementById('loginMsg');
+            el.textContent = text;
+            el.className = 'msg-box ' + (isError ? 'err' : 'ok');
+        }
+
+        document.getElementById('refreshCaptchaBtn').addEventListener('click', generateCaptcha);
+
+        document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const category = document.getElementById('loginCategory').value;
+            const identifier = document.getElementById('loginIdentifier').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const capInput = document.getElementById('captchaInput').value.trim().toUpperCase();
+
+            if (!category) return setMsg('আগে অ্যাকাউন্টের ধরণ নির্বাচন করুন।', true);
+            if (capInput !== captchaValue) {
+                generateCaptcha();
+                document.getElementById('captchaInput').value = '';
+                return setMsg('Captcha কোড মিলেনি, আবার চেষ্টা করুন।', true);
+            }
+
+            try {
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'login', category, identifier, password })
+                });
+                const data = await res.json();
+                if (!data.ok) {
+                    generateCaptcha();
+                    return setMsg(data.error || 'Account not found', true);
+                }
+
+                const payload = JSON.stringify({
+                    token: data.token,
+                    category: data.category || category,
+                    email: data.email || identifier,
+                    name: data.name || identifier
+                });
+                sessionStorage.setItem(SESSION_KEY, payload);
+                sessionStorage.setItem('tph_admin_session', payload);
+
+                setMsg('লগইন সফল হয়েছে, ড্যাশবোর্ডে নেওয়া হচ্ছে...', false);
+                window.location.href = getRedirectTarget();
+            } catch (_) {
+                setMsg('ব্যাকএন্ড API সংযোগ করা যাচ্ছে না।', true);
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', resetLoginForm);
+    </script>
+    <script src="admin-bar.js?v=20261220f"></script>
 </body>
 </html>
