@@ -39,10 +39,23 @@
 
     .container { max-width: 1120px; margin: auto; padding: 20px 16px 40px; }
 
+    .top-meta-row {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 18px;
+    }
     .notice-bar {
+      flex: 1; min-width: 260px;
       background: #f0fdfa; border: 1px solid #99f6e4; color: #0f766e;
       padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: 600;
-      margin-bottom: 18px; display: flex; align-items: center; gap: 8px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .live-time-pill {
+      background: var(--primary); color: #fff; border: 1px solid #1e293b;
+      padding: 10px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 700;
+      display: flex; align-items: center; gap: 8px; white-space: nowrap;
+    }
+    .live-time-pill span.dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #2dd4bf; display: inline-block;
     }
 
     .hero {
@@ -70,6 +83,10 @@
     }
     .cta-btn:hover { background: var(--accent-hover); }
     .cta-panel p { font-size: 13.5px; color: #065f46; }
+    .cta-disabled-note {
+      font-size: 13.5px; color: var(--muted); background: #f1f5f9; border: 1px dashed #cbd5e1;
+      padding: 10px 14px; border-radius: 10px; display: inline-block;
+    }
 
     .tracker-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
@@ -158,7 +175,7 @@
         <a href="digital-eservice.html">Digital e-Service</a>
         <a href="design-printing.html">Design & Printing</a>
         <a href="tools.html">Free Tools</a>
-        <a href="apply.html">Apply</a>
+        <a href="apply.html" id="navApplyLink" style="display:none;">Apply</a>
         <a href="contact.html">Contact</a>
         <a href="admin-login.html" class="admin-link" id="navAdminAuthLink">Admin Login</a>
       </nav>
@@ -166,9 +183,15 @@
   </header>
 
   <main class="container">
-    <div class="notice-bar" id="noticeBar">
-      <span>📢</span>
-      <span id="noticeText">স্বাগতম! আমাদের সকল ডিজাইন, প্রিন্টিং ও অনলাইন সার্ভিস নিয়মিত চালু রয়েছে।</span>
+    <div class="top-meta-row">
+      <div class="notice-bar" id="noticeBar">
+        <span>📢</span>
+        <span id="noticeText">স্বাগতম! আমাদের সকল ডিজাইন, প্রিন্টিং ও অনলাইন সার্ভিস নিয়মিত চালু রয়েছে।</span>
+      </div>
+      <div class="live-time-pill" aria-live="polite">
+        <span class="dot"></span>
+        <span id="liveDateTime">লোড হচ্ছে...</span>
+      </div>
     </div>
 
     <section class="hero">
@@ -183,9 +206,10 @@
         </div>
       </div>
 
-      <div class="cta-panel">
-        <a href="apply.html" class="cta-btn">ডিজিটাল সকল সার্ভিসের জন্য সরাসরি আবেদন করুন →</a>
-        <p>আপনার আবেদন প্রেরণের পর অটোমেটিক একটি <strong>Ticket No (GS2026-XXXX)</strong> তৈরি হবে এবং অ্যাডমিন দেখা মাত্রই আপনার সাথে যোগাযোগ করবেন।</p>
+      <div class="cta-panel" id="ctaPanel">
+        <a href="apply.html" class="cta-btn" id="homeApplyCta" style="display:none;">ডিজিটাল সকল সার্ভিসের জন্য সরাসরি আবেদন করুন →</a>
+        <div class="cta-disabled-note" id="applyUnpublishedNote">আবেদন ফরম বর্তমানে প্রকাশের অপেক্ষায় রয়েছে।</div>
+        <p id="ctaSubtext">আপনার আবেদন প্রেরণের পর অটোমেটিক একটি <strong>Ticket No (GS2026-XXXX)</strong> তৈরি হবে এবং অ্যাডমিন দেখা মাত্রই আপনার সাথে যোগাযোগ করবেন।</p>
       </div>
     </section>
 
@@ -229,7 +253,7 @@
       <div class="step-card">
         <span class="step-num">ধাপ ১</span>
         <h4>আবেদন জমা দিন</h4>
-        <p>সরাসরি আবেদন বাটনে ক্লিক করে নাম, ফোন ও কাজের বিবরণ দিয়ে সাবমিট করুন।</p>
+        <p>আবেদন বাটন প্রকাশিত থাকলে ক্লিক করে নাম, ফোন ও কাজের বিবরণ দিয়ে সাবমিট করুন।</p>
       </div>
       <div class="step-card">
         <span class="step-num">ধাপ ২</span>
@@ -255,6 +279,7 @@
 
   <script>
     const STATE_KEY = "tph_admin_state_v1";
+    const FORM_CFG_KEY = "tph_apply_form_cfg_v1";
     const BACKEND_URL = "https://script.google.com/macros/s/AKfycbx_1aLQGxcELfqG9gDB3FPf_QArGSlKlFnzSA30dw02hHjByXkyxVlEHjrbWG9q6YT98Q/exec";
 
     function toggleMobileMenu() {
@@ -269,11 +294,72 @@
       }
     });
 
+    function updateBanglaClock() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("bn-BD", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "Asia/Dhaka"
+      });
+      const timeStr = now.toLocaleTimeString("bn-BD", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true,
+        timeZone: "Asia/Dhaka"
+      });
+      document.getElementById("liveDateTime").textContent = `${dateStr} • ${timeStr}`;
+    }
+    updateBanglaClock();
+    setInterval(updateBanglaClock, 1000);
+
     (function loadNotice() {
       try {
         const st = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
         if (st.notice && st.notice.trim()) {
           document.getElementById("noticeText").textContent = st.notice.trim();
+        }
+      } catch (_) {}
+    })();
+
+    function applyPublishUI(published, title) {
+      const navApply = document.getElementById("navApplyLink");
+      const ctaBtn = document.getElementById("homeApplyCta");
+      const note = document.getElementById("applyUnpublishedNote");
+      const sub = document.getElementById("ctaSubtext");
+
+      if (published) {
+        if (navApply) navApply.style.display = "";
+        if (ctaBtn) {
+          ctaBtn.style.display = "inline-block";
+          if (title) ctaBtn.textContent = `${title} →`;
+        }
+        if (note) note.style.display = "none";
+        if (sub) sub.style.display = "block";
+      } else {
+        if (navApply) navApply.style.display = "none";
+        if (ctaBtn) ctaBtn.style.display = "none";
+        if (note) note.style.display = "inline-block";
+        if (sub) sub.style.display = "none";
+      }
+    }
+
+    (async function syncPublishGate() {
+      try {
+        const cached = JSON.parse(localStorage.getItem(FORM_CFG_KEY) || "null");
+        if (cached) applyPublishUI(!!cached.published, cached.title);
+      } catch (_) {}
+
+      try {
+        const res = await fetch(`${BACKEND_URL}?action=form_config`, { cache: "no-store" });
+        const data = await res.json();
+        if (data && data.ok) {
+          const published = !!data.published;
+          const title = (data.form && data.form.title) || "ডিজিটাল সকল সার্ভিসের জন্য সরাসরি আবেদন করুন";
+          localStorage.setItem(FORM_CFG_KEY, JSON.stringify({ published, ...(data.form || {}) }));
+          applyPublishUI(published, title);
         }
       } catch (_) {}
     })();
