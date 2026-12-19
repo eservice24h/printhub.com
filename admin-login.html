@@ -7,36 +7,28 @@
   <title>Admin Login | Tech & Print Hub</title>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --primary:#0f172a; --accent:#0f766e; --accent-hover:#0d5e57; --bg:#f8fafc; --card:#fff; --text:#1e293b; --muted:#64748b; --border:#e2e8f0; --danger:#dc2626; }
+    :root { --primary:#0f172a; --accent:#0f766e; --accent-hover:#0d5e57; --bg:#f8fafc; --card:#fff; --text:#1e293b; --muted:#64748b; --border:#e2e8f0; }
     * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter','Hind Siliguri',sans-serif; }
-    body { background:var(--bg); color:var(--text); min-height:100vh; display:flex; flex-direction:column; }
-    header { background:var(--primary); color:#e2e8f0; position:sticky; top:0; z-index:1000; box-shadow:0 2px 10px rgba(0,0,0,0.15); }
-    .nav-container { max-width:1120px; margin:auto; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px; }
-    .brand { display:flex; flex-direction:column; text-decoration:none; color:#fff; }
+    body { background:var(--bg); color:var(--text); line-height:1.6; }
+    header, footer { background:var(--primary); color:#e2e8f0; }
+    header { position:sticky; top:0; z-index:1000; box-shadow:0 2px 10px rgba(0,0,0,0.15); }
+    .nav-container { max-width:1120px; margin:auto; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:12px; position:relative; }
+    .brand { display:flex; flex-direction:column; text-decoration:none; color:#fff; flex-shrink:0; }
     .brand h1 { font-size:20px; font-weight:700; line-height:1.1; }
     .brand span { font-size:11px; color:#cbd5e1; margin-top:2px; }
-    .nav-links { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
-    .nav-links a { color:#e2e8f0; text-decoration:none; font-size:14px; padding:6px 10px; border-radius:6px; }
+    .nav-links { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-left:auto; }
+    .nav-links a { color:#e2e8f0; text-decoration:none; font-size:14px; padding:6px 11px; border-radius:6px; white-space:nowrap; }
     .nav-links a:hover, .nav-links a.active { background:rgba(255,255,255,0.15); color:#fff; }
-    main { flex:1; display:flex; align-items:center; justify-content:center; padding:28px 16px; }
-    .login-card { width:100%; max-width:440px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:26px; box-shadow:0 12px 30px rgba(15,23,42,0.08); }
-    .badge { display:inline-block; background:#fef2f2; color:var(--danger); border:1px solid #fecaca; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; margin-bottom:10px; }
-    .login-card h2 { font-size:22px; color:var(--primary); margin-bottom:4px; }
-    .login-card p.sub { font-size:13.5px; color:var(--muted); margin-bottom:18px; }
+    .container { max-width:460px; margin:auto; padding:36px 16px 56px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:26px; box-shadow:0 8px 24px rgba(15,23,42,0.06); }
     .form-group { margin-bottom:14px; }
-    .form-group label { display:block; font-size:13px; font-weight:600; margin-bottom:5px; color:#334155; }
-    .form-group input, .form-group select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:9px; font-size:14px; outline:none; }
-    .form-group input:focus, .form-group select:focus { border-color:var(--accent); }
-    .row-check { display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:13px; color:var(--muted); margin-bottom:16px; flex-wrap:wrap; }
-    .row-check label { display:flex; align-items:center; gap:6px; cursor:pointer; }
-    .btn-login { width:100%; background:var(--accent); color:#fff; border:none; padding:11px 16px; border-radius:10px; font-size:15px; font-weight:700; cursor:pointer; }
-    .btn-login:hover { background:var(--accent-hover); }
-    .msg { display:none; margin-top:12px; padding:10px 12px; border-radius:9px; font-size:13px; font-weight:600; }
-    .msg.err { display:block; background:#fef2f2; color:#991b1b; border:1px solid #fecaca; }
-    .msg.ok { display:block; background:#f0fdfa; color:#0f766e; border:1px solid #99f6e4; }
-    .helper-note { margin-top:16px; padding-top:14px; border-top:1px dashed var(--border); font-size:12.5px; color:var(--muted); line-height:1.5; }
-    footer { background:var(--primary); color:#94a3b8; padding:14px 16px; text-align:center; font-size:12.5px; }
+    .form-group label { display:block; font-size:13.5px; font-weight:600; color:#334155; margin-bottom:5px; }
+    .form-group input { width:100%; padding:11px 12px; border:1px solid #cbd5e1; border-radius:10px; font-size:14.5px; outline:none; }
+    .btn { width:100%; background:var(--accent); color:#fff; border:none; padding:12px 18px; border-radius:10px; font-size:15px; font-weight:700; cursor:pointer; }
+    .err-box { display:none; margin-top:12px; padding:10px 12px; border-radius:9px; background:#fef2f2; border:1px solid #fecaca; color:#991b1b; font-size:13.5px; font-weight:600; }
+    footer { padding:16px; font-size:13px; text-align:center; color:#94a3b8; }
     footer strong { color:#2dd4bf; }
+    @media (max-width:860px) { .nav-links { overflow-x:auto; flex-wrap:nowrap; max-width:100%; scrollbar-width:none; } .nav-links::-webkit-scrollbar { display:none; } }
   </style>
 </head>
 <body>
@@ -48,110 +40,56 @@
         <a href="digital-eservice.html">Digital e-Service</a>
         <a href="design-printing.html">Design & Printing</a>
         <a href="tools.html">Free Tools</a>
-        <a href="apply.html">Apply</a>
-        <a href="contact.html">Contact</a>
-        <a href="admin-login.html" class="active" id="navAdminAuthLink">Admin Login</a>
+        <a href="apply.html" id="navApplyLink">Application/Tracking</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <div class="login-card">
-      <span class="badge">AUTHORIZED ACCESS ONLY</span>
-      <h2>Admin Sign In</h2>
-      <p class="sub">Tech & Print Hub প্যানেল ও সেক্টর কন্ট্রোলে প্রবেশ করুন।</p>
-      <form id="loginForm" onsubmit="handleLogin(event)">
-        <div class="form-group">
-          <label for="adminUser">User ID / Staff Email</label>
-          <input type="text" id="adminUser" value="graphicstudio" required />
-        </div>
-        <div class="form-group">
-          <label for="adminPass">Password</label>
-          <input type="password" id="adminPass" placeholder="••••••••" required />
-        </div>
-        <div class="form-group">
-          <label for="adminRole">Role</label>
-          <select id="adminRole">
-            <option value="Super Admin">Super Admin</option>
-            <option value="Operator">Operator</option>
-            <option value="Designer">Designer</option>
-            <option value="Accounts">Accounts</option>
-            <option value="Verifier">Verifier</option>
-          </select>
-        </div>
-        <div class="row-check">
-          <label><input type="checkbox" id="rememberMe" checked /> ২৪ ঘণ্টা সেশন মনে রাখুন</label>
-          <a href="index.html" style="color:var(--accent);text-decoration:none;font-weight:600;">← Home</a>
-        </div>
-        <button type="submit" class="btn-login" id="loginBtn">Login to Admin Panel</button>
-        <div id="loginMsg" class="msg"></div>
+  <main class="container">
+    <section class="card">
+      <h2 style="font-size:23px;color:var(--primary);margin-bottom:4px;">Admin Login</h2>
+      <p style="font-size:13.5px;color:var(--muted);margin-bottom:18px;">শুধুমাত্র অনুমোদিত অ্যাডমিন ও স্টাফদের জন্য।</p>
+      <form onsubmit="handleAdminLogin(event)">
+        <div class="form-group"><label for="loginUser">Username / Email</label><input type="text" id="loginUser" placeholder="graphicstudio" required /></div>
+        <div class="form-group"><label for="loginPass">Password</label><input type="password" id="loginPass" required /></div>
+        <button type="submit" class="btn" id="loginBtn">Sign In</button>
+        <div class="err-box" id="errBox"></div>
       </form>
-      <div class="helper-note">
-        <strong>Staff_Roles Sync:</strong> Super Admin ও ৫ ক্যাটাগরির স্টাফ লগইন Apps Script থেকে যাচাই হয়।
-      </div>
-    </div>
+    </section>
   </main>
 
-  <footer>© 2026 Tech & Print Hub (Graphic Studio) — Operated by <strong>Istiake Mahin</strong></footer>
+  <footer>© ২০২৬ Tech & Print Hub (Graphic Studio) — Operated by <strong>Istiake Mahin</strong></footer>
 
   <script>
-    const SESSION_KEY = "tph_admin_session_v1";
     const BACKEND_URL = "https://script.google.com/macros/s/AKfycbx_1aLQGxcELfqG9gDB3FPf_QArGSlKlFnzSA30dw02hHjByXkyxVlEHjrbWG9q6YT98Q/exec";
+    const SESSION_KEYS = ["tph_admin_session", "tph_admin_session_v1", "tph_user_session_v1"];
 
-    function showMsg(type, text) {
-      const el = document.getElementById("loginMsg");
-      el.className = "msg " + type;
-      el.textContent = text;
-    }
-
-    async function handleLogin(e) {
+    async function handleAdminLogin(e) {
       e.preventDefault();
-      const userId = document.getElementById("adminUser").value.trim().toLowerCase();
-      const pass = document.getElementById("adminPass").value;
-      const requestedRole = document.getElementById("adminRole").value;
-      const remember = document.getElementById("rememberMe").checked;
       const btn = document.getElementById("loginBtn");
+      const err = document.getElementById("errBox");
+      err.style.display = "none"; btn.disabled = true; btn.textContent = "যাচাই করা হচ্ছে...";
 
-      btn.disabled = true;
-      btn.textContent = "Verifying...";
-      showMsg("", "");
+      const identifier = document.getElementById("loginUser").value.trim();
+      const password = document.getElementById("loginPass").value;
 
       try {
-        const res = await fetch(BACKEND_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "login", user: userId, email: userId, password: pass, role: requestedRole })
-        });
+        const res = await fetch(BACKEND_URL, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({ action:"login", identifier, password }) });
         const data = await res.json();
-        if (!data || !data.ok || !data.token) {
-          showMsg("err", (data && data.error) || "ভুল User ID/Email বা Password।");
-          btn.disabled = false;
-          btn.textContent = "Login to Admin Panel";
+        if (data && data.ok) {
+          const session = { loggedIn:true, token:data.token||"session-ok", user:data.user||identifier, email:data.email||identifier, role:data.role||"Admin", sectors:data.sectors||[], expiresAt:Date.now()+12*60*60*1000 };
+          SESSION_KEYS.forEach((k) => { localStorage.setItem(k, JSON.stringify(session)); sessionStorage.setItem(k, JSON.stringify(session)); });
+          const nextPage = new URLSearchParams(location.search).get("next") || "admin.html";
+          location.replace(nextPage);
           return;
         }
-        const sessionPayload = {
-          loggedIn: true,
-          user: userId,
-          email: userId,
-          role: data.role || requestedRole,
-          sectors: Array.isArray(data.sectors) ? data.sectors : ["tickets", "voters"],
-          token: data.token,
-          expiresAt: Date.now() + (remember ? 24 * 60 * 60 * 1000 : 2 * 60 * 60 * 1000)
-        };
-        localStorage.removeItem(SESSION_KEY);
-        sessionStorage.removeItem(SESSION_KEY);
-        (remember ? localStorage : sessionStorage).setItem(SESSION_KEY, JSON.stringify(sessionPayload));
-        showMsg("ok", "লগইন সফল! Dashboard-এ নিয়ে যাওয়া হচ্ছে...");
-        setTimeout(() => {
-          const next = new URLSearchParams(location.search).get("next") || "admin.html";
-          location.replace(next);
-        }, 350);
+        err.textContent = (data && data.error) || "ভুল Username বা Password।"; err.style.display = "block";
       } catch (_) {
-        showMsg("err", "সার্ভারের সাথে সংযোগ করা যায়নি।");
-        btn.disabled = false;
-        btn.textContent = "Login to Admin Panel";
+        err.textContent = "সার্ভারের সাথে সংযোগ করা যাচ্ছে না।"; err.style.display = "block";
       }
+      btn.disabled = false; btn.textContent = "Sign In";
     }
   </script>
+  <script src="admin-bar.js?v=20261220e"></script>
 </body>
 </html>
