@@ -99,7 +99,7 @@
 
       <form id="loginForm" onsubmit="handleLogin(event)">
         <div class="form-group">
-          <label for="adminEmail">Admin Email / ID</label>
+          <label for="adminEmail">Admin / Operator Email</label>
           <input type="text" id="adminEmail" value="graphicstudio2026@gmail.com" required />
         </div>
 
@@ -109,7 +109,7 @@
         </div>
 
         <div class="form-group">
-          <label for="adminRole">Role</label>
+          <label for="adminRole">Requested Role</label>
           <select id="adminRole">
             <option value="Super Admin">Super Admin</option>
             <option value="Operator">Operator</option>
@@ -126,7 +126,7 @@
       </form>
 
       <div class="helper-note">
-        <strong>Apps Script Sync:</strong> ব্যাকএন্ড URL কনফিগার করা থাকলে সার্ভার টোকেন যাচাই হবে; অফলাইন/টেস্ট মোডে <code>SHA-256</code> লোকাল সেশন তৈরি হবে।
+        <strong>Apps Script Sync:</strong> Google Sheet-এর <code>Operators</code> ট্যাব ও <code>SUPER_ADMIN_HASH</code> দিয়ে সার্ভার থেকে রোল ও পারমিশন যাচাই হবে।
       </div>
     </div>
   </main>
@@ -137,14 +137,7 @@
 
   <script>
     const SESSION_KEY = "tph_admin_session_v1";
-    const BACKEND_URL = "https://script.google.com/macros/s/AKfycbx4pdMuALru7-oDbGKpA4m3Qr-qXZEs9UgzyGm5gLz8s1x-AaM6-UEsYTOtGnxt6cm5/exec";
-    // ডিফল্ট পাসওয়ার্ডের SHA-256 হ্যাশ পরিবর্তন করতে চাইলে নিচের ভ্যালুটি আপডেট করুন
-    const LOCAL_PASS_HASH = "";
-
-    async function sha256(text) {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
-    }
+    const BACKEND_URL = "https://script.google.com/macros/s/AKfycbwoV4K6mmUo15Au6E-ojEj38p8Wuw1R8bmOmN5NnillTEoQrLj_VLD1xdEEe-5Aagyt/exec";
 
     function showMsg(type, text) {
       const el = document.getElementById("loginMsg");
@@ -156,7 +149,7 @@
       e.preventDefault();
       const email = document.getElementById("adminEmail").value.trim().toLowerCase();
       const pass = document.getElementById("adminPass").value;
-      const role = document.getElementById("adminRole").value;
+      const requestedRole = document.getElementById("adminRole").value;
       const remember = document.getElementById("rememberMe").checked;
       const btn = document.getElementById("loginBtn");
 
@@ -165,42 +158,27 @@
       showMsg("", "");
 
       try {
-        let token = "";
-        let verified = false;
+        const res = await fetch(BACKEND_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "login", email, password: pass, role: requestedRole })
+        });
+        const data = await res.json();
 
-        // ১. Google Apps Script ব্যাকএন্ড যাচাই (যদি চালু থাকে)
-        try {
-          const res = await fetch(BACKEND_URL, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ action: "login", email, password: pass, role })
-          });
-          const data = await res.json();
-          if (data && data.ok) {
-            verified = true;
-            token = data.token || ("srv_" + Date.now());
-          }
-        } catch (_) {}
-
-        // ২. ফলব্যাক লোকাল চেক
-        if (!verified) {
-          const hash = await sha256(pass);
-          if (LOCAL_PASS_HASH && hash !== LOCAL_PASS_HASH) {
-            showMsg("err", "ভুল ইমেইল বা পাসওয়ার্ড।");
-            btn.disabled = false;
-            btn.textContent = "Login to Admin Panel";
-            return;
-          }
-          token = "loc_" + hash.slice(0, 16);
-          verified = true;
+        if (!data || !data.ok || !data.token) {
+          showMsg("err", (data && data.error) || "ভুল ইমেইল বা পাসওয়ার্ড।");
+          btn.disabled = false;
+          btn.textContent = "Login to Admin Panel";
+          return;
         }
 
         const sessionPayload = {
           loggedIn: true,
           user: email,
           email,
-          role,
-          token,
+          role: data.role || requestedRole,
+          sectors: Array.isArray(data.sectors) ? data.sectors : ["tickets", "voters"],
+          token: data.token,
           expiresAt: Date.now() + (remember ? 24 * 60 * 60 * 1000 : 2 * 60 * 60 * 1000)
         };
 
@@ -212,9 +190,9 @@
         setTimeout(() => {
           const next = new URLSearchParams(location.search).get("next") || "admin.html";
           location.replace(next);
-        }, 450);
-      } catch (err) {
-        showMsg("err", "লগইন সম্পন্ন করা যায়নি।");
+        }, 400);
+      } catch (_) {
+        showMsg("err", "সার্ভারের সাথে সংযোগ করা যায়নি। Web App deployment চেক করুন।");
         btn.disabled = false;
         btn.textContent = "Login to Admin Panel";
       }
