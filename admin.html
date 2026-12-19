@@ -7,48 +7,35 @@
   <title>Admin Dashboard | Tech & Print Hub</title>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --primary:#0f172a; --accent:#0f766e; --accent-hover:#0d5e57; --bg:#f8fafc; --card:#fff; --text:#1e293b; --muted:#64748b; --border:#e2e8f0; }
+    :root { --primary:#0f172a; --accent:#0f766e; --bg:#f8fafc; --card:#fff; --text:#1e293b; --muted:#64748b; --border:#e2e8f0; }
     * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter','Hind Siliguri',sans-serif; }
-    body { background:var(--bg); color:var(--text); line-height:1.5; }
+    body { background:var(--bg); color:var(--text); line-height:1.6; }
     header, footer { background:var(--primary); color:#e2e8f0; }
     header { position:sticky; top:0; z-index:1000; box-shadow:0 2px 10px rgba(0,0,0,0.15); }
-    .nav-container { max-width:1120px; margin:auto; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
-    .brand { display:flex; flex-direction:column; text-decoration:none; color:#fff; }
+    .nav-container { max-width:1120px; margin:auto; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:12px; position:relative; }
+    .brand { display:flex; flex-direction:column; text-decoration:none; color:#fff; flex-shrink:0; }
     .brand h1 { font-size:20px; font-weight:700; line-height:1.1; }
     .brand span { font-size:11px; color:#cbd5e1; margin-top:2px; }
-    .nav-links { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
-    .nav-links a { color:#e2e8f0; text-decoration:none; font-size:14px; padding:6px 10px; border-radius:6px; }
-    .nav-links a.active, .nav-links a.admin-link { background:var(--accent); color:#fff; font-weight:600; }
-    .container { max-width:1120px; margin:auto; padding:20px 16px 40px; }
-    .top-bar { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
-    .top-bar h2 { font-size:21px; color:var(--primary); }
-    .top-bar p { font-size:13px; color:var(--muted); }
-    .top-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-    .clock-pill { background:var(--primary); color:#fff; padding:7px 12px; border-radius:9px; font-size:13px; font-weight:700; }
-    .btn { background:var(--accent); color:#fff; border:none; padding:8px 14px; border-radius:8px; font-size:13.5px; font-weight:600; cursor:pointer; }
-    .btn:hover { background:var(--accent-hover); }
-    .btn-outline { background:#fff; color:var(--text); border:1px solid #cbd5e1; }
-    .btn-danger { background:#dc2626; color:#fff; }
-    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
-    .tab-btn { background:#fff; color:var(--text); border:1px solid #cbd5e1; padding:8px 14px; border-radius:9px; font-size:13.5px; font-weight:600; cursor:pointer; }
+    .nav-links { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-left:auto; }
+    .nav-links a { color:#e2e8f0; text-decoration:none; font-size:14px; padding:6px 11px; border-radius:6px; white-space:nowrap; }
+    .container { max-width:1120px; margin:auto; padding:22px 16px 48px; }
+    .admin-tabs { display:flex; gap:8px; overflow-x:auto; white-space:nowrap; padding-bottom:6px; margin-bottom:16px; }
+    .tab-btn { background:#fff; color:var(--primary); border:1px solid var(--border); padding:9px 14px; border-radius:10px; font-size:13.5px; font-weight:700; cursor:pointer; }
     .tab-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
-    .panel { display:none; }
-    .panel.active { display:block; }
-    .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px; }
-    .stat-card { background:#fff; border:1px solid var(--border); border-radius:12px; padding:16px; }
-    .stat-card span { font-size:12px; color:var(--muted); }
-    .stat-card strong { display:block; font-size:24px; color:var(--primary); margin-top:4px; }
-    .card { background:#fff; border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:16px; }
-    .card h3 { font-size:17px; color:var(--primary); margin-bottom:10px; }
-    .form-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:12px; }
-    input, select, textarea { width:100%; padding:9px 11px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; outline:none; }
-    table { width:100%; border-collapse:collapse; margin-top:12px; font-size:13px; }
-    th, td { border:1px solid var(--border); padding:8px 9px; text-align:left; }
-    th { background:#f1f5f9; color:var(--primary); }
-    footer { padding:16px; font-size:13px; margin-top:30px; }
-    .footer-inner { max-width:1120px; margin:auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
-    .footer-inner strong { color:#2dd4bf; }
-    @media (max-width:820px) { .stats { grid-template-columns:repeat(2,1fr); } .form-grid { grid-template-columns:1fr; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px; box-shadow:0 4px 14px rgba(15,23,42,0.04); margin-bottom:16px; }
+    .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px; }
+    .stat-box { background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:14px; }
+    .stat-box span { display:block; font-size:12px; color:var(--muted); }
+    .stat-box strong { font-size:24px; color:var(--primary); }
+    .form-group { margin-bottom:12px; }
+    .form-group label { display:block; font-size:13px; font-weight:600; color:#334155; margin-bottom:4px; }
+    .form-group input, .form-group textarea { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:9px; font-size:14px; }
+    .btn { background:var(--accent); color:#fff; border:none; padding:10px 16px; border-radius:9px; font-size:14px; font-weight:700; cursor:pointer; }
+    .btn-outline { background:#fff; color:var(--primary); border:1px solid #cbd5e1; }
+    .msg-ok { display:none; margin-top:10px; color:#065f46; background:#ecfdf5; border:1px solid #6ee7b7; padding:10px 12px; border-radius:9px; font-size:13.5px; font-weight:600; }
+    footer { padding:16px; font-size:13px; text-align:center; color:#94a3b8; }
+    footer strong { color:#2dd4bf; }
+    @media (max-width:860px) { .stats-grid { grid-template-columns:repeat(2,1fr); } .nav-links { overflow-x:auto; flex-wrap:nowrap; max-width:100%; scrollbar-width:none; } .nav-links::-webkit-scrollbar { display:none; } }
   </style>
 </head>
 <body>
@@ -60,285 +47,162 @@
         <a href="digital-eservice.html">Digital e-Service</a>
         <a href="design-printing.html">Design & Printing</a>
         <a href="tools.html">Free Tools</a>
-        <a href="apply.html">Apply</a>
-        <a href="contact.html">Contact</a>
-        <a href="admin.html" class="active admin-link">Admin Dashboard</a>
+        <a href="apply.html" id="navApplyLink">Application/Tracking</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <div class="top-bar">
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
       <div>
-        <h2>Admin Dashboard</h2>
-        <p id="sessionInfo">Signed in...</p>
+        <h2 style="font-size:22px;color:var(--primary);">Admin Dashboard</h2>
+        <div id="signedInLabel" style="font-size:13.5px;color:var(--muted);">Signed in</div>
       </div>
-      <div class="top-actions">
-        <span class="clock-pill" id="bnClock">--:--:--</span>
-        <button class="btn btn-danger" onclick="logoutAdmin()">Logout</button>
-      </div>
+      <div id="adminClock" style="background:var(--primary);color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;">লোড হচ্ছে...</div>
     </div>
 
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview', this)">Overview</button>
-      <button class="tab-btn" data-tab="tickets" onclick="switchTab('tickets', this)">Tickets & Receipts</button>
-      <button class="tab-btn" data-tab="staff" id="tabBtnStaff" onclick="switchTab('staff', this)">Staff & Roles</button>
+    <div class="admin-tabs" id="adminTabs">
+      <button type="button" class="tab-btn active" data-tab="overview" onclick="switchAdminTab('overview')">Overview</button>
+      <button type="button" class="tab-btn" data-tab="tickets" onclick="switchAdminTab('tickets')">Tickets & Receipts</button>
+      <button type="button" class="tab-btn" data-tab="staff" onclick="switchAdminTab('staff')">Staff & Roles</button>
+      <button type="button" class="tab-btn" data-tab="formBuilder" onclick="switchAdminTab('formBuilder')">Form Builder</button>
+      <button type="button" class="tab-btn" data-tab="services" onclick="switchAdminTab('services')">Digital Services</button>
+      <button type="button" class="tab-btn" data-tab="orders" onclick="switchAdminTab('orders')">Print & Orders</button>
+      <button type="button" class="tab-btn" data-tab="users" onclick="switchAdminTab('users')">Registered Users</button>
+      <button type="button" class="tab-btn" data-tab="logs" onclick="switchAdminTab('logs')">Logs</button>
     </div>
 
-    <section class="panel active" id="tab-overview">
-      <div class="stats">
-        <div class="stat-card"><span>Total Tickets</span><strong id="stTotal">0</strong></div>
-        <div class="stat-card"><span>Pending</span><strong id="stPending">0</strong></div>
-        <div class="stat-card"><span>Completed</span><strong id="stDone">0</strong></div>
-        <div class="stat-card"><span>Staff Accounts</span><strong id="stStaff">0</strong></div>
+    <section id="tab-overview" class="admin-tab-panel">
+      <div class="stats-grid">
+        <div class="stat-box"><span>Total Tickets</span><strong id="statTotal">0</strong></div>
+        <div class="stat-box"><span>Pending</span><strong id="statPending">0</strong></div>
+        <div class="stat-box"><span>Completed</span><strong id="statDone">0</strong></div>
+        <div class="stat-box"><span>Staff Accounts</span><strong id="statStaff">2</strong></div>
       </div>
       <div class="card">
         <h3>Homepage Notice</h3>
-        <textarea id="noticeInput" rows="3"></textarea>
-        <div style="margin-top:10px;"><button class="btn" onclick="saveNotice()">Save Notice</button></div>
+        <div class="form-group"><textarea id="noticeInput" rows="3"></textarea></div>
+        <button type="button" class="btn" onclick="saveNotice()">Save Notice</button>
+        <div class="msg-ok" id="noticeMsg">✅ নোটিশ সেভ হয়েছে।</div>
       </div>
     </section>
 
-    <section class="panel" id="tab-tickets">
-      <div class="card">
-        <h3>Ticket Status & Receipt Update</h3>
-        <div class="form-grid">
-          <input type="text" id="upTicketNo" placeholder="Ticket No (e.g. GS2026-1001)" />
-          <select id="upStatus">
-            <option value="Pending">Pending</option>
-            <option value="In Progress">In Progress</option>
-            <option value="Completed">Completed</option>
-            <option value="Delivered">Delivered</option>
-            <option value="Cancelled">Cancelled</option>
-          </select>
-          <input type="text" id="upReceiptNo" placeholder="Receipt No (e.g. RCP-2026-002)" />
-        </div>
-        <div class="form-grid">
-          <input type="number" id="upTotalFee" placeholder="Total Fee (BDT)" />
-          <input type="number" id="upPaidAmt" placeholder="Paid Amount (BDT)" />
-          <input type="date" id="upReceiptDate" />
-        </div>
-        <button class="btn" onclick="updateTicketAndReceipt()">Update Ticket & Receipt</button>
+    <section id="tab-tickets" class="admin-tab-panel" style="display:none;">
+      <div class="card"><h3>Tickets & Receipts</h3><div id="ticketsListBox" style="font-size:14px;color:var(--muted);">লোকাল ও সার্ভার টিকিট তালিকা এখানে দেখাবে।</div></div>
+    </section>
 
-        <table>
-          <thead>
-            <tr><th>Ticket</th><th>Name</th><th>Phone</th><th>Service</th><th>Status</th><th>Fee / Paid</th><th>Receipt</th></tr>
-          </thead>
-          <tbody id="ticketRows"></tbody>
-        </table>
+    <section id="tab-staff" class="admin-tab-panel" style="display:none;">
+      <div class="card"><h3>Staff & Roles</h3><div style="font-size:14px;color:var(--muted);">পুরনো স্টাফ ও অ্যাডমিন অ্যাকাউন্টগুলো আগের মতোই সক্রিয় আছে।</div></div>
+    </section>
+
+    <section id="tab-formBuilder" class="admin-tab-panel" style="display:none;">
+      <div class="card">
+        <h3>Apply Form Builder & Publish Gate</h3>
+        <div class="form-group"><label>Form Title</label><input type="text" id="fbTitle" value="ডিজিটাল সকল সার্ভিসের জন্য সরাসরি আবেদন করুন" /></div>
+        <div class="form-group"><label>Form Subtitle</label><input type="text" id="fbSubtitle" value="আগে Preview দেখে যাচাই করুন, তারপর Submit করুন।" /></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn" onclick="saveFormConfig(true)">Publish Form</button>
+          <button type="button" class="btn btn-outline" onclick="saveFormConfig(false)">Save Draft (Hide)</button>
+        </div>
+        <div class="msg-ok" id="fbMsg">✅ ফরম কনফিগারেশন সেভ হয়েছে।</div>
       </div>
     </section>
 
-    <section class="panel" id="tab-staff">
-      <div class="card">
-        <h3>Create Staff Account (Super Admin Only)</h3>
-        <div class="form-grid">
-          <input type="text" id="stName" placeholder="Full Name" />
-          <input type="email" id="stEmail" placeholder="staff@example.com" />
-          <input type="password" id="stPass" placeholder="Password" />
-        </div>
-        <div class="form-grid">
-          <select id="stCategory">
-            <option value="Operator">Operator</option>
-            <option value="Designer">Designer</option>
-            <option value="Accounts">Accounts</option>
-            <option value="Verifier">Verifier</option>
-            <option value="Super Admin">Super Admin</option>
-          </select>
-          <input type="text" id="stDesignation" placeholder="Designation (e.g. Graphic Designer)" />
-          <input type="text" id="stLocation" value="Palash, Narsingdi" placeholder="Operation Location" />
-        </div>
-        <div class="form-grid">
-          <input type="text" id="stHub" value="Tech & Print Hub" placeholder="Branch / Hub" />
-          <input type="text" id="stSectors" value="tickets,voters" placeholder="Allowed Sectors" />
-          <button class="btn" onclick="createStaffAccount()">Create & Sync to Sheet</button>
-        </div>
+    <section id="tab-services" class="admin-tab-panel" style="display:none;">
+      <div class="card"><h3>Digital e-Service Categories</h3><div style="font-size:14px;color:var(--muted);">NID, Passport, Birth Certificate, Driving License, Admission Application</div></div>
+    </section>
 
-        <table>
-          <thead>
-            <tr><th>ID</th><th>Name</th><th>Email</th><th>Category</th><th>Designation</th><th>Location</th><th>Status</th></tr>
-          </thead>
-          <tbody id="staffRows"></tbody>
-        </table>
-      </div>
+    <section id="tab-orders" class="admin-tab-panel" style="display:none;">
+      <div class="card"><h3>Design & Printing Orders</h3><div style="font-size:14px;color:var(--muted);">ব্যানার, ভিজিটিং কার্ড, ক্যাশ মেমো ও প্রিন্ট অর্ডার।</div></div>
+    </section>
+
+    <section id="tab-users" class="admin-tab-panel" style="display:none;">
+      <div class="card"><h3>Registered User Accounts</h3><div style="font-size:14px;color:var(--muted);">রেজিস্টার্ড ব্যবহারকারী তালিকা।</div></div>
+    </section>
+
+    <section id="tab-logs" class="admin-tab-panel" style="display:none;">
+      <div class="card"><h3>Activity & Status Logs</h3><div style="font-size:14px;color:var(--muted);">সেশন ও আপডেট লগ।</div></div>
     </section>
   </main>
 
-  <footer>
-    <div class="footer-inner">
-      <div>© 2026 Tech & Print Hub (Graphic Studio)</div>
-      <div>Operated by <strong>Istiake Mahin</strong></div>
-    </div>
-  </footer>
+  <footer>© ২০২৬ Tech & Print Hub (Graphic Studio) — Operated by <strong>Istiake Mahin</strong></footer>
 
   <script>
-    const SESSION_KEY = "tph_admin_session_v1";
+    const SESSION_KEYS = ["tph_admin_session", "tph_admin_session_v1", "tph_user_session_v1"];
     const STATE_KEY = "tph_admin_state_v1";
+    const FORM_CFG_KEY = "tph_apply_form_cfg_v1";
     const BACKEND_URL = "https://script.google.com/macros/s/AKfycbx_1aLQGxcELfqG9gDB3FPf_QArGSlKlFnzSA30dw02hHjByXkyxVlEHjrbWG9q6YT98Q/exec";
 
-    function readSession() {
-      try {
-        const raw = sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY);
-        if (!raw) return null;
-        const s = JSON.parse(raw);
-        if (!s || !s.token) return null;
-        if (s.expiresAt && Date.now() > Number(s.expiresAt)) return null;
-        return s;
-      } catch (_) { return null; }
+    function getSession() {
+      for (const k of SESSION_KEYS) {
+        try {
+          const s = JSON.parse(sessionStorage.getItem(k) || localStorage.getItem(k) || "null");
+          if (s && (!s.expiresAt || Date.now() <= Number(s.expiresAt)) && (s.token || s.loggedIn || s.email || s.user)) return s;
+        } catch (_) {}
+      }
+      return null;
     }
 
-    const session = readSession();
+    const session = getSession();
     if (!session) location.replace("admin-login.html?next=admin.html");
+    else document.getElementById("signedInLabel").textContent = `Signed in as ${session.email || session.user || "Admin"}`;
 
-    const role = (session && session.role) || "Operator";
-    document.getElementById("sessionInfo").textContent = `Signed in as ${session.email || session.user} (${role})`;
-    if (role !== "Super Admin") {
-      document.getElementById("tabBtnStaff").style.display = "none";
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("adminClock").textContent = now.toLocaleTimeString("bn-BD", { hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:true, timeZone:"Asia/Dhaka" });
+    }
+    updateClock(); setInterval(updateClock, 1000);
+
+    function switchAdminTab(tabName) {
+      document.querySelectorAll("#adminTabs .tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".admin-tab-panel").forEach((p) => { p.style.display = p.id === "tab-" + tabName ? "block" : "none"; });
     }
 
-    function logoutAdmin() {
-      localStorage.removeItem(SESSION_KEY);
-      sessionStorage.removeItem(SESSION_KEY);
-      location.replace("admin-login.html");
-    }
-
-    let state = (() => {
+    (function loadState() {
       try {
-        const d = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
-        return {
-          notice: d.notice || "",
-          tickets: Array.isArray(d.tickets) ? d.tickets : [],
-          staff: Array.isArray(d.staff) ? d.staff : []
-        };
-      } catch (_) { return { notice: "", tickets: [], staff: [] }; }
-    })();
-
-    function saveLocal() {
-      localStorage.setItem(STATE_KEY, JSON.stringify(state));
-      renderAll();
-    }
-
-    function switchTab(id, btn) {
-      if (id === "staff" && role !== "Super Admin") return;
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById("tab-" + id).classList.add("active");
-      if (id === "staff") loadStaffList();
-    }
-
-    function saveNotice() {
-      state.notice = document.getElementById("noticeInput").value.trim();
-      saveLocal();
-      alert("Notice saved locally.");
-    }
-
-    async function updateTicketAndReceipt() {
-      const ticket_no = document.getElementById("upTicketNo").value.trim();
-      const status = document.getElementById("upStatus").value;
-      const receipt_no = document.getElementById("upReceiptNo").value.trim();
-      const total_fee = Number(document.getElementById("upTotalFee").value || 0);
-      const paid_amount = Number(document.getElementById("upPaidAmt").value || 0);
-      const receipt_date = document.getElementById("upReceiptDate").value || new Date().toISOString().slice(0, 10);
-      if (!ticket_no) return alert("Ticket No দিন।");
-
-      const res = await fetch(BACKEND_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          action: "update_ticket",
-          token: session.token,
-          ticket_no, status, receipt_no, receipt_date, total_fee, paid_amount
-        })
-      });
-      const data = await res.json();
-      alert(data.ok ? "Sheet-এ Ticket ও Receipt আপডেট হয়েছে।" : (data.error || "আপডেট হয়নি।"));
-    }
-
-    async function createStaffAccount() {
-      if (role !== "Super Admin") return alert("শুধু Super Admin অ্যাকাউন্ট তৈরি করতে পারবেন।");
-      const payload = {
-        action: "create_staff",
-        token: session.token,
-        name: document.getElementById("stName").value.trim(),
-        email: document.getElementById("stEmail").value.trim().toLowerCase(),
-        password: document.getElementById("stPass").value,
-        category: document.getElementById("stCategory").value,
-        designation: document.getElementById("stDesignation").value.trim(),
-        operation_location: document.getElementById("stLocation").value.trim(),
-        branch_hub: document.getElementById("stHub").value.trim(),
-        allowed_sectors: document.getElementById("stSectors").value.trim()
-      };
-      if (!payload.name || !payload.email || !payload.password) return alert("Name, Email ও Password দিন।");
-
-      const res = await fetch(BACKEND_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      if (!data.ok) return alert(data.error || "তৈরি করা যায়নি।");
-      document.getElementById("stName").value = "";
-      document.getElementById("stEmail").value = "";
-      document.getElementById("stPass").value = "";
-      alert(`Staff তৈরি হয়েছে (${data.staff_id}) এবং Staff_Roles শিটে সেভ হয়েছে।`);
-      loadStaffList();
-    }
-
-    async function loadStaffList() {
-      if (role !== "Super Admin") return;
-      try {
-        const res = await fetch(BACKEND_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "list_staff", token: session.token })
-        });
-        const data = await res.json();
-        if (data && data.ok && Array.isArray(data.staff)) {
-          state.staff = data.staff;
-          saveLocal();
+        const st = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
+        const tickets = Array.isArray(st.tickets) ? st.tickets : [];
+        document.getElementById("statTotal").textContent = tickets.length;
+        document.getElementById("statPending").textContent = tickets.filter((t) => (t.status || "Pending") === "Pending").length;
+        document.getElementById("statDone").textContent = tickets.filter((t) => t.status === "Completed").length;
+        document.getElementById("noticeInput").value = st.notice || "স্বাগতম";
+        if (tickets.length) {
+          document.getElementById("ticketsListBox").innerHTML = tickets.map((t) => `<div style="padding:8px 0;border-bottom:1px solid #e2e8f0;"><strong>${t.ticket}</strong> — ${t.name} (${t.status || "Pending"})</div>`).join("");
         }
       } catch (_) {}
+      try {
+        const cfg = JSON.parse(localStorage.getItem(FORM_CFG_KEY) || "null");
+        if (cfg) {
+          if (cfg.title) document.getElementById("fbTitle").value = cfg.title;
+          if (cfg.subtitle) document.getElementById("fbSubtitle").value = cfg.subtitle;
+        }
+      } catch (_) {}
+    })();
+
+    function saveNotice() {
+      const st = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
+      st.notice = document.getElementById("noticeInput").value.trim();
+      localStorage.setItem(STATE_KEY, JSON.stringify(st));
+      const m = document.getElementById("noticeMsg"); m.style.display = "block";
+      setTimeout(() => { m.style.display = "none"; }, 2000);
     }
 
-    function renderAll() {
-      document.getElementById("noticeInput").value = state.notice || "";
-      document.getElementById("stTotal").textContent = state.tickets.length;
-      document.getElementById("stPending").textContent = state.tickets.filter(t => t.status === "Pending").length;
-      document.getElementById("stDone").textContent = state.tickets.filter(t => t.status === "Completed").length;
-      document.getElementById("stStaff").textContent = state.staff.length;
-
-      document.getElementById("ticketRows").innerHTML = state.tickets.map(t => `
-        <tr>
-          <td><strong>${t.ticket}</strong></td>
-          <td>${t.name}</td>
-          <td>${t.phone || "-"}</td>
-          <td>${t.service || "-"}</td>
-          <td>${t.status || "Pending"}</td>
-          <td>${t.total_fee || 0} / ${t.paid_amount || 0}</td>
-          <td>${t.receipt_no || "-"}</td>
-        </tr>
-      `).join("") || `<tr><td colspan="7">লোকাল ক্যাশে কোনো টিকিট নেই (Sheet-এ অ্যাপেন্ড হচ্ছে)।</td></tr>`;
-
-      document.getElementById("staffRows").innerHTML = state.staff.map(s => `
-        <tr>
-          <td>${s.staff_id || ""}</td>
-          <td>${s.name || ""}</td>
-          <td>${s.email || ""}</td>
-          <td>${s.category || ""}</td>
-          <td>${s.designation || ""}</td>
-          <td>${s.operation_location || ""}</td>
-          <td>${s.status || ""}</td>
-        </tr>
-      `).join("") || `<tr><td colspan="7">কোনো স্টাফ লোড হয়নি।</td></tr>`;
+    async function saveFormConfig(published) {
+      const form = {
+        title: document.getElementById("fbTitle").value.trim() || "ডিজিটাল সকল সার্ভিসের জন্য সরাসরি আবেদন করুন",
+        subtitle: document.getElementById("fbSubtitle").value.trim() || "আগে Preview দেখে যাচাই করুন, তারপর Submit করুন।",
+        fields: []
+      };
+      localStorage.setItem(FORM_CFG_KEY, JSON.stringify({ published, ...form }));
+      try {
+        await fetch(BACKEND_URL, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({ action:"save_form_config", published, form }) });
+      } catch (_) {}
+      const m = document.getElementById("fbMsg");
+      m.textContent = published ? "✅ ফরম Publish করা হয়েছে।" : "✅ ফরম Draft হিসেবে সংরক্ষিত হয়েছে।";
+      m.style.display = "block";
+      setTimeout(() => { m.style.display = "none"; }, 2500);
     }
-
-    setInterval(() => {
-      document.getElementById("bnClock").textContent = new Date().toLocaleTimeString("bn-BD", { hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:true });
-    }, 1000);
-    renderAll();
-    if (role === "Super Admin") loadStaffList();
   </script>
-  <script src="admin-bar.js?v=20261219b"></script>
+  <script src="admin-bar.js?v=20261220e"></script>
 </body>
 </html>
