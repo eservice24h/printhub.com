@@ -6,35 +6,100 @@
   <title>Contact | Tech & Print Hub</title>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --primary:#0f172a; --accent:#0f766e; --bg:#f8fafc; --card:#fff; --text:#1e293b; --muted:#64748b; --border:#e2e8f0; }
-    * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter','Hind Siliguri',sans-serif; }
-    body { background:var(--bg); color:var(--text); line-height:1.6; }
-    header, footer { background:var(--primary); color:#e2e8f0; }
-    header { position:sticky; top:0; z-index:1000; box-shadow:0 2px 10px rgba(0,0,0,0.15); }
-    .nav-container { max-width:1120px; margin:auto; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:12px; position:relative; }
-    .brand { display:flex; flex-direction:column; text-decoration:none; color:#fff; flex-shrink:0; }
-    .brand h1 { font-size:20px; font-weight:700; line-height:1.1; }
-    .brand span { font-size:11px; color:#cbd5e1; margin-top:2px; }
-    .nav-links { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-left:auto; }
-    .nav-links a { color:#e2e8f0; text-decoration:none; font-size:14px; padding:6px 11px; border-radius:6px; white-space:nowrap; }
-    .nav-links a:hover, .nav-links a.active { background:rgba(255,255,255,0.15); color:#fff; }
-    .container { max-width:960px; margin:auto; padding:26px 16px 46px; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; box-shadow:0 4px 14px rgba(15,23,42,0.04); margin-bottom:18px; }
-    .contact-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:12px; }
-    .info-tile { display:flex; align-items:center; gap:12px; padding:14px; background:#f8fafc; border:1px solid var(--border); border-radius:12px; text-decoration:none; color:var(--primary); font-weight:600; }
-    .icon-box { width:40px; height:40px; border-radius:10px; background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px; }
-    .meta-box { margin-top:16px; padding:14px; background:#f0fdfa; border:1px solid #99f6e4; border-radius:12px; font-size:14px; color:#0f766e; }
-    footer { padding:18px 16px; font-size:13px; margin-top:30px; }
-    .footer-inner { max-width:1120px; margin:auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
-    .footer-inner strong { color:#2dd4bf; }
-    @media (max-width:860px) { .nav-links { overflow-x:auto; flex-wrap:nowrap; max-width:100%; scrollbar-width:none; } .nav-links::-webkit-scrollbar { display:none; } }
-    @media (max-width:640px) { .contact-grid { grid-template-columns:1fr; } .footer-inner { flex-direction:column; text-align:center; } }
+    :root {
+      --primary: #0f172a;
+      --accent: #0f766e;
+      --accent-hover: #0d5e57;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Hind Siliguri', sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    header, footer { background: var(--primary); color: #e2e8f0; }
+    header { position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+    .nav-container { max-width: 1120px; margin: auto; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: relative; }
+    .brand { display: flex; flex-direction: column; text-decoration: none; color: #fff; flex-shrink: 0; }
+    .brand h1 { font-size: 20px; font-weight: 700; line-height: 1.1; }
+    .brand span { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
+
+    .nav-links { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-left: auto; }
+    .nav-links a {
+      color: #e2e8f0; text-decoration: none; font-size: 14px; padding: 6px 11px; border-radius: 6px;
+      transition: 0.2s; white-space: nowrap;
+    }
+    .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.15); color: #fff; }
+
+    .container { max-width: 960px; margin: auto; padding: 26px 16px 48px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; box-shadow: 0 4px 14px rgba(15,23,42,0.04); margin-bottom: 18px;
+    }
+    .card h2 { font-size: 24px; color: var(--primary); margin-bottom: 4px; }
+    .card p.sub { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+
+    .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .contact-tile {
+      display: flex; align-items: center; gap: 14px; padding: 15px 16px;
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+      text-decoration: none; color: var(--primary); font-weight: 700; font-size: 15px;
+      transition: 0.2s;
+    }
+    .contact-tile:hover { border-color: var(--accent); background: #f0fdfa; }
+    .icon-box {
+      width: 42px; height: 42px; border-radius: 11px; background: var(--primary); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+    }
+
+    .meta-box {
+      margin-top: 16px; padding: 14px 16px; background: #f0fdfa; border: 1px solid #99f6e4;
+      border-radius: 12px; font-size: 14px; color: #0f766e;
+    }
+
+    .faq-title { font-size: 18px; color: var(--primary); margin-bottom: 12px; }
+    .faq-item { border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; background: #fff; }
+    .faq-btn {
+      width: 100%; background: #f8fafc; border: none; padding: 13px 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      font-size: 14.5px; font-weight: 700; color: var(--primary); text-align: left; cursor: pointer;
+    }
+    .faq-btn span.arrow { transition: transform 0.2s; color: var(--accent); }
+    .faq-item.open .faq-btn span.arrow { transform: rotate(180deg); }
+    .faq-panel { display: none; padding: 12px 16px 15px; font-size: 13.8px; color: var(--muted); border-top: 1px solid var(--border); }
+    .faq-item.open .faq-panel { display: block; }
+
+    .floating-wa {
+      position: fixed; bottom: 20px; right: 20px; background: #22c55e; color: #fff;
+      padding: 12px 18px; border-radius: 50px; text-decoration: none; font-weight: 600;
+      font-size: 14px; box-shadow: 0 4px 14px rgba(34, 197, 94, 0.45); z-index: 999;
+    }
+
+    footer { padding: 18px 16px; font-size: 13px; margin-top: 30px; }
+    .footer-inner { max-width: 1120px; margin: auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .footer-inner strong { color: #2dd4bf; }
+
+    @media (max-width: 860px) {
+      .nav-links { overflow-x: auto; flex-wrap: nowrap; max-width: 100%; scrollbar-width: none; }
+      .nav-links::-webkit-scrollbar { display: none; }
+    }
+    @media (max-width: 640px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
   </style>
 </head>
 <body>
+
   <header>
     <div class="nav-container">
-      <a href="index.html" class="brand"><h1>Tech & Print Hub</h1><span>Graphic Studio</span></a>
+      <a href="index.html" class="brand">
+        <h1>Tech & Print Hub</h1>
+        <span>Graphic Studio</span>
+      </a>
       <nav class="nav-links" id="mainNav">
         <a href="index.html">Home</a>
         <a href="digital-eservice.html">Digital e-Service</a>
@@ -47,19 +112,76 @@
 
   <main class="container">
     <section class="card">
-      <h2 style="font-size:24px;color:var(--primary);">যোগাযোগ (Contact)</h2>
-      <p style="font-size:14px;color:var(--muted);">গ্রাফিক্স ডিজাইন, অফসেট প্রিন্টিং ও অনলাইন সেবার জন্য সরাসরি যোগাযোগ করুন।</p>
+      <h2>Contact</h2>
+      <p class="sub">Tech & Print Hub (Graphic Studio) — পলাশ, নরসিংদী</p>
+
       <div class="contact-grid">
-        <a href="tel:+8809638457046" class="info-tile"><span class="icon-box">📞</span><span>+8809638457046</span></a>
-        <a href="https://wa.me/8801781230028" target="_blank" class="info-tile"><span class="icon-box">💬</span><span>+880 1781-230028</span></a>
-        <a href="mailto:graphicstudio2026@gmail.com" class="info-tile"><span class="icon-box">✉️</span><span>graphicstudio2026@gmail.com</span></a>
-        <a href="https://www.facebook.com" target="_blank" class="info-tile"><span class="icon-box">f</span><span>Facebook Page</span></a>
+        <a href="tel:+8809638457046" class="contact-tile">
+          <span class="icon-box">📞</span>
+          <span>+8809638457046</span>
+        </a>
+        <a href="https://wa.me/8801781230028" target="_blank" class="contact-tile">
+          <span class="icon-box">💬</span>
+          <span>+880 1781-230028</span>
+        </a>
+        <a href="mailto:graphicstudio2026@gmail.com" class="contact-tile">
+          <span class="icon-box">✉️</span>
+          <span>graphicstudio2026@gmail.com</span>
+        </a>
+        <a href="https://www.facebook.com" target="_blank" class="contact-tile">
+          <span class="icon-box">f</span>
+          <span>Facebook</span>
+        </a>
       </div>
-      <div class="meta-box"><strong>ঠিকানা:</strong> পলাশ, নরসিংদী • <strong>সময়:</strong> প্রতিদিন সকাল ৯:৩০ AM – রাত ৯:৩০ PM (অনলাইন সেবা ২৪ ঘণ্টা)</div>
+
+      <div class="meta-box">
+        <strong>স্টুডিও ঠিকানা:</strong> পলাশ, নরসিংদী • <strong>খোলা:</strong> প্রতিদিন সকাল ৯:৩০ AM – রাত ৯:৩০ PM (অনলাইন সেবা ২৪ ঘণ্টা)
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 class="faq-title">FAQ</h3>
+
+      <div class="faq-item open">
+        <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+          <span>Ticket No দিয়ে কীভাবে কাজের অবস্থা দেখব?</span>
+          <span class="arrow">▾</span>
+        </button>
+        <div class="faq-panel">Application/Tracking পেজের উপরের সার্চ বারে GS2026-XXXX নম্বর লিখে সার্চ করুন।</div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+          <span>আবেদনের কপি কখন ডাউনলোড করা যাবে?</span>
+          <span class="arrow">▾</span>
+        </button>
+        <div class="faq-panel">আবেদন সাবমিট সম্পন্ন হওয়ার পরেই Download বাটন চালু হবে।</div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+          <span>অফসেট প্রিন্টিং ও ডিজাইনের ফাইল কীভাবে পাঠাব?</span>
+          <span class="arrow">▾</span>
+        </button>
+        <div class="faq-panel">WhatsApp (+880 1781-230028) অথবা ইমেইলে (graphicstudio2026@gmail.com) ফাইল পাঠাতে পারবেন।</div>
+      </div>
     </section>
   </main>
 
-  <footer><div class="footer-inner"><div>© ২০২৬ Tech & Print Hub (Graphic Studio)</div><div>Operated by <strong>Istiake Mahin</strong></div></div></footer>
-  <script src="admin-bar.js?v=20261220e"></script>
+  <a href="https://wa.me/8801781230028" target="_blank" class="floating-wa">WhatsApp</a>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© ২০২৬ Tech & Print Hub (Graphic Studio)</div>
+      <div>Operated by <strong>Istiake Mahin</strong></div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleFaq(btn) {
+      btn.parentElement.classList.toggle("open");
+    }
+  </script>
+  <script src="admin-bar.js?v=20261220f"></script>
 </body>
 </html>
