@@ -37,7 +37,8 @@
     document.querySelector("header");
   if (!headerContainer) return;
 
-  headerContainer.querySelectorAll("[data-tph-dots-wrap]").forEach((el) => el.remove());
+  // পুরনো হ্যামবার্গার/ডট মেনু থাকলে মুছে দিন
+  headerContainer.querySelectorAll("[data-tph-dots-wrap], .mobile-menu-btn").forEach((el) => el.remove());
 
   if (nav) {
     nav
@@ -54,12 +55,18 @@
       .tph-dots-wrap { position:relative; display:inline-flex; align-items:center; gap:8px; flex-shrink:0; }
       .tph-avatar-btn { width:34px; height:34px; border-radius:999px; background:#0f766e; color:#fff; border:2px solid #2dd4bf; font-weight:700; font-size:13px; display:inline-flex; align-items:center; justify-content:center; text-decoration:none; }
       .tph-dots-btn { width:38px; height:38px; border-radius:8px; background:rgba(255,255,255,0.14); color:#fff; border:1px solid rgba(255,255,255,0.22); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
-      .tph-dots-menu { display:none; position:absolute; top:calc(100% + 8px); right:0; min-width:215px; max-width:calc(100vw - 24px); background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px; box-shadow:0 12px 28px rgba(0,0,0,0.35); z-index:2000; flex-direction:column; gap:2px; }
+      .tph-dots-menu { display:none; position:absolute; top:calc(100% + 8px); right:0; min-width:225px; max-width:calc(100vw - 24px); background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px; box-shadow:0 12px 28px rgba(0,0,0,0.35); z-index:2000; flex-direction:column; gap:2px; }
       .tph-dots-menu.open { display:flex; }
-      .tph-dots-menu a, .tph-dots-menu button { width:100%; text-align:left; background:transparent; border:none; color:#e2e8f0; text-decoration:none; padding:9px 12px; border-radius:7px; font-size:14px; cursor:pointer; }
+      .tph-dots-menu a, .tph-dots-menu button { width:100%; text-align:left; background:transparent; border:none; color:#e2e8f0; text-decoration:none; padding:10px 12px; border-radius:7px; font-size:14px; cursor:pointer; }
       .tph-dots-menu a:hover { background:rgba(255,255,255,0.12); color:#fff; }
+      .tph-dots-menu .tph-mob-only { display:none; }
+      .tph-dots-menu .tph-divider { height:1px; background:rgba(255,255,255,0.12); margin:4px 6px; }
       .tph-dots-menu button.logout-item { color:#fca5a5; font-weight:700; }
       .tph-dots-menu button.logout-item:hover { background:rgba(220,38,38,0.22); color:#fff; }
+      @media (max-width: 768px) {
+        #mainNav, .nav-links { display:none !important; }
+        .tph-dots-menu .tph-mob-only { display:block; }
+      }
     `;
     document.head.appendChild(st);
   }
@@ -81,27 +88,37 @@
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "tph-dots-btn";
-  btn.setAttribute("aria-label", "More Menu");
+  btn.setAttribute("aria-label", "Menu");
   btn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg>`;
 
   const menu = document.createElement("div");
   menu.className = "tph-dots-menu";
 
-  const addLink = (href, text) => {
+  const addLink = (href, text, mobOnly) => {
     const a = document.createElement("a");
     a.href = href;
     a.textContent = text;
+    if (mobOnly) a.className = "tph-mob-only";
     menu.appendChild(a);
   };
 
-  addLink("apply.html", "Application/Tracking");
-  addLink("contact.html", "Contact");
+  // মোবাইলে ডট মেনুর ভেতরে মূল পেজগুলো আগে আসবে
+  addLink("index.html", "Home", true);
+  addLink("digital-eservice.html", "Digital e-Service", true);
+  addLink("design-printing.html", "Design & Printing", true);
+  addLink("tools.html", "Free Tools", true);
+  addLink("apply.html", "Application/Tracking", false);
+  addLink("contact.html", "Contact", false);
+
+  const div = document.createElement("div");
+  div.className = "tph-divider";
+  menu.appendChild(div);
 
   if (!session) {
-    addLink(LOGIN_URL, "Admin Login");
+    addLink(LOGIN_URL, "Admin Login", false);
   } else {
-    addLink(ADMIN_URL, "Admin Panel");
-    addLink(PROFILE_URL, "Profile");
+    addLink(ADMIN_URL, "Admin Panel", false);
+    addLink(PROFILE_URL, "Profile", false);
     const logoutBtn = document.createElement("button");
     logoutBtn.type = "button";
     logoutBtn.className = "logout-item";
