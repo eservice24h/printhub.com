@@ -112,13 +112,13 @@
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('overview', this)">Overview</button>
-      <button class="tab-btn" onclick="switchTab('tickets', this)">Tickets</button>
-      <button class="tab-btn" onclick="switchTab('sectors', this)">Sectors</button>
-      <button class="tab-btn" onclick="switchTab('voters', this)">Voter Slips</button>
+      <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview', this)">Overview</button>
+      <button class="tab-btn" data-tab="tickets" onclick="switchTab('tickets', this)">Tickets</button>
+      <button class="tab-btn" data-tab="sectors" onclick="switchTab('sectors', this)">Sectors</button>
+      <button class="tab-btn" data-tab="voters" onclick="switchTab('voters', this)">Voter Slips</button>
+      <button class="tab-btn" id="tabBtnOperators" data-tab="operators" onclick="switchTab('operators', this)">Operators</button>
     </div>
 
-    <!-- Overview -->
     <section class="panel active" id="tab-overview">
       <div class="stats">
         <div class="stat-card"><span>Total Tickets</span><strong id="stTotal">0</strong></div>
@@ -136,7 +136,6 @@
       </div>
     </section>
 
-    <!-- Tickets -->
     <section class="panel" id="tab-tickets">
       <div class="card">
         <h3>Create / Track Ticket</h3>
@@ -156,7 +155,6 @@
       </div>
     </section>
 
-    <!-- Sectors -->
     <section class="panel" id="tab-sectors">
       <div class="card">
         <h3>Sector Items (e-Service / Printing / Tools)</h3>
@@ -174,7 +172,6 @@
       </div>
     </section>
 
-    <!-- Voters -->
     <section class="panel" id="tab-voters">
       <div class="card">
         <h3>Voter Slip Records</h3>
@@ -190,6 +187,28 @@
         </table>
       </div>
     </section>
+
+    <section class="panel" id="tab-operators">
+      <div class="card">
+        <h3>Create Operator Account</h3>
+        <div class="form-grid">
+          <input type="text" id="opName" placeholder="Operator Name" />
+          <input type="email" id="opEmail" placeholder="operator@example.com" />
+          <input type="password" id="opPass" placeholder="Temporary Password" />
+        </div>
+        <div class="form-grid" style="grid-template-columns: 1fr;">
+          <input type="text" id="opSectors" value="tickets,voters,notices" placeholder="Allowed Sectors (e.g. tickets,voters,notices)" />
+        </div>
+        <button class="btn" onclick="createOperator()">Add Operator</button>
+
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Email</th><th>Sectors</th><th>Status</th><th>Action</th></tr>
+          </thead>
+          <tbody id="operatorRows"></tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -202,7 +221,7 @@
   <script>
     const SESSION_KEY = "tph_admin_session_v1";
     const STATE_KEY = "tph_admin_state_v1";
-    const BACKEND_URL = "https://script.google.com/macros/s/AKfycbx4pdMuALru7-oDbGKpA4m3Qr-qXZEs9UgzyGm5gLz8s1x-AaM6-UEsYTOtGnxt6cm5/exec";
+    const BACKEND_URL = "https://script.google.com/macros/s/AKfycbwoV4K6mmUo15Au6E-ojEj38p8Wuw1R8bmOmN5NnillTEoQrLj_VLD1xdEEe-5Aagyt/exec";
 
     function readSession() {
       try {
@@ -216,10 +235,21 @@
     }
 
     const session = readSession();
+    const role = (session && session.role) || "Super Admin";
+    const allowedSectors = Array.isArray(session && session.sectors) ? session.sectors : ["overview", "tickets", "sectors", "voters", "operators"];
+
     if (!session) {
       location.replace("admin-login.html?next=admin.html");
     } else {
-      document.getElementById("sessionInfo").textContent = `Signed in as ${session.email || session.user} (${session.role || "Admin"})`;
+      document.getElementById("sessionInfo").textContent = `Signed in as ${session.email || session.user} (${role})`;
+      if (role !== "Super Admin") {
+        document.querySelectorAll(".tab-btn").forEach(btn => {
+          const t = btn.dataset.tab;
+          if (t === "operators" || (!allowedSectors.includes(t) && t !== "tickets")) {
+            btn.style.display = "none";
+          }
+        });
+      }
     }
 
     function logoutAdmin() {
@@ -237,10 +267,11 @@
           voters: Array.isArray(d.voters) ? d.voters : [],
           eservices: Array.isArray(d.eservices) ? d.eservices : [],
           printing: Array.isArray(d.printing) ? d.printing : [],
-          tools: Array.isArray(d.tools) ? d.tools : []
+          tools: Array.isArray(d.tools) ? d.tools : [],
+          operators: Array.isArray(d.operators) ? d.operators : []
         };
       } catch (_) {
-        return { notice: "", tickets: [], voters: [], eservices: [], printing: [], tools: [] };
+        return { notice: "", tickets: [], voters: [], eservices: [], printing: [], tools: [], operators: [] };
       }
     }
 
@@ -261,7 +292,7 @@
           body: JSON.stringify({ action: "sync", token: session.token, state })
         });
         const data = await res.json();
-        alert(data.ok ? "Google Sheets-এর সাথে সিঙ্ক হয়েছে।" : "সিঙ্ক করা যায়নি।");
+        alert(data.ok ? "Google Sheets-এর সাথে সিঙ্ক হয়েছে।" : (data.error || "সিঙ্ক করা যায়নি।"));
       } catch (_) {
         alert("লোকালি সেভ হয়েছে (নেটওয়ার্ক/ব্যাকএন্ড পাওয়া যায়নি)।");
       }
@@ -328,6 +359,53 @@
       saveLocal();
     }
 
+    async function createOperator() {
+      if (role !== "Super Admin") return alert("শুধু Super Admin অপারেটর তৈরি করতে পারবেন।");
+
+      const name = document.getElementById("opName").value.trim();
+      const email = document.getElementById("opEmail").value.trim().toLowerCase();
+      const password = document.getElementById("opPass").value;
+      const sectors = document.getElementById("opSectors").value.trim() || "tickets,voters";
+
+      if (!name || !email || !password) return alert("Name, Email এবং Password দিন।");
+
+      let synced = false;
+      let errMsg = "";
+      if (session && session.token) {
+        try {
+          const res = await fetch(BACKEND_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "create_operator",
+              token: session.token,
+              name,
+              email,
+              password,
+              allowed_sectors: sectors
+            })
+          });
+          const data = await res.json();
+          synced = !!(data && data.ok);
+          if (!synced && data && data.error) errMsg = data.error;
+        } catch (_) {}
+      }
+
+      state.operators.unshift({ name, email, sectors, status: "Active" });
+      document.getElementById("opName").value = "";
+      document.getElementById("opEmail").value = "";
+      document.getElementById("opPass").value = "";
+      saveLocal();
+      alert(synced ? "Operator Google Sheet-এ তৈরি হয়েছে।" : ("লোকালি সেভ হয়েছে। " + errMsg));
+    }
+
+    function toggleOperatorStatus(idx) {
+      if (role !== "Super Admin") return;
+      const cur = state.operators[idx].status;
+      state.operators[idx].status = cur === "Active" ? "Suspended" : "Active";
+      saveLocal();
+    }
+
     function renderAll() {
       document.getElementById("noticeInput").value = state.notice || "";
       document.getElementById("stTotal").textContent = state.tickets.length;
@@ -353,6 +431,20 @@
         <tr><td>${v.name}</td><td>${v.ward || "-"}</td><td>${v.serial || "-"}</td></tr>
       `).join("") || `<tr><td colspan="3">কোনো রেকর্ড নেই।</td></tr>`;
 
+      document.getElementById("operatorRows").innerHTML = (state.operators || []).map((op, i) => `
+        <tr>
+          <td>${op.name}</td>
+          <td>${op.email}</td>
+          <td>${op.sectors}</td>
+          <td>${op.status}</td>
+          <td>
+            <button class="btn btn-outline" style="padding:4px 8px;font-size:12px;" onclick="toggleOperatorStatus(${i})">
+              ${op.status === "Active" ? "Suspend" : "Activate"}
+            </button>
+          </td>
+        </tr>
+      `).join("") || `<tr><td colspan="5">কোনো Operator নেই।</td></tr>`;
+
       const secHtml = ["eservices", "printing", "tools"].map(k =>
         `<div><strong>${k}:</strong> ${(state[k] || []).map(x => `${x.name} (${x.fee})`).join(", ") || "Empty"}</div>`
       ).join("<br>");
@@ -365,6 +457,6 @@
 
     renderAll();
   </script>
-  <script src="admin-bar.js"></script>
+  <script src="admin-bar.js?v=20261219"></script>
 </body>
 </html>
