@@ -6,190 +6,69 @@
   <title>Tech & Print Hub | Graphic Studio</title>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --primary: #0f172a;
-      --accent: #0f766e;
-      --accent-hover: #0d5e57;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Hind Siliguri', sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; }
-
-    header, footer { background: var(--primary); color: #e2e8f0; }
-    header { position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
-    .nav-container { max-width: 1120px; margin: auto; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; position: relative; }
-    .brand { display: flex; flex-direction: column; text-decoration: none; color: #fff; }
-    .brand h1 { font-size: 20px; font-weight: 700; line-height: 1.1; }
-    .brand span { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
-    .nav-links { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .nav-links a, .nav-links button.nav-logout-btn {
-      color: #e2e8f0; text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 6px;
-      transition: 0.2s; white-space: nowrap; border: none; background: transparent; cursor: pointer;
-    }
-    .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.15); color: #fff; }
-    .nav-links a.admin-link { background: rgba(15, 118, 110, 0.35); border: 1px solid #0f766e; color: #fff; font-weight: 600; }
-    .nav-links a.admin-link:hover { background: #0f766e; }
-    .nav-links button.nav-logout-btn { background: #dc2626; color: #fff; font-weight: 600; border: 1px solid #f87171; }
-    .mobile-menu-btn { display: none; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); color: #fff; width: 40px; height: 40px; border-radius: 8px; cursor: pointer; align-items: center; justify-content: center; }
-
-    .container { max-width: 1120px; margin: auto; padding: 20px 16px 40px; }
-
-    .top-meta-row {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-      margin-bottom: 18px;
-    }
-    .notice-bar {
-      flex: 1; min-width: 260px;
-      background: #f0fdfa; border: 1px solid #99f6e4; color: #0f766e;
-      padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: 600;
-      display: flex; align-items: center; gap: 8px;
-    }
-    .live-time-pill {
-      background: var(--primary); color: #fff; border: 1px solid #1e293b;
-      padding: 10px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 700;
-      display: flex; align-items: center; gap: 8px; white-space: nowrap;
-    }
-    .live-time-pill span.dot {
-      width: 8px; height: 8px; border-radius: 50%; background: #2dd4bf; display: inline-block;
-    }
-
-    .hero {
-      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-      padding: 28px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); margin-bottom: 22px;
-    }
-    .hero-top { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: center; margin-bottom: 22px; }
-    .hero h2 { font-size: 28px; color: var(--primary); line-height: 1.3; margin-bottom: 10px; }
-    .hero p.lead { color: var(--muted); font-size: 15px; }
-
-    .hero-badge-box {
-      background: linear-gradient(135deg, #f0fdfa, #eff6ff); border: 1px solid #ccfbf1;
-      border-radius: 14px; padding: 14px; text-align: center;
-    }
-    .hero-photo-frame {
-      width: 100%; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden;
-      background: #e2e8f0; border: 1px solid #cbd5e1; margin-bottom: 12px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .hero-photo-frame img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-    }
-    .hero-badge-box strong { display: block; font-size: 18px; color: var(--primary); margin-bottom: 4px; }
-    .hero-badge-box span { font-size: 13px; color: var(--muted); display: block; line-height: 1.45; }
-
-    .cta-panel {
-      background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 14px;
-      padding: 18px 20px; text-align: center;
-    }
-    .cta-btn {
-      display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
-      padding: 12px 26px; border-radius: 10px; font-size: 16px; font-weight: 700;
-      transition: 0.2s; margin-bottom: 8px;
-    }
-    .cta-btn:hover { background: var(--accent-hover); }
-    .cta-panel p { font-size: 13.5px; color: #065f46; }
-    .cta-disabled-note {
-      font-size: 13.5px; color: var(--muted); background: #f1f5f9; border: 1px dashed #cbd5e1;
-      padding: 10px 14px; border-radius: 10px; display: inline-block;
-    }
-
-    .tracker-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 20px; margin-bottom: 22px; box-shadow: 0 2px 8px rgba(15,23,42,0.03);
-    }
-    .tracker-card h3 { font-size: 19px; color: var(--primary); margin-bottom: 6px; }
-    .tracker-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 12px; }
-    .tracker-form { display: flex; gap: 10px; flex-wrap: wrap; }
-    .tracker-form input {
-      flex: 1; min-width: 220px; padding: 10px 14px; border: 1px solid #cbd5e1;
-      border-radius: 9px; font-size: 14.5px; outline: none;
-    }
-    .tracker-form input:focus { border-color: var(--accent); }
-    .btn {
-      background: var(--accent); color: #fff; border: none; padding: 10px 18px;
-      border-radius: 9px; font-size: 14.5px; font-weight: 700; cursor: pointer;
-    }
-    .btn:hover { background: var(--accent-hover); }
-    .tracker-result {
-      display: none; margin-top: 12px; padding: 12px 14px; border-radius: 10px;
-      font-size: 14px; border: 1px solid #99f6e4; background: #f0fdfa; color: #0f766e;
-    }
-    .tracker-result.err { border-color: #fecaca; background: #fef2f2; color: #991b1b; }
-
-    .section-title { font-size: 21px; color: var(--primary); margin: 22px 0 12px; }
-    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .step-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
-    .step-num { display: inline-block; background: var(--primary); color: #fff; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; margin-bottom: 8px; }
-    .step-card h4 { font-size: 15.5px; color: var(--primary); margin-bottom: 4px; }
-    .step-card p { font-size: 13px; color: var(--muted); }
-
-    .floating-wa {
-      position: fixed; bottom: 20px; right: 20px; background: #22c55e; color: #fff;
-      padding: 12px 18px; border-radius: 50px; text-decoration: none; font-weight: 600;
-      font-size: 14px; box-shadow: 0 4px 14px rgba(34, 197, 94, 0.45); z-index: 999;
-    }
-
-    footer { padding: 18px 16px; font-size: 13px; margin-top: 30px; }
-    .footer-inner { max-width: 1120px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .footer-inner strong { color: #2dd4bf; }
-
-    @media (max-width: 860px) {
-      .hero-top, .steps-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 768px) {
-      .mobile-menu-btn { display: flex; }
-      .nav-links {
-        display: none; flex-direction: column; align-items: stretch;
-        position: absolute; top: 100%; left: 0; right: 0; background: var(--primary);
-        padding: 10px 16px 14px; border-top: 1px solid rgba(255,255,255,0.1);
-      }
-      .nav-links.show { display: flex; }
-      .nav-links a, .nav-links button.nav-logout-btn { text-align: center; padding: 10px; border-bottom: 1px solid rgba(255,255,255,0.08); }
-      .footer-inner { flex-direction: column; text-align: center; }
-    }
+    :root { --primary:#0f172a; --accent:#0f766e; --accent-hover:#0d5e57; --bg:#f8fafc; --card:#fff; --text:#1e293b; --muted:#64748b; --border:#e2e8f0; }
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter','Hind Siliguri',sans-serif; }
+    body { background:var(--bg); color:var(--text); line-height:1.6; }
+    header, footer { background:var(--primary); color:#e2e8f0; }
+    header { position:sticky; top:0; z-index:1000; box-shadow:0 2px 10px rgba(0,0,0,0.15); }
+    .nav-container { max-width:1120px; margin:auto; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:12px; position:relative; }
+    .brand { display:flex; flex-direction:column; text-decoration:none; color:#fff; flex-shrink:0; }
+    .brand h1 { font-size:20px; font-weight:700; line-height:1.1; }
+    .brand span { font-size:11px; color:#cbd5e1; margin-top:2px; }
+    .nav-links { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-left:auto; }
+    .nav-links a { color:#e2e8f0; text-decoration:none; font-size:14px; padding:6px 11px; border-radius:6px; white-space:nowrap; }
+    .nav-links a:hover, .nav-links a.active { background:rgba(255,255,255,0.15); color:#fff; }
+    .container { max-width:1120px; margin:auto; padding:20px 16px 40px; }
+    .top-meta-row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+    .notice-bar { flex:1; min-width:260px; background:#f0fdfa; border:1px solid #99f6e4; color:#0f766e; padding:10px 14px; border-radius:10px; font-size:14px; font-weight:600; display:flex; align-items:center; gap:8px; }
+    .live-time-pill { background:var(--primary); color:#fff; border:1px solid #1e293b; padding:10px 14px; border-radius:10px; font-size:13.5px; font-weight:700; display:flex; align-items:center; gap:8px; white-space:nowrap; }
+    .live-time-pill span.dot { width:8px; height:8px; border-radius:50%; background:#2dd4bf; display:inline-block; }
+    .hero { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:28px; box-shadow:0 4px 16px rgba(15,23,42,0.04); margin-bottom:22px; }
+    .hero-top { display:grid; grid-template-columns:1.2fr 0.8fr; gap:24px; align-items:center; margin-bottom:22px; }
+    .hero h2 { font-size:28px; color:var(--primary); line-height:1.3; margin-bottom:10px; }
+    .hero p.lead { color:var(--muted); font-size:15px; }
+    .hero-badge-box { background:linear-gradient(135deg,#f0fdfa,#eff6ff); border:1px solid #ccfbf1; border-radius:14px; padding:14px; text-align:center; }
+    .hero-photo-frame { width:100%; aspect-ratio:16/10; border-radius:10px; overflow:hidden; background:#e2e8f0; border:1px solid #cbd5e1; margin-bottom:12px; display:flex; align-items:center; justify-content:center; }
+    .hero-photo-frame img { width:100%; height:100%; object-fit:cover; display:block; }
+    .hero-badge-box strong { display:block; font-size:18px; color:var(--primary); margin-bottom:4px; }
+    .hero-badge-box span { font-size:13px; color:var(--muted); display:block; line-height:1.45; }
+    .cta-panel { background:#ecfdf5; border:1px solid #a7f3d0; border-radius:14px; padding:18px 20px; text-align:center; }
+    .cta-btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; padding:12px 26px; border-radius:10px; font-size:16px; font-weight:700; margin-bottom:8px; }
+    .cta-btn:hover { background:var(--accent-hover); }
+    .cta-panel p { font-size:13.5px; color:#065f46; }
+    .cta-disabled-note { font-size:13.5px; color:var(--muted); background:#f1f5f9; border:1px dashed #cbd5e1; padding:10px 14px; border-radius:10px; display:inline-block; margin-bottom:8px; }
+    .section-title { font-size:21px; color:var(--primary); margin:22px 0 12px; }
+    .steps-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .step-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    .step-num { display:inline-block; background:var(--primary); color:#fff; font-size:12px; font-weight:700; padding:2px 9px; border-radius:999px; margin-bottom:8px; }
+    .step-card h4 { font-size:15.5px; color:var(--primary); margin-bottom:4px; }
+    .step-card p { font-size:13px; color:var(--muted); }
+    .floating-wa { position:fixed; bottom:20px; right:20px; background:#22c55e; color:#fff; padding:12px 18px; border-radius:50px; text-decoration:none; font-weight:600; font-size:14px; box-shadow:0 4px 14px rgba(34,197,94,0.45); z-index:999; }
+    footer { padding:18px 16px; font-size:13px; margin-top:30px; }
+    .footer-inner { max-width:1120px; margin:auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    .footer-inner strong { color:#2dd4bf; }
+    @media (max-width:860px) { .hero-top, .steps-grid { grid-template-columns:1fr; } .nav-links { overflow-x:auto; flex-wrap:nowrap; max-width:100%; scrollbar-width:none; } .nav-links::-webkit-scrollbar { display:none; } }
+    @media (max-width:768px) { .footer-inner { flex-direction:column; text-align:center; } }
   </style>
 </head>
 <body>
-
   <header>
     <div class="nav-container">
-      <a href="index.html" class="brand">
-        <h1>Tech & Print Hub</h1>
-        <span>Graphic Studio</span>
-      </a>
-      <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
+      <a href="index.html" class="brand"><h1>Tech & Print Hub</h1><span>Graphic Studio</span></a>
       <nav class="nav-links" id="mainNav">
         <a href="index.html" class="active">Home</a>
         <a href="digital-eservice.html">Digital e-Service</a>
         <a href="design-printing.html">Design & Printing</a>
         <a href="tools.html">Free Tools</a>
-        <a href="apply.html" id="navApplyLink" style="display:none;">Apply</a>
-        <a href="contact.html">Contact</a>
-        <a href="admin-login.html" class="admin-link" id="navAdminAuthLink">Admin Login</a>
+        <a href="apply.html" id="navApplyLink">Application/Tracking</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
     <div class="top-meta-row">
-      <div class="notice-bar" id="noticeBar">
-        <span>📢</span>
-        <span id="noticeText">স্বাগতম! আমাদের সকল ডিজাইন, প্রিন্টিং ও অনলাইন সার্ভিস নিয়মিত চালু রয়েছে।</span>
-      </div>
-      <div class="live-time-pill" aria-live="polite">
-        <span class="dot"></span>
-        <span id="liveDateTime">লোড হচ্ছে...</span>
-      </div>
+      <div class="notice-bar"><span>📢</span><span id="noticeText">স্বাগতম! আমাদের সকল ডিজাইন, প্রিন্টিং ও অনলাইন সার্ভিস নিয়মিত চালু রয়েছে।</span></div>
+      <div class="live-time-pill" aria-live="polite"><span class="dot"></span><span id="liveDateTime">লোড হচ্ছে...</span></div>
     </div>
 
     <section class="hero">
@@ -208,118 +87,56 @@
         </div>
       </div>
 
-      <div class="cta-panel" id="ctaPanel">
+      <div class="cta-panel">
         <a href="apply.html" class="cta-btn" id="homeApplyCta" style="display:none;">ডিজিটাল সকল সার্ভিসের জন্য সরাসরি আবেদন করুন →</a>
         <div class="cta-disabled-note" id="applyUnpublishedNote">আবেদন ফরম বর্তমানে প্রকাশের অপেক্ষায় রয়েছে।</div>
         <p id="ctaSubtext">আপনার আবেদন প্রেরণের পর অটোমেটিক একটি <strong>Ticket No (GS2026-XXXX)</strong> তৈরি হবে এবং অ্যাডমিন দেখা মাত্রই আপনার সাথে যোগাযোগ করবেন।</p>
       </div>
     </section>
 
-    <section class="tracker-card">
-      <h3>কাজের স্ট্যাটাস চেক করুন (Ticket Tracker)</h3>
-      <p>আবেদন করার পর প্রাপ্ত <strong>GS2026-XXXX</strong> নম্বরটি দিয়ে আপনার কাজের বর্তমান অবস্থা, বিল ও রিসিট তথ্য দেখুন।</p>
-      <form class="tracker-form" onsubmit="trackTicket(event)">
-        <input type="text" id="trackInput" placeholder="যেমন: GS2026-1001" required />
-        <button type="submit" class="btn" id="trackBtn">স্ট্যাটাস দেখুন</button>
-      </form>
-      <div class="tracker-result" id="trackerResult"></div>
-    </section>
-
     <h3 class="section-title">কীভাবে সেবা গ্রহণ করবেন?</h3>
     <div class="steps-grid">
-      <div class="step-card">
-        <span class="step-num">ধাপ ১</span>
-        <h4>আবেদন জমা দিন</h4>
-        <p>আবেদন বাটন প্রকাশিত থাকলে ক্লিক করে নাম, ফোন ও কাজের বিবরণ দিয়ে সাবমিট করুন।</p>
-      </div>
-      <div class="step-card">
-        <span class="step-num">ধাপ ২</span>
-        <h4>Ticket No সংরক্ষণ করুন</h4>
-        <p>সাবমিট করার সাথে সাথে পাওয়া GS2026-XXXX নম্বরটি সেভ করে রাখুন।</p>
-      </div>
-      <div class="step-card">
-        <span class="step-num">ধাপ ৩</span>
-        <h4>স্ট্যাটাস ও ডেলিভারি</h4>
-        <p>Ticket Tracker-এ কাজের অবস্থা দেখুন এবং কাজ শেষে রিসিটসহ সংগ্রহ করুন।</p>
-      </div>
+      <div class="step-card"><span class="step-num">ধাপ ১</span><h4>আবেদন জমা দিন</h4><p>আবেদন বাটন প্রকাশিত থাকলে ক্লিক করে নাম, ফোন ও কাজের বিবরণ দিয়ে সাবমিট করুন।</p></div>
+      <div class="step-card"><span class="step-num">ধাপ ২</span><h4>Ticket No সংরক্ষণ করুন</h4><p>সাবমিট করার সাথে সাথে পাওয়া GS2026-XXXX নম্বরটি সেভ করে রাখুন।</p></div>
+      <div class="step-card"><span class="step-num">ধাপ ৩</span><h4>ট্র্যাকিং ও ডেলিভারি</h4><p>Application/Tracking পেজে গিয়ে কাজের অবস্থা দেখুন এবং কাজ শেষে রিসিটসহ সংগ্রহ করুন।</p></div>
     </div>
   </main>
 
   <a href="https://wa.me/8801781230028" target="_blank" class="floating-wa">WhatsApp</a>
-
-  <footer>
-    <div class="footer-inner">
-      <div>© ২০২৬ Tech & Print Hub (Graphic Studio)</div>
-      <div>Operated by <strong>Istiake Mahin</strong></div>
-    </div>
-  </footer>
+  <footer><div class="footer-inner"><div>© ২০২৬ Tech & Print Hub (Graphic Studio)</div><div>Operated by <strong>Istiake Mahin</strong></div></div></footer>
 
   <script>
     const STATE_KEY = "tph_admin_state_v1";
     const FORM_CFG_KEY = "tph_apply_form_cfg_v1";
     const BACKEND_URL = "https://script.google.com/macros/s/AKfycbx_1aLQGxcELfqG9gDB3FPf_QArGSlKlFnzSA30dw02hHjByXkyxVlEHjrbWG9q6YT98Q/exec";
 
-    function toggleMobileMenu() {
-      document.getElementById("mainNav").classList.toggle("show");
-    }
-
-    window.addEventListener("click", function (e) {
-      const nav = document.getElementById("mainNav");
-      const btn = document.querySelector(".mobile-menu-btn");
-      if (nav && btn && !nav.contains(e.target) && !btn.contains(e.target)) {
-        nav.classList.remove("show");
-      }
-    });
-
     function updateBanglaClock() {
       const now = new Date();
-      const dateStr = now.toLocaleDateString("bn-BD", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-        timeZone: "Asia/Dhaka"
-      });
-      const timeStr = now.toLocaleTimeString("bn-BD", {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: true,
-        timeZone: "Asia/Dhaka"
-      });
-      document.getElementById("liveDateTime").textContent = `${dateStr} • ${timeStr}`;
+      const d = now.toLocaleDateString("bn-BD", { weekday:"long", day:"numeric", month:"long", year:"numeric", timeZone:"Asia/Dhaka" });
+      const t = now.toLocaleTimeString("bn-BD", { hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:true, timeZone:"Asia/Dhaka" });
+      document.getElementById("liveDateTime").textContent = `${d} • ${t}`;
     }
     updateBanglaClock();
     setInterval(updateBanglaClock, 1000);
 
-    (function loadNotice() {
-      try {
-        const st = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
-        if (st.notice && st.notice.trim()) {
-          document.getElementById("noticeText").textContent = st.notice.trim();
-        }
-      } catch (_) {}
-    })();
+    try {
+      const st = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
+      if (st.notice && st.notice.trim()) document.getElementById("noticeText").textContent = st.notice.trim();
+    } catch (_) {}
 
     function applyPublishUI(published, title) {
-      const navApply = document.getElementById("navApplyLink");
       const ctaBtn = document.getElementById("homeApplyCta");
       const note = document.getElementById("applyUnpublishedNote");
       const sub = document.getElementById("ctaSubtext");
-
       if (published) {
-        if (navApply) navApply.style.display = "";
-        if (ctaBtn) {
-          ctaBtn.style.display = "inline-block";
-          if (title) ctaBtn.textContent = `${title} →`;
-        }
-        if (note) note.style.display = "none";
-        if (sub) sub.style.display = "block";
+        ctaBtn.style.display = "inline-block";
+        if (title) ctaBtn.textContent = `${title} →`;
+        note.style.display = "none";
+        sub.style.display = "block";
       } else {
-        if (navApply) navApply.style.display = "none";
-        if (ctaBtn) ctaBtn.style.display = "none";
-        if (note) note.style.display = "inline-block";
-        if (sub) sub.style.display = "none";
+        ctaBtn.style.display = "none";
+        note.style.display = "inline-block";
+        sub.style.display = "none";
       }
     }
 
@@ -328,9 +145,8 @@
         const cached = JSON.parse(localStorage.getItem(FORM_CFG_KEY) || "null");
         if (cached) applyPublishUI(!!cached.published, cached.title);
       } catch (_) {}
-
       try {
-        const res = await fetch(`${BACKEND_URL}?action=form_config`, { cache: "no-store" });
+        const res = await fetch(`${BACKEND_URL}?action=form_config`, { cache:"no-store" });
         const data = await res.json();
         if (data && data.ok) {
           const published = !!data.published;
@@ -340,53 +156,7 @@
         }
       } catch (_) {}
     })();
-
-    async function trackTicket(e) {
-      e.preventDefault();
-      const code = document.getElementById("trackInput").value.trim().toUpperCase();
-      const box = document.getElementById("trackerResult");
-      const btn = document.getElementById("trackBtn");
-      if (!code) return;
-
-      btn.disabled = true;
-      btn.textContent = "খোঁজা হচ্ছে...";
-      box.className = "tracker-result";
-      box.style.display = "block";
-      box.textContent = "তথ্য যাচাই করা হচ্ছে...";
-
-      try {
-        const res = await fetch(`${BACKEND_URL}?ticket=${encodeURIComponent(code)}`);
-        const data = await res.json();
-        if (data && data.ok && data.ticket) {
-          const t = data.ticket;
-          box.innerHTML = `<strong>টিকিট:</strong> ${t.ticket} | <strong>নাম:</strong> ${t.name || "-"} | <strong>স্ট্যাটাস:</strong> ${t.status} | <strong>বকেয়া:</strong> ${t.due_amount || 0} টাকা${t.receipt_no ? ` | <strong>রিসিট:</strong> ${t.receipt_no}` : ""}`;
-          btn.disabled = false;
-          btn.textContent = "স্ট্যাটাস দেখুন";
-          return;
-        }
-      } catch (_) {}
-
-      try {
-        const st = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
-        const found = (Array.isArray(st.tickets) ? st.tickets : []).find(
-          (t) => String(t.ticket || "").toUpperCase() === code
-        );
-        if (found) {
-          box.innerHTML = `<strong>টিকিট:</strong> ${found.ticket} | <strong>নাম:</strong> ${found.name} | <strong>স্ট্যাটাস:</strong> ${found.status || "Pending"} (লোকাল রেকর্ড)`;
-        } else {
-          box.className = "tracker-result err";
-          box.textContent = `❌ "${code}" নম্বরটি পাওয়া যায়নি। সঠিক Ticket No দিয়ে আবার চেষ্টা করুন।`;
-        }
-      } catch (_) {
-        box.className = "tracker-result err";
-        box.textContent = "তথ্য খুঁজে পাওয়া যায়নি।";
-      }
-
-      btn.disabled = false;
-      btn.textContent = "স্ট্যাটাস দেখুন";
-    }
   </script>
-
-  <script src="admin-bar.js?v=20261219b"></script>
+  <script src="admin-bar.js?v=20261220e"></script>
 </body>
 </html>
