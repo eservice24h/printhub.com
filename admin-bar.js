@@ -1,139 +1,129 @@
 (function () {
-  const SESSION_KEY = "tph_admin_session_v1";
+  const SESSION_KEYS = ["tph_admin_session", "tph_admin_session_v1"];
   const STATE_KEY = "tph_admin_state_v1";
+  const LOGIN_URL = "admin-login.html";
+  const DASHBOARD_URL = "admin.html";
+  const BACKEND_URL = "https://script.google.com/macros/s/AKfycbx4pdMuALru7-oDbGKpA4m3Qr-qXZEs9UgzyGm5gLz8s1x-AaM6-UEsYTOtGnxt6cm5/exec";
 
   function getSession() {
-    try {
-      const raw = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
-      if (!raw) return null;
-      const data = JSON.parse(raw);
-      if (!data || !data.loggedIn) return null;
-      if (data.expiresAt && Date.now() > Number(data.expiresAt)) return null;
-      return data;
-    } catch (_) {
-      return null;
+    for (const k of SESSION_KEYS) {
+      try {
+        const raw = sessionStorage.getItem(k) || localStorage.getItem(k);
+        if (!raw) continue;
+        const s = JSON.parse(raw);
+        if (!s) continue;
+        if (s.expiresAt && Date.now() > Number(s.expiresAt)) continue;
+        if (s.token || s.loggedIn || s.email || s.user) return s;
+      } catch (_) {}
     }
+    return null;
   }
 
   function clearSession() {
-    localStorage.removeItem(SESSION_KEY);
-    sessionStorage.removeItem(SESSION_KEY);
-  }
-
-  function syncNavLinks(session) {
-    const nav = document.getElementById("mainNav");
-    if (!nav) return;
-
-    const existingPanel = nav.querySelector('a[data-admin-nav="panel"]');
-    const existingLogout = nav.querySelector('a[data-admin-nav="logout"]');
-    const loginLink = nav.querySelector('a.admin-link, a[href*="admin-login.html"], a[href*="admin.html"]');
-
-    if (!session) {
-      if (existingPanel) existingPanel.remove();
-      if (existingLogout) existingLogout.remove();
-      if (loginLink) {
-        loginLink.href = "admin-login.html";
-        loginLink.textContent = "Admin Login";
-      }
-      return;
-    }
-
-    // লগইন থাকলে: Admin Panel + Admin Login (অথবা Logout) পাশাপাশি থাকবে
-    let targetAnchor = loginLink || nav.lastElementChild;
-
-    let panelLink = existingPanel;
-    if (!panelLink) {
-      panelLink = document.createElement("a");
-      panelLink.href = "admin.html";
-      panelLink.dataset.adminNav = "panel";
-      panelLink.className = "admin-link";
-      panelLink.textContent = "Admin Panel";
-      if (targetAnchor && targetAnchor.parentNode === nav) {
-        nav.insertBefore(panelLink, targetAnchor);
-      } else {
-        nav.appendChild(panelLink);
-      }
-    }
-
-    if (loginLink) {
-      loginLink.href = "admin-login.html";
-      loginLink.textContent = "Admin Login";
-      loginLink.classList.add("admin-link");
-    }
-
-    if (!existingLogout) {
-      const logoutLink = document.createElement("a");
-      logoutLink.href = "#logout";
-      logoutLink.dataset.adminNav = "logout";
-      logoutLink.textContent = "Logout";
-      logoutLink.style.background = "rgba(239, 68, 68, 0.22)";
-      logoutLink.style.border = "1px solid rgba(248, 113, 113, 0.6)";
-      logoutLink.style.color = "#fecaca";
-      logoutLink.addEventListener("click", function (e) {
-        e.preventDefault();
-        clearSession();
-        window.location.href = "admin-login.html";
-      });
-      nav.appendChild(logoutLink);
-    }
-  }
-
-  function mountAdminControlBar(session) {
-    if (!session || document.getElementById("tphAdminControlBar")) return;
-
-    const bar = document.createElement("div");
-    bar.id = "tphAdminControlBar";
-    bar.style.cssText = [
-      "position:fixed",
-      "left:16px",
-      "bottom:20px",
-      "z-index:1200",
-      "background:#0f172a",
-      "color:#f8fafc",
-      "border:1px solid #0f766e",
-      "border-radius:12px",
-      "padding:10px 14px",
-      "box-shadow:0 8px 24px rgba(15,23,42,0.3)",
-      "display:flex",
-      "align-items:center",
-      "gap:10px",
-      "font-size:13px"
-    ].join(";");
-
-    const label = document.createElement("span");
-    label.innerHTML = `<strong style="color:#2dd4bf;">ADMIN MODE</strong> (${session.user || "Admin"})`;
-
-    const dashBtn = document.createElement("a");
-    dashBtn.href = "admin.html";
-    dashBtn.textContent = "Open Panel";
-    dashBtn.style.cssText = "background:#0f766e;color:#fff;text-decoration:none;padding:5px 10px;border-radius:8px;font-weight:600;";
-
-    const noticeBtn = document.createElement("button");
-    noticeBtn.type = "button";
-    noticeBtn.textContent = "Edit Notice";
-    noticeBtn.style.cssText = "background:#1e293b;color:#e2e8f0;border:1px solid #475569;padding:5px 10px;border-radius:8px;cursor:pointer;font-weight:600;";
-    noticeBtn.addEventListener("click", function () {
-      const noticeEl = document.querySelector("[data-admin-notice]") || document.getElementById("noticeText");
-      const current = noticeEl ? noticeEl.textContent : "";
-      const next = prompt("নতুন নোটিশ লিখুন:", current);
-      if (next === null) return;
-      const trimmed = next.trim();
-      if (!trimmed) return;
-      if (noticeEl) noticeEl.textContent = trimmed;
-      try {
-        const st = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
-        st.notice = trimmed;
-        localStorage.setItem(STATE_KEY, JSON.stringify(st));
-      } catch (_) {}
+    SESSION_KEYS.forEach((k) => {
+      sessionStorage.removeItem(k);
+      localStorage.removeItem(k);
     });
-
-    bar.appendChild(label);
-    bar.appendChild(dashBtn);
-    bar.appendChild(noticeBtn);
-    document.body.appendChild(bar);
   }
 
   const session = getSession();
-  syncNavLinks(session);
-  mountAdminControlBar(session);
+  const pageName = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+
+  const nav = document.querySelector("#mainNav, .nav-links");
+  if (nav) {
+    // শুধু আগের ডায়নামিক admin-nav ও login লিংক পরিষ্কার (active admin-link রাখা হবে)
+    nav.querySelectorAll('[data-admin-nav], .nav-logout-btn, a[href*="admin-login.html"]').forEach((el) => {
+      el.remove();
+    });
+
+    if (!session) {
+      const loginLink = document.createElement("a");
+      loginLink.href = LOGIN_URL;
+      loginLink.dataset.adminNav = "login";
+      loginLink.className = "admin-link";
+      loginLink.textContent = "Admin Login";
+      nav.appendChild(loginLink);
+    } else {
+      if (pageName !== "admin.html") {
+        const panelLink = document.createElement("a");
+        panelLink.href = DASHBOARD_URL;
+        panelLink.dataset.adminNav = "panel";
+        panelLink.className = "admin-link";
+        panelLink.textContent = "Admin Panel";
+        nav.appendChild(panelLink);
+      }
+
+      const logoutBtn = document.createElement("button");
+      logoutBtn.type = "button";
+      logoutBtn.dataset.adminNav = "logout";
+      logoutBtn.className = "nav-logout-btn";
+      logoutBtn.textContent = "Logout";
+      logoutBtn.style.cssText =
+        "background:#dc2626;color:#fff;border:1px solid #f87171;padding:6px 11px;border-radius:6px;font-size:13.5px;font-weight:700;cursor:pointer;";
+      logoutBtn.addEventListener("click", () => {
+        clearSession();
+        location.replace(LOGIN_URL);
+      });
+      nav.appendChild(logoutBtn);
+    }
+  }
+
+  if (!session) return;
+
+  function loadState() {
+    try { return JSON.parse(localStorage.getItem(STATE_KEY) || "{}") || {}; } catch (_) { return {}; }
+  }
+
+  async function syncState(next) {
+    localStorage.setItem(STATE_KEY, JSON.stringify(next));
+    if (!session.token) return false;
+    try {
+      const res = await fetch(BACKEND_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "sync", token: session.token, state: next })
+      });
+      const data = await res.json();
+      return !!data.ok;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  if (pageName !== "admin.html" && !document.getElementById("tphSectorAdminBar")) {
+    const sectorMap = {
+      "index.html": "Home Sector",
+      "digital-eservice.html": "Digital e-Service Sector",
+      "design-printing.html": "Design & Printing Sector",
+      "tools.html": "Free Tools Sector",
+      "contact.html": "Contact Sector"
+    };
+    const sectorTitle = sectorMap[pageName] || "Admin Sector";
+    const header = document.querySelector("header");
+
+    const strip = document.createElement("div");
+    strip.id = "tphSectorAdminBar";
+    strip.style.cssText =
+      "background:#0f172a;color:#e2e8f0;border-bottom:2px solid #14b8a6;padding:8px 16px;font-size:13px;";
+    strip.innerHTML = `
+      <div style="max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div>
+          <span style="background:#0f766e;color:#fff;padding:2px 8px;border-radius:999px;font-weight:700;font-size:11px;">ADMIN MODE</span>
+          <strong style="margin-left:6px;">${sectorTitle}</strong>
+          <span style="color:#94a3b8;margin-left:6px;">(${session.email || session.user || "Admin"})</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="${DASHBOARD_URL}" style="background:#14b8a6;color:#0f172a;text-decoration:none;padding:5px 11px;border-radius:7px;font-weight:700;">Open Panel</a>
+          <button type="button" id="tphSectorSyncBtn" style="background:#0f766e;color:#fff;border:none;padding:5px 11px;border-radius:7px;font-weight:600;cursor:pointer;">Sync Sheet</button>
+        </div>
+      </div>
+    `;
+    if (header && header.nextSibling) header.parentNode.insertBefore(strip, header.nextSibling);
+    else document.body.prepend(strip);
+
+    document.getElementById("tphSectorSyncBtn").addEventListener("click", async () => {
+      const ok = await syncState(loadState());
+      alert(ok ? "Google Sheets-এর সাথে সিঙ্ক হয়েছে।" : "লোকালি সিঙ্ক হয়েছে।");
+    });
+  }
 })();
