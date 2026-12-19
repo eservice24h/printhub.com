@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,383 +7,364 @@
   <title>Admin Dashboard | Tech & Print Hub</title>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --primary: #0f172a; --accent: #0f766e; --accent-hover: #0d5e57; --bg: #f8fafc; --card: #ffffff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0; }
+    :root {
+      --primary: #0f172a;
+      --accent: #0f766e;
+      --accent-hover: #0d5e57;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Hind Siliguri', sans-serif; }
-    body { min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+
     header, footer { background: var(--primary); color: #e2e8f0; }
     header { position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
-    .nav-container { max-width: 1180px; margin: auto; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; position: relative; }
+    .nav-container { max-width: 1120px; margin: auto; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .brand { display: flex; flex-direction: column; text-decoration: none; color: #fff; }
     .brand h1 { font-size: 20px; font-weight: 700; line-height: 1.1; }
     .brand span { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
     .nav-links { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 6px; white-space: nowrap; transition: 0.2s; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 6px; transition: 0.2s; }
     .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.15); color: #fff; }
-    .nav-links a.admin-link { background: var(--accent); border: 1px solid #14b8a6; color: #fff; font-weight: 600; }
-    .mobile-menu-btn { display: none; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); color: #fff; width: 40px; height: 40px; border-radius: 8px; cursor: pointer; align-items: center; justify-content: center; }
+    .nav-links a.admin-link { background: var(--accent); color: #fff; font-weight: 600; }
 
-    .dash-wrap { max-width: 1180px; margin: auto; width: 100%; padding: 20px 16px 40px; flex: 1; }
-    .dash-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; margin-bottom: 16px; }
-    .dash-meta { font-size: 12.5px; color: var(--muted); }
-    .dash-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .clock-pill { background: var(--primary); color: #2dd4bf; padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; }
+    .container { max-width: 1120px; margin: auto; padding: 20px 16px 40px; }
+
+    .top-bar {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 18px; display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 16px;
+    }
+    .top-bar h2 { font-size: 21px; color: var(--primary); }
+    .top-bar p { font-size: 13px; color: var(--muted); }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .clock-pill { background: var(--primary); color: #fff; padding: 7px 12px; border-radius: 9px; font-size: 13px; font-weight: 700; }
+
+    .btn { background: var(--accent); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid #cbd5e1; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
 
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .tab-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 9px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+    .tab-btn { background: #fff; color: var(--text); border: 1px solid #cbd5e1; padding: 8px 14px; border-radius: 9px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
     .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    .panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .panel { display: none; }
     .panel.active { display: block; }
-    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
-    .stat-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
-    .stat-card span { font-size: 12px; color: var(--muted); display: block; }
-    .stat-card strong { font-size: 22px; color: var(--primary); }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 5px; }
-    input, select, textarea { width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff; }
-    .btn { background: var(--accent); color: #fff; border: none; padding: 9px 14px; border-radius: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
-    .btn:hover { background: var(--accent-hover); }
-    .btn-dark { background: var(--primary); }
-    .btn-outline { background: #fff; color: var(--text); border: 1px solid #cbd5e1; }
-    .btn-danger { background: #dc2626; }
-    .btn-sm { padding: 6px 10px; font-size: 12px; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    .stat-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .stat-card span { font-size: 12px; color: var(--muted); }
+    .stat-card strong { display: block; font-size: 24px; color: var(--primary); margin-top: 4px; }
 
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+    .card h3 { font-size: 17px; color: var(--primary); margin-bottom: 10px; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+    input, select, textarea { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; outline: none; }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13.5px; }
+    th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; }
     th { background: #f1f5f9; color: var(--primary); }
-    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
-    .b-pending { background: #fef3c7; color: #92400e; }
-    .b-progress { background: #dbeafe; color: #1d4ed8; }
-    .b-done { background: #dcfce7; color: #166534; }
 
-    .receipt-box { border: 2px dashed #0f172a; border-radius: 12px; padding: 20px; background: #fff; max-width: 560px; margin-top: 14px; }
-    .receipt-head, .receipt-row { display: flex; justify-content: space-between; padding: 5px 0; font-size: 14px; }
-    .receipt-head { border-bottom: 1px solid #cbd5e1; padding-bottom: 10px; margin-bottom: 10px; }
-    .receipt-total { border-top: 1px solid #0f172a; margin-top: 8px; padding-top: 8px; font-weight: 700; }
-    .cert-preview { margin-top: 16px; border: 2px solid var(--primary); border-radius: 12px; padding: 24px; background: #fff; }
-    .cert-head { text-align: center; border-bottom: 1px solid #cbd5e1; padding-bottom: 12px; margin-bottom: 14px; }
-    .cert-meta, .cert-sign { display: flex; justify-content: space-between; font-size: 13px; }
-    .cert-sign { margin-top: 42px; }
+    footer { padding: 16px; font-size: 13px; margin-top: 30px; }
+    .footer-inner { max-width: 1120px; margin: auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .footer-inner strong { color: #2dd4bf; }
 
-    .floating-wa { position: fixed; bottom: 20px; right: 20px; background: #22c55e; color: #fff; padding: 12px 18px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 14px; z-index: 999; }
-    footer { padding: 18px 16px; font-size: 13px; margin-top: auto; }
-    .footer-inner { max-width: 1180px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .operated-by { font-size: 12.5px; color: #94a3b8; }
-    .operated-by strong { color: #2dd4bf; }
-
-    @media (max-width: 900px) { .stats-grid, .grid-3 { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 768px) {
-      .mobile-menu-btn { display: flex; }
-      .nav-links { display: none; flex-direction: column; align-items: stretch; position: absolute; top: 100%; left: 0; right: 0; background: var(--primary); padding: 10px 16px 14px; }
-      .nav-links.show { display: flex; }
-      .grid-2, .grid-3, .stats-grid { grid-template-columns: 1fr; }
-      .footer-inner { flex-direction: column; text-align: center; }
-    }
-    @media print {
-      header, footer, .floating-wa, .dash-top, .tabs, .no-print { display: none !important; }
-      .panel { border: none !important; padding: 0 !important; }
-    }
+    @media (max-width: 820px) { .stats { grid-template-columns: repeat(2, 1fr); } .form-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <header>
     <div class="nav-container">
-      <a href="index.html" class="brand"><h1>Tech & Print Hub</h1><span>Graphic Studio</span></a>
-      <button class="mobile-menu-btn" onclick="document.getElementById('mainNav').classList.toggle('show')" aria-label="Menu">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-          <line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
+      <a href="index.html" class="brand">
+        <h1>Tech & Print Hub</h1>
+        <span>Graphic Studio</span>
+      </a>
       <nav class="nav-links" id="mainNav">
         <a href="index.html">Home</a>
         <a href="digital-eservice.html">Digital e-Service</a>
         <a href="design-printing.html">Design & Printing</a>
         <a href="tools.html">Free Tools</a>
         <a href="contact.html">Contact</a>
-        <a href="admin-login.html">Admin Login</a>
-        <a href="admin.html" class="admin-link active">Admin Dashboard</a>
+        <a href="admin.html" class="active admin-link">Admin Dashboard</a>
       </nav>
     </div>
   </header>
 
-  <section class="dash-wrap">
-    <div class="dash-top">
+  <main class="container">
+    <div class="top-bar">
       <div>
         <h2>Admin Dashboard</h2>
-        <div class="dash-meta" id="sessionInfo">Checking session...</div>
+        <p id="sessionInfo">Signed in...</p>
       </div>
-      <div class="dash-actions">
-        <div class="clock-pill" id="bnClock">--:--:--</div>
-        <button class="btn btn-outline btn-sm" onclick="syncToBackend()">Sync Sheet</button>
-        <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">Logout</button>
+      <div class="top-actions">
+        <span class="clock-pill" id="bnClock">--:--:--</span>
+        <button class="btn btn-outline" onclick="syncToSheet()">Sync Sheet</button>
+        <button class="btn btn-danger" onclick="logoutAdmin()">Logout</button>
       </div>
     </div>
 
-    <div class="tabs no-print">
+    <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('overview', this)">Overview</button>
-      <button class="tab-btn" onclick="switchTab('customer-form', this)">Customer Form</button>
-      <button class="tab-btn" onclick="switchTab('receipt', this)">Money Receipt</button>
       <button class="tab-btn" onclick="switchTab('tickets', this)">Tickets</button>
+      <button class="tab-btn" onclick="switchTab('sectors', this)">Sectors</button>
       <button class="tab-btn" onclick="switchTab('voters', this)">Voter Slips</button>
-      <button class="tab-btn" onclick="switchTab('eservices', this)">Digital e-Service</button>
-      <button class="tab-btn" onclick="switchTab('printing', this)">Design & Printing</button>
-      <button class="tab-btn" onclick="switchTab('certificates', this)">Certificates</button>
-      <button class="tab-btn" onclick="switchTab('tools', this)">Free Tools</button>
-      <button class="tab-btn" onclick="switchTab('accounts', this)">Accounts</button>
     </div>
 
-    <div class="panel active" id="tab-overview">
-      <div class="stats-grid">
-        <div class="stat-card"><span>Total Tickets</span><strong id="stTickets">0</strong></div>
+    <!-- Overview -->
+    <section class="panel active" id="tab-overview">
+      <div class="stats">
+        <div class="stat-card"><span>Total Tickets</span><strong id="stTotal">0</strong></div>
         <div class="stat-card"><span>Pending Tickets</span><strong id="stPending">0</strong></div>
+        <div class="stat-card"><span>Completed</span><strong id="stDone">0</strong></div>
         <div class="stat-card"><span>Voter Records</span><strong id="stVoters">0</strong></div>
-        <div class="stat-card"><span>Staff Accounts</span><strong id="stUsers">0</strong></div>
       </div>
-      <div class="form-group"><label for="noticeInput">Homepage Notice Board</label><textarea id="noticeInput" rows="3"></textarea></div>
-      <button class="btn" onclick="saveNotice()">Update Notice</button>
-    </div>
 
-    <div class="panel" id="tab-customer-form">
-      <form onsubmit="submitCustomerForm(event)">
-        <div class="grid-3">
-          <div class="form-group"><label>Customer Name</label><input type="text" id="cfName" required /></div>
-          <div class="form-group"><label>Phone / WhatsApp</label><input type="text" id="cfPhone" required /></div>
-          <div class="form-group"><label>Service Type</label><select id="cfType"><option>Digital e-Service</option><option>Design & Printing</option><option>Certificate / Deed</option></select></div>
+      <div class="card">
+        <h3>Homepage Notice Board</h3>
+        <textarea id="noticeInput" rows="3"></textarea>
+        <div style="margin-top:10px;">
+          <button class="btn" onclick="saveNotice()">Update Notice</button>
         </div>
-        <div class="grid-3">
-          <div class="form-group"><label>Service Details</label><input type="text" id="cfDetail" required /></div>
-          <div class="form-group"><label>Total Amount (BDT)</label><input type="number" id="cfTotal" min="0" value="0" /></div>
-          <div class="form-group"><label>Advance Paid (BDT)</label><input type="number" id="cfAdvance" min="0" value="0" /></div>
+      </div>
+    </section>
+
+    <!-- Tickets -->
+    <section class="panel" id="tab-tickets">
+      <div class="card">
+        <h3>Create / Track Ticket</h3>
+        <div class="form-grid">
+          <input type="text" id="tName" placeholder="Customer Name" />
+          <input type="text" id="tPhone" placeholder="Phone / WhatsApp" />
+          <input type="text" id="tService" placeholder="Service (e.g. NID / Banner)" />
         </div>
-        <div class="btn-row">
-          <button type="submit" class="btn">Create Ticket (GS2026-XXXX)</button>
-          <button type="button" class="btn btn-dark" onclick="sendFormToReceipt()">Load into Money Receipt</button>
+        <button class="btn" onclick="addTicket()">Add Ticket</button>
+
+        <table>
+          <thead>
+            <tr><th>Ticket</th><th>Name</th><th>Phone</th><th>Service</th><th>Status</th><th>Action</th></tr>
+          </thead>
+          <tbody id="ticketRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Sectors -->
+    <section class="panel" id="tab-sectors">
+      <div class="card">
+        <h3>Sector Items (e-Service / Printing / Tools)</h3>
+        <div class="form-grid">
+          <select id="secKey">
+            <option value="eservices">Digital e-Service</option>
+            <option value="printing">Design & Printing</option>
+            <option value="tools">Free Tools</option>
+          </select>
+          <input type="text" id="secName" placeholder="Item Title" />
+          <input type="text" id="secFee" placeholder="Fee / Note" />
         </div>
-      </form>
-    </div>
+        <button class="btn" onclick="addSectorItem()">Save Sector Item</button>
+        <div id="sectorList" style="margin-top:14px;font-size:14px;"></div>
+      </div>
+    </section>
 
-    <div class="panel" id="tab-receipt">
-      <div class="grid-3">
-        <div class="form-group"><label>Receipt No</label><input type="text" id="mrNo" value="MR-2026-001" oninput="renderReceipt()" /></div>
-        <div class="form-group"><label>Ticket No</label><input type="text" id="mrTicket" value="GS2026-5789" oninput="renderReceipt()" /></div>
-        <div class="form-group"><label>Customer Name</label><input type="text" id="mrCustomer" value="Walk-in Customer" oninput="renderReceipt()" /></div>
+    <!-- Voters -->
+    <section class="panel" id="tab-voters">
+      <div class="card">
+        <h3>Voter Slip Records</h3>
+        <div class="form-grid">
+          <input type="text" id="vName" placeholder="Voter Name" />
+          <input type="text" id="vWard" placeholder="Ward / Center" />
+          <input type="text" id="vSerial" placeholder="Serial No" />
+        </div>
+        <button class="btn" onclick="addVoter()">Add Voter</button>
+        <table>
+          <thead><tr><th>Name</th><th>Ward / Center</th><th>Serial</th></tr></thead>
+          <tbody id="voterRows"></tbody>
+        </table>
       </div>
-      <div class="grid-3">
-        <div class="form-group"><label>Service / Item</label><input type="text" id="mrItem" value="Graphic Design & Print" oninput="renderReceipt()" /></div>
-        <div class="form-group"><label>Total (BDT)</label><input type="number" id="mrTotal" min="0" value="500" oninput="renderReceipt()" /></div>
-        <div class="form-group"><label>Paid (BDT)</label><input type="number" id="mrPaid" min="0" value="300" oninput="renderReceipt()" /></div>
-      </div>
-      <div class="btn-row no-print">
-        <button class="btn" onclick="window.print()">Print Receipt</button>
-        <button class="btn btn-dark" onclick="downloadReceipt()">Download Receipt</button>
-      </div>
-      <div class="receipt-box" id="receiptPreview"></div>
-    </div>
+    </section>
+  </main>
 
-    <div class="panel" id="tab-tickets">
-      <div class="btn-row" style="margin-bottom:12px;">
-        <input type="text" id="ticketSearch" placeholder="Search GS2026-XXXX or name..." oninput="renderTickets()" style="max-width:260px;" />
-        <select id="ticketFilter" onchange="renderTickets()" style="max-width:180px;">
-          <option value="ALL">All Status</option><option>Pending</option><option>In Progress</option><option>Completed</option>
-        </select>
-      </div>
-      <div class="table-wrap"><table><thead><tr><th>Ticket</th><th>Applicant</th><th>Service</th><th>Phone</th><th>Due</th><th>Status</th><th>Update</th></tr></thead><tbody id="ticketBody"></tbody></table></div>
-    </div>
-
-    <div class="panel" id="tab-voters">
-      <div class="btn-row" style="margin-bottom:12px;">
-        <input type="text" id="voterSearch" placeholder="Search name / NID / center..." oninput="renderVoters()" style="max-width:260px;" />
-        <label class="btn btn-outline btn-sm" style="cursor:pointer;">Import CSV / JSON<input type="file" accept=".csv,.json" onchange="importVoters(event)" hidden /></label>
-      </div>
-      <div class="grid-3" style="margin-bottom:12px;">
-        <input type="text" id="vName" placeholder="Voter Name" />
-        <input type="text" id="vNid" placeholder="Voter No / NID" />
-        <div style="display:flex;gap:8px;"><input type="text" id="vCenter" placeholder="Center / Ward" /><button class="btn btn-sm" onclick="addVoter()">Add</button></div>
-      </div>
-      <div class="table-wrap"><table><thead><tr><th>Serial</th><th>Name</th><th>NID</th><th>Center</th><th>Slip Actions</th></tr></thead><tbody id="voterBody"></tbody></table></div>
-    </div>
-
-    <div class="panel" id="tab-eservices">
-      <div class="grid-3" style="margin-bottom:12px;"><input type="text" id="esName" placeholder="Service Name" /><input type="text" id="esFee" placeholder="Fee / Note" /><button class="btn" onclick="addItem('eservices','esName','esFee')">Add e-Service</button></div>
-      <div class="table-wrap"><table><thead><tr><th>Service</th><th>Fee</th><th>Status</th><th>Action</th></tr></thead><tbody id="esBody"></tbody></table></div>
-    </div>
-
-    <div class="panel" id="tab-printing">
-      <div class="grid-3" style="margin-bottom:12px;"><input type="text" id="prName" placeholder="Design/Print Item" /><input type="text" id="prSpec" placeholder="Spec / Price" /><button class="btn" onclick="addItem('printing','prName','prSpec')">Add Print Service</button></div>
-      <div class="table-wrap"><table><thead><tr><th>Item</th><th>Spec</th><th>Status</th><th>Action</th></tr></thead><tbody id="prBody"></tbody></table></div>
-    </div>
-
-    <div class="panel" id="tab-certificates">
-      <div class="grid-3">
-        <div class="form-group"><label>Type</label><select id="certType" onchange="buildCert()"><option>নাগরিকত্ব সনদপত্র</option><option>জন্ম ও মৃত্যু নিবন্ধন প্রত্যয়ন</option><option>ওয়ারিশ সনদপত্র</option><option>চারিত্রিক সনদপত্র</option><option>প্রত্যয়নপত্র</option></select></div>
-        <div class="form-group"><label>Name</label><input type="text" id="certName" value="মোঃ করিম মিয়া" oninput="buildCert()" /></div>
-        <div class="form-group"><label>Father / Husband</label><input type="text" id="certGuardian" value="মোঃ রহিম মিয়া" oninput="buildCert()" /></div>
-      </div>
-      <div class="grid-2">
-        <div class="form-group"><label>Address</label><input type="text" id="certAddr" value="পলাশ, নরসিংদী" oninput="buildCert()" /></div>
-        <div class="form-group"><label>Serial No</label><input type="text" id="certSerial" value="TPH-2026-001" oninput="buildCert()" /></div>
-      </div>
-      <button class="btn no-print" onclick="window.print()">Print Certificate</button>
-      <div class="cert-preview" id="certPreview"></div>
-    </div>
-
-    <div class="panel" id="tab-tools">
-      <div class="btn-row" style="margin-bottom:12px;">
-        <button class="btn btn-outline btn-sm" onclick="exportToolsJson()">Export JSON</button>
-        <label class="btn btn-outline btn-sm" style="cursor:pointer;">Import JSON<input type="file" accept=".json" onchange="importToolsJson(event)" hidden /></label>
-      </div>
-      <div class="grid-3" style="margin-bottom:12px;"><input type="text" id="tlName" placeholder="Tool Name" /><input type="text" id="tlDesc" placeholder="Description" /><button class="btn" onclick="addTool()">Add Tool</button></div>
-      <div class="table-wrap"><table><thead><tr><th>Tool</th><th>Description</th><th>Status</th><th>Action</th></tr></thead><tbody id="toolsBody"></tbody></table></div>
-    </div>
-
-    <div class="panel" id="tab-accounts">
-      <div class="grid-3" style="margin-bottom:12px;">
-        <input type="email" id="uEmail" placeholder="Staff Email" />
-        <select id="uRole"><option>Operator</option><option>Admin</option><option>Viewer</option></select>
-        <button class="btn" onclick="addAccount()">Create Account</button>
-      </div>
-      <div class="table-wrap"><table><thead><tr><th>Email</th><th>Role</th><th>Status</th><th>Action</th></tr></thead><tbody id="usersBody"></tbody></table></div>
-    </div>
-  </section>
-
-  <a href="https://wa.me/8801781230028" target="_blank" class="floating-wa">WhatsApp</a>
   <footer>
     <div class="footer-inner">
       <div>© 2026 Tech & Print Hub (Graphic Studio)</div>
-      <div class="operated-by">Operated by <strong>Istiake Mahin</strong></div>
+      <div>Operated by <strong>Istiake Mahin</strong></div>
     </div>
   </footer>
 
   <script>
-    const ADMIN_BACKEND_URL = "https://script.google.com/macros/s/AKfycbx4pdMuALru7-oDbGKpA4m3Qr-qXZEs9UgzyGm5gLz8s1x-AaM6-UEsYTOtGnxt6cm5/exec";
-    const SESSION_KEY = "tph_admin_session";
-    const STORE_KEY = "tph_admin_state_v1";
+    const SESSION_KEY = "tph_admin_session_v1";
+    const STATE_KEY = "tph_admin_state_v1";
+    const BACKEND_URL = "https://script.google.com/macros/s/AKfycbx4pdMuALru7-oDbGKpA4m3Qr-qXZEs9UgzyGm5gLz8s1x-AaM6-UEsYTOtGnxt6cm5/exec";
 
-    function getSession() {
+    function readSession() {
       try {
-        const s = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
-        if (s && s.token && (!s.expiresAt || Date.now() < s.expiresAt)) return s;
-      } catch (_) {}
-      return null;
+        const raw = sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY);
+        if (!raw) return null;
+        const s = JSON.parse(raw);
+        if (!s || (!s.loggedIn && !s.token)) return null;
+        if (s.expiresAt && Date.now() > Number(s.expiresAt)) return null;
+        return s;
+      } catch (_) { return null; }
     }
 
-    const session = getSession();
-    if (!session) location.replace("admin-login.html");
-
-    const defaultState = {
-      notice: "স্বাগতম! আমাদের সকল ডিজাইন, প্রিন্টিং ও অনলাইন সার্ভিস নিয়মিত চালু রয়েছে।",
-      tickets: [{ ticket: "GS2026-5789", name: "রাকিব হাসান", service: "NID Correction", phone: "01700000000", due: 200, status: "Pending" }],
-      voters: [{ serial: "01", name: "মোঃ শফিকুল ইসলাম", nid: "1990261234567", center: "পলাশ বিআইডিসি কেন্দ্র" }],
-      eservices: [{ name: "NID Service", fee: "200 BDT", active: true }],
-      printing: [{ name: "Visiting Card", fee: "350GSM Matte", active: true }],
-      tools: [{ name: "Document Maker", desc: "Rich text & PDF", active: true }],
-      users: [{ email: session?.email || "graphicstudio2026@gmail.com", role: "Super Admin", active: true }]
-    };
-
-    let state = JSON.parse(localStorage.getItem(STORE_KEY)) || structuredClone(defaultState);
-    if (!state.users) state.users = structuredClone(defaultState.users);
-    const saveState = () => { localStorage.setItem(STORE_KEY, JSON.stringify(state)); renderStats(); };
-
-    function logoutAdmin() { sessionStorage.removeItem(SESSION_KEY); location.replace("admin-login.html"); }
-    function switchTab(id, btn) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      document.getElementById("tab-" + id).classList.add("active");
+    const session = readSession();
+    if (!session) {
+      location.replace("admin-login.html?next=admin.html");
+    } else {
+      document.getElementById("sessionInfo").textContent = `Signed in as ${session.email || session.user} (${session.role || "Admin"})`;
     }
 
-    function renderStats() {
-      stTickets.textContent = state.tickets.length;
-      stPending.textContent = state.tickets.filter(t => t.status === "Pending").length;
-      stVoters.textContent = state.voters.length;
-      stUsers.textContent = state.users.filter(u => u.active).length;
+    function logoutAdmin() {
+      localStorage.removeItem(SESSION_KEY);
+      sessionStorage.removeItem(SESSION_KEY);
+      location.replace("admin-login.html");
     }
-    function saveNotice() { state.notice = noticeInput.value; saveState(); alert("Notice updated locally. Click Sync Sheet to push."); }
 
-    function submitCustomerForm(e) {
-      e.preventDefault();
-      const code = "GS2026-" + String(Math.floor(1000 + Math.random() * 9000));
-      state.tickets.unshift({
-        ticket: code, name: cfName.value.trim(), phone: cfPhone.value.trim(),
-        service: `${cfType.value}: ${cfDetail.value.trim()}`,
-        due: Math.max(0, Number(cfTotal.value || 0) - Number(cfAdvance.value || 0)),
-        status: "Pending"
-      });
-      saveState(); renderTickets(); alert("Ticket created: " + code);
-    }
-    function sendFormToReceipt() {
-      mrTicket.value = "GS2026-" + String(Math.floor(1000 + Math.random() * 9000));
-      mrCustomer.value = cfName.value.trim() || "Customer";
-      mrItem.value = cfDetail.value.trim() || cfType.value;
-      mrTotal.value = Number(cfTotal.value || 0); mrPaid.value = Number(cfAdvance.value || 0);
-      renderReceipt(); switchTab("receipt", document.querySelectorAll(".tab-btn")[2]);
-    }
-    function renderReceipt() {
-      const total = Number(mrTotal.value || 0), paid = Number(mrPaid.value || 0), due = Math.max(0, total - paid);
-      receiptPreview.innerHTML = `<div class="receipt-head"><div><strong>Tech & Print Hub</strong><br><small>+8809638457046</small></div><div><strong>${mrNo.value}</strong><br><small>Ticket: ${mrTicket.value}</small></div></div>
-        <div class="receipt-row"><span>Customer:</span><strong>${mrCustomer.value}</strong></div><div class="receipt-row"><span>Item:</span><span>${mrItem.value}</span></div>
-        <div class="receipt-row"><span>Total:</span><span>৳${total}</span></div><div class="receipt-row"><span>Paid:</span><span>৳${paid}</span></div>
-        <div class="receipt-row receipt-total"><span>Due:</span><span>৳${due}</span></div>`;
-    }
-    function downloadReceipt() { const blob = new Blob([receiptPreview.outerHTML], { type: "text/html" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${mrNo.value || "receipt"}.html`; a.click(); }
-
-    function renderTickets() {
-      const q = ticketSearch.value.toLowerCase(), f = ticketFilter.value;
-      ticketBody.innerHTML = state.tickets.filter(t => (f === "ALL" || t.status === f) && (`${t.ticket} ${t.name} ${t.service}`.toLowerCase().includes(q))).map((t, i) => {
-        const cls = t.status === "Completed" ? "b-done" : t.status === "In Progress" ? "b-progress" : "b-pending";
-        return `<tr><td><strong>${t.ticket}</strong></td><td>${t.name}</td><td>${t.service}</td><td>${t.phone}</td><td>৳${t.due || 0}</td><td><span class="badge ${cls}">${t.status}</span></td><td><select onchange="state.tickets[${i}].status=this.value;saveState();renderTickets();"><option ${t.status==="Pending"?"selected":""}>Pending</option><option ${t.status==="In Progress"?"selected":""}>In Progress</option><option ${t.status==="Completed"?"selected":""}>Completed</option></select></td></tr>`;
-      }).join("");
-    }
-    function renderVoters() {
-      const q = voterSearch.value.toLowerCase();
-      voterBody.innerHTML = state.voters.filter(v => `${v.serial} ${v.name} ${v.nid} ${v.center}`.toLowerCase().includes(q)).map((v, i) => `<tr><td>${v.serial}</td><td>${v.name}</td><td>${v.nid}</td><td>${v.center}</td><td><button class="btn btn-sm btn-dark" onclick="printSlip(${i})">Print</button> <button class="btn btn-sm" onclick="downloadSlip(${i})">Download</button></td></tr>`).join("");
-    }
-    function addVoter() { if (!vName.value.trim() || !vNid.value.trim()) return; state.voters.unshift({ serial: String(state.voters.length + 1).padStart(2, "0"), name: vName.value.trim(), nid: vNid.value.trim(), center: vCenter.value.trim() || "পলাশ, নরসিংদী" }); vName.value = vNid.value = vCenter.value = ""; saveState(); renderVoters(); }
-    function importVoters(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { if (f.name.endsWith(".json")) state.voters = JSON.parse(r.result).concat(state.voters); else r.result.split(/\r?\n/).filter(Boolean).slice(1).forEach((l, i) => { const [s, n, nid, c] = l.split(",").map(x => (x || "").trim()); if (n) state.voters.push({ serial: s || String(i + 1), name: n, nid: nid || "", center: c || "" }); }); saveState(); renderVoters(); }; r.readAsText(f); }
-    function slipHtml(v) { return `<div style="border:2px solid #0f172a;padding:20px;max-width:440px;font-family:sans-serif;"><h3>নরসিংদী-০২ (পলাশ) — ভোটার স্লিপ</h3><p>ক্রমিক: ${v.serial} | নাম: ${v.name}</p><p>NID: ${v.nid}</p><p>কেন্দ্র: ${v.center}</p></div>`; }
-    function printSlip(i) { const w = window.open("", "_blank"); w.document.write(slipHtml(state.voters[i])); w.print(); }
-    function downloadSlip(i) { const v = state.voters[i]; const blob = new Blob([slipHtml(v)], { type: "text/html" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `voter-slip-${v.nid || i}.html`; a.click(); }
-
-    function addItem(key, nId, fId) { const name = document.getElementById(nId).value.trim(), fee = document.getElementById(fId).value.trim() || "Custom"; if (!name) return; state[key].unshift({ name, fee, active: true }); document.getElementById(nId).value = document.getElementById(fId).value = ""; saveState(); renderServices(); }
-    function renderServices() {
-      const paint = (k, id) => { document.getElementById(id).innerHTML = state[k].map((it, i) => `<tr><td>${it.name}</td><td>${it.fee}</td><td><span class="badge ${it.active?'b-done':'b-pending'}">${it.active?'Active':'Disabled'}</span></td><td><button class="btn btn-sm btn-outline" onclick="state.${k}[${i}].active=!state.${k}[${i}].active;saveState();renderServices();">Toggle</button> <button class="btn btn-sm btn-danger" onclick="state.${k}.splice(${i},1);saveState();renderServices();">Delete</button></td></tr>`).join(""); };
-      paint("eservices", "esBody"); paint("printing", "prBody");
-    }
-    function addTool() { if (!tlName.value.trim()) return; state.tools.unshift({ name: tlName.value.trim(), desc: tlDesc.value.trim() || "Free utility", active: true }); tlName.value = tlDesc.value = ""; saveState(); renderTools(); }
-    function renderTools() { toolsBody.innerHTML = state.tools.map((t, i) => `<tr><td>${t.name}</td><td>${t.desc}</td><td><span class="badge ${t.active?'b-done':'b-pending'}">${t.active?'Active':'Hidden'}</span></td><td><button class="btn btn-sm btn-outline" onclick="state.tools[${i}].active=!state.tools[${i}].active;saveState();renderTools();">Toggle</button> <button class="btn btn-sm btn-danger" onclick="state.tools.splice(${i},1);saveState();renderTools();">Delete</button></td></tr>`).join(""); }
-    function exportToolsJson() { const blob = new Blob([JSON.stringify(state.tools, null, 2)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "tools-config.json"; a.click(); }
-    function importToolsJson(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { state.tools = JSON.parse(r.result); saveState(); renderTools(); }; r.readAsText(f); }
-    function buildCert() { certPreview.innerHTML = `<div class="cert-head"><h3>${certType.value}</h3><small>Tech & Print Hub • Serial: ${certSerial.value}</small></div><div class="cert-meta"><span>স্মারক: ${certSerial.value}</span><span>তারিখ: ${new Date().toLocaleDateString("bn-BD")}</span></div><p style="margin:14px 0;">এই মর্মে প্রত্যয়ন করা যাচ্ছে যে, <strong>${certName.value}</strong>, পিতা/স্বামী: <strong>${certGuardian.value}</strong>, ঠিকানা: <strong>${certAddr.value}</strong>।</p><div class="cert-sign"><span>Prepared by Tech & Print Hub</span><span>স্বাক্ষর ও সিল</span></div>`; }
-
-    function addAccount() { const email = uEmail.value.trim().toLowerCase(); if (!email) return; state.users.unshift({ email, role: uRole.value, active: true }); uEmail.value = ""; saveState(); renderUsers(); }
-    function renderUsers() { usersBody.innerHTML = state.users.map((u, i) => `<tr><td>${u.email}</td><td>${u.role}</td><td><span class="badge ${u.active?'b-done':'b-pending'}">${u.active?'Active':'Suspended'}</span></td><td><button class="btn btn-sm btn-outline" onclick="state.users[${i}].active=!state.users[${i}].active;saveState();renderUsers();">Toggle</button></td></tr>`).join(""); }
-
-    async function syncToBackend() {
-      saveState();
+    function loadState() {
       try {
-        const res = await fetch(ADMIN_BACKEND_URL, {
+        const d = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
+        return {
+          notice: d.notice || "স্বাগতম! আমাদের সকল ডিজাইন, প্রিন্টিং ও অনলাইন সার্ভিস নিয়মিত চালু রয়েছে।",
+          tickets: Array.isArray(d.tickets) ? d.tickets : [],
+          voters: Array.isArray(d.voters) ? d.voters : [],
+          eservices: Array.isArray(d.eservices) ? d.eservices : [],
+          printing: Array.isArray(d.printing) ? d.printing : [],
+          tools: Array.isArray(d.tools) ? d.tools : []
+        };
+      } catch (_) {
+        return { notice: "", tickets: [], voters: [], eservices: [], printing: [], tools: [] };
+      }
+    }
+
+    let state = loadState();
+
+    function saveLocal() {
+      localStorage.setItem(STATE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    async function syncToSheet() {
+      saveLocal();
+      if (!session || !session.token) return alert("লোকালি সেভ হয়েছে।");
+      try {
+        const res = await fetch(BACKEND_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({ action: "sync", token: session.token, state })
         });
         const data = await res.json();
-        alert(data.ok ? "Synced with Google Sheets." : (data.message || "Sync failed."));
+        alert(data.ok ? "Google Sheets-এর সাথে সিঙ্ক হয়েছে।" : "সিঙ্ক করা যায়নি।");
       } catch (_) {
-        alert("Unable to sync with Google Sheets.");
+        alert("লোকালি সেভ হয়েছে (নেটওয়ার্ক/ব্যাকএন্ড পাওয়া যায়নি)।");
       }
     }
 
-    if (session) {
-      sessionInfo.textContent = `Signed in as ${session.email || session.user} (${session.role || "Super Admin"})`;
-      noticeInput.value = state.notice || "";
-      renderStats(); renderTickets(); renderVoters(); renderServices(); renderTools(); renderReceipt(); buildCert(); renderUsers();
-      setInterval(() => { bnClock.textContent = new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }); }, 1000);
+    function switchTab(id, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("tab-" + id).classList.add("active");
     }
+
+    function saveNotice() {
+      state.notice = document.getElementById("noticeInput").value.trim();
+      saveLocal();
+      alert("নোটিশ আপডেট হয়েছে।");
+    }
+
+    function addTicket() {
+      const name = document.getElementById("tName").value.trim();
+      const phone = document.getElementById("tPhone").value.trim();
+      const service = document.getElementById("tService").value.trim() || "General";
+      if (!name) return alert("Customer Name দিন।");
+      const code = "GS2026-" + Math.floor(1000 + Math.random() * 9000);
+      state.tickets.unshift({ ticket: code, name, phone, service, status: "Pending" });
+      document.getElementById("tName").value = "";
+      document.getElementById("tPhone").value = "";
+      document.getElementById("tService").value = "";
+      saveLocal();
+    }
+
+    function cycleStatus(idx) {
+      const order = ["Pending", "In Progress", "Completed"];
+      const cur = state.tickets[idx].status || "Pending";
+      state.tickets[idx].status = order[(order.indexOf(cur) + 1) % order.length];
+      saveLocal();
+    }
+
+    function deleteTicket(idx) {
+      state.tickets.splice(idx, 1);
+      saveLocal();
+    }
+
+    function addSectorItem() {
+      const key = document.getElementById("secKey").value;
+      const name = document.getElementById("secName").value.trim();
+      const fee = document.getElementById("secFee").value.trim() || "Custom";
+      if (!name) return alert("Item Title দিন।");
+      state[key].unshift({ name, fee, active: true });
+      document.getElementById("secName").value = "";
+      document.getElementById("secFee").value = "";
+      saveLocal();
+    }
+
+    function addVoter() {
+      const name = document.getElementById("vName").value.trim();
+      const ward = document.getElementById("vWard").value.trim();
+      const serial = document.getElementById("vSerial").value.trim();
+      if (!name) return alert("Voter Name দিন।");
+      state.voters.unshift({ name, ward, serial });
+      document.getElementById("vName").value = "";
+      document.getElementById("vWard").value = "";
+      document.getElementById("vSerial").value = "";
+      saveLocal();
+    }
+
+    function renderAll() {
+      document.getElementById("noticeInput").value = state.notice || "";
+      document.getElementById("stTotal").textContent = state.tickets.length;
+      document.getElementById("stPending").textContent = state.tickets.filter(t => t.status === "Pending").length;
+      document.getElementById("stDone").textContent = state.tickets.filter(t => t.status === "Completed").length;
+      document.getElementById("stVoters").textContent = state.voters.length;
+
+      document.getElementById("ticketRows").innerHTML = state.tickets.map((t, i) => `
+        <tr>
+          <td><strong>${t.ticket}</strong></td>
+          <td>${t.name}</td>
+          <td>${t.phone || "-"}</td>
+          <td>${t.service}</td>
+          <td>${t.status}</td>
+          <td>
+            <button class="btn" style="padding:4px 8px;font-size:12px;" onclick="cycleStatus(${i})">Next</button>
+            <button class="btn btn-danger" style="padding:4px 8px;font-size:12px;" onclick="deleteTicket(${i})">Del</button>
+          </td>
+        </tr>
+      `).join("") || `<tr><td colspan="6">কোনো টিকিট নেই।</td></tr>`;
+
+      document.getElementById("voterRows").innerHTML = state.voters.map(v => `
+        <tr><td>${v.name}</td><td>${v.ward || "-"}</td><td>${v.serial || "-"}</td></tr>
+      `).join("") || `<tr><td colspan="3">কোনো রেকর্ড নেই।</td></tr>`;
+
+      const secHtml = ["eservices", "printing", "tools"].map(k =>
+        `<div><strong>${k}:</strong> ${(state[k] || []).map(x => `${x.name} (${x.fee})`).join(", ") || "Empty"}</div>`
+      ).join("<br>");
+      document.getElementById("sectorList").innerHTML = secHtml;
+    }
+
+    setInterval(() => {
+      document.getElementById("bnClock").textContent = new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
+    }, 1000);
+
+    renderAll();
   </script>
+  <script src="admin-bar.js"></script>
 </body>
 </html>
