@@ -1,9 +1,7 @@
 (function () {
   const SESSION_KEYS = ["tph_admin_session", "tph_admin_session_v1"];
-  const STATE_KEY = "tph_admin_state_v1";
   const LOGIN_URL = "admin-login.html";
   const DASHBOARD_URL = "admin.html";
-  const BACKEND_URL = "https://script.google.com/macros/s/AKfycbwoV4K6mmUo15Au6E-ojEj38p8Wuw1R8bmOmN5NnillTEoQrLj_VLD1xdEEe-5Aagyt/exec";
 
   function getSession() {
     for (const k of SESSION_KEYS) {
@@ -25,9 +23,6 @@
       localStorage.removeItem(k);
     });
   }
-
-  const oldBox = document.getElementById("tphAdminControlBar");
-  if (oldBox) oldBox.remove();
 
   const session = getSession();
   const pageName = (location.pathname.split("/").pop() || "index.html").toLowerCase();
@@ -60,69 +55,11 @@
     logoutBtn.dataset.adminNav = "logout";
     logoutBtn.className = "nav-logout-btn";
     logoutBtn.textContent = "Logout";
-    logoutBtn.style.cssText =
-      "background:#dc2626;color:#fff;border:1px solid #f87171;padding:6px 11px;border-radius:6px;font-size:13.5px;font-weight:700;cursor:pointer;";
+    logoutBtn.style.cssText = "background:#dc2626;color:#fff;border:1px solid #f87171;padding:6px 11px;border-radius:6px;font-size:13.5px;font-weight:700;cursor:pointer;";
     logoutBtn.addEventListener("click", () => {
       clearSession();
       location.replace(LOGIN_URL);
     });
     nav.appendChild(logoutBtn);
-  }
-
-  function loadState() {
-    try { return JSON.parse(localStorage.getItem(STATE_KEY) || "{}") || {}; } catch (_) { return {}; }
-  }
-
-  async function syncState(next) {
-    localStorage.setItem(STATE_KEY, JSON.stringify(next));
-    if (!session.token) return false;
-    try {
-      const res = await fetch(BACKEND_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "sync", token: session.token, state: next })
-      });
-      const data = await res.json();
-      return !!data.ok;
-    } catch (_) {
-      return false;
-    }
-  }
-
-  if (pageName !== "admin.html" && !document.getElementById("tphSectorAdminBar")) {
-    const sectorMap = {
-      "index.html": "Home Sector",
-      "digital-eservice.html": "Digital e-Service Sector",
-      "design-printing.html": "Design & Printing Sector",
-      "tools.html": "Free Tools Sector",
-      "contact.html": "Contact Sector"
-    };
-    const sectorTitle = sectorMap[pageName] || "Admin Sector";
-    const header = document.querySelector("header");
-
-    const strip = document.createElement("div");
-    strip.id = "tphSectorAdminBar";
-    strip.style.cssText =
-      "background:#0f172a;color:#e2e8f0;border-bottom:2px solid #14b8a6;padding:8px 16px;font-size:13px;";
-    strip.innerHTML = `
-      <div style="max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-        <div>
-          <span style="background:#0f766e;color:#fff;padding:2px 8px;border-radius:999px;font-weight:700;font-size:11px;">ADMIN MODE</span>
-          <strong style="margin-left:6px;">${sectorTitle}</strong>
-          <span style="color:#94a3b8;margin-left:6px;">(${session.email || session.user || "Admin"})</span>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a href="${DASHBOARD_URL}" style="background:#14b8a6;color:#0f172a;text-decoration:none;padding:5px 11px;border-radius:7px;font-weight:700;">Open Panel</a>
-          <button type="button" id="tphSectorSyncBtn" style="background:#0f766e;color:#fff;border:none;padding:5px 11px;border-radius:7px;font-weight:600;cursor:pointer;">Sync Sheet</button>
-        </div>
-      </div>
-    `;
-    if (header && header.nextSibling) header.parentNode.insertBefore(strip, header.nextSibling);
-    else document.body.prepend(strip);
-
-    document.getElementById("tphSectorSyncBtn").addEventListener("click", async () => {
-      const ok = await syncState(loadState());
-      alert(ok ? "Google Sheets-এর সাথে সিঙ্ক হয়েছে।" : "লোকালি সিঙ্ক হয়েছে।");
-    });
   }
 })();
