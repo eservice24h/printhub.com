@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Apply | Tech & Print Hub</title>
+  <title>Application/Tracking | Tech & Print Hub</title>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root { --primary:#0f172a; --accent:#0f766e; --accent-hover:#0d5e57; --bg:#f8fafc; --card:#fff; --text:#1e293b; --muted:#64748b; --border:#e2e8f0; }
@@ -11,30 +11,43 @@
     body { background:var(--bg); color:var(--text); line-height:1.6; }
     header, footer { background:var(--primary); color:#e2e8f0; }
     header { position:sticky; top:0; z-index:1000; box-shadow:0 2px 10px rgba(0,0,0,0.15); }
-    .nav-container { max-width:1120px; margin:auto; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
-    .brand { display:flex; flex-direction:column; text-decoration:none; color:#fff; }
+    .nav-container { max-width:1120px; margin:auto; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:12px; position:relative; }
+    .brand { display:flex; flex-direction:column; text-decoration:none; color:#fff; flex-shrink:0; }
     .brand h1 { font-size:20px; font-weight:700; line-height:1.1; }
     .brand span { font-size:11px; color:#cbd5e1; margin-top:2px; }
-    .nav-links { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
-    .nav-links a, .nav-links button.nav-logout-btn { color:#e2e8f0; text-decoration:none; font-size:14px; padding:6px 10px; border-radius:6px; border:none; background:transparent; cursor:pointer; }
-    .nav-links a.active { background:rgba(255,255,255,0.15); color:#fff; }
-    .nav-links a.admin-link { background:rgba(15,118,110,0.35); border:1px solid #0f766e; color:#fff; font-weight:600; }
-    .container { max-width:760px; margin:auto; padding:26px 16px 44px; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; box-shadow:0 4px 14px rgba(15,23,42,0.04); }
-    .card h2 { font-size:23px; color:var(--primary); margin-bottom:4px; }
-    .card p.sub { font-size:14px; color:var(--muted); margin-bottom:18px; }
+    .nav-links { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-left:auto; }
+    .nav-links a { color:#e2e8f0; text-decoration:none; font-size:14px; padding:6px 11px; border-radius:6px; white-space:nowrap; }
+    .nav-links a:hover, .nav-links a.active { background:rgba(255,255,255,0.15); color:#fff; }
+    .container { max-width:880px; margin:auto; padding:24px 16px 46px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px; box-shadow:0 4px 14px rgba(15,23,42,0.04); margin-bottom:18px; }
+    .card h2 { font-size:21px; color:var(--primary); margin-bottom:4px; }
+    .card p.sub { font-size:13.5px; color:var(--muted); margin-bottom:14px; }
+    .search-row { display:flex; gap:10px; flex-wrap:wrap; }
+    .search-row input { flex:1; min-width:220px; padding:11px 14px; border:1px solid #cbd5e1; border-radius:10px; font-size:15px; outline:none; }
     .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-    .form-group { margin-bottom:14px; }
+    .form-group { margin-bottom:13px; }
     .form-group label { display:block; font-size:13.5px; font-weight:600; color:#334155; margin-bottom:5px; }
     .form-group input, .form-group select, .form-group textarea { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:9px; font-size:14px; outline:none; }
-    .btn { background:var(--accent); color:#fff; border:none; padding:11px 20px; border-radius:10px; font-size:15px; font-weight:700; cursor:pointer; text-decoration:none; display:inline-block; }
-    .btn-outline { background:#fff; color:var(--primary); border:1px solid #cbd5e1; }
-    .ticket-box { display:none; margin-top:18px; padding:16px; border-radius:12px; background:#ecfdf5; border:1px solid #6ee7b7; color:#065f46; }
-    .ticket-code { font-size:22px; font-weight:700; color:var(--primary); margin:6px 0; }
+    .action-bar { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+    .btn { background:var(--accent); color:#fff; border:none; padding:11px 18px; border-radius:10px; font-size:14.5px; font-weight:700; cursor:pointer; }
+    .btn:hover { background:var(--accent-hover); }
+    .btn-preview { background:#0f172a; color:#fff; }
+    .btn-download { background:#0284c7; color:#fff; }
+    .btn-download:disabled, .btn-download.locked { background:#cbd5e1; color:#475569; cursor:not-allowed; }
+    .unpublished-box { display:none; padding:16px; border-radius:12px; background:#f1f5f9; border:1px dashed #94a3b8; color:#334155; font-weight:600; }
+    .preview-box { display:none; margin-top:16px; padding:16px; border-radius:12px; background:#f8fafc; border:1px solid #cbd5e1; }
+    .preview-box h3 { font-size:16px; color:var(--primary); margin-bottom:8px; }
+    .preview-row { font-size:14px; margin-bottom:5px; }
+    .ticket-box { display:none; margin-top:16px; padding:16px; border-radius:12px; background:#ecfdf5; border:1px solid #6ee7b7; color:#065f46; }
+    .ticket-code { font-size:22px; font-weight:700; color:var(--primary); margin:4px 0; }
+    .tracker-res { display:none; margin-top:12px; padding:12px 14px; border-radius:10px; background:#f0fdfa; border:1px solid #99f6e4; color:#0f766e; font-size:14px; }
+    .tracker-res.err { background:#fef2f2; border-color:#fecaca; color:#991b1b; }
+    .lock-hint { font-size:12.5px; color:var(--muted); margin-top:8px; }
     footer { padding:16px; font-size:13px; margin-top:30px; }
     .footer-inner { max-width:1120px; margin:auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
     .footer-inner strong { color:#2dd4bf; }
-    @media (max-width:768px) { .form-grid { grid-template-columns:1fr; } }
+    @media (max-width:860px) { .nav-links { overflow-x:auto; flex-wrap:nowrap; max-width:100%; scrollbar-width:none; } .nav-links::-webkit-scrollbar { display:none; } }
+    @media (max-width:768px) { .form-grid { grid-template-columns:1fr; } .footer-inner { flex-direction:column; text-align:center; } }
   </style>
 </head>
 <body>
@@ -46,93 +59,154 @@
         <a href="digital-eservice.html">Digital e-Service</a>
         <a href="design-printing.html">Design & Printing</a>
         <a href="tools.html">Free Tools</a>
-        <a href="apply.html" class="active">Apply</a>
-        <a href="contact.html">Contact</a>
-        <a href="admin-login.html" class="admin-link" id="navAdminAuthLink">Admin Login</a>
+        <a href="apply.html" class="active" id="navApplyLink">Application/Tracking</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
     <section class="card">
-      <h2>সরাসরি আবেদন ফরম</h2>
-      <p class="sub">ফরম জমা দিলে অটোমেটিক <strong>GS2026-XXXX</strong> Ticket No তৈরি হবে এবং Google Sheet-এ সেভ হবে।</p>
+      <h2>আবেদন অনুসন্ধান (Search / Tracking)</h2>
+      <p class="sub">আপনার <strong>GS2026-XXXX</strong> Ticket No দিয়ে কাজের বর্তমান অবস্থা, বকেয়া ও রিসিট খুঁজুন।</p>
+      <form class="search-row" onsubmit="trackTicket(event)">
+        <input type="text" id="trackCode" placeholder="Ticket No লিখুন (যেমন: GS2026-1001)" required />
+        <button type="submit" class="btn" id="trackBtn">সার্চ করুন</button>
+      </form>
+      <div class="tracker-res" id="trackerRes"></div>
+    </section>
+
+    <section class="card">
+      <h2 id="formTitle">আবেদন ফরম (Application Form)</h2>
+      <p class="sub" id="formSubtitle">আগে <strong>Preview</strong> দেখে যাচাই করুন, তারপর <strong>Submit</strong> করুন। সাবমিট সম্পন্ন হলেই <strong>Download</strong> চালু হবে।</p>
+
+      <div class="unpublished-box" id="unpublishedBox">
+        এই মুহূর্তে আবেদন ফরম প্রকাশিত (Published) নেই। তবে উপরের সার্চ বার থেকে আপনার Ticket No দিয়ে কাজের অবস্থা দেখতে পারবেন।
+      </div>
+
       <form id="applyForm" onsubmit="submitApplication(event)">
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="appName">আবেদনকারীর নাম</label>
-            <input type="text" id="appName" required />
+        <div id="dynamicFieldsWrap">
+          <div class="form-grid">
+            <div class="form-group"><label for="appName">আবেদনকারীর নাম *</label><input type="text" id="appName" required /></div>
+            <div class="form-group"><label for="appPhone">মোবাইল / WhatsApp *</label><input type="tel" id="appPhone" required /></div>
           </div>
-          <div class="form-group">
-            <label for="appPhone">মোবাইল / WhatsApp</label>
-            <input type="tel" id="appPhone" required />
+          <div class="form-grid">
+            <div class="form-group"><label for="appEmail">ইমেইল (ঐচ্ছিক)</label><input type="email" id="appEmail" placeholder="example@gmail.com" /></div>
+            <div class="form-group"><label for="appCategory">সেবার ক্যাটাগরি *</label><select id="appCategory"><option value="Digital e-Service">Digital e-Service</option><option value="Design & Printing">Design & Printing</option><option value="Custom Order">Custom Order</option></select></div>
           </div>
+          <div class="form-group"><label for="appDetails">সমস্যার / কাজের বিবরণ *</label><input type="text" id="appDetails" required /></div>
+          <div class="form-group"><label for="appNote">অতিরিক্ত নোট</label><textarea id="appNote" rows="3"></textarea></div>
         </div>
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="appEmail">ইমেইল (ঐচ্ছিক)</label>
-            <input type="email" id="appEmail" placeholder="example@gmail.com" />
-          </div>
-          <div class="form-group">
-            <label for="appCategory">সেবার ক্যাটাগরি</label>
-            <select id="appCategory">
-              <option value="Digital e-Service">Digital e-Service</option>
-              <option value="Design & Printing">Design & Printing</option>
-              <option value="Custom Order">Custom Order</option>
-            </select>
-          </div>
+
+        <div class="action-bar">
+          <button type="button" class="btn btn-preview" onclick="previewApplication()">Preview</button>
+          <button type="submit" class="btn" id="applyBtn">Submit</button>
+          <button type="button" class="btn btn-download locked" id="downloadBtn" disabled onclick="downloadSubmittedReceipt()">Download</button>
         </div>
-        <div class="form-group">
-          <label for="appDetails">সমস্যার / কাজের বিবরণ</label>
-          <input type="text" id="appDetails" required />
-        </div>
-        <div class="form-group">
-          <label for="appNote">অতিরিক্ত নোট</label>
-          <textarea id="appNote" rows="3"></textarea>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button type="submit" class="btn" id="applyBtn">আবেদন জমা দিন ও Ticket No নিন</button>
-          <a href="index.html" class="btn btn-outline">← Home</a>
-        </div>
+        <div class="lock-hint" id="downloadLockHint">🔒 সাবমিট করার আগে Download অপশন লক থাকবে।</div>
       </form>
 
-      <div class="ticket-box" id="ticketBox">
-        <div>✅ আপনার Ticket No:</div>
-        <div class="ticket-code" id="ticketCode">GS2026-0000</div>
-        <div id="ticketSummary"></div>
-      </div>
+      <div class="preview-box" id="previewBox"><h3>আবেদনের প্রিভিউ</h3><div id="previewContent"></div></div>
+      <div class="ticket-box" id="ticketBox"><div>✅ আবেদন সফলভাবে সাবমিট হয়েছে। আপনার Ticket No:</div><div class="ticket-code" id="ticketCode">GS2026-0000</div><div id="ticketSummary"></div></div>
     </section>
   </main>
 
-  <footer>
-    <div class="footer-inner">
-      <div>© ২০২৬ Tech & Print Hub (Graphic Studio)</div>
-      <div>Operated by <strong>Istiake Mahin</strong></div>
-    </div>
-  </footer>
+  <footer><div class="footer-inner"><div>© ২০২৬ Tech & Print Hub (Graphic Studio)</div><div>Operated by <strong>Istiake Mahin</strong></div></div></footer>
 
   <script>
     const STATE_KEY = "tph_admin_state_v1";
+    const FORM_CFG_KEY = "tph_apply_form_cfg_v1";
     const BACKEND_URL = "https://script.google.com/macros/s/AKfycbx_1aLQGxcELfqG9gDB3FPf_QArGSlKlFnzSA30dw02hHjByXkyxVlEHjrbWG9q6YT98Q/exec";
 
-    async function submitApplication(e) {
-      e.preventDefault();
-      const btn = document.getElementById("applyBtn");
-      btn.disabled = true;
+    let lastSubmittedRecord = null;
+    let isDynamicForm = false;
 
+    function unlockDownload() {
+      const btn = document.getElementById("downloadBtn");
+      btn.disabled = false;
+      btn.classList.remove("locked");
+      document.getElementById("downloadLockHint").textContent = "✅ সাবমিট সম্পন্ন হয়েছে—এখন Download করতে পারবেন।";
+    }
+
+    function renderDynamicFields(fields) {
+      if (!Array.isArray(fields) || !fields.length) return;
+      isDynamicForm = true;
+      const wrap = document.getElementById("dynamicFieldsWrap");
+      wrap.innerHTML = fields.map((f) => {
+        const req = f.required ? "required" : "";
+        const star = f.required ? " *" : "";
+        const safeName = String(f.name || "field").replace(/[^a-zA-Z0-9_]/g, "_");
+        if (f.type === "textarea") return `<div class="form-group"><label>${f.label}${star}</label><textarea data-dyn-name="${safeName}" data-dyn-label="${f.label}" rows="3" ${req}></textarea></div>`;
+        if (f.type === "select") {
+          const opts = String(f.options || "").split(",").map((s) => s.trim()).filter(Boolean);
+          return `<div class="form-group"><label>${f.label}${star}</label><select data-dyn-name="${safeName}" data-dyn-label="${f.label}" ${req}>${opts.map((o) => `<option value="${o}">${o}</option>`).join("")}</select></div>`;
+        }
+        const type = ["text", "tel", "email", "number"].includes(f.type) ? f.type : "text";
+        return `<div class="form-group"><label>${f.label}${star}</label><input type="${type}" data-dyn-name="${safeName}" data-dyn-label="${f.label}" ${req} /></div>`;
+      }).join("");
+    }
+
+    function collectFormData() {
+      if (isDynamicForm) {
+        const items = [];
+        document.querySelectorAll("#dynamicFieldsWrap [data-dyn-name]").forEach((el) => {
+          items.push({ label: el.dataset.dynLabel || el.dataset.dynName, value: el.value.trim() });
+        });
+        return { name:(items[0]&&items[0].value)||"Applicant", phone:(items[1]&&items[1].value)||"", email:"", category:"Dynamic Form", details:items.map((x)=>`${x.label}: ${x.value}`).join(" | "), note:"", items };
+      }
       const name = document.getElementById("appName").value.trim();
       const phone = document.getElementById("appPhone").value.trim();
       const email = document.getElementById("appEmail").value.trim();
       const category = document.getElementById("appCategory").value;
       const details = document.getElementById("appDetails").value.trim();
       const note = document.getElementById("appNote").value.trim();
-      const ticket = "GS2026-" + Math.floor(1000 + Math.random() * 9000);
+      return { name, phone, email, category, details, note, items:[
+        { label:"আবেদনকারীর নাম", value:name }, { label:"মোবাইল / WhatsApp", value:phone },
+        { label:"ইমেইল", value:email||"-" }, { label:"সেবার ক্যাটাগরি", value:category },
+        { label:"সমস্যার / কাজের বিবরণ", value:details }, { label:"অতিরিক্ত নোট", value:note||"-" }
+      ]};
+    }
 
-      const record = {
-        ticket, name, phone, email, category,
-        service: `${category}: ${details}`,
-        note, status: "Pending", createdAt: new Date().toISOString()
-      };
+    function previewApplication() {
+      const data = collectFormData();
+      document.getElementById("previewContent").innerHTML = data.items.map((it) => `<div class="preview-row"><strong>${it.label}:</strong> ${it.value || "-"}</div>`).join("");
+      document.getElementById("previewBox").style.display = "block";
+    }
+
+    function applyFormGate(published, title, subtitle, fields) {
+      if (title) document.getElementById("formTitle").textContent = title;
+      if (subtitle) document.getElementById("formSubtitle").textContent = subtitle;
+      document.getElementById("applyForm").style.display = published ? "block" : "none";
+      document.getElementById("unpublishedBox").style.display = published ? "none" : "block";
+      if (published && Array.isArray(fields) && fields.length) renderDynamicFields(fields);
+    }
+
+    (async function initFormGate() {
+      try {
+        const cached = JSON.parse(localStorage.getItem(FORM_CFG_KEY) || "null");
+        if (cached && typeof cached.published === "boolean") applyFormGate(cached.published, cached.title, cached.subtitle, cached.fields);
+      } catch (_) {}
+      try {
+        const res = await fetch(`${BACKEND_URL}?action=form_config`, { cache:"no-store" });
+        const data = await res.json();
+        if (data && data.ok) {
+          const published = !!data.published;
+          const form = data.form || {};
+          localStorage.setItem(FORM_CFG_KEY, JSON.stringify({ published, ...form }));
+          applyFormGate(published, form.title, form.subtitle, form.fields);
+        }
+      } catch (_) {}
+    })();
+
+    async function submitApplication(e) {
+      e.preventDefault();
+      const formEl = document.getElementById("applyForm");
+      if (!formEl.checkValidity()) { formEl.reportValidity(); return; }
+      const btn = document.getElementById("applyBtn");
+      btn.disabled = true;
+
+      const data = collectFormData();
+      const ticket = "GS2026-" + Math.floor(1000 + Math.random() * 9000);
+      const record = { ticket, name:data.name, phone:data.phone, email:data.email, category:data.category, service:`${data.category}: ${data.details}`, note:data.note, items:data.items, status:"Pending", createdAt:new Date().toISOString() };
 
       try {
         const st = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
@@ -141,20 +215,47 @@
       } catch (_) {}
 
       try {
-        await fetch(BACKEND_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "ticket", ticket: record })
-        });
+        await fetch(BACKEND_URL, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({ action:"ticket", ticket:record }) });
       } catch (_) {}
 
+      lastSubmittedRecord = record;
+      unlockDownload();
       document.getElementById("ticketCode").textContent = ticket;
-      document.getElementById("ticketSummary").textContent = `নাম: ${name} | ফোন: ${phone} | সেবা: ${record.service}`;
+      document.getElementById("ticketSummary").textContent = `নাম: ${record.name} | ফোন: ${record.phone} | সেবা: ${record.service}`;
       document.getElementById("ticketBox").style.display = "block";
-      document.getElementById("applyForm").reset();
+      previewApplication();
       btn.disabled = false;
     }
+
+    function downloadSubmittedReceipt() {
+      if (!lastSubmittedRecord || !lastSubmittedRecord.ticket) { alert("আগে আবেদন সাবমিট করুন।"); return; }
+      const r = lastSubmittedRecord;
+      const lines = ["Tech & Print Hub (Graphic Studio)", "Application Receipt", "----------------------------------------", `Ticket No : ${r.ticket}`, `Status    : ${r.status}`, ...(r.items || []).map((it) => `${it.label} : ${it.value || "-"}`)].join("\n");
+      const blob = new Blob([lines], { type:"text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = `${r.ticket}-application.txt`;
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    }
+
+    async function trackTicket(e) {
+      e.preventDefault();
+      const code = document.getElementById("trackCode").value.trim().toUpperCase();
+      const box = document.getElementById("trackerRes");
+      const btn = document.getElementById("trackBtn");
+      btn.disabled = true; box.className = "tracker-res"; box.style.display = "block"; box.textContent = "যাচাই করা হচ্ছে...";
+      try {
+        const res = await fetch(`${BACKEND_URL}?ticket=${encodeURIComponent(code)}`, { cache:"no-store" });
+        const data = await res.json();
+        if (data && data.ok && data.ticket) {
+          const t = data.ticket;
+          box.innerHTML = `<strong>টিকিট:</strong> ${t.ticket} | <strong>নাম:</strong> ${t.name || "-"} | <strong>স্ট্যাটাস:</strong> ${t.status} | <strong>বকেয়া:</strong> ${t.due_amount || 0} টাকা${t.receipt_no ? ` | <strong>রিসিট:</strong> ${t.receipt_no}` : ""}`;
+          btn.disabled = false; return;
+        }
+      } catch (_) {}
+      box.className = "tracker-res err"; box.textContent = `❌ "${code}" নম্বরটি পাওয়া যায়নি।`; btn.disabled = false;
+    }
   </script>
-  <script src="admin-bar.js?v=20261219b"></script>
+  <script src="admin-bar.js?v=20261220e"></script>
 </body>
 </html>
