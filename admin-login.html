@@ -120,6 +120,14 @@
       .nav-links { overflow-x: auto; flex-wrap: nowrap; max-width: 100%; scrollbar-width: none; }
       .nav-links::-webkit-scrollbar { display: none; }
     }
+    @media (max-width: 768px) {
+      header .nav-links,
+      header #mainNav,
+      header .menu-toggle,
+      header .hamburger {
+        display: none !important;
+      }
+    }
     @media (max-width: 640px) {
       .footer-inner { flex-direction: column; text-align: center; }
     }
@@ -304,6 +312,6 @@
     }
   </script>
 
-  <script src="admin-bar.js?v=20261220e"></script>
+  <script src="admin-bar.js?v=20261220f"></script>
 </body>
 </html>
