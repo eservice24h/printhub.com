@@ -33,7 +33,6 @@
       line-height: 1.6;
     }
 
-    /* উপরের বার ও নিচের ফুটার একই কালার */
     header, footer {
       background: var(--primary);
       color: #e2e8f0;
@@ -108,7 +107,6 @@
       background: #0f766e;
     }
 
-    /* SVG হ্যামবার্গার মেনু বাটন (মোবাইলে) */
     .mobile-menu-btn {
       display: none;
       background: rgba(255,255,255,0.12);
@@ -122,14 +120,12 @@
       justify-content: center;
     }
 
-    /* মূল কন্টেইনার */
     .container {
       max-width: 1120px;
       margin: auto;
       padding: 18px 16px 20px;
     }
 
-    /* টিকিট ট্র্যাকার (একদম উপরে) */
     .tracker-box {
       background: #f0f9ff;
       border: 1px solid #bae6fd;
@@ -143,15 +139,8 @@
       gap: 12px;
     }
 
-    .tracker-text h3 {
-      font-size: 17px;
-      color: #0369a1;
-    }
-
-    .tracker-text p {
-      font-size: 13.5px;
-      color: #0c4a6e;
-    }
+    .tracker-text h3 { font-size: 17px; color: #0369a1; }
+    .tracker-text p { font-size: 13.5px; color: #0c4a6e; }
 
     .tracker-form {
       display: flex;
@@ -187,7 +176,6 @@
       display: none;
     }
 
-    /* লাইভ ঘড়ি ও নোটিশ */
     .top-strip {
       display: grid;
       grid-template-columns: 1fr 2fr;
@@ -206,16 +194,8 @@
       justify-content: center;
     }
 
-    .clock-time {
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: 1px;
-    }
-
-    .clock-date {
-      font-size: 13px;
-      color: #cbd5e1;
-    }
+    .clock-time { font-size: 24px; font-weight: 700; letter-spacing: 1px; }
+    .clock-date { font-size: 13px; color: #cbd5e1; }
 
     .notice-box {
       background: var(--notice-bg);
@@ -228,18 +208,9 @@
       justify-content: center;
     }
 
-    .notice-box h3 {
-      font-size: 15px;
-      color: #b45309;
-      margin-bottom: 2px;
-    }
+    .notice-box h3 { font-size: 15px; color: #b45309; margin-bottom: 2px; }
+    .notice-box p { font-size: 14px; color: #451a03; }
 
-    .notice-box p {
-      font-size: 14px;
-      color: #451a03;
-    }
-
-    /* হিরো সেকশন (দুই কলাম: লেখা + নিজের ছবি) */
     .hero {
       background: #fff;
       border: 1px solid var(--border);
@@ -260,23 +231,9 @@
       margin: 0 auto 20px;
     }
 
-    .hero-text h2 {
-      font-size: 26px;
-      color: var(--primary);
-      line-height: 1.35;
-      margin-bottom: 10px;
-    }
-
-    .hero-text p {
-      font-size: 15px;
-      color: var(--muted);
-      margin: 0;
-    }
-
-    .hero-image {
-      text-align: center;
-    }
-
+    .hero-text h2 { font-size: 26px; color: var(--primary); line-height: 1.35; margin-bottom: 10px; }
+    .hero-text p { font-size: 15px; color: var(--muted); margin: 0; }
+    .hero-image { text-align: center; }
     .hero-image img {
       width: 100%;
       max-width: 280px;
@@ -308,43 +265,14 @@
       margin-bottom: 6px;
     }
 
-    .cta-btn:hover {
-      background: var(--accent-hover);
-    }
+    .cta-btn:hover { background: var(--accent-hover); }
+    .cta-note { font-size: 13px; color: #065f46; }
 
-    .cta-note {
-      font-size: 13px;
-      color: #065f46;
-    }
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin: 26px 0 14px; }
+    .section-header h3 { font-size: 20px; color: var(--primary); }
 
-    /* সেকশন হেডার */
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin: 26px 0 14px;
-    }
-
-    .section-header h3 {
-      font-size: 20px;
-      color: var(--primary);
-    }
-
-    /* ৩টি সহজ ধাপ */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .step-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      text-align: center;
-    }
-
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .step-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 18px; text-align: center; }
     .step-num {
       width: 34px;
       height: 34px;
@@ -357,44 +285,14 @@
       font-weight: 700;
       margin-bottom: 8px;
     }
+    .step-card h4 { font-size: 16px; margin-bottom: 4px; }
+    .step-card p { font-size: 13px; color: var(--muted); }
 
-    .step-card h4 {
-      font-size: 16px;
-      margin-bottom: 4px;
-    }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0; }
+    .stat-box { background: var(--primary); color: #fff; padding: 18px; border-radius: 12px; text-align: center; }
+    .stat-box h4 { font-size: 24px; color: #2dd4bf; }
+    .stat-box p { font-size: 13px; color: #cbd5e1; }
 
-    .step-card p {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* পরিসংখ্যান */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin: 24px 0;
-    }
-
-    .stat-box {
-      background: var(--primary);
-      color: #fff;
-      padding: 18px;
-      border-radius: 12px;
-      text-align: center;
-    }
-
-    .stat-box h4 {
-      font-size: 24px;
-      color: #2dd4bf;
-    }
-
-    .stat-box p {
-      font-size: 13px;
-      color: #cbd5e1;
-    }
-
-    /* যোগাযোগ ব্যানার */
     .contact-banner {
       margin-top: 26px;
       background: var(--primary-light);
@@ -406,44 +304,12 @@
       gap: 16px;
       align-items: center;
     }
+    .contact-banner h3 { font-size: 20px; margin-bottom: 6px; }
+    .contact-banner p { font-size: 14px; color: #cbd5e1; }
+    .contact-actions { display: flex; flex-direction: column; gap: 10px; }
+    .btn-wa { background: #22c55e; color: #fff; text-decoration: none; text-align: center; padding: 12px; border-radius: 10px; font-weight: 600; }
+    .btn-outline { border: 1px solid #475569; color: #fff; text-decoration: none; text-align: center; padding: 10px; border-radius: 10px; font-size: 14px; }
 
-    .contact-banner h3 {
-      font-size: 20px;
-      margin-bottom: 6px;
-    }
-
-    .contact-banner p {
-      font-size: 14px;
-      color: #cbd5e1;
-    }
-
-    .contact-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .btn-wa {
-      background: #22c55e;
-      color: #fff;
-      text-decoration: none;
-      text-align: center;
-      padding: 12px;
-      border-radius: 10px;
-      font-weight: 600;
-    }
-
-    .btn-outline {
-      border: 1px solid #475569;
-      color: #fff;
-      text-decoration: none;
-      text-align: center;
-      padding: 10px;
-      border-radius: 10px;
-      font-size: 14px;
-    }
-
-    /* ভাসমান WhatsApp বাটন */
     .floating-wa {
       position: fixed;
       bottom: 20px;
@@ -462,34 +328,11 @@
       gap: 6px;
     }
 
-    /* ফুটারের এক কোণায় Operated by Istiake Mahin */
-    footer {
-      padding: 18px 16px;
-      font-size: 13px;
-      margin-top: 26px;
-    }
+    footer { padding: 18px 16px; font-size: 13px; margin-top: 26px; }
+    .footer-inner { max-width: 1120px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .operated-by { font-size: 12.5px; color: #94a3b8; font-weight: 500; }
+    .operated-by strong { color: #2dd4bf; }
 
-    .footer-inner {
-      max-width: 1120px;
-      margin: auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .operated-by {
-      font-size: 12.5px;
-      color: #94a3b8;
-      font-weight: 500;
-    }
-
-    .operated-by strong {
-      color: #2dd4bf;
-    }
-
-    /* মোবাইল রেসপনসিভ */
     @media (max-width: 768px) {
       .brand h1 { font-size: 18px; }
       .brand span { font-size: 10px; }
@@ -522,7 +365,6 @@
 </head>
 <body>
 
-  <!-- হেডার (ইংরেজি মেনু বার) -->
   <header>
     <div class="nav-container">
       <a href="index.html" class="brand">
@@ -530,7 +372,6 @@
         <span>Graphic Studio</span>
       </a>
 
-      <!-- SVG হ্যামবার্গার মেনু বাটন (মোবাইলে) -->
       <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
           <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -545,14 +386,13 @@
         <a href="design-printing.html">Design & Printing</a>
         <a href="tools.html">Free Tools</a>
         <a href="contact.html">Contact</a>
-        <a href="admin.html" class="admin-link">Admin Panel</a>
+        <a href="admin-login.html" class="admin-link">Admin Login</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
 
-    <!-- টিকিট স্ট্যাটাস ট্র্যাকার (একদম উপরে) -->
     <div class="tracker-box">
       <div class="tracker-text">
         <h3>🔎 আপনার আবেদনের অবস্থা (Status) জানুন</h3>
@@ -565,7 +405,6 @@
       <div id="trackResult"></div>
     </div>
 
-    <!-- লাইভ ঘড়ি ও নোটিশ -->
     <div class="top-strip">
       <div class="clock-box">
         <div class="clock-time" id="liveTime">00:00:00</div>
@@ -573,16 +412,15 @@
       </div>
       <div class="notice-box">
         <h3>📢 নোটিশ বোর্ড</h3>
-        <p id="noticeText">স্বাগতম! আমাদের সকল ডিজাইন, প্রিন্টিং ও অনলাইন সার্ভিস নিয়মিত চালু রয়েছে। কোনো লগইন ছাড়াই সরাসরি আপনার প্রয়োজনীয় সেবার জন্য আবেদন করতে পারবেন।</p>
+        <p id="noticeText" data-admin-notice>স্বাগতম! আমাদের সকল ডিজাইন, প্রিন্টিং ও অনলাইন সার্ভিস নিয়মিত চালু রয়েছে। কোনো লগইন ছাড়াই সরাসরি আপনার প্রয়োজনীয় সেবার জন্য আবেদন করতে পারবেন।</p>
       </div>
     </div>
 
-    <!-- হিরো সেকশন (গুছিয়ে লেখা বার্তা + নিজের আপলোড করা PNG ছবি) -->
     <section class="hero">
       <div class="hero-split">
         <div class="hero-text">
           <h2>ডিজাইন, প্রিন্টিং এবং অনলাইনের সকল কাজ এখন এক প্ল্যাটফর্মে।</h2>
-          <p>কোনো ঝামেলা বা অ্যাকাউন্ট ছাড়াই সরকারি ও অনলাইন আবেদন, গ্রাফিক্স ডিজাইন, অফসেট প্রিন্টিং এবং প্রয়োজনীয় সকল ফ্রি টুলস ব্যবহার করুন—দ্রুত, নিরাপদ ও নির্ভরযোগ্যভাবে।</p>
+          <p>কোনো ঝামেলা বা অ্যাকাউন্ট ছাড়াই সরকারি ও অনলাইন আবেদন, গ্রাফিক্স ডিজাইন, অফসেট প্রিন্টিং এবং প্রয়োজনীয় সকল ফ্রি টুলস ব্যবহার করুন—দ্রুত, নিরাপদ ও নির্ভরযোগ্যভাবে।</p>
         </div>
 
         <div class="hero-image">
@@ -596,7 +434,6 @@
       </div>
     </section>
 
-    <!-- কীভাবে আবেদন করবেন -->
     <div class="section-header">
       <h3>কীভাবে সেবা গ্রহণ করবেন?</h3>
     </div>
@@ -604,7 +441,7 @@
       <div class="step-card">
         <div class="step-num">১</div>
         <h4>সার্ভিস বেছে নিন</h4>
-        <p>আপনার প্রয়োজনীয় ডিজিটাল সেবা, ডিজাইন বা প্রিন্টিং কাজটি তালিকা থেকে সিলেক্ট করুন।</p>
+        <p>আপনার প্রয়োজনীয় ডিজিটাল সেবা, ডিজাইন বা প্রিন্টিং কাজটি তালিকা থেকে সিলেক্ট করুন।</p>
       </div>
       <div class="step-card">
         <div class="step-num">২</div>
@@ -618,20 +455,18 @@
       </div>
     </div>
 
-    <!-- পরিসংখ্যান -->
     <div class="stats-grid">
       <div class="stat-box"><h4>১০০০+</h4><p>সফলভাবে সম্পন্ন কাজ</p></div>
       <div class="stat-box"><h4>৫০+</h4><p>ডিজিটাল সেবা ও ফ্রি টুলস</p></div>
       <div class="stat-box"><h4>২৪/৭</h4><p>অনলাইন আবেদন ও সাপোর্ট</p></div>
     </div>
 
-    <!-- যোগাযোগ ব্যানার -->
     <section class="contact-banner">
       <div>
-        <h3>জরুরি সহায়তায় যোগাযোগ করুন</h3>
+        <h3>জরুরি সহায়তায় যোগাযোগ করুন</h3>
         <p>📞 +8809638457046</p>
         <p>📧 graphicstudio2026@gmail.com</p>
-        <p>📍 পলাশ বিআইডিসি মোড়ের দক্ষিণ পাশে, ভাগ্যেরপাড়া, পলাশ-১৬১০, নরসিংদী।</p>
+        <p>📍 পলাশ বিআইডিসি মোড়ের দক্ষিণ পাশে, ভাগ্যেরপাড়া, পলাশ-১৬১০, নরসিংদী।</p>
       </div>
       <div class="contact-actions">
         <a href="https://wa.me/8801781230028" target="_blank" class="btn-wa">WhatsApp-এ সরাসরি মেসেজ করুন</a>
@@ -641,10 +476,8 @@
 
   </main>
 
-  <!-- ভাসমান WhatsApp বাটন -->
   <a href="https://wa.me/8801781230028" target="_blank" class="floating-wa">WhatsApp</a>
 
-  <!-- ফুটার (নিচে এক কোণায় Operated by Istiake Mahin) -->
   <footer>
     <div class="footer-inner">
       <div>© ২০২৬ Tech & Print Hub (Graphic Studio)</div>
@@ -653,7 +486,6 @@
   </footer>
 
   <script>
-    // মোবাইল হ্যামবার্গার মেনু টগল
     function toggleMobileMenu() {
       document.getElementById("mainNav").classList.toggle("show");
     }
@@ -661,12 +493,11 @@
     window.addEventListener('click', function(e) {
       const nav = document.getElementById("mainNav");
       const btn = document.querySelector(".mobile-menu-btn");
-      if (!nav.contains(e.target) && !btn.contains(e.target)) {
+      if (nav && btn && !nav.contains(e.target) && !btn.contains(e.target)) {
         nav.classList.remove("show");
       }
     });
 
-    // লাইভ বাংলা ঘড়ি ও তারিখ
     function updateClock() {
       const now = new Date();
       document.getElementById('liveTime').textContent = now.toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
@@ -675,7 +506,14 @@
     setInterval(updateClock, 1000);
     updateClock();
 
-    // টিকিট ট্র্যাকার
+    // লোকাল স্টোরেজ থেকে আপডেট করা নোটিশ লোড
+    try {
+      const st = JSON.parse(localStorage.getItem("tph_admin_state_v1") || "{}");
+      if (st.notice) {
+        document.getElementById("noticeText").textContent = st.notice;
+      }
+    } catch (_) {}
+
     function trackTicket() {
       const ticket = document.getElementById('trackInput').value.trim().toUpperCase();
       const res = document.getElementById('trackResult');
@@ -684,10 +522,22 @@
         res.textContent = '⚠️ অনুগ্রহ করে একটি সঠিক টিকিট নম্বর লিখুন (যেমন: GS2026-5789)।';
         return;
       }
+
+      try {
+        const st = JSON.parse(localStorage.getItem("tph_admin_state_v1") || "{}");
+        const found = (st.tickets || []).find(t => String(t.ticket || "").toUpperCase() === ticket);
+        if (found) {
+          res.style.display = 'block';
+          res.textContent = `✅ টিকিট: ${found.ticket} | নাম: ${found.name} | সেবা: ${found.service} | স্ট্যাটাস: ${found.status}`;
+          return;
+        }
+      } catch (_) {}
+
       res.style.display = 'block';
-      res.textContent = `⏳ টিকিট নম্বর "${ticket}" এর স্ট্যাটাস দেখার জন্য Google Sheet ব্যাকএন্ড কানেক্ট করুন।`;
+      res.textContent = `⏳ টিকিট নম্বর "${ticket}" পাওয়া যায়নি বা এখনো সিঙ্ক হয়নি।`;
     }
   </script>
 
+  <script src="admin-bar.js"></script>
 </body>
 </html>
