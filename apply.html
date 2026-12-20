@@ -8,7 +8,7 @@
   <style>
     :root { --primary:#0f172a; --accent:#0f766e; --accent-hover:#0d5e57; --bg:#f8fafc; --card:#fff; --text:#1e293b; --muted:#64748b; --border:#e2e8f0; }
     * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter','Hind Siliguri',sans-serif; }
-    body { background:var(--bg); color:var(--text); line-height:1.6; }
+    body { background:var(--bg); color:var(--text); min-height:100vh; display:flex; flex-direction:column; line-height:1.6; }
     header, footer { background:var(--primary); color:#e2e8f0; }
     header { position:sticky; top:0; z-index:1000; box-shadow:0 2px 10px rgba(0,0,0,0.15); }
     .nav-container { max-width:1120px; margin:auto; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:12px; position:relative; }
@@ -18,7 +18,7 @@
     .nav-links { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-left:auto; }
     .nav-links a { color:#e2e8f0; text-decoration:none; font-size:14px; padding:6px 11px; border-radius:6px; white-space:nowrap; }
     .nav-links a:hover, .nav-links a.active { background:rgba(255,255,255,0.15); color:#fff; }
-    .container { max-width:880px; margin:auto; padding:24px 16px 46px; }
+    .container { max-width:880px; margin:auto; padding:24px 16px 46px; flex:1; width:100%; }
     .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px; box-shadow:0 4px 14px rgba(15,23,42,0.04); margin-bottom:18px; }
     .card h2 { font-size:21px; color:var(--primary); margin-bottom:4px; }
     .card p.sub { font-size:13.5px; color:var(--muted); margin-bottom:14px; }
@@ -30,7 +30,8 @@
     .form-group input, .form-group select, .form-group textarea { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:9px; font-size:14px; outline:none; }
     .action-bar { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
     .btn { background:var(--accent); color:#fff; border:none; padding:11px 18px; border-radius:10px; font-size:14.5px; font-weight:700; cursor:pointer; }
-    .btn:hover { background:var(--accent-hover); }
+    .btn:hover:not(:disabled) { background:var(--accent-hover); }
+    .btn:disabled { opacity:0.65; cursor:not-allowed; }
     .btn-preview { background:#0f172a; color:#fff; }
     .btn-download { background:#0284c7; color:#fff; }
     .btn-download:disabled, .btn-download.locked { background:#cbd5e1; color:#475569; cursor:not-allowed; }
@@ -67,9 +68,9 @@
   <main class="container">
     <section class="card">
       <h2>আবেদন অনুসন্ধান (Search / Tracking)</h2>
-      <p class="sub">আপনার <strong>GS2026-XXXX</strong> Ticket No দিয়ে কাজের বর্তমান অবস্থা, বকেয়া ও রিসিট খুঁজুন।</p>
+      <p class="sub">আপনার <strong>TPH-00001</strong> Ticket No বা মোবাইল নম্বর দিয়ে কাজের বর্তমান অবস্থা, বকেয়া ও রিসিট খুঁজুন।</p>
       <form class="search-row" onsubmit="trackTicket(event)">
-        <input type="text" id="trackCode" placeholder="Ticket No লিখুন (যেমন: GS2026-1001)" required />
+        <input type="text" id="trackCode" placeholder="Ticket No বা মোবাইল নম্বর লিখুন (যেমন: TPH-00001)" required />
         <button type="submit" class="btn" id="trackBtn">সার্চ করুন</button>
       </form>
       <div class="tracker-res" id="trackerRes"></div>
@@ -80,7 +81,7 @@
       <p class="sub" id="formSubtitle">আগে <strong>Preview</strong> দেখে যাচাই করুন, তারপর <strong>Submit</strong> করুন। সাবমিট সম্পন্ন হলেই <strong>Download</strong> চালু হবে।</p>
 
       <div class="unpublished-box" id="unpublishedBox">
-        এই মুহূর্তে আবেদন ফরম প্রকাশিত (Published) নেই। তবে উপরের সার্চ বার থেকে আপনার Ticket No দিয়ে কাজের অবস্থা দেখতে পারবেন।
+        এই মুহূর্তে আবেদন ফরম প্রকাশিত (Published) নেই। তবে উপরের সার্চ বার থেকে আপনার Ticket No দিয়ে কাজের অবস্থা দেখতে পারবেন।
       </div>
 
       <form id="applyForm" onsubmit="submitApplication(event)">
@@ -91,9 +92,16 @@
           </div>
           <div class="form-grid">
             <div class="form-group"><label for="appEmail">ইমেইল (ঐচ্ছিক)</label><input type="email" id="appEmail" placeholder="example@gmail.com" /></div>
-            <div class="form-group"><label for="appCategory">সেবার ক্যাটাগরি *</label><select id="appCategory"><option value="Digital e-Service">Digital e-Service</option><option value="Design & Printing">Design & Printing</option><option value="Custom Order">Custom Order</option></select></div>
+            <div class="form-group"><label for="appCategory">সেবার ক্যাটাগরি *</label><select id="appCategory"><option value="DIGITAL_ESERVICE">Digital e-Service</option><option value="DESIGN_PRINTING">Design & Printing</option><option value="CUSTOM">Custom Order</option></select></div>
           </div>
-          <div class="form-group"><label for="appDetails">সমস্যার / কাজের বিবরণ *</label><input type="text" id="appDetails" required /></div>
+          <div class="form-grid">
+            <div class="form-group"><label for="appIdType">আইডির ধরন</label><select id="appIdType"><option value="NID">NID</option><option value="Birth">Birth Certificate</option><option value="Passport">Passport</option><option value="Other">Other</option></select></div>
+            <div class="form-group"><label for="appIdValue">আইডি / রেফারেন্স নম্বর</label><input type="text" id="appIdValue" /></div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group"><label for="appDob">জন্ম তারিখ</label><input type="date" id="appDob" /></div>
+            <div class="form-group"><label for="appDetails">সমস্যার / কাজের বিবরণ *</label><input type="text" id="appDetails" required /></div>
+          </div>
           <div class="form-group"><label for="appNote">অতিরিক্ত নোট</label><textarea id="appNote" rows="3"></textarea></div>
         </div>
 
@@ -106,7 +114,7 @@
       </form>
 
       <div class="preview-box" id="previewBox"><h3>আবেদনের প্রিভিউ</h3><div id="previewContent"></div></div>
-      <div class="ticket-box" id="ticketBox"><div>✅ আবেদন সফলভাবে সাবমিট হয়েছে। আপনার Ticket No:</div><div class="ticket-code" id="ticketCode">GS2026-0000</div><div id="ticketSummary"></div></div>
+      <div class="ticket-box" id="ticketBox"><div>✅ আবেদন সফলভাবে সাবমিট হয়েছে। আপনার Ticket No:</div><div class="ticket-code" id="ticketCode">TPH-00000</div><div id="ticketSummary"></div></div>
     </section>
   </main>
 
@@ -115,7 +123,7 @@
   <script>
     const STATE_KEY = "tph_admin_state_v1";
     const FORM_CFG_KEY = "tph_apply_form_cfg_v1";
-    const BACKEND_URL = "https://script.google.com/macros/s/AKfycbx_1aLQGxcELfqG9gDB3FPf_QArGSlKlFnzSA30dw02hHjByXkyxVlEHjrbWG9q6YT98Q/exec";
+    const BACKEND_URL = "https://script.google.com/macros/s/AKfycbzZoNWvsAuona01bYbJsfC3hUwwh85xQoG2FF6r4DHQw5A5JQBCqo_Xoe69ngkCinby/exec";
 
     let lastSubmittedRecord = null;
     let isDynamicForm = false;
@@ -124,7 +132,7 @@
       const btn = document.getElementById("downloadBtn");
       btn.disabled = false;
       btn.classList.remove("locked");
-      document.getElementById("downloadLockHint").textContent = "✅ সাবমিট সম্পন্ন হয়েছে—এখন Download করতে পারবেন।";
+      document.getElementById("downloadLockHint").textContent = "✅ সাবমিট সম্পন্ন হয়েছে—এখন Download করতে পারবেন।";
     }
 
     function renderDynamicFields(fields) {
@@ -140,7 +148,7 @@
           const opts = String(f.options || "").split(",").map((s) => s.trim()).filter(Boolean);
           return `<div class="form-group"><label>${f.label}${star}</label><select data-dyn-name="${safeName}" data-dyn-label="${f.label}" ${req}>${opts.map((o) => `<option value="${o}">${o}</option>`).join("")}</select></div>`;
         }
-        const type = ["text", "tel", "email", "number"].includes(f.type) ? f.type : "text";
+        const type = ["text", "tel", "email", "number", "date"].includes(f.type) ? f.type : "text";
         return `<div class="form-group"><label>${f.label}${star}</label><input type="${type}" data-dyn-name="${safeName}" data-dyn-label="${f.label}" ${req} /></div>`;
       }).join("");
     }
@@ -151,19 +159,42 @@
         document.querySelectorAll("#dynamicFieldsWrap [data-dyn-name]").forEach((el) => {
           items.push({ label: el.dataset.dynLabel || el.dataset.dynName, value: el.value.trim() });
         });
-        return { name:(items[0]&&items[0].value)||"Applicant", phone:(items[1]&&items[1].value)||"", email:"", category:"Dynamic Form", details:items.map((x)=>`${x.label}: ${x.value}`).join(" | "), note:"", items };
+        return {
+          name: (items[0] && items[0].value) || "Applicant",
+          mobile: (items[1] && items[1].value) || "",
+          customerEmail: "",
+          mainCategory: "CUSTOM",
+          service: items.map((x) => `${x.label}: ${x.value}`).join(" | "),
+          idType: "",
+          idValue: "",
+          dob: "",
+          note: "",
+          items
+        };
       }
       const name = document.getElementById("appName").value.trim();
-      const phone = document.getElementById("appPhone").value.trim();
-      const email = document.getElementById("appEmail").value.trim();
-      const category = document.getElementById("appCategory").value;
-      const details = document.getElementById("appDetails").value.trim();
+      const mobile = document.getElementById("appPhone").value.trim();
+      const customerEmail = document.getElementById("appEmail").value.trim();
+      const mainCategory = document.getElementById("appCategory").value;
+      const idType = document.getElementById("appIdType").value;
+      const idValue = document.getElementById("appIdValue").value.trim();
+      const dob = document.getElementById("appDob").value;
+      const service = document.getElementById("appDetails").value.trim();
       const note = document.getElementById("appNote").value.trim();
-      return { name, phone, email, category, details, note, items:[
-        { label:"আবেদনকারীর নাম", value:name }, { label:"মোবাইল / WhatsApp", value:phone },
-        { label:"ইমেইল", value:email||"-" }, { label:"সেবার ক্যাটাগরি", value:category },
-        { label:"সমস্যার / কাজের বিবরণ", value:details }, { label:"অতিরিক্ত নোট", value:note||"-" }
-      ]};
+      return {
+        name, mobile, customerEmail, mainCategory, service, idType, idValue, dob, note,
+        items: [
+          { label: "আবেদনকারীর নাম", value: name },
+          { label: "মোবাইল / WhatsApp", value: mobile },
+          { label: "ইমেইল", value: customerEmail || "-" },
+          { label: "সেবার ক্যাটাগরি", value: mainCategory },
+          { label: "আইডির ধরন", value: idType || "-" },
+          { label: "আইডি নম্বর", value: idValue || "-" },
+          { label: "জন্ম তারিখ", value: dob || "-" },
+          { label: "সমস্যার / কাজের বিবরণ", value: service },
+          { label: "অতিরিক্ত নোট", value: note || "-" }
+        ]
+      };
     }
 
     function previewApplication() {
@@ -186,7 +217,7 @@
         if (cached && typeof cached.published === "boolean") applyFormGate(cached.published, cached.title, cached.subtitle, cached.fields);
       } catch (_) {}
       try {
-        const res = await fetch(`${BACKEND_URL}?action=form_config`, { cache:"no-store" });
+        const res = await fetch(`${BACKEND_URL}?action=form_config`, { cache: "no-store" });
         const data = await res.json();
         if (data && data.ok) {
           const published = !!data.published;
@@ -205,8 +236,43 @@
       btn.disabled = true;
 
       const data = collectFormData();
-      const ticket = "GS2026-" + Math.floor(1000 + Math.random() * 9000);
-      const record = { ticket, name:data.name, phone:data.phone, email:data.email, category:data.category, service:`${data.category}: ${data.details}`, note:data.note, items:data.items, status:"Pending", createdAt:new Date().toISOString() };
+      let ticketNo = "";
+      let serverSaved = false;
+
+      try {
+        const res = await fetch(BACKEND_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "submit_application",
+            name: data.name,
+            mobile: data.mobile,
+            customerEmail: data.customerEmail,
+            mainCategory: data.mainCategory,
+            service: data.service,
+            idType: data.idType,
+            idValue: data.idValue,
+            dob: data.dob
+          })
+        });
+        const out = await res.json();
+        if (out && out.ok && out.ticketNo) {
+          ticketNo = out.ticketNo;
+          serverSaved = true;
+        }
+      } catch (_) {}
+
+      if (!ticketNo) ticketNo = "TPH-LOCAL-" + Math.floor(1000 + Math.random() * 9000);
+
+      const record = {
+        ticketNo,
+        name: data.name,
+        phone: data.mobile,
+        service: `${data.mainCategory}: ${data.service}`,
+        items: data.items,
+        status: "অপেক্ষমাণ",
+        createdAt: new Date().toISOString()
+      };
 
       try {
         const st = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
@@ -214,48 +280,76 @@
         localStorage.setItem(STATE_KEY, JSON.stringify(st));
       } catch (_) {}
 
-      try {
-        await fetch(BACKEND_URL, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({ action:"ticket", ticket:record }) });
-      } catch (_) {}
-
       lastSubmittedRecord = record;
       unlockDownload();
-      document.getElementById("ticketCode").textContent = ticket;
-      document.getElementById("ticketSummary").textContent = `নাম: ${record.name} | ফোন: ${record.phone} | সেবা: ${record.service}`;
+      document.getElementById("ticketCode").textContent = ticketNo;
+      document.getElementById("ticketSummary").textContent =
+        `নাম: ${record.name} | ফোন: ${record.phone} | সেবা: ${record.service}` +
+        (serverSaved ? "" : " (অফলাইন/সার্ভার পেন্ডিং—পরে আবার যাচাই করুন)");
       document.getElementById("ticketBox").style.display = "block";
+      document.getElementById("trackCode").value = ticketNo;
       previewApplication();
       btn.disabled = false;
     }
 
     function downloadSubmittedReceipt() {
-      if (!lastSubmittedRecord || !lastSubmittedRecord.ticket) { alert("আগে আবেদন সাবমিট করুন।"); return; }
+      if (!lastSubmittedRecord || !lastSubmittedRecord.ticketNo) { alert("আগে আবেদন সাবমিট করুন।"); return; }
       const r = lastSubmittedRecord;
-      const lines = ["Tech & Print Hub (Graphic Studio)", "Application Receipt", "----------------------------------------", `Ticket No : ${r.ticket}`, `Status    : ${r.status}`, ...(r.items || []).map((it) => `${it.label} : ${it.value || "-"}`)].join("\n");
-      const blob = new Blob([lines], { type:"text/plain;charset=utf-8" });
+      const lines = [
+        "Tech & Print Hub (Graphic Studio)",
+        "Application Receipt",
+        "----------------------------------------",
+        `Ticket No : ${r.ticketNo}`,
+        `Status    : ${r.status}`,
+        ...(r.items || []).map((it) => `${it.label} : ${it.value || "-"}`)
+      ].join("\n");
+      const blob = new Blob([lines], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url; a.download = `${r.ticket}-application.txt`;
-      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      a.href = url;
+      a.download = `${r.ticketNo}-application.txt`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
     }
 
     async function trackTicket(e) {
       e.preventDefault();
-      const code = document.getElementById("trackCode").value.trim().toUpperCase();
+      const code = document.getElementById("trackCode").value.trim();
       const box = document.getElementById("trackerRes");
       const btn = document.getElementById("trackBtn");
-      btn.disabled = true; box.className = "tracker-res"; box.style.display = "block"; box.textContent = "যাচাই করা হচ্ছে...";
+      btn.disabled = true;
+      box.className = "tracker-res";
+      box.style.display = "block";
+      box.textContent = "যাচাই করা হচ্ছে...";
+
       try {
-        const res = await fetch(`${BACKEND_URL}?ticket=${encodeURIComponent(code)}`, { cache:"no-store" });
+        const res = await fetch(BACKEND_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "track_ticket", query: code })
+        });
         const data = await res.json();
-        if (data && data.ok && data.ticket) {
-          const t = data.ticket;
-          box.innerHTML = `<strong>টিকিট:</strong> ${t.ticket} | <strong>নাম:</strong> ${t.name || "-"} | <strong>স্ট্যাটাস:</strong> ${t.status} | <strong>বকেয়া:</strong> ${t.due_amount || 0} টাকা${t.receipt_no ? ` | <strong>রিসিট:</strong> ${t.receipt_no}` : ""}`;
-          btn.disabled = false; return;
+        if (data && data.ok && data.record) {
+          const r = data.record;
+          box.innerHTML =
+            `<strong>Ticket No:</strong> ${r.ticketNo || code} | ` +
+            `<strong>নাম:</strong> ${r.name || "-"} | ` +
+            `<strong>স্ট্যাটাস:</strong> ${r.status || "অপেক্ষমাণ"} | ` +
+            `<strong>বকেয়া:</strong> ${r.amountDue || 0} টাকা` +
+            (r.updatedBy ? ` | <strong>আপডেট:</strong> ${r.updatedBy}` : "");
+          btn.disabled = false;
+          return;
         }
       } catch (_) {}
-      box.className = "tracker-res err"; box.textContent = `❌ "${code}" নম্বরটি পাওয়া যায়নি।`; btn.disabled = false;
+
+      box.className = "tracker-res err";
+      box.textContent = `❌ "${code}" নম্বরটি পাওয়া যায়নি।`;
+      btn.disabled = false;
     }
   </script>
   <script src="admin-bar.js?v=20261220e"></script>
+  <script src="track-bar.js?v=20261220"></script>
 </body>
 </html>
