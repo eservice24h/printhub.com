@@ -142,7 +142,7 @@
         .top-display-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to right, rgba(15,23,42,0.84), rgba(15,23,42,0.28));
+            background: linear-gradient(to right, rgba(15,23,42,0.74), rgba(15,23,42,0.22));
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -428,21 +428,16 @@
             font-size: 0.82rem;
         }
 
-        /* Desktop: single viewport fit without page scroll */
         @media (min-width: 1025px) {
             body {
                 height: 100dvh;
                 overflow: hidden;
             }
         }
-
-        /* Tablet */
         @media (max-width: 1024px) and (min-width: 769px) {
             .cat-grid { grid-template-columns: repeat(3, 1fr); }
             .sub-grid { grid-template-columns: repeat(2, 1fr); }
         }
-
-        /* Phone: full-screen natural vertical scroll */
         @media (max-width: 768px) {
             body {
                 height: auto;
@@ -510,7 +505,14 @@
         </div>
 
         <div class="top-display-banner" id="topDisplayBanner">
-            <img src="images/eservice/eservice-banner.jpg" alt="Digital e-Service Display" loading="lazy" onerror="this.style.display='none'">
+            <img
+                id="topBannerImg"
+                src="images/eservice/eservice-banner.jpg?v=20261221"
+                alt="Digital e-Service Display"
+                loading="eager"
+                data-fallbacks='["images/eservice/eservice-banner.jpg","images/eservice/eservice-banner.png","images/eservice/eservice-banner.webp","images/design-printing/poster-01.jpg"]'
+                onerror="handleBannerError(this)"
+            >
             <div class="top-display-overlay">
                 <div>
                     <strong>Tech &amp; Print Hub — e-Service Desk</strong>
@@ -620,6 +622,19 @@
     <a href="https://wa.me/8801781230028?text=Hello%20Tech%20%26%20Print%20Hub%2C%20I%20need%20Digital%20e-Service." class="floating-wa" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
 
     <script>
+        function handleBannerError(img) {
+            try {
+                const list = JSON.parse(img.dataset.fallbacks || '[]');
+                const idx = Number(img.dataset.fbIdx || 0);
+                if (idx < list.length) {
+                    img.dataset.fbIdx = String(idx + 1);
+                    img.src = list[idx];
+                    return;
+                }
+            } catch (_) {}
+            img.style.display = 'none';
+        }
+
         const STATE_KEY = 'tph_eservice_state_v1';
         const APP_KEY = 'tph_applications_v1';
         const GAS_KEY = 'tph_eservice_gas_url_v1';
