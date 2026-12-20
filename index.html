@@ -2,62 +2,243 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Tech & Print Hub | Graphic Studio</title>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root { --primary:#0f172a; --accent:#0f766e; --accent-hover:#0d5e57; --bg:#f8fafc; --card:#fff; --text:#1e293b; --muted:#64748b; --border:#e2e8f0; }
     * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter','Hind Siliguri',sans-serif; }
-    body { background:var(--bg); color:var(--text); line-height:1.6; }
-    header, footer { background:var(--primary); color:#e2e8f0; }
+    body {
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.45;
+      min-height:100vh;
+      min-height:100dvh;
+      display:flex;
+      flex-direction:column;
+      overflow-x:hidden;
+    }
+    header, footer { background:var(--primary); color:#e2e8f0; flex-shrink:0; }
     header { position:sticky; top:0; z-index:1000; box-shadow:0 2px 10px rgba(0,0,0,0.15); }
-    .nav-container { max-width:1120px; margin:auto; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:12px; position:relative; }
+    .nav-container { max-width:1120px; margin:auto; padding:0 16px; height:68px; display:flex; justify-content:space-between; align-items:center; gap:12px; position:relative; }
     .brand { display:flex; flex-direction:column; text-decoration:none; color:#fff; flex-shrink:0; }
     .brand h1 { font-size:20px; font-weight:700; line-height:1.1; }
     .brand span { font-size:11px; color:#cbd5e1; margin-top:2px; }
-    .nav-links { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-left:auto; }
+    .nav-links { display:flex; gap:6px; align-items:center; flex-wrap:nowrap; margin-left:auto; }
     .nav-links a { color:#e2e8f0; text-decoration:none; font-size:14px; padding:6px 11px; border-radius:6px; white-space:nowrap; }
     .nav-links a:hover, .nav-links a.active { background:rgba(255,255,255,0.15); color:#fff; }
-    .container { max-width:1120px; margin:auto; padding:20px 16px 40px; }
-    .top-meta-row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
-    .notice-bar { flex:1; min-width:260px; background:#f0fdfa; border:1px solid #99f6e4; color:#0f766e; padding:10px 14px; border-radius:10px; font-size:14px; font-weight:600; display:flex; align-items:center; gap:8px; }
-    .live-time-pill { background:var(--primary); color:#fff; border:1px solid #1e293b; padding:10px 14px; border-radius:10px; font-size:13.5px; font-weight:700; display:flex; align-items:center; gap:8px; white-space:nowrap; }
+
+    /* Keep admin-bar.js order: Profile (G) first, 3-dot menu second */
+    .tph-dots-wrap {
+      display:inline-flex !important;
+      flex-direction:row !important;
+      align-items:center !important;
+      gap:8px !important;
+      margin-left:auto !important;
+      flex-shrink:0;
+      position:relative;
+      z-index:1200;
+    }
+    .tph-avatar-btn { order:1 !important; display:inline-flex !important; }
+    .tph-dots-btn { order:2 !important; display:inline-flex !important; }
+    .tph-dots-menu { z-index:2500 !important; }
+
+    main.container {
+      flex:1;
+      width:100%;
+      max-width:1120px;
+      margin:auto;
+      padding:12px 16px 14px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      min-height:0;
+    }
+    .top-meta-row {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:8px;
+      flex-shrink:0;
+    }
+    .live-cal-pill {
+      background:#f0fdfa;
+      color:#0f766e;
+      border:1px solid #99f6e4;
+      padding:7px 12px;
+      border-radius:10px;
+      font-size:12.5px;
+      font-weight:700;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+    .live-time-pill {
+      background:var(--primary);
+      color:#fff;
+      border:1px solid #1e293b;
+      padding:7px 12px;
+      border-radius:10px;
+      font-size:12.5px;
+      font-weight:700;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      white-space:nowrap;
+    }
     .live-time-pill span.dot { width:8px; height:8px; border-radius:50%; background:#2dd4bf; display:inline-block; }
-    .hero { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:28px; box-shadow:0 4px 16px rgba(15,23,42,0.04); margin-bottom:22px; }
-    .hero-top { display:grid; grid-template-columns:1.2fr 0.8fr; gap:24px; align-items:center; margin-bottom:22px; }
-    .hero h2 { font-size:28px; color:var(--primary); line-height:1.3; margin-bottom:10px; }
-    .hero p.lead { color:var(--muted); font-size:15px; }
-    .hero-badge-box { background:linear-gradient(135deg,#f0fdfa,#eff6ff); border:1px solid #ccfbf1; border-radius:14px; padding:14px; text-align:center; }
-    .hero-photo-frame { width:100%; aspect-ratio:16/10; border-radius:10px; overflow:hidden; background:#e2e8f0; border:1px solid #cbd5e1; margin-bottom:12px; display:flex; align-items:center; justify-content:center; }
+
+    .hero {
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:12px 16px;
+      box-shadow:0 4px 16px rgba(15,23,42,0.04);
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      flex-shrink:0;
+    }
+    .hero-top { display:grid; grid-template-columns:1.25fr 0.75fr; gap:14px; align-items:center; }
+    .hero h2 { font-size:20px; color:var(--primary); line-height:1.22; margin-bottom:4px; }
+    .hero p.lead { color:var(--muted); font-size:12.5px; }
+    .hero-badge-box { background:linear-gradient(135deg,#f0fdfa,#eff6ff); border:1px solid #ccfbf1; border-radius:12px; padding:8px; text-align:center; }
+    .hero-photo-frame { width:100%; aspect-ratio:16/9; max-height:92px; border-radius:8px; overflow:hidden; background:#e2e8f0; border:1px solid #cbd5e1; margin-bottom:5px; display:flex; align-items:center; justify-content:center; }
     .hero-photo-frame img { width:100%; height:100%; object-fit:cover; display:block; }
-    .hero-badge-box strong { display:block; font-size:18px; color:var(--primary); margin-bottom:4px; }
-    .hero-badge-box span { font-size:13px; color:var(--muted); display:block; line-height:1.45; }
-    .cta-panel { background:#ecfdf5; border:1px solid #a7f3d0; border-radius:14px; padding:18px 20px; text-align:center; }
-    .cta-btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; padding:12px 26px; border-radius:10px; font-size:16px; font-weight:700; margin-bottom:8px; }
+    .hero-badge-box strong { display:block; font-size:13.5px; color:var(--primary); margin-bottom:1px; }
+    .hero-badge-box span { font-size:11px; color:var(--muted); display:block; line-height:1.22; }
+
+    .cta-panel { background:#ecfdf5; border:1px solid #a7f3d0; border-radius:11px; padding:8px 14px; text-align:center; }
+    .cta-btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; padding:6px 16px; border-radius:9px; font-size:13px; font-weight:700; margin-bottom:2px; }
     .cta-btn:hover { background:var(--accent-hover); }
-    .cta-panel p { font-size:13.5px; color:#065f46; }
-    .cta-disabled-note { font-size:13.5px; color:var(--muted); background:#f1f5f9; border:1px dashed #cbd5e1; padding:10px 14px; border-radius:10px; display:inline-block; margin-bottom:8px; }
-    .payment-box { display:none; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; box-shadow:0 4px 14px rgba(15,23,42,0.04); margin-bottom:22px; }
-    .payment-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
-    .payment-head h3 { font-size:18px; color:var(--primary); }
-    .payment-badge { background:#ecfdf5; color:#065f46; border:1px solid #6ee7b7; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:700; }
-    .payment-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
-    .payment-item { background:#f8fafc; border:1px solid #cbd5e1; border-radius:11px; padding:12px; }
-    .payment-item strong { display:block; font-size:13px; color:var(--primary); }
-    .payment-item span { display:block; font-size:15px; color:var(--accent); font-weight:700; margin-top:2px; word-break:break-word; }
-    .payment-note { display:none; margin-top:10px; font-size:13px; color:#475569; background:#f8fafc; padding:10px 12px; border-radius:9px; border:1px solid var(--border); }
-    .section-title { font-size:21px; color:var(--primary); margin:22px 0 12px; }
-    .steps-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
-    .step-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
-    .step-num { display:inline-block; background:var(--primary); color:#fff; font-size:12px; font-weight:700; padding:2px 9px; border-radius:999px; margin-bottom:8px; }
-    .step-card h4 { font-size:15.5px; color:var(--primary); margin-bottom:4px; }
-    .step-card p { font-size:13px; color:var(--muted); }
-    .floating-wa { position:fixed; bottom:20px; right:20px; background:#22c55e; color:#fff; padding:12px 18px; border-radius:50px; text-decoration:none; font-weight:600; font-size:14px; box-shadow:0 4px 14px rgba(34,197,94,0.45); z-index:999; }
-    footer { padding:18px 16px; font-size:13px; margin-top:30px; }
+    .cta-panel p { font-size:11.5px; color:#065f46; }
+    .cta-disabled-note { font-size:11.5px; color:var(--muted); background:#f1f5f9; border:1px dashed #cbd5e1; padding:5px 12px; border-radius:9px; display:inline-block; margin-bottom:2px; }
+
+    /* Notice Card (Expanded for 5-6 notices) */
+    .notice-card {
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      overflow:hidden;
+      box-shadow:0 4px 14px rgba(15,23,42,0.04);
+      flex:1;
+      min-height:240px;
+      display:flex;
+      flex-direction:column;
+    }
+    .notice-card-head {
+      background:linear-gradient(90deg,var(--accent),#15803d);
+      color:#fff;
+      padding:9px 14px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-shrink:0;
+    }
+    .notice-head-icon {
+      width:30px;
+      height:30px;
+      border-radius:8px;
+      background:rgba(255,255,255,0.16);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      font-size:15px;
+      flex-shrink:0;
+    }
+    .notice-card-head h3 { font-size:14.5px; font-weight:700; line-height:1.15; }
+    .notice-card-head p { font-size:11px; color:rgba(255,255,255,0.9); }
+    .notice-list {
+      padding:8px;
+      display:flex;
+      flex-direction:column;
+      gap:5px;
+      flex:1;
+      min-height:0;
+      max-height:340px;
+      overflow-y:auto;
+    }
+    .notice-item {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:6px 10px;
+      border:1px solid var(--border);
+      border-radius:9px;
+      background:#f8fafc;
+      text-decoration:none;
+      color:var(--text);
+      flex-shrink:0;
+    }
+    .notice-item:hover { border-color:var(--accent); background:#f0fdfa; }
+    .notice-date { font-size:10px; font-weight:700; color:var(--muted); margin-bottom:1px; }
+    .notice-title { font-size:12px; font-weight:600; color:var(--primary); line-height:1.22; }
+    .notice-open {
+      width:24px;
+      height:24px;
+      border-radius:999px;
+      background:#e2e8f0;
+      color:var(--primary);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      font-size:12px;
+      font-weight:700;
+      flex-shrink:0;
+    }
+
+    .payment-box { display:none; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:8px 14px; box-shadow:0 4px 14px rgba(15,23,42,0.04); flex-shrink:0; max-height:88px; overflow-y:auto; }
+    .payment-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:5px; }
+    .payment-head h3 { font-size:13px; color:var(--primary); }
+    .payment-badge { background:#ecfdf5; color:#065f46; border:1px solid #6ee7b7; padding:2px 8px; border-radius:999px; font-size:10.5px; font-weight:700; }
+    .payment-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; }
+    .payment-item { background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:5px 10px; }
+    .payment-item strong { display:block; font-size:11px; color:var(--primary); }
+    .payment-item span { display:block; font-size:12px; color:var(--accent); font-weight:700; margin-top:1px; word-break:break-word; }
+    .payment-note { display:none; margin-top:5px; font-size:11px; color:#475569; background:#f8fafc; padding:5px 10px; border-radius:8px; border:1px solid var(--border); }
+
+    .steps-block { display:flex; flex-direction:column; gap:5px; flex-shrink:0; }
+    .section-title { font-size:14.5px; color:var(--primary); }
+    .steps-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+    .step-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:8px 12px; display:flex; flex-direction:column; justify-content:center; }
+    .step-num { display:inline-block; background:var(--primary); color:#fff; font-size:10px; font-weight:700; padding:1.5px 7px; border-radius:999px; margin-bottom:2px; width:fit-content; }
+    .step-card h4 { font-size:13px; color:var(--primary); margin-bottom:1px; }
+    .step-card p { font-size:11px; color:var(--muted); }
+
+    .floating-wa { position:fixed; bottom:18px; right:18px; background:#22c55e; color:#fff; padding:11px 16px; border-radius:50px; text-decoration:none; font-weight:600; font-size:13.5px; box-shadow:0 4px 14px rgba(34,197,94,0.45); z-index:999; }
+    footer { padding:14px 16px; font-size:13px; }
     .footer-inner { max-width:1120px; margin:auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
     .footer-inner strong { color:#2dd4bf; }
-    @media (max-width:860px) { .hero-top, .steps-grid { grid-template-columns:1fr; } .nav-links { overflow-x:auto; flex-wrap:nowrap; max-width:100%; scrollbar-width:none; } .nav-links::-webkit-scrollbar { display:none; } }
-    @media (max-width:768px) { .footer-inner { flex-direction:column; text-align:center; } }
+
+    /* Monitor / Desktop: strict single-viewport fit without outer scroll */
+    @media (min-width: 1025px) {
+      body { height:100dvh; overflow:hidden; }
+      main.container { overflow:hidden; }
+    }
+
+    @media (max-width:860px) {
+      .hero-top, .steps-grid { grid-template-columns:1fr; }
+      .nav-links { overflow-x:auto; flex-wrap:nowrap; max-width:100%; scrollbar-width:none; }
+      .nav-links::-webkit-scrollbar { display:none; }
+    }
+    @media (max-width:768px) {
+      body { height:auto; min-height:100dvh; overflow-y:auto; }
+      .nav-links { display:none !important; }
+      main.container { padding:12px 10px 28px; overflow:visible; gap:12px; }
+      .top-meta-row { justify-content:space-between; }
+      .hero { padding:16px; gap:12px; }
+      .hero h2 { font-size:21px; }
+      .hero-photo-frame { max-height:none; }
+      .notice-card { min-height:auto; }
+      .notice-list { max-height:none; overflow:visible; gap:6px; }
+      .notice-item { padding:8px 10px; }
+      .payment-box { max-height:none; overflow:visible; }
+      .step-card { padding:12px; }
+      .footer-inner { flex-direction:column; text-align:center; }
+      .floating-wa { bottom:14px; right:14px; padding:10px 14px; font-size:12.5px; }
+    }
   </style>
 </head>
 <body>
@@ -69,15 +250,14 @@
         <a href="digital-eservice.html">Digital e-Service</a>
         <a href="design-printing.html">Design & Printing</a>
         <a href="tools.html">Free Tools</a>
-        <a href="apply.html" id="navApplyLink">Application/Tracking</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
     <div class="top-meta-row">
-      <div class="notice-bar"><span>📢</span><span id="noticeText">স্বাগতম! আমাদের সকল ডিজাইন, প্রিন্টিং ও অনলাইন সার্ভিস নিয়মিত চালু রয়েছে।</span></div>
-      <div class="live-time-pill" aria-live="polite"><span class="dot"></span><span id="liveDateTime">লোড হচ্ছে...</span></div>
+      <div class="live-cal-pill" aria-live="polite"><span>📅</span><span id="liveCalendar">লোড হচ্ছে...</span></div>
+      <div class="live-time-pill" aria-live="polite"><span class="dot"></span><span id="liveTime">লোড হচ্ছে...</span></div>
     </div>
 
     <section class="hero">
@@ -103,6 +283,17 @@
       </div>
     </section>
 
+    <section class="notice-card" aria-label="নোটিশ সমূহ">
+      <div class="notice-card-head">
+        <div class="notice-head-icon" aria-hidden="true">🔔</div>
+        <div>
+          <h3>নোটিশ সমূহ</h3>
+          <p>সর্বশেষ সেবা, রক্ষণাবেক্ষণ ও জরুরি ঘোষণা</p>
+        </div>
+      </div>
+      <div class="notice-list" id="noticeList"></div>
+    </section>
+
     <section class="payment-box" id="publicPaymentBox">
       <div class="payment-head">
         <h3>পেমেন্ট পদ্ধতি (Payment Options)</h3>
@@ -112,12 +303,14 @@
       <div class="payment-note" id="publicPaymentNote"></div>
     </section>
 
-    <h3 class="section-title">কীভাবে সেবা গ্রহণ করবেন?</h3>
-    <div class="steps-grid">
-      <div class="step-card"><span class="step-num">ধাপ ১</span><h4>আবেদন জমা দিন</h4><p>আবেদন বাটন প্রকাশিত থাকলে ক্লিক করে নাম, ফোন ও কাজের বিবরণ দিয়ে সাবমিট করুন।</p></div>
-      <div class="step-card"><span class="step-num">ধাপ ২</span><h4>Ticket No সংরক্ষণ করুন</h4><p>সাবমিট করার সাথে সাথে পাওয়া <strong>TPH-XXXXX</strong> নম্বরটি সেভ করে রাখুন।</p></div>
-      <div class="step-card"><span class="step-num">ধাপ ৩</span><h4>ট্র্যাকিং ও ডেলিভারি</h4><p>Application/Tracking পেজে গিয়ে কাজের অবস্থা দেখুন এবং কাজ শেষে রিসিটসহ সংগ্রহ করুন।</p></div>
-    </div>
+    <section class="steps-block">
+      <h3 class="section-title">কীভাবে সেবা গ্রহণ করবেন?</h3>
+      <div class="steps-grid">
+        <div class="step-card"><span class="step-num">ধাপ ১</span><h4>আবেদন জমা দিন</h4><p>আবেদন বাটন প্রকাশিত থাকলে ক্লিক করে নাম, ফোন ও কাজের বিবরণ দিয়ে সাবমিট করুন।</p></div>
+        <div class="step-card"><span class="step-num">ধাপ ২</span><h4>Ticket No সংরক্ষণ করুন</h4><p>সাবমিট করার সাথে সাথে পাওয়া <strong>TPH-XXXXX</strong> নম্বরটি সেভ করে রাখুন।</p></div>
+        <div class="step-card"><span class="step-num">ধাপ ৩</span><h4>ট্র্যাকিং ও ডেলিভারি</h4><p>Application/Tracking পেজে গিয়ে কাজের অবস্থা দেখুন এবং কাজ শেষে রিসিটসহ সংগ্রহ করুন।</p></div>
+      </div>
+    </section>
   </main>
 
   <a href="https://wa.me/8801781230028" target="_blank" rel="noopener noreferrer" class="floating-wa">WhatsApp</a>
@@ -125,6 +318,7 @@
 
   <script>
     const STATE_KEY = "tph_admin_state_v1";
+    const NOTICE_KEY = "tph_notices_v1";
     const FORM_CFG_KEY = "tph_apply_form_cfg_v1";
     const BACKEND_URL = "https://script.google.com/macros/s/AKfycbzZoNWvsAuona01bYbJsfC3hUwwh85xQoG2FF6r4DHQw5A5JQBCqo_Xoe69ngkCinby/exec";
 
@@ -136,15 +330,56 @@
       const now = new Date();
       const d = now.toLocaleDateString("bn-BD", { weekday:"long", day:"numeric", month:"long", year:"numeric", timeZone:"Asia/Dhaka" });
       const t = now.toLocaleTimeString("bn-BD", { hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:true, timeZone:"Asia/Dhaka" });
-      document.getElementById("liveDateTime").textContent = `${d} • ${t}`;
+      const calEl = document.getElementById("liveCalendar");
+      const timeEl = document.getElementById("liveTime");
+      if (calEl) calEl.textContent = d;
+      if (timeEl) timeEl.textContent = t;
     }
     updateBanglaClock();
     setInterval(updateBanglaClock, 1000);
 
-    try {
-      const st = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
-      if (st.notice && st.notice.trim()) document.getElementById("noticeText").textContent = st.notice.trim();
-    } catch (_) {}
+    function renderNotices() {
+      const listEl = document.getElementById("noticeList");
+      if (!listEl) return;
+
+      const fallbackNotices = [
+        { date: "Dec 21, 2026", title: "স্বাগতম! আমাদের সকল ডিজাইন, প্রিন্টিং ও অনলাইন সার্ভিস নিয়মিত চালু রয়েছে।", href: "apply.html", active: true },
+        { date: "Dec 19, 2026", title: "NID, পাসপোর্ট, ভূমি ও চাকরির আবেদনে Ticket No (TPH-XXXXX) সংরক্ষণ করুন।", href: "digital-eservice.html", active: true },
+        { date: "Dec 16, 2026", title: "ব্যানার, পোস্টার ও অফসেট প্রিন্টিংয়ের জন্য সরাসরি WhatsApp-এ যোগাযোগ করুন।", href: "design-printing.html", active: true },
+        { date: "Dec 14, 2026", title: "জরুরি ডকুমেন্ট টাইপিং ও ফর্ম পূরণে দ্রুত ডেলিভারি সুবিধা চালু আছে।", href: "digital-eservice.html", active: true },
+        { date: "Dec 12, 2026", title: "ফ্রি টুলস সেকশন থেকে প্রয়োজনীয় ইউটিলিটি ব্যবহার করতে পারবেন।", href: "tools.html", active: true },
+        { date: "Dec 10, 2026", title: "আবেদনের সর্বশেষ অবস্থা জানতে Application/Tracking পেজ চেক করুন।", href: "apply.html", active: true }
+      ];
+
+      let notices = fallbackNotices;
+      try {
+        const saved = JSON.parse(localStorage.getItem(NOTICE_KEY) || "null");
+        if (Array.isArray(saved) && saved.length) {
+          notices = saved.filter((n) => n && n.active !== false);
+        } else {
+          const st = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
+          if (st.notice && st.notice.trim()) {
+            notices = [{ date: "Latest", title: st.notice.trim(), href: "apply.html", active: true }, ...fallbackNotices.slice(1)];
+          }
+        }
+      } catch (_) {}
+
+      if (!notices.length) {
+        listEl.innerHTML = '<div class="notice-item"><div class="notice-title">বর্তমানে কোনো সক্রিয় নোটিশ নেই।</div></div>';
+        return;
+      }
+
+      listEl.innerHTML = notices.slice(0, 6).map((n) => `
+        <a class="notice-item" href="${esc(n.href || "apply.html")}">
+          <div>
+            <div class="notice-date">📅 ${esc(n.date || "Latest")}</div>
+            <div class="notice-title">${esc(n.title || "")}</div>
+          </div>
+          <span class="notice-open" aria-hidden="true">↗</span>
+        </a>
+      `).join("");
+    }
+    renderNotices();
 
     function applyPublishUI(published, title) {
       const ctaBtn = document.getElementById("homeApplyCta");
@@ -209,6 +444,10 @@
           const published = !!data.published;
           const title = (data.form && data.form.title) || "ডিজিটাল সকল সার্ভিসের জন্য সরাসরি আবেদন করুন";
           const paymentConfig = data.paymentConfig || null;
+          if (Array.isArray(data.notices)) {
+            localStorage.setItem(NOTICE_KEY, JSON.stringify(data.notices));
+            renderNotices();
+          }
           localStorage.setItem(FORM_CFG_KEY, JSON.stringify({ published, ...(data.form || {}), paymentConfig }));
           applyPublishUI(published, title);
           applyPaymentUI(paymentConfig);
@@ -216,6 +455,6 @@
       } catch (_) {}
     })();
   </script>
-  <script src="admin-bar.js?v=20261220e"></script>
+  <script src="admin-bar.js?v=20261221j"></script>
 </body>
 </html>
