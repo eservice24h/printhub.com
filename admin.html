@@ -40,11 +40,13 @@
     .btn-danger { background:#b91c1c; color:#fff; }
     .msg-ok { display:none; margin-top:10px; color:#065f46; background:#ecfdf5; border:1px solid #6ee7b7; padding:10px 12px; border-radius:9px; font-size:13.5px; font-weight:600; }
     .msg-err { display:none; margin-top:10px; color:#991b1b; background:#fef2f2; border:1px solid #fca5a5; padding:10px 12px; border-radius:9px; font-size:13.5px; font-weight:600; }
+    .form-status-banner { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:11px 14px; border-radius:10px; border:1px solid #cbd5e1; background:#f8fafc; margin:10px 0 14px; font-size:13.5px; }
     table { width:100%; border-collapse:collapse; font-size:13.5px; margin-top:10px; }
     th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--border); vertical-align:middle; }
     th { background:#f8fafc; color:var(--primary); font-weight:700; white-space:nowrap; }
     .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11.5px; font-weight:700; background:#ecfdf5; color:#065f46; }
     .pill-warn { background:#fef3c7; color:#92400e; }
+    .pill-off { background:#fee2e2; color:#991b1b; }
     .govt-card { justify-content:flex-start; text-align:left; padding:13px 14px; }
     footer { padding:16px; font-size:13px; text-align:center; color:#94a3b8; }
     footer strong { color:#2dd4bf; }
@@ -79,7 +81,8 @@
     </div>
 
     <div class="admin-tabs" id="adminTabs">
-      <button type="button" class="tab-btn active" data-tab="overview" onclick="switchAdminTab('overview')">Overview</button>
+      <button type="button" class="tab-btn active" data-tab="home" onclick="switchAdminTab('home')">Home Desk</button>
+      <button type="button" class="tab-btn" data-tab="overview" onclick="switchAdminTab('overview')">Overview</button>
       <button type="button" class="tab-btn" data-tab="tickets" onclick="switchAdminTab('tickets')">Tickets & Receipts</button>
       <button type="button" class="tab-btn" data-tab="staff" onclick="switchAdminTab('staff')">Staff & Roles</button>
       <button type="button" class="tab-btn" data-tab="formBuilder" onclick="switchAdminTab('formBuilder')">Form Builder</button>
@@ -87,11 +90,36 @@
       <button type="button" class="tab-btn" data-tab="orders" onclick="switchAdminTab('orders')">Print & Orders</button>
       <button type="button" class="tab-btn" data-tab="govt" onclick="switchAdminTab('govt')">Govt Sites</button>
       <button type="button" class="tab-btn" data-tab="payments" onclick="switchAdminTab('payments')">Payment Methods</button>
+      <button type="button" class="tab-btn" data-tab="calculator" onclick="switchAdminTab('calculator')">Calculator</button>
       <button type="button" class="tab-btn" data-tab="logs" onclick="switchAdminTab('logs')">Logs</button>
     </div>
 
+    <!-- 0. Home Desk -->
+    <section id="tab-home" class="admin-tab-panel">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <h3>Home Desk</h3>
+            <p style="font-size:13px;color:var(--muted);">Quick access to Voter List and essential service portals.</p>
+          </div>
+          <input type="text" id="homeDeskSearch" oninput="renderHomeDeskItems()" placeholder="Search Voter List, NID, BDRIS..." style="padding:8px 12px;border:1px solid #cbd5e1;border-radius:9px;width:240px;" />
+        </div>
+
+        <div id="homeDeskAddBox" style="display:none;margin-bottom:14px;">
+          <div class="create-grid">
+            <input type="text" id="newHomeTitle" placeholder="Item Title (e.g. Police Clearance)" />
+            <input type="text" id="newHomeCat" placeholder="Category (e.g. Voter / NID)" />
+            <input type="text" id="newHomeUrl" placeholder="URL (e.g. voter-slip.html or https://...)" />
+            <button type="button" class="btn" onclick="addHomeDeskItem()">+ Add to List</button>
+          </div>
+        </div>
+
+        <div id="homeDeskGrid" class="create-grid"></div>
+      </div>
+    </section>
+
     <!-- 1. Overview -->
-    <section id="tab-overview" class="admin-tab-panel">
+    <section id="tab-overview" class="admin-tab-panel" style="display:none;">
       <div class="stats-grid">
         <div class="stat-box"><span>Total Tickets</span><strong id="statTotal">0</strong></div>
         <div class="stat-box"><span>Pending</span><strong id="statPending">0</strong></div>
@@ -119,10 +147,10 @@
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
           <div>
             <h3>Tickets & Receipts (Applications Sheet)</h3>
-            <p style="font-size:13px;color:var(--muted);">সব স্টাফ স্ট্যাটাস পরিবর্তন করতে পারবেন; Total/Paid ফি শুধু Super Admin ও Accounts পরিবর্তন করতে পারবেন।</p>
+            <p style="font-size:13px;color:var(--muted);">সব স্টাফ স্ট্যাটাস ও Contacted টিক দিতে পারবেন; Total/Paid ফি শুধু Super Admin ও Accounts পরিবর্তন করতে পারবেন।</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <input type="text" id="ticketSearch" oninput="renderTickets()" placeholder="Ticket No / নাম / মোবাইল..." style="padding:8px 11px;border:1px solid #cbd5e1;border-radius:8px;width:210px;" />
+            <input type="text" id="ticketSearch" oninput="renderTickets()" placeholder="Ticket No / নাম / মোবাইল..." style="padding:8px 11px;border:1px solid #cbd5e1;border-radius:8px;width:200px;" />
             <select id="ticketStatusFilter" onchange="renderTickets()" style="padding:8px 11px;border:1px solid #cbd5e1;border-radius:8px;">
               <option value="">All Status</option>
               <option value="অপেক্ষমাণ">অপেক্ষমাণ</option>
@@ -131,6 +159,11 @@
               <option value="সম্পূর্ণ">সম্পূর্ণ</option>
               <option value="বাতিল">বাতিল</option>
             </select>
+            <select id="ticketContactFilter" onchange="renderTickets()" style="padding:8px 11px;border:1px solid #cbd5e1;border-radius:8px;">
+              <option value="">All Contact</option>
+              <option value="yes">Contacted</option>
+              <option value="no">Not Contacted</option>
+            </select>
           </div>
         </div>
         <div style="overflow-x:auto;">
@@ -138,11 +171,11 @@
             <thead>
               <tr>
                 <th>Ticket No</th><th>Name</th><th>Mobile</th><th>Service</th><th>Priority</th>
-                <th>Total (৳)</th><th>Paid (৳)</th><th>Due (৳)</th><th>Status</th><th>Action</th>
+                <th>Total (৳)</th><th>Paid (৳)</th><th>Due (৳)</th><th>Status</th><th>Contacted</th><th>Action</th>
               </tr>
             </thead>
             <tbody id="ticketsTableBody">
-              <tr><td colspan="10" style="color:var(--muted);">লোকাল ও সার্ভার টিকিট তালিকা এখানে দেখাবে।</td></tr>
+              <tr><td colspan="11" style="color:var(--muted);">লোকাল ও সার্ভার টিকিট তালিকা এখানে দেখাবে।</td></tr>
             </tbody>
           </table>
         </div>
@@ -217,6 +250,12 @@
     <section id="tab-formBuilder" class="admin-tab-panel" style="display:none;">
       <div class="card">
         <h3>Apply Form Builder & Publish Gate</h3>
+        <div class="form-status-banner" id="formStatusBanner">
+          <div>
+            <strong>বর্তমান অবস্থা:</strong> <span id="formStatusBadge" class="pill">Checking...</span>
+          </div>
+          <span style="font-size:12.5px;color:var(--muted);" id="formStatusNote">ক্যাশ/সার্ভার থেকে যাচাই হচ্ছে</span>
+        </div>
         <div class="form-group"><label>Form Title</label><input type="text" id="fbTitle" value="ডিজিটাল সকল সার্ভিসের জন্য সরাসরি আবেদন করুন" /></div>
         <div class="form-group"><label>Form Subtitle</label><input type="text" id="fbSubtitle" value="আগে Preview দেখে যাচাই করুন, তারপর Submit করুন।" /></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
@@ -270,7 +309,7 @@
       </div>
     </section>
 
-    <!-- 8. Payment Methods (Future Ready) -->
+    <!-- 8. Payment Methods -->
     <section id="tab-payments" class="admin-tab-panel" style="display:none;">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
@@ -298,7 +337,70 @@
       </div>
     </section>
 
-    <!-- 9. Logs -->
+    <!-- 9. Calculator -->
+    <section id="tab-calculator" class="admin-tab-panel" style="display:none;">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <h3>Admin Calculator</h3>
+            <p style="font-size:13px;color:var(--muted);">দ্রুত হিসাব-নিকাশ, ডিসকাউন্ট ও প্রিন্ট/সার্ভিস ডিউ বের করার টুল।</p>
+          </div>
+          <span class="pill">Internal Tool</span>
+        </div>
+
+        <div class="create-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start;">
+          <div class="stat-box" style="background:#fff;">
+            <input type="text" id="calcDisplay" readonly value="0" style="width:100%;padding:12px 14px;font-size:22px;font-weight:700;text-align:right;color:var(--primary);background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:10px;" />
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+              <button type="button" class="btn btn-outline" onclick="calcClear()">C</button>
+              <button type="button" class="btn btn-outline" onclick="calcBack()">⌫</button>
+              <button type="button" class="btn btn-outline" onclick="calcInput('%')">%</button>
+              <button type="button" class="btn btn-outline" onclick="calcInput('/')">÷</button>
+
+              <button type="button" class="btn btn-outline" onclick="calcInput('7')">7</button>
+              <button type="button" class="btn btn-outline" onclick="calcInput('8')">8</button>
+              <button type="button" class="btn btn-outline" onclick="calcInput('9')">9</button>
+              <button type="button" class="btn btn-outline" onclick="calcInput('*')">×</button>
+
+              <button type="button" class="btn btn-outline" onclick="calcInput('4')">4</button>
+              <button type="button" class="btn btn-outline" onclick="calcInput('5')">5</button>
+              <button type="button" class="btn btn-outline" onclick="calcInput('6')">6</button>
+              <button type="button" class="btn btn-outline" onclick="calcInput('-')">−</button>
+
+              <button type="button" class="btn btn-outline" onclick="calcInput('1')">1</button>
+              <button type="button" class="btn btn-outline" onclick="calcInput('2')">2</button>
+              <button type="button" class="btn btn-outline" onclick="calcInput('3')">3</button>
+              <button type="button" class="btn btn-outline" onclick="calcInput('+')">+</button>
+
+              <button type="button" class="btn btn-outline" onclick="calcInput('0')" style="grid-column:span 2;">0</button>
+              <button type="button" class="btn btn-outline" onclick="calcInput('.')">.</button>
+              <button type="button" class="btn" onclick="calcEquals()">=</button>
+            </div>
+          </div>
+
+          <div class="stat-box" style="background:#fff;">
+            <h4 style="color:var(--primary);margin-bottom:10px;">Service / Print Billing Helper</h4>
+            <div class="form-group"><label>Work Amount (৳)</label><input type="number" id="billWork" oninput="calcBilling()" placeholder="0" /></div>
+            <div class="create-grid" style="grid-template-columns:1fr 1fr;">
+              <div class="form-group"><label>Discount (৳)</label><input type="number" id="billDiscount" oninput="calcBilling()" placeholder="0" /></div>
+              <div class="form-group"><label>Paid / Advance (৳)</label><input type="number" id="billPaid" oninput="calcBilling()" placeholder="0" /></div>
+            </div>
+            <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);margin:10px 0 12px;">
+              <div class="stat-box"><span>Net Total</span><strong id="billNet">৳0</strong></div>
+              <div class="stat-box"><span>Paid</span><strong id="billPaidView">৳0</strong></div>
+              <div class="stat-box"><span>Due</span><strong id="billDue">৳0</strong></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" onclick="copyBillingSummary()">Copy Summary</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="resetBilling()">Reset</button>
+            </div>
+            <div class="msg-ok" id="billCopyMsg">✅ হিসাবের সারসংক্ষেপ কপি হয়েছে।</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Logs -->
     <section id="tab-logs" class="admin-tab-panel" style="display:none;">
       <div class="card"><h3>Activity & Status Logs (Sheet: Activity_Log)</h3><div id="logsBox" style="font-size:14px;color:var(--muted);">সেশন ও আপডেট লগ লোড হচ্ছে...</div></div>
     </section>
@@ -310,7 +412,31 @@
     const SESSION_KEYS = ["tph_admin_session", "tph_admin_session_v1", "tph_user_session_v1"];
     const STATE_KEY = "tph_admin_state_v1";
     const FORM_CFG_KEY = "tph_apply_form_cfg_v1";
+    const HOME_DESK_KEY = "tph_admin_home_desk_v1";
     const BACKEND_URL = "https://script.google.com/macros/s/AKfycbzZoNWvsAuona01bYbJsfC3hUwwh85xQoG2FF6r4DHQw5A5JQBCqo_Xoe69ngkCinby/exec";
+
+    const DEFAULT_HOME_DESK = [
+      { title: "Voter List", cat: "Voter Directory", url: "voter-slip.html" },
+      { title: "NID Online Copy", cat: "NID Service", url: "https://services.nidw.gov.bd/nid-pub" },
+      { title: "NID Server Copy", cat: "NID Service", url: "https://services.nidw.gov.bd/nid-pub" },
+      { title: "NID Correction & Reissue", cat: "NID Service", url: "https://services.nidw.gov.bd/nid-pub" },
+      { title: "Birth Certificate Online Copy", cat: "BDRIS", url: "https://bdris.gov.bd/" },
+      { title: "Birth Registration Verification", cat: "BDRIS Verify", url: "https://everify.bdris.gov.bd/" },
+      { title: "Birth Certificate Correction", cat: "BDRIS", url: "https://bdris.gov.bd/br/correction" },
+      { title: "Death Registration Portal", cat: "BDRIS", url: "https://bdris.gov.bd/" },
+      { title: "e-Passport Application Portal", cat: "Passport", url: "https://www.epassport.gov.bd/" },
+      { title: "e-TIN Registration (NBR)", cat: "Tax", url: "https://secure.incometax.gov.bd/TINHome" },
+      { title: "e-Tax Return Portal", cat: "Tax", url: "https://etaxnbr.gov.bd/" },
+      { title: "Police Clearance Certificate", cat: "Verification", url: "https://pcc.police.gov.bd/" },
+      { title: "BRTA Service Portal (BSP)", cat: "Transport", url: "https://bsp.brta.gov.bd/" },
+      { title: "Land e-Mutation & Khatian", cat: "Land Service", url: "https://mutation.land.gov.bd/" },
+      { title: "Land Tax Payment (LD Tax)", cat: "Land Service", url: "https://ldtax.gov.bd/" },
+      { title: "BMet / Ami Probashi Portal", cat: "Foreign", url: "https://www.amiprobashi.com/" },
+      { title: "Surokkha Vaccine Certificate", cat: "Health", url: "https://surokkha.gov.bd/" },
+      { title: "Education Board Result", cat: "Education", url: "http://www.educationboardresults.gov.bd/" },
+      { title: "National University Portal", cat: "Education", url: "https://www.nu.ac.bd/" },
+      { title: "National Web Portal (BD)", cat: "Govt Portal", url: "https://bangladesh.gov.bd/" }
+    ];
 
     const DEFAULT_STAFF = [
       { staff_id:"STF-001", name:"Istiake Jahan Mahin Bhuyan", email:"graphicstudio2026@gmail.com", category:"Super Admin", designation:"Founder & Graphic Designer", branch_hub:"Tech & Print Hub / Bhuiyan Offset Printing Press", status:"Active" },
@@ -324,7 +450,6 @@
     function esc(v) {
       return String(v ?? "").replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     }
-
     function escAttr(v) {
       return String(v ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
     }
@@ -350,13 +475,11 @@
     if (isSuperAdmin) {
       document.getElementById("superAdminCreateBox").style.display = "block";
       document.getElementById("passReqAdminBox").style.display = "block";
+      document.getElementById("homeDeskAddBox").style.display = "block";
     }
 
     function logoutAdmin() {
-      for (const k of SESSION_KEYS) {
-        sessionStorage.removeItem(k);
-        localStorage.removeItem(k);
-      }
+      for (const k of SESSION_KEYS) { sessionStorage.removeItem(k); localStorage.removeItem(k); }
       location.replace("admin-login.html?next=admin.html");
     }
 
@@ -371,11 +494,81 @@
       document.querySelectorAll(".admin-tab-panel").forEach((p) => { p.style.display = p.id === "tab-" + tabName ? "block" : "none"; });
     }
 
-    function numMoney(v) {
-      const n = Number(String(v ?? 0).replace(/[^\d.-]/g, ""));
-      return isNaN(n) ? 0 : n;
+    /* Home Desk */
+    function getHomeDeskItems() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(HOME_DESK_KEY) || "null");
+        if (Array.isArray(saved) && saved.length) return saved;
+      } catch (_) {}
+      return DEFAULT_HOME_DESK.slice();
     }
 
+    function addHomeDeskItem() {
+      if (!isSuperAdmin) return alert("Only Super Admin can add items.");
+      const title = (document.getElementById("newHomeTitle")?.value || "").trim();
+      const cat = (document.getElementById("newHomeCat")?.value || "Custom").trim();
+      const url = (document.getElementById("newHomeUrl")?.value || "").trim();
+      if (!title) return alert("Enter item title.");
+      const items = getHomeDeskItems();
+      items.unshift({ title, cat: cat || "Custom", url: url || "#" });
+      localStorage.setItem(HOME_DESK_KEY, JSON.stringify(items));
+      document.getElementById("newHomeTitle").value = "";
+      document.getElementById("newHomeCat").value = "";
+      document.getElementById("newHomeUrl").value = "";
+      renderHomeDeskItems();
+    }
+
+    function removeHomeDeskItem(idx) {
+      if (!isSuperAdmin) return alert("Only Super Admin can remove items.");
+      const items = getHomeDeskItems();
+      items.splice(idx, 1);
+      localStorage.setItem(HOME_DESK_KEY, JSON.stringify(items));
+      renderHomeDeskItems();
+    }
+
+    function renderHomeDeskItems() {
+      const grid = document.getElementById("homeDeskGrid");
+      if (!grid) return;
+      const q = (document.getElementById("homeDeskSearch")?.value || "").trim().toLowerCase();
+      const filtered = getHomeDeskItems()
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => !q || `${item.title} ${item.cat}`.toLowerCase().includes(q));
+      if (!filtered.length) { grid.innerHTML = `<div style="color:var(--muted);font-size:13.5px;">No matching items.</div>`; return; }
+      grid.innerHTML = filtered.map(({ item, idx }) => {
+        const safeUrl = /^(https?:\/\/|[\w./-]+\.html(\?.*)?$)/i.test(item.url || "") ? item.url : "#";
+        const ext = /^https?:\/\//i.test(safeUrl);
+        return `
+          <div class="stat-box" style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+            <div>
+              <span class="pill" style="margin-bottom:6px;">${esc(item.cat || "Item")}</span>
+              <div style="font-weight:700;color:var(--primary);font-size:14.5px;">${esc(item.title)}</div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <a class="btn btn-sm" href="${esc(safeUrl)}" ${ext ? 'target="_blank" rel="noopener noreferrer"' : ""}>Open</a>
+              ${isSuperAdmin ? `<button type="button" class="btn btn-sm btn-outline" onclick="removeHomeDeskItem(${idx})">Remove</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* Form Builder Status */
+    function updateFormStatusUI(published) {
+      const badge = document.getElementById("formStatusBadge");
+      const note = document.getElementById("formStatusNote");
+      if (!badge || !note) return;
+      if (published) {
+        badge.className = "pill";
+        badge.textContent = "Published (চালু আছে)";
+        note.textContent = "আবেদন ফর্ম বর্তমানে সবার জন্য প্রকাশিত";
+      } else {
+        badge.className = "pill pill-off";
+        badge.textContent = "Draft / Hidden (বন্ধ আছে)";
+        note.textContent = "আবেদন ফর্ম বর্তমানে লুকানো/বন্ধ";
+      }
+    }
+
+    function numMoney(v) { const n = Number(String(v ?? 0).replace(/[^\d.-]/g, "")); return isNaN(n) ? 0 : n; }
     let currentTickets = [];
 
     function renderFinanceStats(tickets) {
@@ -393,20 +586,31 @@
       document.getElementById("statPaidRate").textContent = rate + "%";
     }
 
+    function getContactRecord(ticketNo) {
+      try { return JSON.parse(localStorage.getItem(`tph_contacted_${ticketNo}`) || "null"); } catch (_) { return null; }
+    }
+
     function renderTickets() {
       const q = (document.getElementById("ticketSearch")?.value || "").trim().toLowerCase();
       const stFilter = document.getElementById("ticketStatusFilter")?.value || "";
+      const cFilter = document.getElementById("ticketContactFilter")?.value || "";
       const tbody = document.getElementById("ticketsTableBody");
+      const actorLabel = session?.email || session?.user || "Admin";
 
       const list = (currentTickets || []).filter((t) => {
+        const code = String(t.ticketNo || t.ticket || t.ticket_id || "");
         const st = String(t.status || "অপেক্ষমাণ");
+        const cRec = getContactRecord(code);
+        const isDone = !!cRec?.done;
         if (stFilter && st !== stFilter) return false;
+        if (cFilter === "yes" && !isDone) return false;
+        if (cFilter === "no" && isDone) return false;
         if (!q) return true;
-        return [t.ticketNo, t.ticket, t.ticket_id, t.name, t.mobile, t.service].some((v) => String(v || "").toLowerCase().includes(q));
+        return [code, t.name, t.customer_name, t.mobile, t.service, cRec?.by].some((v) => String(v || "").toLowerCase().includes(q));
       });
 
       if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="10" style="color:var(--muted);">কোনো টিকিট পাওয়া যায়নি।</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="11" style="color:var(--muted);">কোনো টিকিট পাওয়া যায়নি।</td></tr>`;
         return;
       }
 
@@ -417,6 +621,8 @@
         const pd = numMoney(t.amountPaid ?? t.paid);
         const due = Math.max(0, tot - pd);
         const opts = statuses.map((s) => `<option value="${esc(s)}" ${s === t.status ? "selected" : ""}>${esc(s)}</option>`).join("");
+        const cRec = getContactRecord(code);
+        const isDone = !!cRec?.done;
         return `
           <tr>
             <td><strong>${esc(code)}</strong></td>
@@ -428,10 +634,30 @@
             <td><input type="number" id="tkPaid_${idx}" value="${pd}" ${canEditFee ? "" : "disabled"} style="width:78px;padding:5px 7px;border:1px solid #cbd5e1;border-radius:6px;" /></td>
             <td>৳${due}</td>
             <td><select id="tkSt_${idx}" style="padding:5px 7px;border:1px solid #cbd5e1;border-radius:6px;">${opts}</select></td>
+            <td>
+              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" id="tkContact_${idx}" ${isDone ? "checked" : ""} onchange="toggleTicketContact(${idx}, '${escAttr(code)}')" style="width:auto;" />
+                <span class="pill ${isDone ? "" : "pill-warn"}">${isDone ? `✓ ${esc(cRec.by || actorLabel)}` : "Pending"}</span>
+              </label>
+              ${isDone && cRec?.at ? `<div style="font-size:11px;color:var(--muted);">${esc(cRec.at)}</div>` : ""}
+            </td>
             <td><button type="button" class="btn btn-sm" id="tkSaveBtn_${idx}" onclick="saveTicketRow(${idx}, '${escAttr(code)}')">Save</button></td>
           </tr>
         `;
       }).join("");
+    }
+
+    async function toggleTicketContact(idx, ticketNo) {
+      const checked = !!document.getElementById("tkContact_" + idx)?.checked;
+      const actor = session?.email || session?.user || "Admin";
+      const nowStr = new Date().toLocaleString("bn-BD", { timeZone: "Asia/Dhaka" });
+      const key = `tph_contacted_${ticketNo}`;
+      if (checked) localStorage.setItem(key, JSON.stringify({ done: true, by: actor, at: nowStr }));
+      else localStorage.removeItem(key);
+      renderTickets();
+      try {
+        await postBackend({ action: "update_application", ticketNo, contacted: checked, contacted_by: checked ? actor : "", contacted_at: checked ? nowStr : "" });
+      } catch (_) {}
     }
 
     async function saveTicketRow(idx, ticketNo) {
@@ -448,20 +674,12 @@
       if (btn) { btn.disabled = true; btn.textContent = "..."; }
       try {
         const res = await postBackend(payload);
-        if (!res || !res.ok) {
-          err.textContent = res?.error || "আপডেট ব্যর্থ হয়েছে।";
-          err.style.display = "block";
-          return;
-        }
+        if (!res || !res.ok) { err.textContent = res?.error || "আপডেট ব্যর্থ হয়েছে।"; err.style.display = "block"; return; }
         ok.textContent = `✅ ${ticketNo} আপডেট হয়েছে (${status})`;
         ok.style.display = "block";
         syncFromSheet();
-      } catch (_) {
-        err.textContent = "সার্ভারে সংযোগ করা যায়নি।";
-        err.style.display = "block";
-      } finally {
-        if (btn) { btn.disabled = false; btn.textContent = "Save"; }
-      }
+      } catch (_) { err.textContent = "সার্ভারে সংযোগ করা যায়নি।"; err.style.display = "block"; }
+      finally { if (btn) { btn.disabled = false; btn.textContent = "Save"; } }
     }
 
     function renderStaff(rows) {
@@ -507,10 +725,7 @@
     function renderPassRequests(reqs) {
       const tbody = document.getElementById("passReqTableBody");
       if (!tbody) return;
-      if (!Array.isArray(reqs) || !reqs.length) {
-        tbody.innerHTML = `<tr><td colspan="4" style="color:var(--muted);">কোনো অনুরোধ নেই।</td></tr>`;
-        return;
-      }
+      if (!Array.isArray(reqs) || !reqs.length) { tbody.innerHTML = `<tr><td colspan="4" style="color:var(--muted);">কোনো অনুরোধ নেই।</td></tr>`; return; }
       tbody.innerHTML = reqs.slice().reverse().map((r) => `
         <tr><td>${esc(r.timestamp || "")}</td><td>${esc(r.email || "")}</td><td>${esc(r.reason || "")}</td><td><span class="pill pill-warn">${esc(r.status || "Pending")}</span></td></tr>
       `).join("");
@@ -518,10 +733,7 @@
 
     function renderLogs(logs) {
       const box = document.getElementById("logsBox");
-      if (!Array.isArray(logs) || !logs.length) {
-        box.textContent = "সেশন ও আপডেট লগ এখনো সিঙ্ক হয়নি।";
-        return;
-      }
+      if (!Array.isArray(logs) || !logs.length) { box.textContent = "সেশন ও আপডেট লগ এখনো সিঙ্ক হয়নি।"; return; }
       box.innerHTML = logs.slice(-25).reverse().map((l) => `
         <div style="padding:8px 0;border-bottom:1px solid #e2e8f0;">
           <strong>${esc(l.actor_email || l.actor || "system")}</strong> — ${esc(l.action || "")} (${esc(l.details || l.result || l.status || "OK")}) <span style="color:var(--muted);font-size:12px;">${esc(l.timestamp || "")}</span>
@@ -529,7 +741,49 @@
       `).join("");
     }
 
+    /* Calculator */
+    let calcExpr = "";
+    function syncCalcDisplay() { const el = document.getElementById("calcDisplay"); if (el) el.value = calcExpr || "0"; }
+    function calcInput(ch) {
+      if (ch === "%" && calcExpr) {
+        try {
+          const val = Function(`"use strict"; return (${calcExpr.replace(/[^0-9+\-*/.()]/g, "")})`)();
+          calcExpr = String(Number((val / 100).toFixed(6)));
+          syncCalcDisplay(); return;
+        } catch (_) {}
+      }
+      calcExpr += ch; syncCalcDisplay();
+    }
+    function calcClear() { calcExpr = ""; syncCalcDisplay(); }
+    function calcBack() { calcExpr = calcExpr.slice(0, -1); syncCalcDisplay(); }
+    function calcEquals() {
+      const clean = calcExpr.replace(/[^0-9+\-*/.()]/g, "");
+      if (!clean) return;
+      try {
+        const result = Function(`"use strict"; return (${clean})`)();
+        if (typeof result === "number" && Number.isFinite(result)) { calcExpr = String(Number(result.toFixed(6))); syncCalcDisplay(); }
+      } catch (_) { document.getElementById("calcDisplay").value = "Error"; calcExpr = ""; }
+    }
+    function calcBilling() {
+      const work = Math.max(0, Number(document.getElementById("billWork")?.value || 0));
+      const disc = Math.max(0, Number(document.getElementById("billDiscount")?.value || 0));
+      const paid = Math.max(0, Number(document.getElementById("billPaid")?.value || 0));
+      const net = Math.max(0, work - disc);
+      const due = Math.max(0, net - paid);
+      document.getElementById("billNet").textContent = "৳" + net.toLocaleString("en-US");
+      document.getElementById("billPaidView").textContent = "৳" + paid.toLocaleString("en-US");
+      document.getElementById("billDue").textContent = "৳" + due.toLocaleString("en-US");
+    }
+    function resetBilling() { ["billWork","billDiscount","billPaid"].forEach((id) => { const el = document.getElementById(id); if (el) el.value = ""; }); calcBilling(); }
+    function copyBillingSummary() {
+      const text = `Tech & Print Hub — Net: ${document.getElementById("billNet").textContent}, Paid: ${document.getElementById("billPaidView").textContent}, Due: ${document.getElementById("billDue").textContent}`;
+      navigator.clipboard?.writeText(text).catch(() => {});
+      const m = document.getElementById("billCopyMsg");
+      if (m) { m.style.display = "block"; setTimeout(() => { m.style.display = "none"; }, 1800); }
+    }
+
     (function loadState() {
+      renderHomeDeskItems();
       renderStaff(DEFAULT_STAFF);
       try {
         const st = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
@@ -547,6 +801,7 @@
         if (cfg) {
           if (cfg.title) document.getElementById("fbTitle").value = cfg.title;
           if (cfg.subtitle) document.getElementById("fbSubtitle").value = cfg.subtitle;
+          updateFormStatusUI(!!cfg.published);
         }
       } catch (_) {}
     })();
@@ -601,6 +856,7 @@
           if (Array.isArray(data.staff) && data.staff.length) renderStaff(data.staff);
           if (Array.isArray(data.logs)) renderLogs(data.logs);
           if (Array.isArray(data.passwordRequests)) renderPassRequests(data.passwordRequests);
+          if (typeof data.published === "boolean") updateFormStatusUI(data.published);
           if (data.paymentConfig) {
             const p = data.paymentConfig;
             document.getElementById("payEnabled").checked = !!p.enabled;
@@ -651,6 +907,7 @@
         fields: []
       };
       localStorage.setItem(FORM_CFG_KEY, JSON.stringify({ published, ...form }));
+      updateFormStatusUI(!!published);
       document.getElementById("fbErr").style.display = "none";
       try { await postBackend({ action: "save_form_config", published, form }); } catch (_) {}
       const m = document.getElementById("fbMsg");
