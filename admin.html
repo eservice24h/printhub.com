@@ -34,6 +34,7 @@
     .create-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; align-items:end; }
     .create-grid input, .create-grid select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:9px; font-size:13.5px; background:#fff; }
     .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; text-decoration:none; background:var(--accent); color:#fff; border:none; padding:10px 16px; border-radius:9px; font-size:14px; font-weight:700; cursor:pointer; }
+    .btn:disabled { opacity:.6; cursor:not-allowed; }
     .btn-sm { padding:6px 11px; font-size:12.5px; border-radius:8px; }
     .btn-outline { background:#fff; color:var(--primary); border:1px solid #cbd5e1; }
     .btn-danger { background:#b91c1c; color:#fff; }
@@ -126,7 +127,7 @@
               <option value="">All Status</option>
               <option value="অপেক্ষমাণ">অপেক্ষমাণ</option>
               <option value="যাচাইবাছাই চলছে">যাচাইবাছাই চলছে</option>
-              <option value="প্রক্রিয়াধীন">প্রক্রিয়াধীন</option>
+              <option value="প্রক্রিয়াধীন">প্রক্রিয়াধীন</option>
               <option value="সম্পূর্ণ">সম্পূর্ণ</option>
               <option value="বাতিল">বাতিল</option>
             </select>
@@ -183,7 +184,7 @@
         <div style="margin:14px 0;padding:14px;border:1px solid var(--border);border-radius:12px;">
           <h4 style="margin-bottom:8px;color:var(--primary);">Password Reset / Change Request</h4>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <input type="text" id="passReqReason" placeholder="পাসওয়ার্ড পরিবর্তনের কারণ লিখুন..." style="flex:1;min-width:220px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:9px;" />
+            <input type="text" id="passReqReason" placeholder="পাসওয়ার্ড পরিবর্তনের কারণ লিখুন..." style="flex:1;min-width:220px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:9px;" />
             <button type="button" class="btn btn-outline" onclick="requestPasswordReset()">Request Reset</button>
           </div>
           <div class="msg-ok" id="passReqMsg"></div>
@@ -264,7 +265,7 @@
           <a class="btn btn-outline govt-card govt-item" data-title="BDRIS Verify যাচাই" href="https://everify.bdris.gov.bd/" target="_blank" rel="noopener noreferrer">✅ জন্ম নিবন্ধন যাচাই</a>
           <a class="btn btn-outline govt-card govt-item" data-title="e-Passport পাসপোর্ট" href="https://www.epassport.gov.bd/" target="_blank" rel="noopener noreferrer">🛂 e-Passport Portal</a>
           <a class="btn btn-outline govt-card govt-item" data-title="NBR e-Tax e-TIN" href="https://etaxnbr.gov.bd/" target="_blank" rel="noopener noreferrer">💼 NBR e-Tax / e-TIN</a>
-          <a class="btn btn-outline govt-card govt-item" data-title="National Portal বাংলাদেশ বাতায়ন" href="https://bangladesh.gov.bd/" target="_blank" rel="noopener noreferrer">🇧🇩 জাতীয় তথ্য বাতায়ন</a>
+          <a class="btn btn-outline govt-card govt-item" data-title="National Portal বাংলাদেশ বাতায়ন" href="https://bangladesh.gov.bd/" target="_blank" rel="noopener noreferrer">🇧🇩 জাতীয় তথ্য বাতায়ন</a>
         </div>
       </div>
     </section>
@@ -275,7 +276,7 @@
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
           <div>
             <h3>Payment Methods Setup (Future Ready)</h3>
-            <p style="font-size:13px;color:var(--muted);">সাধারণ গ্রাহকদের আলাদা অ্যাকাউন্ট ছাড়াই ভবিষ্যতে অনলাইন পেমেন্ট চালু করার সেটিংস।</p>
+            <p style="font-size:13px;color:var(--muted);">সাধারণ গ্রাহকদের আলাদা অ্যাকাউন্ট ছাড়াই ভবিষ্যতে অনলাইন পেমেন্ট চালু করার সেটিংস।</p>
           </div>
           <span class="pill pill-warn" id="payBadge">Draft / Coming Soon</span>
         </div>
@@ -309,8 +310,7 @@
     const SESSION_KEYS = ["tph_admin_session", "tph_admin_session_v1", "tph_user_session_v1"];
     const STATE_KEY = "tph_admin_state_v1";
     const FORM_CFG_KEY = "tph_apply_form_cfg_v1";
-    const PERMANENT_BACKEND_URL = "https://script.google.com/macros/s/AKfycbzZoNWvsAuona01bYbJsfC3hUwwh85xQoG2FF6r4DHQw5A5JQBCqo_Xoe69ngkCinby/exec";
-    const BACKEND_URL = PERMANENT_BACKEND_URL;
+    const BACKEND_URL = "https://script.google.com/macros/s/AKfycbzZoNWvsAuona01bYbJsfC3hUwwh85xQoG2FF6r4DHQw5A5JQBCqo_Xoe69ngkCinby/exec";
 
     const DEFAULT_STAFF = [
       { staff_id:"STF-001", name:"Istiake Jahan Mahin Bhuyan", email:"graphicstudio2026@gmail.com", category:"Super Admin", designation:"Founder & Graphic Designer", branch_hub:"Tech & Print Hub / Bhuiyan Offset Printing Press", status:"Active" },
@@ -320,6 +320,14 @@
       { staff_id:"STF-005", name:"Charsindur Union Admin", email:"cu420@portal.local", category:"Verifier", designation:"Union Parishad Admin", branch_hub:"Charsindur Union Parishad Portal", status:"Active" },
       { staff_id:"STF-006", name:"Portal Operator", email:"ai420@portal.local", category:"Operator", designation:"Secondary Operator", branch_hub:"Tech & Print Hub / Portals", status:"Active" }
     ];
+
+    function esc(v) {
+      return String(v ?? "").replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function escAttr(v) {
+      return String(v ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
 
     function getSession() {
       for (const k of SESSION_KEYS) {
@@ -398,29 +406,29 @@
       });
 
       if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="10" style="color:var(--muted);">কোনো টিকিট পাওয়া যায়নি।</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="10" style="color:var(--muted);">কোনো টিকিট পাওয়া যায়নি।</td></tr>`;
         return;
       }
 
-      const statuses = ["অপেক্ষমাণ", "যাচাইবাছাই চলছে", "প্রক্রিয়াধীন", "সম্পূর্ণ", "বাতিল"];
+      const statuses = ["অপেক্ষমাণ", "যাচাইবাছাই চলছে", "প্রক্রিয়াধীন", "সম্পূর্ণ", "বাতিল"];
       tbody.innerHTML = list.map((t, idx) => {
-        const code = t.ticketNo || t.ticket || t.ticket_id || "";
+        const code = String(t.ticketNo || t.ticket || t.ticket_id || "");
         const tot = numMoney(t.amountTotal ?? t.total);
         const pd = numMoney(t.amountPaid ?? t.paid);
         const due = Math.max(0, tot - pd);
-        const opts = statuses.map((s) => `<option value="${s}" ${s === t.status ? "selected" : ""}>${s}</option>`).join("");
+        const opts = statuses.map((s) => `<option value="${esc(s)}" ${s === t.status ? "selected" : ""}>${esc(s)}</option>`).join("");
         return `
           <tr>
-            <td><strong>${code}</strong></td>
-            <td>${t.name || t.customer_name || ""}</td>
-            <td>${t.mobile || ""}</td>
-            <td>${t.service || ""}</td>
-            <td><span class="pill ${t.priority === "URGENT" ? "pill-warn" : ""}">${t.priority || "NORMAL"}</span></td>
+            <td><strong>${esc(code)}</strong></td>
+            <td>${esc(t.name || t.customer_name || "")}</td>
+            <td>${esc(t.mobile || "")}</td>
+            <td>${esc(t.service || "")}</td>
+            <td><span class="pill ${t.priority === "URGENT" ? "pill-warn" : ""}">${esc(t.priority || "NORMAL")}</span></td>
             <td><input type="number" id="tkTot_${idx}" value="${tot}" ${canEditFee ? "" : "disabled"} style="width:78px;padding:5px 7px;border:1px solid #cbd5e1;border-radius:6px;" /></td>
             <td><input type="number" id="tkPaid_${idx}" value="${pd}" ${canEditFee ? "" : "disabled"} style="width:78px;padding:5px 7px;border:1px solid #cbd5e1;border-radius:6px;" /></td>
             <td>৳${due}</td>
             <td><select id="tkSt_${idx}" style="padding:5px 7px;border:1px solid #cbd5e1;border-radius:6px;">${opts}</select></td>
-            <td><button type="button" class="btn btn-sm" onclick="saveTicketRow(${idx}, '${String(code).replace(/'/g, "\\'")}')">Save</button></td>
+            <td><button type="button" class="btn btn-sm" id="tkSaveBtn_${idx}" onclick="saveTicketRow(${idx}, '${escAttr(code)}')">Save</button></td>
           </tr>
         `;
       }).join("");
@@ -429,6 +437,7 @@
     async function saveTicketRow(idx, ticketNo) {
       const ok = document.getElementById("ticketMsg");
       const err = document.getElementById("ticketErr");
+      const btn = document.getElementById("tkSaveBtn_" + idx);
       ok.style.display = "none"; err.style.display = "none";
       const status = document.getElementById("tkSt_" + idx).value;
       const payload = { action: "update_application", ticketNo, status };
@@ -436,19 +445,22 @@
         payload.amountTotal = Number(document.getElementById("tkTot_" + idx).value || 0);
         payload.amountPaid = Number(document.getElementById("tkPaid_" + idx).value || 0);
       }
+      if (btn) { btn.disabled = true; btn.textContent = "..."; }
       try {
         const res = await postBackend(payload);
         if (!res || !res.ok) {
-          err.textContent = res?.error || "আপডেট ব্যর্থ হয়েছে।";
+          err.textContent = res?.error || "আপডেট ব্যর্থ হয়েছে।";
           err.style.display = "block";
           return;
         }
-        ok.textContent = `✅ ${ticketNo} আপডেট হয়েছে (${status})`;
+        ok.textContent = `✅ ${ticketNo} আপডেট হয়েছে (${status})`;
         ok.style.display = "block";
         syncFromSheet();
       } catch (_) {
-        err.textContent = "সার্ভারে সংযোগ করা যায়নি।";
+        err.textContent = "সার্ভারে সংযোগ করা যায়নি।";
         err.style.display = "block";
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "Save"; }
       }
     }
 
@@ -457,18 +469,18 @@
       document.getElementById("statStaff").textContent = list.length;
       document.getElementById("staffTableBody").innerHTML = list.map((r, i) => `
         <tr>
-          <td><strong>${r.staff_id || ""}</strong></td>
-          <td>${r.name || ""}</td>
-          <td>${r.email || ""}</td>
-          <td>${r.category || ""}</td>
-          <td>${r.designation || ""}</td>
-          <td>${r.branch_hub || ""}</td>
-          <td><span class="pill">${r.status || "Active"}</span></td>
+          <td><strong>${esc(r.staff_id || "")}</strong></td>
+          <td>${esc(r.name || "")}</td>
+          <td>${esc(r.email || "")}</td>
+          <td>${esc(r.category || "")}</td>
+          <td>${esc(r.designation || "")}</td>
+          <td>${esc(r.branch_hub || "")}</td>
+          <td><span class="pill">${esc(r.status || "Active")}</span></td>
           <td>
             ${isSuperAdmin ? `
               <div style="display:flex;gap:5px;">
                 <input type="password" id="staffNewPass_${i}" placeholder="নতুন পাস" style="width:105px;padding:5px 7px;border:1px solid #cbd5e1;border-radius:6px;" />
-                <button type="button" class="btn btn-sm" onclick="resetStaffPass(${i}, '${String(r.email || "").replace(/'/g, "\\'")}')">Set</button>
+                <button type="button" class="btn btn-sm" onclick="resetStaffPass(${i}, '${escAttr(r.email || "")}')">Set</button>
               </div>
             ` : `<span style="color:var(--muted);font-size:12px;">Super Admin</span>`}
           </td>
@@ -478,9 +490,9 @@
 
     async function resetStaffPass(idx, targetEmail) {
       const newPassword = document.getElementById("staffNewPass_" + idx).value;
-      if (!newPassword || newPassword.length < 4) return alert("অন্তত ৪ অক্ষরের পাসওয়ার্ড দিন।");
+      if (!newPassword || newPassword.length < 4) return alert("অন্তত ৪ অক্ষরের পাসওয়ার্ড দিন।");
       const res = await postBackend({ action: "reset_staff_password", target_email: targetEmail, new_password: newPassword });
-      alert(res?.ok ? `✅ ${targetEmail} এর পাসওয়ার্ড আপডেট হয়েছে।` : (res?.error || "ব্যর্থ হয়েছে"));
+      alert(res?.ok ? `✅ ${targetEmail} এর পাসওয়ার্ড আপডেট হয়েছে।` : (res?.error || "ব্যর্থ হয়েছে"));
       if (res?.ok) syncFromSheet();
     }
 
@@ -488,7 +500,7 @@
       const reason = document.getElementById("passReqReason").value.trim() || "Password reset requested";
       const res = await postBackend({ action: "request_password_reset", email: session?.email || "", reason });
       const ok = document.getElementById("passReqMsg");
-      ok.textContent = res?.ok ? "✅ অনুরোধ Super Admin-এর কাছে পাঠানো হয়েছে।" : (res?.error || "ব্যর্থ হয়েছে");
+      ok.textContent = res?.ok ? "✅ অনুরোধ Super Admin-এর কাছে পাঠানো হয়েছে।" : (res?.error || "ব্যর্থ হয়েছে");
       ok.style.display = "block";
     }
 
@@ -500,7 +512,7 @@
         return;
       }
       tbody.innerHTML = reqs.slice().reverse().map((r) => `
-        <tr><td>${r.timestamp || ""}</td><td>${r.email || ""}</td><td>${r.reason || ""}</td><td><span class="pill pill-warn">${r.status || "Pending"}</span></td></tr>
+        <tr><td>${esc(r.timestamp || "")}</td><td>${esc(r.email || "")}</td><td>${esc(r.reason || "")}</td><td><span class="pill pill-warn">${esc(r.status || "Pending")}</span></td></tr>
       `).join("");
     }
 
@@ -512,7 +524,7 @@
       }
       box.innerHTML = logs.slice(-25).reverse().map((l) => `
         <div style="padding:8px 0;border-bottom:1px solid #e2e8f0;">
-          <strong>${l.actor_email || l.actor || "system"}</strong> — ${l.action || ""} (${l.details || l.result || l.status || "OK"}) <span style="color:var(--muted);font-size:12px;">${l.timestamp || ""}</span>
+          <strong>${esc(l.actor_email || l.actor || "system")}</strong> — ${esc(l.action || "")} (${esc(l.details || l.result || l.status || "OK")}) <span style="color:var(--muted);font-size:12px;">${esc(l.timestamp || "")}</span>
         </div>
       `).join("");
     }
@@ -523,7 +535,7 @@
         const st = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
         currentTickets = Array.isArray(st.tickets) ? st.tickets : [];
         document.getElementById("statTotal").textContent = currentTickets.length;
-        document.getElementById("statPending").textContent = currentTickets.filter((t) => !String(t.status || "").includes("সম্পূর্ণ")).length;
+        document.getElementById("statPending").textContent = currentTickets.filter((t) => !String(t.status || "").includes("সম্পূর্ণ") && !String(t.status || "").includes("বাতিল")).length;
         document.getElementById("statDone").textContent = currentTickets.filter((t) => String(t.status || "").includes("সম্পূর্ণ")).length;
         document.getElementById("noticeInput").value = st.notice || "স্বাগতম";
         renderFinanceStats(currentTickets);
@@ -540,7 +552,7 @@
     })();
 
     async function postBackend(payload) {
-      const res = await fetch(PERMANENT_BACKEND_URL, {
+      const res = await fetch(BACKEND_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({ ...payload, token: session?.token || "", actor_email: session?.email || "" })
@@ -661,7 +673,7 @@
       b.className = payment.enabled ? "pill" : "pill pill-warn";
       try { await postBackend({ action: "save_payment_config", payment }); } catch (_) {}
       const m = document.getElementById("payMsg");
-      m.textContent = "✅ Payment settings সংরক্ষণ হয়েছে।";
+      m.textContent = "✅ Payment settings সংরক্ষণ হয়েছে।";
       m.style.display = "block";
       setTimeout(() => { m.style.display = "none"; }, 2500);
     }
