@@ -270,7 +270,7 @@
                 <li><a href="tools.html">Free Tools</a></li>
                 <li><a href="apply.html" id="navApplyLink">Application/Tracking</a></li>
                 <li><a href="contact.html">Contact</a></li>
-                <li><a href="login.html" class="active">Admin Login</a></li>
+                <li><a href="admin-login.html" class="active">Admin Login</a></li>
             </ul>
         </div>
     </header>
@@ -322,7 +322,7 @@
                     <div class="field">
                         <label for="loginPassword">Password</label>
                         <input id="loginPassword" name="tph_admin_pass" type="password" value="" required
-                               placeholder="পাসওয়ার্ড লিখুন" autocomplete="new-password">
+                               placeholder="পাসওয়ার্ড লিখুন" autocomplete="new-password">
                     </div>
 
                     <div class="captcha-row">
@@ -339,7 +339,7 @@
 
             <div class="admin-account-note">
                 <strong>Administrative Account</strong>
-                প্রশাসনিক অ্যাকাউন্ট সংক্রান্ত যেকোনো প্রয়োজনে নিচে উল্লেখিত ইমেইল ঠিকানায় সরাসরি যোগাযোগ করুন।<br>
+                প্রশাসনিক অ্যাকাউন্ট সংক্রান্ত যেকোনো প্রয়োজনে নিচে উল্লেখিত ইমেইল ঠিকানায় সরাসরি যোগাযোগ করুন।<br>
                 Email: <a href="mailto:techprinthub2022@gmail.com?subject=Administrative%20Account%20Request">techprinthub2022@gmail.com</a><br>
                 Subject: <span style="color:var(--navy); font-weight:600;">Administrative Account Request</span>
             </div>
@@ -361,7 +361,8 @@
     </a>
 
     <script>
-        const API_URL = 'https://script.google.com/macros/s/AKfycbzZOkVz3zp2iV-VgcweAGE-Rk5Bl5yaKH0OsIs2b7MHKG9ShCNlzvfg3qe2INUa6a7I/exec';
+        const PERMANENT_BACKEND_URL = 'https://script.google.com/macros/s/AKfycbx_1aLQGxcELfqG9gDB3FPf_QArGSlKlFnzSA30dw02hHjByXkyxVlEHjrbWG9q6YT98Q/exec';
+        const API_URL = PERMANENT_BACKEND_URL;
         const SESSION_KEY = 'tph_admin_session_v1';
         const ALLOWED_REDIRECTS = ['admin.html', 'contact.html', 'tools.html', 'index.html', 'apply.html'];
 
@@ -435,7 +436,7 @@
                 sessionStorage.setItem(SESSION_KEY, payload);
                 sessionStorage.setItem('tph_admin_session', payload);
 
-                setMsg('লগইন সফল হয়েছে, ড্যাশবোর্ডে নেওয়া হচ্ছে...', false);
+                setMsg('লগইন সফল হয়েছে, ড্যাশবোর্ডে নেওয়া হচ্ছে...', false);
                 window.location.href = getRedirectTarget();
             } catch (_) {
                 submitBtn.disabled = false;
