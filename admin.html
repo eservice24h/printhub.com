@@ -29,7 +29,9 @@
     .stat-box strong { font-size:24px; color:var(--primary); }
     .form-group { margin-bottom:12px; }
     .form-group label { display:block; font-size:13px; font-weight:600; color:#334155; margin-bottom:4px; }
-    .form-group input, .form-group textarea { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:9px; font-size:14px; }
+    .form-group input, .form-group textarea, .form-group select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:9px; font-size:14px; background:#fff; }
+    .create-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:10px; align-items:end; }
+    .create-grid input, .create-grid select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:9px; font-size:13.5px; background:#fff; }
     .btn { background:var(--accent); color:#fff; border:none; padding:10px 16px; border-radius:9px; font-size:14px; font-weight:700; cursor:pointer; }
     .btn-outline { background:#fff; color:var(--primary); border:1px solid #cbd5e1; }
     .btn-danger { background:#b91c1c; color:#fff; }
@@ -108,6 +110,28 @@
           <h3>Staff & Roles (Sheet: Staff_Roles)</h3>
           <span style="font-size:12.5px;color:var(--muted);" id="staffSyncMeta">Synced with Tech_Print_Hub_Staff_Roles_5_Categories</span>
         </div>
+
+        <div id="superAdminCreateBox" style="display:none;margin:14px 0;padding:16px;border:1px solid var(--border);border-radius:12px;background:#f8fafc;">
+          <h4 style="margin-bottom:8px;color:var(--primary);">+ Create Staff / User Account (Super Admin Only)</h4>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">Super Admin শুধুমাত্র ১ জনই থাকবে। নতুন অ্যাকাউন্ট তৈরি করলে তা সরাসরি <strong>Staff_Roles</strong> শিটে salt ও SHA-256 hash সহ সেভ হবে।</p>
+          <div class="create-grid">
+            <input type="text" id="newStaffId" placeholder="staff_id (auto if blank)" />
+            <input type="text" id="newStaffName" placeholder="Full Name" />
+            <input type="email" id="newStaffEmail" placeholder="Email / Username" />
+            <select id="newStaffCategory">
+              <option value="Operator">Operator</option>
+              <option value="Designer">Designer</option>
+              <option value="Accounts">Accounts</option>
+              <option value="Verifier">Verifier</option>
+            </select>
+            <input type="text" id="newStaffDesignation" placeholder="Designation (optional)" />
+            <input type="password" id="newStaffPass" placeholder="Password (min 4 chars)" />
+            <button type="button" class="btn" id="createStaffBtn" onclick="createStaffAccount()">Create Account</button>
+          </div>
+          <div class="msg-ok" id="createStaffMsg"></div>
+          <div class="msg-err" id="createStaffErr"></div>
+        </div>
+
         <div style="overflow-x:auto;">
           <table>
             <thead>
@@ -181,8 +205,15 @@
     }
 
     const session = getSession();
+    const isSuperAdmin = String(session?.category || "").trim().toLowerCase() === "super admin";
+
     if (!session) location.replace("admin-login.html?next=admin.html");
     else document.getElementById("signedInLabel").textContent = `Signed in as ${session.email || session.user || "Admin"} (${session.category || "Staff"})`;
+
+    if (isSuperAdmin) {
+      const box = document.getElementById("superAdminCreateBox");
+      if (box) box.style.display = "block";
+    }
 
     function logoutAdmin() {
       for (const k of SESSION_KEYS) {
@@ -262,6 +293,59 @@
         body: JSON.stringify({ ...payload, token: session?.token || "", actor_email: session?.email || "" })
       });
       return res.json();
+    }
+
+    async function createStaffAccount() {
+      const okEl = document.getElementById("createStaffMsg");
+      const errEl = document.getElementById("createStaffErr");
+      const btn = document.getElementById("createStaffBtn");
+      okEl.style.display = "none";
+      errEl.style.display = "none";
+
+      if (!isSuperAdmin) {
+        errEl.textContent = "শুধুমাত্র Super Admin নতুন অ্যাকাউন্ট তৈরি করতে পারবেন।";
+        errEl.style.display = "block";
+        return;
+      }
+
+      const staff_id = document.getElementById("newStaffId").value.trim();
+      const name = document.getElementById("newStaffName").value.trim();
+      const email = document.getElementById("newStaffEmail").value.trim().toLowerCase();
+      const category = document.getElementById("newStaffCategory").value;
+      const designation = document.getElementById("newStaffDesignation").value.trim() || category;
+      const password = document.getElementById("newStaffPass").value;
+
+      if (!name || !email || password.length < 4) {
+        errEl.textContent = "নাম, ইমেইল এবং অন্তত ৪ অক্ষরের পাসওয়ার্ড দিন।";
+        errEl.style.display = "block";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Creating...";
+
+      try {
+        const data = await postBackend({ action: "create_staff", staff_id, name, email, category, designation, password });
+        if (!data || !data.ok) {
+          errEl.textContent = data?.error || "অ্যাকাউন্ট তৈরি করা যায়নি।";
+          errEl.style.display = "block";
+        } else {
+          okEl.textContent = `✅ ${data.staff_id} (${data.email}) তৈরি হয়ে Google Sheet-এ সেভ হয়েছে।`;
+          okEl.style.display = "block";
+          document.getElementById("newStaffId").value = "";
+          document.getElementById("newStaffName").value = "";
+          document.getElementById("newStaffEmail").value = "";
+          document.getElementById("newStaffDesignation").value = "";
+          document.getElementById("newStaffPass").value = "";
+          syncFromSheet();
+        }
+      } catch (_) {
+        errEl.textContent = "সার্ভারের সাথে সংযোগ করা যাচ্ছে না।";
+        errEl.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Create Account";
+      }
     }
 
     async function syncFromSheet() {
