@@ -48,6 +48,7 @@
     .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
     .btn { background:var(--accent); color:#fff; border:none; padding:10px 18px; border-radius:9px; font-size:14px; font-weight:700; cursor:pointer; }
     .btn:hover { background:#115e59; }
+    .btn:disabled { opacity:.6; cursor:not-allowed; }
     .btn-outline { background:#fff; color:var(--primary); border:1px solid var(--border); }
     .btn-dark { background:var(--primary); color:#fff; }
 
@@ -104,14 +105,14 @@
       </div>
 
       <div id="closedNotice" class="msg-err" style="margin-bottom:14px;">
-        ⚠️ বর্তমানে অনলাইন আবেদন ফর্ম সাময়িকভাবে বন্ধ আছে। অনুগ্রহ করে Helpline (+8809638457046) বা WhatsApp-এ যোগাযোগ করুন।
+        ⚠️ বর্তমানে অনলাইন আবেদন ফর্ম সাময়িকভাবে বন্ধ আছে। অনুগ্রহ করে Helpline (+8809638457046) বা WhatsApp-এ যোগাযোগ করুন।
       </div>
 
       <form id="applyForm">
         <div class="grid-2">
           <div class="field">
             <label for="applicantName">আবেদনকারীর পূর্ণ নাম *</label>
-            <input type="text" id="applicantName" required placeholder="NID বা সনদ অনুযায়ী নাম" />
+            <input type="text" id="applicantName" required placeholder="NID বা সনদ অনুযায়ী নাম" />
           </div>
           <div class="field">
             <label for="applicantMobile">মোবাইল নম্বর *</label>
@@ -149,7 +150,7 @@
 
         <div class="grid-2">
           <div class="field">
-            <label for="idType">পরিচয়পত্রের ধরন</label>
+            <label for="idType">পরিচয়পত্রের ধরন</label>
             <select id="idType" onchange="updateIdHint()">
               <option value="NID_SMART">Smart Card NID (10 ডিজিট)</option>
               <option value="NID_OLD">Old NID (13 ডিজিট)</option>
@@ -157,7 +158,7 @@
             </select>
           </div>
           <div class="field">
-            <label for="idValue">পরিচয়পত্র নম্বর</label>
+            <label for="idValue">পরিচয়পত্র নম্বর</label>
             <input type="text" id="idValue" inputmode="numeric" placeholder="শুধু সংখ্যা লিখুন" />
             <div class="hint" id="idHint">Smart Card NID হলে ১০ ডিজিট দিন।</div>
           </div>
@@ -169,7 +170,7 @@
             <select id="dobDay"><option value="">দিন</option></select>
             <select id="dobMonth">
               <option value="">মাস</option>
-              <option value="01">01 - জানুয়ারি</option><option value="02">02 - ফেব্রুয়ারি</option>
+              <option value="01">01 - জানুয়ারি</option><option value="02">02 - ফেব্রুয়ারি</option>
               <option value="03">03 - মার্চ</option><option value="04">04 - এপ্রিল</option>
               <option value="05">05 - মে</option><option value="06">06 - জুন</option>
               <option value="07">07 - জুলাই</option><option value="08">08 - আগস্ট</option>
@@ -182,7 +183,7 @@
 
         <div class="field">
           <label for="note">অতিরিক্ত নোট / ঠিকানা</label>
-          <textarea id="note" rows="2" placeholder="প্রয়োজনীয় তথ্য বা ডেলিভারি নির্দেশনা..."></textarea>
+          <textarea id="note" rows="2" placeholder="প্রয়োজনীয় তথ্য বা ডেলিভারি নির্দেশনা..."></textarea>
         </div>
 
         <div class="actions">
@@ -199,10 +200,10 @@
 
     <section class="track-card">
       <h3 style="color:var(--primary);">আবেদন ট্র্যাকিং (Ticket / Mobile)</h3>
-      <p style="font-size:13px;color:var(--muted);">সাবমিটের পর পাওয়া <strong>TPH-XXXXX</strong> টিকিট নম্বর বা মোবাইল নম্বর দিয়ে স্ট্যাটাস দেখুন।</p>
+      <p style="font-size:13px;color:var(--muted);">সাবমিটের পর পাওয়া <strong>TPH-XXXXX</strong> টিকিট নম্বর বা মোবাইল নম্বর দিয়ে স্ট্যাটাস দেখুন।</p>
       <div class="track-row">
         <input type="text" id="trackQuery" placeholder="যেমন: TPH-00001 বা 017XXXXXXXX" />
-        <button type="button" class="btn" onclick="trackTicket()">Track</button>
+        <button type="button" class="btn" id="trackBtn" onclick="trackTicket()">Track</button>
       </div>
       <div class="track-result" id="trackResult"></div>
     </section>
@@ -211,9 +212,12 @@
   <footer>© ২০২৬ Tech & Print Hub (Graphic Studio) — Operated by <strong>Istiake Mahin</strong></footer>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbzZoNWvsAuona01bYbJsfC3hUwwh85xQoG2FF6r4DHQw5A5JQBCqo_Xoe69ngkCinby/exec";
+    const API_URL =
+      window.TPH_API_URL ||
+      "https://script.google.com/macros/s/AKfycbzZoNWvsAuona01bYbJsfC3hUwwh85xQoG2FF6r4DHQw5A5JQBCqo_Xoe69ngkCinby/exec";
 
-    // Populate DOB dropdowns
+    let isSubmitting = false;
+
     (function initDob() {
       const dSel = document.getElementById("dobDay");
       const ySel = document.getElementById("dobYear");
@@ -226,13 +230,11 @@
         ySel.innerHTML += `<option value="${y}">${y}</option>`;
       }
 
-      // Pre-fill service from URL query
       const params = new URLSearchParams(location.search);
       const svc = params.get("service");
       if (svc) document.getElementById("serviceName").value = svc;
     })();
 
-    // Load form config from backend
     (async function loadFormConfig() {
       try {
         const res = await fetch(API_URL + "?action=form_config");
@@ -284,6 +286,10 @@
       if (p.idType === "NID_SMART" && p.idValue && p.idValue.length !== 10) return "Smart Card NID অবশ্যই ১০ ডিজিটের হতে হবে।";
       if (p.idType === "NID_OLD" && p.idValue && p.idValue.length !== 13) return "Old NID অবশ্যই ১৩ ডিজিটের হতে হবে।";
       if (p.idType === "BIRTH_17" && p.idValue && p.idValue.length !== 17) return "Birth Certificate অবশ্যই ১৭ ডিজিটের হতে হবে।";
+      const y = document.getElementById("dobYear").value;
+      const m = document.getElementById("dobMonth").value;
+      const d = document.getElementById("dobDay").value;
+      if ((y || m || d) && !(y && m && d)) return "জন্ম তারিখ দিলে দিন, মাস ও বছর তিনটিই নির্বাচন করুন।";
       return "";
     }
 
@@ -302,7 +308,7 @@
           <tr><td><strong>মোবাইল</strong></td><td>${esc(p.mobile)}</td></tr>
           <tr><td><strong>বিভাগ</strong></td><td>${esc(p.mainCategory)}</td></tr>
           <tr><td><strong>সার্ভিস</strong></td><td>${esc(p.service)}</td></tr>
-          <tr><td><strong>পরিচয়পত্র</strong></td><td>${esc(p.idType)} — ${esc(p.idValue || "-")}</td></tr>
+          <tr><td><strong>পরিচয়পত্র</strong></td><td>${esc(p.idType)} — ${esc(p.idValue || "-")}</td></tr>
           <tr><td><strong>জন্ম তারিখ</strong></td><td>${esc(p.dob || "-")}</td></tr>
           <tr><td><strong>Priority</strong></td><td>${esc(p.priority)}</td></tr>
         </table>
@@ -312,6 +318,8 @@
 
     document.getElementById("applyForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (isSubmitting) return;
+
       const okEl = document.getElementById("submitOk");
       const errEl = document.getElementById("submitErr");
       const btn = document.getElementById("submitBtn");
@@ -321,6 +329,7 @@
       const err = validatePayload(p);
       if (err) { errEl.textContent = err; errEl.style.display = "block"; return; }
 
+      isSubmitting = true;
       btn.disabled = true; btn.textContent = "Submitting...";
       try {
         const res = await fetch(API_URL, {
@@ -330,10 +339,10 @@
         });
         const data = await res.json();
         if (!data || !data.ok) {
-          errEl.textContent = data?.error || "আবেদন জমা দেওয়া যায়নি।";
+          errEl.textContent = data?.error || "আবেদন জমা দেওয়া যায়নি।";
           errEl.style.display = "block";
         } else {
-          okEl.innerHTML = `✅ আবেদন সফলভাবে জমা হয়েছে! আপনার Ticket No: <strong>${esc(data.ticketNo)}</strong> (Status: ${esc(data.status)})`;
+          okEl.innerHTML = `✅ আবেদন সফলভাবে জমা হয়েছে! আপনার Ticket No: <strong>${esc(data.ticketNo)}</strong> (Status: ${esc(data.status)})`;
           okEl.style.display = "block";
           document.getElementById("trackQuery").value = data.ticketNo;
           document.getElementById("applyForm").reset();
@@ -343,6 +352,7 @@
         errEl.textContent = "সার্ভারের সাথে সংযোগ করা যাচ্ছে না।";
         errEl.style.display = "block";
       } finally {
+        isSubmitting = false;
         btn.disabled = false; btn.textContent = "Submit Application";
       }
     });
@@ -350,7 +360,9 @@
     async function trackTicket() {
       const q = document.getElementById("trackQuery").value.trim();
       const box = document.getElementById("trackResult");
+      const btn = document.getElementById("trackBtn");
       if (!q) return;
+      btn.disabled = true;
       box.style.display = "block";
       box.textContent = "খোঁজা হচ্ছে...";
       try {
@@ -361,17 +373,20 @@
         });
         const data = await res.json();
         if (!data || !data.ok || !data.record) {
-          box.textContent = "কোনো আবেদন পাওয়া যায়নি।";
+          box.textContent = "কোনো আবেদন পাওয়া যায়নি।";
           return;
         }
         const r = data.record;
+        const due = r.amountDue !== undefined && r.amountDue !== "" ? r.amountDue : Math.max(0, Number(r.amountTotal || 0) - Number(r.amountPaid || 0));
         box.innerHTML = `
           <strong>Ticket:</strong> ${esc(r.ticketNo)} | <strong>Status:</strong> ${esc(r.status)}<br>
           <strong>নাম:</strong> ${esc(r.name)} | <strong>সার্ভিস:</strong> ${esc(r.service)}<br>
-          <strong>Total:</strong> ৳${esc(r.amountTotal ?? 0)} | <strong>Paid:</strong> ৳${esc(r.amountPaid ?? 0)} | <strong>Due:</strong> ৳${esc(r.amountDue ?? 0)}
+          <strong>Total:</strong> ৳${esc(r.amountTotal ?? 0)} | <strong>Paid:</strong> ৳${esc(r.amountPaid ?? 0)} | <strong>Due:</strong> ৳${esc(due)}
         `;
       } catch (_) {
-        box.textContent = "সার্ভার থেকে তথ্য আনা যায়নি।";
+        box.textContent = "সার্ভার থেকে তথ্য আনা যায়নি।";
+      } finally {
+        btn.disabled = false;
       }
     }
 
