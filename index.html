@@ -30,7 +30,6 @@
     .nav-links a { color:#e2e8f0; text-decoration:none; font-size:13px; padding:5px 10px; border-radius:6px; white-space:nowrap; }
     .nav-links a:hover, .nav-links a.active { background:rgba(255,255,255,0.15); color:#fff; }
 
-    /* Keep admin-bar.js order: Profile (G) first, 3-dot menu second */
     .tph-dots-wrap {
       display:inline-flex !important;
       flex-direction:row !important;
@@ -50,10 +49,10 @@
       width:100%;
       max-width:1160px;
       margin:auto;
-      padding:10px 16px 14px;
+      padding:12px 16px 20px;
       display:flex;
       flex-direction:column;
-      gap:9px;
+      gap:10px;
     }
     .top-meta-row {
       display:flex;
@@ -73,6 +72,7 @@
       display:inline-flex;
       align-items:center;
       gap:7px;
+      max-width:100%;
     }
     .live-time-pill {
       background:var(--primary);
@@ -97,41 +97,48 @@
       box-shadow:0 4px 14px rgba(15,23,42,0.04);
       display:flex;
       flex-direction:column;
-      gap:9px;
+      gap:10px;
     }
-    /* Side-by-side on desktop; stacked on mobile */
-    .hero-top { display:grid; grid-template-columns:1.15fr 0.85fr; gap:18px; align-items:center; }
-    .hero-copy { min-width:0; display:flex; flex-direction:column; gap:6px; }
-    .hero h2 { font-size:21px; color:var(--primary); line-height:1.25; }
+    .hero-top {
+      display:grid;
+      grid-template-columns:minmax(0,1fr) minmax(280px,380px);
+      gap:18px;
+      align-items:center;
+    }
+    .hero-copy { min-width:0; }
+    .hero h2 { font-size:21px; color:var(--primary); line-height:1.25; margin-bottom:6px; }
     .hero p.lead { color:var(--muted); font-size:13.5px; line-height:1.5; }
-    .hero-pills { display:flex; flex-wrap:wrap; gap:6px; margin-top:2px; }
-    .hero-pill { font-size:11.5px; font-weight:600; color:#0f766e; background:#f0fdfa; border:1px solid #99f6e4; padding:3px 9px; border-radius:999px; }
 
-    .hero-badge-box { background:linear-gradient(135deg,#f0fdfa,#eff6ff); border:1px solid #ccfbf1; border-radius:11px; padding:8px; text-align:center; display:flex; flex-direction:column; align-items:stretch; min-width:0; }
-
-    /* Full image visible without cropping on both desktop and mobile */
+    .hero-badge-box {
+      background:linear-gradient(135deg,#f0fdfa,#eff6ff);
+      border:1px solid #ccfbf1;
+      border-radius:11px;
+      padding:7px;
+      text-align:center;
+      display:flex;
+      flex-direction:column;
+      align-items:stretch;
+      min-width:0;
+      width:100%;
+      justify-self:end;
+    }
     .hero-photo-frame {
       width:100%;
-      aspect-ratio:16/9;
-      max-height:175px;
-      border-radius:9px;
+      border-radius:8px;
       overflow:hidden;
-      background:#0f172a;
+      background:#f1f5f9;
       border:1px solid #cbd5e1;
-      margin-bottom:6px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
+      margin-bottom:5px;
     }
     .hero-photo-frame img {
       width:100%;
-      height:100%;
-      object-fit:contain;
+      height:152px;
+      object-fit:cover;
       object-position:center;
       display:block;
     }
-    .hero-badge-box strong { display:block; font-size:13.5px; color:var(--primary); margin-bottom:1px; }
-    .hero-badge-box span { font-size:11.5px; color:var(--muted); display:block; line-height:1.28; }
+    .hero-badge-box strong { display:block; font-size:13px; color:var(--primary); margin-bottom:1px; }
+    .hero-badge-box span { font-size:11px; color:var(--muted); display:block; line-height:1.25; }
 
     .cta-panel { background:#ecfdf5; border:1px solid #a7f3d0; border-radius:10px; padding:8px 14px; text-align:center; }
     .cta-btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; padding:7px 16px; border-radius:8px; font-size:13px; font-weight:700; margin-bottom:3px; }
@@ -139,7 +146,6 @@
     .cta-panel p { font-size:11.5px; color:#065f46; }
     .cta-disabled-note { font-size:12px; color:var(--muted); background:#f1f5f9; border:1px dashed #cbd5e1; padding:5px 12px; border-radius:8px; display:inline-block; margin-bottom:3px; }
 
-    /* Notice Card */
     .notice-card {
       background:var(--card);
       border:1px solid var(--border);
@@ -228,20 +234,23 @@
     .footer-inner strong { color:#2dd4bf; }
 
     @media (max-width: 1024px) {
-      .nav-container { padding:0 12px; gap:8px; min-height:66px; }
+      .nav-container { padding:0 12px; gap:8px; min-height:62px; }
       .brand h1 { font-size:17px; }
       .nav-links a { font-size:12.5px; padding:5px 8px; }
       .hero-top, .steps-grid, .notice-list { grid-template-columns:1fr; }
-      .hero-photo-frame { max-height:none; }
+      .hero-badge-box { justify-self:stretch; }
+      .hero-photo-frame img { width:100%; height:auto; max-height:220px; }
     }
 
     @media (max-width: 768px) {
       .nav-links { display:none !important; }
-      main.container { padding:12px 10px 26px; gap:11px; }
-      .hero { padding:14px; gap:11px; }
-      .hero h2 { font-size:20px; }
+      main.container { padding:12px 10px 76px; gap:10px; }
+      .top-meta-row { gap:6px; }
+      .live-cal-pill, .live-time-pill { font-size:11px; padding:4px 9px; }
+      .hero { padding:13px; gap:10px; }
+      .hero h2 { font-size:19px; }
       .footer-inner { flex-direction:column; text-align:center; }
-      .floating-wa { bottom:14px; right:14px; padding:10px 14px; font-size:12.5px; }
+      .floating-wa { bottom:14px; right:14px; padding:9px 13px; font-size:12px; }
     }
   </style>
 </head>
@@ -269,16 +278,11 @@
         <div class="hero-copy">
           <h2>ডিজাইন, প্রিন্টিং এবং অনলাইনের সকল কাজ এখন এক প্ল্যাটফর্মে।</h2>
           <p class="lead">কোনো ঝামেলা বা অ্যাকাউন্ট ছাড়াই সরকারি ও অনলাইন আবেদন, গ্রাফিক্স ডিজাইন, অফসেট প্রিন্টিং এবং প্রয়োজনীয় সকল ফ্রি টুলস ব্যবহার করুন—দ্রুত, নিরাপদ ও নির্ভরযোগ্যভাবে।</p>
-          <div class="hero-pills">
-            <span class="hero-pill">Digitally Service</span>
-            <span class="hero-pill">Design Print</span>
-            <span class="hero-pill">Free Tools</span>
-          </div>
         </div>
         <div class="hero-badge-box">
           <div class="hero-photo-frame">
             <img id="heroHubImage" src="22558.png" alt="Tech & Print Hub - Graphic Studio" onerror="this.style.display='none'; document.getElementById('heroImgFallback').style.display='block';" />
-            <span id="heroImgFallback" style="display:none; padding:12px; color:#e2e8f0; font-weight:600; font-size:12px;">22558.png ফাইলটি একই ফোল্ডারে রাখুন</span>
+            <span id="heroImgFallback" style="display:none; padding:12px; color:#0f172a; font-weight:600; font-size:12px;">22558.png ফাইলটি একই ফোল্ডারে রাখুন</span>
           </div>
           <strong>Tech & Print Hub</strong>
           <span>পলাশ, নরসিংদী • প্রতিদিন সকাল ৯:৩০ AM – রাত ৯:৩০ PM • অনলাইন সেবা ২৪ ঘণ্টা</span>
@@ -491,6 +495,6 @@
       } catch (_) {}
     })();
   </script>
-  <script src="admin-bar.js?v=20261221k"></script>
+  <script src="admin-bar.js?v=20261221m"></script>
 </body>
 </html>
