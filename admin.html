@@ -56,6 +56,7 @@
     .pill-warn { background:#fef3c7; color:#92400e; }
     .pill-off { background:#fee2e2; color:#991b1b; }
     .govt-card { justify-content:flex-start; text-align:left; padding:13px 14px; }
+    .notice-admin-item { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:#f8fafc; flex-wrap:wrap; }
     footer { padding:16px; font-size:13px; text-align:center; color:#94a3b8; }
     footer strong { color:#2dd4bf; }
 
@@ -216,9 +217,29 @@
         <div class="stat-box"><span>Paid Rate</span><strong id="statPaidRate">0%</strong></div>
       </div>
       <div class="card">
-        <h3>Homepage Notice</h3>
-        <div class="form-group"><textarea id="noticeInput" rows="3"></textarea></div>
-        <button type="button" class="btn" onclick="saveNotice()">Save Notice</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <div>
+            <h3>Homepage Notices (Max 6)</h3>
+            <p style="font-size:13px;color:var(--muted);">হোমপেজের ৬টি নোটিশ এখান থেকে Edit, Delete ও Publish/Hide করতে পারবেন।</p>
+          </div>
+          <span class="pill" id="noticeCountBadge">0 / 6</span>
+        </div>
+
+        <div class="create-grid" style="margin-bottom:10px;">
+          <input type="text" id="nTitle" placeholder="নোটিশের লেখা লিখুন..." />
+          <input type="text" id="nDate" placeholder="Dec 21, 2026" />
+          <input type="text" id="nHref" placeholder="apply.html" value="apply.html" />
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:13.5px;cursor:pointer;">
+            <input type="checkbox" id="nActive" checked style="width:auto;" />
+            <span>Published</span>
+          </label>
+          <button type="button" class="btn btn-sm" id="nSaveBtn" onclick="saveNoticeItem()">Add / Update Notice</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="clearNoticeForm()">Clear</button>
+        </div>
+
+        <div id="adminNoticeList" style="display:grid;gap:8px;"></div>
         <div class="msg-ok" id="noticeMsg">✅ নোটিশ সেভ হয়েছে।</div>
         <div class="msg-err" id="noticeErr"></div>
       </div>
@@ -465,6 +486,7 @@
   <script>
     const SESSION_KEYS = ["tph_admin_session", "tph_admin_session_v1", "tph_user_session_v1"];
     const STATE_KEY = "tph_admin_state_v1";
+    const NOTICE_KEY = "tph_notices_v1";
     const FORM_CFG_KEY = "tph_apply_form_cfg_v1";
     const HOME_DESK_KEY = "tph_admin_home_desk_custom_v1";
     const BACKEND_URL = "https://script.google.com/macros/s/AKfycbzZoNWvsAuona01bYbJsfC3hUwwh85xQoG2FF6r4DHQw5A5JQBCqo_Xoe69ngkCinby/exec";
@@ -477,6 +499,18 @@
       { staff_id:"STF-005", name:"Charsindur Union Admin", email:"cu420@portal.local", category:"Verifier", designation:"Union Parishad Admin", branch_hub:"Charsindur Union Parishad Portal", status:"Active" },
       { staff_id:"STF-006", name:"Portal Operator", email:"ai420@portal.local", category:"Operator", designation:"Secondary Operator", branch_hub:"Tech & Print Hub / Portals", status:"Active" }
     ];
+
+    const DEFAULT_NOTICES = [
+      { date: "Dec 21, 2026", title: "স্বাগতম! আমাদের সকল ডিজাইন, প্রিন্টিং ও অনলাইন সার্ভিস নিয়মিত চালু রয়েছে।", href: "apply.html", active: true },
+      { date: "Dec 19, 2026", title: "NID, পাসপোর্ট, ভূমি ও চাকরির আবেদনে Ticket No (TPH-XXXXX) সংরক্ষণ করুন।", href: "digital-eservice.html", active: true },
+      { date: "Dec 16, 2026", title: "ব্যানার, পোস্টার ও অফসেট প্রিন্টিংয়ের জন্য সরাসরি WhatsApp-এ যোগাযোগ করুন।", href: "design-printing.html", active: true },
+      { date: "Dec 14, 2026", title: "জরুরি ডকুমেন্ট টাইপিং ও ফর্ম পূরণে দ্রুত ডেলিভারি সুবিধা চালু আছে।", href: "digital-eservice.html", active: true },
+      { date: "Dec 12, 2026", title: "ফ্রি টুলস সেকশন থেকে প্রয়োজনীয় ইউটিলিটি ব্যবহার করতে পারবেন।", href: "tools.html", active: true },
+      { date: "Dec 10, 2026", title: "আবেদনের সর্বশেষ অবস্থা জানতে Application/Tracking পেজ চেক করুন।", href: "apply.html", active: true }
+    ];
+
+    let adminNotices = [];
+    let editNoticeIdx = -1;
 
     function esc(v) {
       return String(v ?? "").replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
@@ -538,6 +572,112 @@
 
     function scrollToAdminTabs() {
       document.getElementById("adminTabs")?.scrollIntoView({ behavior:"smooth", block:"start" });
+    }
+
+    /* Notices Manager (6 public notices) */
+    function renderAdminNotices() {
+      const box = document.getElementById("adminNoticeList");
+      const badge = document.getElementById("noticeCountBadge");
+      if (badge) badge.textContent = `${adminNotices.length} / 6`;
+      if (!box) return;
+      if (!adminNotices.length) {
+        box.innerHTML = `<div style="color:var(--muted);font-size:13.5px;">কোনো নোটিশ নেই। উপরে থেকে নতুন নোটিশ যোগ করুন।</div>`;
+        return;
+      }
+      box.innerHTML = adminNotices.map((n, i) => `
+        <div class="notice-admin-item">
+          <div style="min-width:0;flex:1;">
+            <div style="font-size:11.5px;color:var(--muted);">
+              📅 ${esc(n.date || "Latest")} •
+              <span class="pill ${n.active !== false ? "" : "pill-off"}">${n.active !== false ? "Published" : "Hidden"}</span>
+            </div>
+            <div style="font-size:13.5px;font-weight:700;color:var(--primary);margin-top:2px;">${esc(n.title || "")}</div>
+            <div style="font-size:11.5px;color:#475569;">Link: ${esc(n.href || "apply.html")}</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-outline" onclick="toggleNotice(${i})">${n.active !== false ? "Hide" : "Publish"}</button>
+            <button type="button" class="btn btn-sm" onclick="editNotice(${i})">Edit</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="deleteNotice(${i})">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function clearNoticeForm() {
+      editNoticeIdx = -1;
+      const t = document.getElementById("nTitle");
+      const d = document.getElementById("nDate");
+      const h = document.getElementById("nHref");
+      const a = document.getElementById("nActive");
+      const b = document.getElementById("nSaveBtn");
+      if (t) t.value = "";
+      if (d) d.value = new Date().toLocaleDateString("en-US", { month:"short", day:"numeric", year:"numeric" });
+      if (h) h.value = "apply.html";
+      if (a) a.checked = true;
+      if (b) b.textContent = "Add / Update Notice";
+    }
+
+    function editNotice(i) {
+      const n = adminNotices[i];
+      if (!n) return;
+      editNoticeIdx = i;
+      document.getElementById("nTitle").value = n.title || "";
+      document.getElementById("nDate").value = n.date || "";
+      document.getElementById("nHref").value = n.href || "apply.html";
+      document.getElementById("nActive").checked = n.active !== false;
+      document.getElementById("nSaveBtn").textContent = "Update Notice #" + (i + 1);
+      document.getElementById("nTitle").focus();
+    }
+
+    async function persistNotices() {
+      const ok = document.getElementById("noticeMsg");
+      const err = document.getElementById("noticeErr");
+      ok.style.display = "none"; err.style.display = "none";
+      localStorage.setItem(NOTICE_KEY, JSON.stringify(adminNotices));
+      try {
+        await postBackend({ action: "save_notices", notices: adminNotices });
+        ok.textContent = "✅ নোটিশ তালিকা সেভ ও সিঙ্ক হয়েছে।";
+        ok.style.display = "block";
+      } catch (_) {
+        ok.textContent = "✅ লোকালে সেভ হয়েছে (সার্ভার সিঙ্ক হয়নি)।";
+        ok.style.display = "block";
+      }
+      setTimeout(() => { ok.style.display = "none"; }, 2200);
+    }
+
+    async function saveNoticeItem() {
+      const title = (document.getElementById("nTitle").value || "").trim();
+      if (!title) return alert("নোটিশের লেখা লিখুন।");
+      if (editNoticeIdx < 0 && adminNotices.length >= 6) {
+        return alert("হোমপেজে সর্বোচ্চ ৬টি নোটিশ রাখা যাবে। নতুন যোগ করতে একটি Edit বা Delete করুন।");
+      }
+      const item = {
+        title,
+        date: (document.getElementById("nDate").value || "").trim() || "Latest",
+        href: (document.getElementById("nHref").value || "").trim() || "apply.html",
+        active: document.getElementById("nActive").checked
+      };
+      if (editNoticeIdx >= 0) adminNotices[editNoticeIdx] = item;
+      else adminNotices.unshift(item);
+      clearNoticeForm();
+      renderAdminNotices();
+      await persistNotices();
+    }
+
+    async function toggleNotice(i) {
+      if (!adminNotices[i]) return;
+      adminNotices[i].active = adminNotices[i].active === false;
+      renderAdminNotices();
+      await persistNotices();
+    }
+
+    async function deleteNotice(i) {
+      if (!adminNotices[i]) return;
+      if (!confirm("এই নোটিশটি ডিলিট করতে চান?")) return;
+      adminNotices.splice(i, 1);
+      if (editNoticeIdx === i) clearNoticeForm();
+      renderAdminNotices();
+      await persistNotices();
     }
 
     /* Home Desk */
@@ -875,13 +1015,21 @@
     (function loadState() {
       renderHomeDeskItems();
       renderStaff(DEFAULT_STAFF);
+      clearNoticeForm();
+      try {
+        const savedNotices = JSON.parse(localStorage.getItem(NOTICE_KEY) || "null");
+        adminNotices = Array.isArray(savedNotices) && savedNotices.length ? savedNotices.slice(0, 6) : DEFAULT_NOTICES.slice();
+      } catch (_) {
+        adminNotices = DEFAULT_NOTICES.slice();
+      }
+      renderAdminNotices();
+
       try {
         const st = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
         currentTickets = Array.isArray(st.tickets) ? st.tickets : [];
         document.getElementById("statTotal").textContent = currentTickets.length;
         document.getElementById("statPending").textContent = currentTickets.filter((t) => !String(t.status || "").includes("সম্পূর্ণ") && !String(t.status || "").includes("বাতিল")).length;
         document.getElementById("statDone").textContent = currentTickets.filter((t) => String(t.status || "").includes("সম্পূর্ণ")).length;
-        document.getElementById("noticeInput").value = st.notice || "স্বাগতম";
         renderFinanceStats(currentTickets);
         renderTickets();
         if (Array.isArray(st.logs)) renderLogs(st.logs);
@@ -946,6 +1094,11 @@
           if (Array.isArray(data.staff) && data.staff.length) renderStaff(data.staff);
           if (Array.isArray(data.logs)) renderLogs(data.logs);
           if (Array.isArray(data.passwordRequests)) renderPassRequests(data.passwordRequests);
+          if (Array.isArray(data.notices) && data.notices.length) {
+            adminNotices = data.notices.slice(0, 6);
+            localStorage.setItem(NOTICE_KEY, JSON.stringify(adminNotices));
+            renderAdminNotices();
+          }
           if (typeof data.published === "boolean") updateFormStatusUI(data.published);
           if (data.paymentConfig) {
             const p = data.paymentConfig;
@@ -976,18 +1129,6 @@
           meta.textContent = "Last synced: " + new Date().toLocaleTimeString("bn-BD");
         } else { meta.textContent = "Sync failed (check Apps Script response)"; }
       } catch (_) { meta.textContent = "Offline / Network error (using local cache)"; }
-    }
-
-    async function saveNotice() {
-      const notice = document.getElementById("noticeInput").value.trim();
-      const st = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
-      st.notice = notice;
-      localStorage.setItem(STATE_KEY, JSON.stringify(st));
-      document.getElementById("noticeErr").style.display = "none";
-      try { await postBackend({ action: "save_notice", notice }); } catch (_) {}
-      const m = document.getElementById("noticeMsg");
-      m.style.display = "block";
-      setTimeout(() => { m.style.display = "none"; }, 2000);
     }
 
     async function saveFormConfig(published) {
