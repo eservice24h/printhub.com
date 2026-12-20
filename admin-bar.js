@@ -30,6 +30,10 @@
   }
 
   const session = getSession();
+  window.TPH_SESSION = session;
+  window.TPH_IS_SUPER_ADMIN =
+    String(session?.category || session?.role || "").trim().toLowerCase() === "super admin";
+
   const nav = document.querySelector("#mainNav, .nav-links");
   const headerContainer =
     document.querySelector("header .nav-container") ||
@@ -37,7 +41,6 @@
     document.querySelector("header");
   if (!headerContainer) return;
 
-  // পুরনো হ্যামবার্গার/ডট মেনু থাকলে মুছে দিন
   headerContainer.querySelectorAll("[data-tph-dots-wrap], .mobile-menu-btn").forEach((el) => el.remove());
 
   if (nav) {
@@ -80,7 +83,7 @@
     const avatar = document.createElement("a");
     avatar.href = PROFILE_URL;
     avatar.className = "tph-avatar-btn";
-    avatar.title = "Profile";
+    avatar.title = `${session.email || session.user || "Profile"}${session.category ? ` (${session.category})` : ""}`;
     avatar.textContent = label;
     wrap.appendChild(avatar);
   }
@@ -102,7 +105,6 @@
     menu.appendChild(a);
   };
 
-  // মোবাইলে ডট মেনুর ভেতরে মূল পেজগুলো আগে আসবে
   addLink("index.html", "Home", true);
   addLink("digital-eservice.html", "Digital e-Service", true);
   addLink("design-printing.html", "Design & Printing", true);
