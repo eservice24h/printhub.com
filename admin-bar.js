@@ -1,8 +1,11 @@
 (function () {
+  if (window.__tphAdminBarLoaded) return;
+  window.__tphAdminBarLoaded = true;
+
   const SESSION_KEYS = ["tph_admin_session", "tph_admin_session_v1", "tph_user_session_v1"];
 
   const LOGIN_URL =
-    document.querySelector('a[href*="admin-login"]')?.getAttribute("href") || "admin-login.html";
+    document.querySelector('a[href*="admin-login"]')?.getAttribute("href") || "admin.html";
   const PROFILE_URL =
     document.querySelector('a[href*="profile"]')?.getAttribute("href") || "profile.html";
   const ADMIN_URL =
@@ -24,8 +27,10 @@
 
   function clearSession() {
     SESSION_KEYS.forEach((k) => {
-      sessionStorage.removeItem(k);
-      localStorage.removeItem(k);
+      try {
+        sessionStorage.removeItem(k);
+        localStorage.removeItem(k);
+      } catch (_) {}
     });
   }
 
@@ -127,6 +132,7 @@
     logoutBtn.textContent = "Logout";
     logoutBtn.addEventListener("click", () => {
       clearSession();
+      menu.classList.remove("open");
       location.replace(LOGIN_URL);
     });
     menu.appendChild(logoutBtn);
@@ -138,7 +144,9 @@
   });
 
   document.addEventListener("click", (e) => {
-    if (!wrap.contains(e.target)) menu.classList.remove("open");
+    if (menu.classList.contains("open") && !wrap.contains(e.target)) {
+      menu.classList.remove("open");
+    }
   });
 
   wrap.appendChild(btn);
