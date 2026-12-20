@@ -32,7 +32,13 @@
     .form-group input, .form-group textarea { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:9px; font-size:14px; }
     .btn { background:var(--accent); color:#fff; border:none; padding:10px 16px; border-radius:9px; font-size:14px; font-weight:700; cursor:pointer; }
     .btn-outline { background:#fff; color:var(--primary); border:1px solid #cbd5e1; }
+    .btn-danger { background:#b91c1c; color:#fff; }
     .msg-ok { display:none; margin-top:10px; color:#065f46; background:#ecfdf5; border:1px solid #6ee7b7; padding:10px 12px; border-radius:9px; font-size:13.5px; font-weight:600; }
+    .msg-err { display:none; margin-top:10px; color:#991b1b; background:#fef2f2; border:1px solid #fca5a5; padding:10px 12px; border-radius:9px; font-size:13.5px; font-weight:600; }
+    table { width:100%; border-collapse:collapse; font-size:13.5px; margin-top:10px; }
+    th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+    th { background:#f8fafc; color:var(--primary); font-weight:700; }
+    .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11.5px; font-weight:700; background:#ecfdf5; color:#065f46; }
     footer { padding:16px; font-size:13px; text-align:center; color:#94a3b8; }
     footer strong { color:#2dd4bf; }
     @media (max-width:860px) { .stats-grid { grid-template-columns:repeat(2,1fr); } .nav-links { overflow-x:auto; flex-wrap:nowrap; max-width:100%; scrollbar-width:none; } .nav-links::-webkit-scrollbar { display:none; } }
@@ -58,7 +64,11 @@
         <h2 style="font-size:22px;color:var(--primary);">Admin Dashboard</h2>
         <div id="signedInLabel" style="font-size:13.5px;color:var(--muted);">Signed in</div>
       </div>
-      <div id="adminClock" style="background:var(--primary);color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;">লোড হচ্ছে...</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline" onclick="syncFromSheet()">Sync Sheet</button>
+        <button type="button" class="btn btn-danger" onclick="logoutAdmin()">Logout</button>
+        <div id="adminClock" style="background:var(--primary);color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;">লোড হচ্ছে...</div>
+      </div>
     </div>
 
     <div class="admin-tabs" id="adminTabs">
@@ -77,13 +87,14 @@
         <div class="stat-box"><span>Total Tickets</span><strong id="statTotal">0</strong></div>
         <div class="stat-box"><span>Pending</span><strong id="statPending">0</strong></div>
         <div class="stat-box"><span>Completed</span><strong id="statDone">0</strong></div>
-        <div class="stat-box"><span>Staff Accounts</span><strong id="statStaff">2</strong></div>
+        <div class="stat-box"><span>Staff Accounts</span><strong id="statStaff">6</strong></div>
       </div>
       <div class="card">
         <h3>Homepage Notice</h3>
         <div class="form-group"><textarea id="noticeInput" rows="3"></textarea></div>
         <button type="button" class="btn" onclick="saveNotice()">Save Notice</button>
-        <div class="msg-ok" id="noticeMsg">✅ নোটিশ সেভ হয়েছে।</div>
+        <div class="msg-ok" id="noticeMsg">✅ নোটিশ সেভ হয়েছে।</div>
+        <div class="msg-err" id="noticeErr"></div>
       </div>
     </section>
 
@@ -92,7 +103,22 @@
     </section>
 
     <section id="tab-staff" class="admin-tab-panel" style="display:none;">
-      <div class="card"><h3>Staff & Roles</h3><div style="font-size:14px;color:var(--muted);">পুরনো স্টাফ ও অ্যাডমিন অ্যাকাউন্টগুলো আগের মতোই সক্রিয় আছে।</div></div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h3>Staff & Roles (Sheet: Staff_Roles)</h3>
+          <span style="font-size:12.5px;color:var(--muted);" id="staffSyncMeta">Synced with Tech_Print_Hub_Staff_Roles_5_Categories</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>staff_id</th><th>name</th><th>email</th><th>category</th><th>designation</th><th>branch_hub</th><th>status</th>
+              </tr>
+            </thead>
+            <tbody id="staffTableBody"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
     <section id="tab-formBuilder" class="admin-tab-panel" style="display:none;">
@@ -104,7 +130,8 @@
           <button type="button" class="btn" onclick="saveFormConfig(true)">Publish Form</button>
           <button type="button" class="btn btn-outline" onclick="saveFormConfig(false)">Save Draft (Hide)</button>
         </div>
-        <div class="msg-ok" id="fbMsg">✅ ফরম কনফিগারেশন সেভ হয়েছে।</div>
+        <div class="msg-ok" id="fbMsg">✅ ফরম কনফিগারেশন সেভ হয়েছে।</div>
+        <div class="msg-err" id="fbErr"></div>
       </div>
     </section>
 
@@ -121,7 +148,7 @@
     </section>
 
     <section id="tab-logs" class="admin-tab-panel" style="display:none;">
-      <div class="card"><h3>Activity & Status Logs</h3><div style="font-size:14px;color:var(--muted);">সেশন ও আপডেট লগ।</div></div>
+      <div class="card"><h3>Activity & Status Logs (Sheet: Activity_Log)</h3><div id="logsBox" style="font-size:14px;color:var(--muted);">সেশন ও আপডেট লগ লোড হচ্ছে...</div></div>
     </section>
   </main>
 
@@ -131,7 +158,17 @@
     const SESSION_KEYS = ["tph_admin_session", "tph_admin_session_v1", "tph_user_session_v1"];
     const STATE_KEY = "tph_admin_state_v1";
     const FORM_CFG_KEY = "tph_apply_form_cfg_v1";
-    const BACKEND_URL = "https://script.google.com/macros/s/AKfycbx_1aLQGxcELfqG9gDB3FPf_QArGSlKlFnzSA30dw02hHjByXkyxVlEHjrbWG9q6YT98Q/exec";
+    const PERMANENT_BACKEND_URL = "https://script.google.com/macros/s/AKfycbx_1aLQGxcELfqG9gDB3FPf_QArGSlKlFnzSA30dw02hHjByXkyxVlEHjrbWG9q6YT98Q/exec";
+    const BACKEND_URL = PERMANENT_BACKEND_URL;
+
+    const DEFAULT_STAFF = [
+      { staff_id:"STF-001", name:"Istiake Jahan Mahin Bhuyan", email:"graphicstudio2026@gmail.com", category:"Super Admin", designation:"Founder & Graphic Designer", branch_hub:"Tech & Print Hub / Bhuiyan Offset Printing Press", status:"Active" },
+      { staff_id:"STF-002", name:"Md Shariyar Bhuyan", email:"shariyartohin@gmail.com", category:"Designer", designation:"Graphic Designer", branch_hub:"Tech & Print Hub", status:"Active" },
+      { staff_id:"STF-003", name:"Tech & Print Hub Delivery", email:"techprinthub2022@gmail.com", category:"Accounts", designation:"Document & Delivery Admin", branch_hub:"Tech & Print Hub", status:"Active" },
+      { staff_id:"STF-004", name:"Ghorashal Municipality Admin", email:"gp420@portal.local", category:"Verifier", designation:"Municipal Certificate Admin", branch_hub:"Ghorashal Municipality Portal", status:"Active" },
+      { staff_id:"STF-005", name:"Charsindur Union Admin", email:"cu420@portal.local", category:"Verifier", designation:"Union Parishad Admin", branch_hub:"Charsindur Union Parishad Portal", status:"Active" },
+      { staff_id:"STF-006", name:"Portal Operator", email:"ai420@portal.local", category:"Operator", designation:"Secondary Operator", branch_hub:"Tech & Print Hub / Portals", status:"Active" }
+    ];
 
     function getSession() {
       for (const k of SESSION_KEYS) {
@@ -145,7 +182,15 @@
 
     const session = getSession();
     if (!session) location.replace("admin-login.html?next=admin.html");
-    else document.getElementById("signedInLabel").textContent = `Signed in as ${session.email || session.user || "Admin"}`;
+    else document.getElementById("signedInLabel").textContent = `Signed in as ${session.email || session.user || "Admin"} (${session.category || "Staff"})`;
+
+    function logoutAdmin() {
+      for (const k of SESSION_KEYS) {
+        sessionStorage.removeItem(k);
+        localStorage.removeItem(k);
+      }
+      location.replace("admin-login.html?next=admin.html");
+    }
 
     function updateClock() {
       const now = new Date();
@@ -158,7 +203,37 @@
       document.querySelectorAll(".admin-tab-panel").forEach((p) => { p.style.display = p.id === "tab-" + tabName ? "block" : "none"; });
     }
 
+    function renderStaff(rows) {
+      const list = Array.isArray(rows) && rows.length ? rows : DEFAULT_STAFF;
+      document.getElementById("statStaff").textContent = list.length;
+      document.getElementById("staffTableBody").innerHTML = list.map((r) => `
+        <tr>
+          <td><strong>${r.staff_id || ""}</strong></td>
+          <td>${r.name || ""}</td>
+          <td>${r.email || ""}</td>
+          <td>${r.category || ""}</td>
+          <td>${r.designation || ""}</td>
+          <td>${r.branch_hub || ""}</td>
+          <td><span class="pill">${r.status || "Active"}</span></td>
+        </tr>
+      `).join("");
+    }
+
+    function renderLogs(logs) {
+      const box = document.getElementById("logsBox");
+      if (!Array.isArray(logs) || !logs.length) {
+        box.textContent = "সেশন ও আপডেট লগ এখনো সিঙ্ক হয়নি।";
+        return;
+      }
+      box.innerHTML = logs.slice(-25).reverse().map((l) => `
+        <div style="padding:8px 0;border-bottom:1px solid #e2e8f0;">
+          <strong>${l.actor_email || l.actor || "system"}</strong> — ${l.action || ""} (${l.details || l.status || "OK"}) <span style="color:var(--muted);font-size:12px;">${l.timestamp || ""}</span>
+        </div>
+      `).join("");
+    }
+
     (function loadState() {
+      renderStaff(DEFAULT_STAFF);
       try {
         const st = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
         const tickets = Array.isArray(st.tickets) ? st.tickets : [];
@@ -169,6 +244,7 @@
         if (tickets.length) {
           document.getElementById("ticketsListBox").innerHTML = tickets.map((t) => `<div style="padding:8px 0;border-bottom:1px solid #e2e8f0;"><strong>${t.ticket}</strong> — ${t.name} (${t.status || "Pending"})</div>`).join("");
         }
+        if (Array.isArray(st.logs)) renderLogs(st.logs);
       } catch (_) {}
       try {
         const cfg = JSON.parse(localStorage.getItem(FORM_CFG_KEY) || "null");
@@ -179,11 +255,55 @@
       } catch (_) {}
     })();
 
-    function saveNotice() {
+    async function postBackend(payload) {
+      const res = await fetch(PERMANENT_BACKEND_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ ...payload, token: session?.token || "", actor_email: session?.email || "" })
+      });
+      return res.json();
+    }
+
+    async function syncFromSheet() {
+      const meta = document.getElementById("staffSyncMeta");
+      meta.textContent = "Syncing...";
+      try {
+        const data = await postBackend({ action: "get_dashboard_data", email: session?.email || "" });
+        if (data && data.ok) {
+          if (Array.isArray(data.staff) && data.staff.length) renderStaff(data.staff);
+          if (Array.isArray(data.logs)) renderLogs(data.logs);
+          if (Array.isArray(data.tickets)) {
+            const st = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
+            st.tickets = data.tickets;
+            localStorage.setItem(STATE_KEY, JSON.stringify(st));
+            document.getElementById("statTotal").textContent = data.tickets.length;
+            document.getElementById("statPending").textContent = data.tickets.filter((t) => (t.status || "Pending") === "Pending").length;
+            document.getElementById("statDone").textContent = data.tickets.filter((t) => t.status === "Completed").length;
+            if (data.tickets.length) {
+              document.getElementById("ticketsListBox").innerHTML = data.tickets.map((t) => `<div style="padding:8px 0;border-bottom:1px solid #e2e8f0;"><strong>${t.ticket || t.ticket_id}</strong> — ${t.name || t.customer_name || ""} (${t.status || "Pending"})</div>`).join("");
+            }
+          }
+          meta.textContent = "Last synced: " + new Date().toLocaleTimeString("bn-BD");
+        } else {
+          meta.textContent = "Sync failed (check Apps Script response)";
+        }
+      } catch (_) {
+        meta.textContent = "Offline / Network error (using local cache)";
+      }
+    }
+
+    async function saveNotice() {
+      const notice = document.getElementById("noticeInput").value.trim();
       const st = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
-      st.notice = document.getElementById("noticeInput").value.trim();
+      st.notice = notice;
       localStorage.setItem(STATE_KEY, JSON.stringify(st));
-      const m = document.getElementById("noticeMsg"); m.style.display = "block";
+      const m = document.getElementById("noticeMsg");
+      const err = document.getElementById("noticeErr");
+      err.style.display = "none";
+      try {
+        await postBackend({ action: "save_notice", notice });
+      } catch (_) {}
+      m.style.display = "block";
       setTimeout(() => { m.style.display = "none"; }, 2000);
     }
 
@@ -194,14 +314,18 @@
         fields: []
       };
       localStorage.setItem(FORM_CFG_KEY, JSON.stringify({ published, ...form }));
-      try {
-        await fetch(BACKEND_URL, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({ action:"save_form_config", published, form }) });
-      } catch (_) {}
       const m = document.getElementById("fbMsg");
-      m.textContent = published ? "✅ ফরম Publish করা হয়েছে।" : "✅ ফরম Draft হিসেবে সংরক্ষিত হয়েছে।";
+      const err = document.getElementById("fbErr");
+      err.style.display = "none";
+      try {
+        await postBackend({ action: "save_form_config", published, form });
+      } catch (_) {}
+      m.textContent = published ? "✅ ফরম Publish করা হয়েছে।" : "✅ ফরম Draft হিসেবে সংরক্ষিত হয়েছে।";
       m.style.display = "block";
       setTimeout(() => { m.style.display = "none"; }, 2500);
     }
+
+    if (session) syncFromSheet();
   </script>
   <script src="admin-bar.js?v=20261220e"></script>
 </body>
