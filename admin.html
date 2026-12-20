@@ -19,51 +19,116 @@
     .nav-links { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-left:auto; }
     .nav-links a { color:#e2e8f0; text-decoration:none; font-size:14px; padding:6px 11px; border-radius:6px; white-space:nowrap; }
     .nav-links a:hover { background:rgba(255,255,255,.1); }
-    .container { flex:1; max-width:1160px; width:100%; margin:auto; padding:14px 16px 48px; }
+    .container { flex:1; max-width:1160px; width:100%; margin:auto; padding:16px 16px 92px; }
 
-    /* Slim Solid Admin Top Bar */
+    /* Solid Slim Top Bar (No Logout) */
     .admin-topbar {
       background: var(--primary);
       color: #fff;
-      border-radius: 12px;
-      padding: 9px 14px;
-      margin-bottom: 12px;
+      border-radius: 14px;
+      padding: 13px 16px;
+      margin-bottom: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
     }
     .admin-topbar-title { display:flex; flex-direction:column; min-width:0; }
-    .admin-topbar-title h2 { font-size:16px; font-weight:700; color:#fff; line-height:1.2; margin:0; }
-    .admin-topbar-title #signedInLabel { font-size:11px; color:#cbd5e1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:260px; }
-    .admin-topbar-actions { display:flex; align-items:center; gap:6px; flex-wrap:nowrap; }
-    .admin-topbar .btn-sm { padding:5px 9px; font-size:11.5px; border-radius:7px; }
-    .admin-topbar .btn-sync { background:rgba(255,255,255,0.14); color:#fff; border:1px solid rgba(255,255,255,0.28); }
-    .admin-topbar .bell-btn { background:rgba(255,255,255,0.14); color:#fff; border:1px solid rgba(255,255,255,0.28); padding:5px 8px; font-size:13px; border-radius:7px; }
+    .admin-topbar-title h2 { font-size:18px; font-weight:700; color:#fff; line-height:1.2; margin:0; }
+    .admin-topbar-title #signedInLabel { font-size:12px; color:#cbd5e1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:340px; }
+    .admin-topbar-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .admin-topbar .btn-sm { padding:7px 12px; font-size:12.5px; border-radius:8px; }
+    .admin-topbar .btn-sync { background:rgba(255,255,255,0.16); color:#fff; border:1px solid rgba(255,255,255,0.3); }
+    .admin-topbar .bell-btn { background:rgba(255,255,255,0.16); color:#fff; border:1px solid rgba(255,255,255,0.3); padding:7px 11px; font-size:14px; border-radius:8px; }
     .admin-topbar .clock-pill {
       background: var(--accent);
       color:#fff;
-      padding:5px 10px;
+      padding:7px 12px;
       border-radius:999px;
-      font-size:11.5px;
+      font-size:12.5px;
       font-weight:700;
       white-space:nowrap;
     }
 
-    /* Bell Icon & Popover */
+    /* Bell Icon & Screen-Safe Popover */
     .bell-wrap { position:relative; display:inline-flex; align-items:center; }
-    .bell-btn { position:relative; cursor:pointer; display:inline-flex; align-items:center; gap:5px; font-weight:700; }
-    .bell-badge { background:#dc2626; color:#fff; font-size:10.5px; font-weight:700; padding:1px 5px; border-radius:999px; min-width:16px; text-align:center; }
+    .bell-btn { position:relative; cursor:pointer; display:inline-flex; align-items:center; gap:6px; font-weight:700; }
+    .bell-badge { background:#dc2626; color:#fff; font-size:11px; font-weight:700; padding:1px 6px; border-radius:999px; min-width:18px; text-align:center; }
     .bell-badge.zero { display:none; }
-    .bell-popover { display:none; position:absolute; right:0; top:calc(100% + 8px); width:360px; max-width:92vw; background:#fff; color:var(--text); border:1px solid var(--border); border-radius:14px; box-shadow:0 14px 32px rgba(15,23,42,.18); z-index:1200; overflow:hidden; }
+    .bell-popover {
+      display:none;
+      position:fixed;
+      right:12px;
+      left:12px;
+      top:138px;
+      max-width:420px;
+      margin-left:auto;
+      background:#fff;
+      color:var(--text);
+      border:1px solid var(--border);
+      border-radius:14px;
+      box-shadow:0 16px 36px rgba(15,23,42,.22);
+      z-index:2500;
+      overflow:hidden;
+    }
     .bell-popover.open { display:block; }
     .bell-head { padding:12px 14px; background:#f8fafc; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:8px; }
-    .bell-body { max-height:360px; overflow-y:auto; padding:10px 12px; display:grid; gap:8px; }
+    .bell-body { max-height:340px; overflow-y:auto; padding:10px 12px; display:grid; gap:8px; }
     .feed-item { border:1px solid var(--border); border-radius:10px; padding:10px 12px; background:#fff; font-size:13px; }
     .feed-item.super { border-color:#0f766e; background:#f0fdfa; }
     .feed-meta { display:flex; justify-content:space-between; gap:8px; font-size:11.5px; color:var(--muted); margin-bottom:4px; }
+
+    /* Floating Bottom-Right Message Button */
+    .fab-msg-btn {
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      z-index:2100;
+      background:var(--accent);
+      color:#fff;
+      border:none;
+      border-radius:999px;
+      padding:13px 18px;
+      font-size:14px;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow:0 10px 24px rgba(15,118,110,.35);
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+    .fab-msg-btn:hover { background:#115e59; }
+
+    /* Separate Workspace Screen (Full-Screen View on Click) */
+    .workspace-view {
+      display:none;
+      position:fixed;
+      inset:0;
+      z-index:2000;
+      background:var(--bg);
+      overflow-y:auto;
+      padding:16px 16px 96px;
+    }
+    .workspace-view.open { display:block; }
+    .workspace-inner { max-width:1160px; margin:auto; }
+    .workspace-header {
+      position:sticky;
+      top:0;
+      z-index:10;
+      background:var(--primary);
+      color:#fff;
+      border-radius:14px;
+      padding:12px 16px;
+      margin-bottom:16px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      box-shadow:0 6px 18px rgba(15,23,42,.18);
+    }
+    .workspace-header h2 { font-size:17px; font-weight:700; color:#fff; margin:0; }
 
     /* Messaging UI */
     .chat-layout { display:grid; grid-template-columns:260px 1fr; gap:14px; margin-top:10px; }
@@ -76,26 +141,25 @@
     .msg-bubble.mine { background:#ecfdf5; border-color:#6ee7b7; margin-left:18%; }
     .msg-bubble.super-msg { background:#f0fdfa; border-color:#0f766e; }
 
-    /* Same 3-per-row grid on Monitor and Mobile */
+    /* Large 2-per-row Grid on Monitor & Mobile */
     .admin-tabs {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
     }
     .tab-btn {
       width: 100%;
       background:#fff; color:var(--primary); border:1px solid var(--border);
-      padding: 10px 10px; border-radius:10px; font-size:13px; font-weight:700;
-      cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+      padding: 16px 14px; border-radius:14px; font-size:15px; font-weight:700;
+      cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.04);
     }
-    .tab-left { display:inline-flex; align-items:center; gap:6px; min-width:0; }
+    .tab-btn:hover { border-color:var(--accent); }
+    .tab-left { display:inline-flex; align-items:center; gap:10px; min-width:0; }
     .tab-left span:last-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-    .tab-icon { display:inline-flex; font-size:15px; line-height:1; }
-    .tab-arrow { display:none !important; }
+    .tab-icon { display:inline-flex; font-size:20px; line-height:1; }
     .tab-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
-
-    .mobile-back-bar { display:none; margin-bottom:10px; }
 
     .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; box-shadow:0 4px 14px rgba(15,23,42,0.04); margin-bottom:16px; }
     .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px; }
@@ -145,17 +209,10 @@
       .chat-layout { grid-template-columns:1fr; }
       .nav-links { overflow-x:auto; flex-wrap:nowrap; max-width:100%; scrollbar-width:none; }
       .nav-links::-webkit-scrollbar { display:none; }
-      .admin-tabs {
-        gap: 6px; padding: 8px; border-radius: 12px; background: #fff; border: 1px solid var(--border);
-      }
-      .tab-btn { padding: 9px 6px; font-size: 11.5px; border-radius: 9px; }
-      .tab-icon { font-size: 14px; }
-      .mobile-back-bar { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+      .admin-tabs { gap:10px; }
+      .tab-btn { padding:15px 10px; font-size:14px; border-radius:13px; }
+      .tab-icon { font-size:18px; }
       .card { padding:14px; }
-    }
-    @media (max-width:600px) {
-      .admin-topbar { padding: 9px 11px; }
-      .admin-topbar-actions { width: 100%; justify-content: space-between; }
     }
   </style>
 </head>
@@ -174,7 +231,7 @@
   </header>
 
   <main class="container">
-    <!-- Slim Solid Top Bar -->
+    <!-- Solid Slim Top Bar (No Logout) -->
     <div class="admin-topbar">
       <div class="admin-topbar-title">
         <h2>Admin Dashboard</h2>
@@ -198,18 +255,16 @@
           </div>
         </div>
         <button type="button" class="btn btn-sm btn-sync" onclick="syncFromSheet()">🔄 Sync</button>
-        <button type="button" class="btn btn-sm btn-danger" onclick="logoutAdmin()">🚪 Logout</button>
         <div id="adminClock" class="clock-pill">লোড হচ্ছে...</div>
       </div>
     </div>
 
-    <!-- 3-per-row grid on Monitor & Mobile -->
+    <!-- Large 2-per-row Grid (Messages moved to floating bottom-right button) -->
     <div class="admin-tabs" id="adminTabs" role="navigation" aria-label="Admin Sections">
       <button type="button" class="tab-btn" data-tab="tickets" onclick="switchAdminTab('tickets')"><span class="tab-left"><span class="tab-icon">📋</span><span>Customer List</span></span></button>
       <button type="button" class="tab-btn" data-tab="home" onclick="switchAdminTab('home')"><span class="tab-left"><span class="tab-icon">🏠</span><span>Home Desk</span></span></button>
       <button type="button" class="tab-btn" data-tab="overview" onclick="switchAdminTab('overview')"><span class="tab-left"><span class="tab-icon">📊</span><span>Overview</span></span></button>
       <button type="button" class="tab-btn" data-tab="staff" onclick="switchAdminTab('staff')"><span class="tab-left"><span class="tab-icon">👥</span><span>Staff & Roles</span></span></button>
-      <button type="button" class="tab-btn" data-tab="messages" onclick="switchAdminTab('messages')"><span class="tab-left"><span class="tab-icon">💬</span><span>Messages</span></span></button>
       <button type="button" class="tab-btn" data-tab="formBuilder" onclick="switchAdminTab('formBuilder')"><span class="tab-left"><span class="tab-icon">📝</span><span>Form Builder</span></span></button>
       <button type="button" class="tab-btn" data-tab="services" onclick="switchAdminTab('services')"><span class="tab-left"><span class="tab-icon">🪪</span><span>Digital Services</span></span></button>
       <button type="button" class="tab-btn" data-tab="orders" onclick="switchAdminTab('orders')"><span class="tab-left"><span class="tab-icon">🖨️</span><span>Print & Orders</span></span></button>
@@ -219,495 +274,514 @@
       <button type="button" class="tab-btn" data-tab="calculator" onclick="switchAdminTab('calculator')"><span class="tab-left"><span class="tab-icon">🧮</span><span>Calculator</span></span></button>
       <button type="button" class="tab-btn" data-tab="logs" onclick="switchAdminTab('logs')"><span class="tab-left"><span class="tab-icon">🕒</span><span>Logs</span></span></button>
     </div>
+  </main>
 
-    <div class="mobile-back-bar" id="mobileBackBar">
-      <button type="button" class="btn btn-sm btn-outline" onclick="scrollToAdminTabs()">↑ Menu List</button>
-      <span id="mobileActiveTabLabel" style="font-size:13px;font-weight:700;color:var(--primary);"></span>
-    </div>
+  <!-- Separate New Interface Workspace (Full-Screen View on Click) -->
+  <div class="workspace-view" id="workspaceView" role="dialog" aria-modal="true" aria-labelledby="workspaceTitle">
+    <div class="workspace-inner">
+      <div class="workspace-header">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <button type="button" class="btn btn-sm btn-sync" onclick="closeWorkspace()">← Back to Menu</button>
+          <h2 id="workspaceTitle">Workspace</h2>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closeWorkspace()">✕ Close</button>
+      </div>
 
-    <!-- Messages & Shared Work Updates Tab -->
-    <section id="tab-messages" class="admin-tab-panel" style="display:none;">
-      <div class="card">
-        <h3>💬 Super Admin Inbox & Replies</h3>
-        <p style="font-size:13px;color:var(--muted);">সব Admin/Staff এখান থেকে Super Admin-কে মেসেজ ও রিপ্লাই করতে পারবেন; Super Admin সব স্টাফের থ্রেডে রিপ্লাই দিতে পারবেন।</p>
-        <div class="chat-layout">
-          <div class="thread-list" id="threadList"></div>
-          <div class="chat-box">
-            <div style="font-weight:700;color:var(--primary);border-bottom:1px solid var(--border);padding-bottom:6px;" id="activeThreadTitle">Super Admin Thread</div>
-            <div class="chat-messages" id="chatMessagesBox"></div>
+      <!-- Messages & Shared Work Updates Panel -->
+      <section id="tab-messages" class="admin-tab-panel" style="display:none;">
+        <div class="card">
+          <h3>💬 Super Admin Inbox & Replies</h3>
+          <p style="font-size:13px;color:var(--muted);">সব Admin/Staff এখান থেকে Super Admin-কে মেসেজ ও রিপ্লাই করতে পারবেন; Super Admin সব স্টাফের থ্রেডে রিপ্লাই দিতে পারবেন।</p>
+          <div class="chat-layout">
+            <div class="thread-list" id="threadList"></div>
+            <div class="chat-box">
+              <div style="font-weight:700;color:var(--primary);border-bottom:1px solid var(--border);padding-bottom:6px;" id="activeThreadTitle">Super Admin Thread</div>
+              <div class="chat-messages" id="chatMessagesBox"></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <input type="text" id="chatInput" placeholder="মেসেজ বা রিপ্লাই লিখুন..." style="flex:1;min-width:180px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:9px;" onkeydown="if(event.key==='Enter')sendDirectMessage()" />
+                <button type="button" class="btn" onclick="sendDirectMessage()">Send</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>📣 Shared Work Updates (সবার কাজের আপডেট)</h3>
+          <p style="font-size:13px;color:var(--muted);">সবার কাজের আপডেট একজন আরেকজন দেখতে পারবেন; Super Admin-এর আপডেট সবার কাছে বিশেষভাবে হাইলাইট হবে।</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px;">
+            <input type="text" id="workUpdateInput" placeholder="আজকের কাজের আপডেট লিখুন..." style="flex:1;min-width:220px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:9px;" />
+            <button type="button" class="btn btn-sm" onclick="postWorkUpdate()">Post Update</button>
+          </div>
+          <div id="workUpdatesFeed" style="display:grid;gap:8px;"></div>
+        </div>
+      </section>
+
+      <!-- 1. Customer List -->
+      <section id="tab-tickets" class="admin-tab-panel" style="display:none;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <h3>📋 Customer List</h3>
+              <p style="font-size:13px;color:var(--muted);">সব স্টাফ স্ট্যাটাস ও Contacted টিক দিতে পারবেন; Total/Paid ফি শুধু Super Admin ও Accounts পরিবর্তন করতে পারবেন।</p>
+            </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <input type="text" id="chatInput" placeholder="মেসেজ বা রিপ্লাই লিখুন..." style="flex:1;min-width:180px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:9px;" onkeydown="if(event.key==='Enter')sendDirectMessage()" />
-              <button type="button" class="btn" onclick="sendDirectMessage()">Send</button>
+              <input type="text" id="ticketSearch" oninput="renderTickets()" placeholder="Ticket No / নাম / মোবাইল..." style="padding:8px 11px;border:1px solid #cbd5e1;border-radius:8px;width:200px;" />
+              <select id="ticketStatusFilter" onchange="renderTickets()" style="padding:8px 11px;border:1px solid #cbd5e1;border-radius:8px;">
+                <option value="">All Status</option>
+                <option value="অপেক্ষমাণ">অপেক্ষমাণ</option>
+                <option value="যাচাইবাছাই চলছে">যাচাইবাছাই চলছে</option>
+                <option value="প্রক্রিয়াধীন">প্রক্রিয়াধীন</option>
+                <option value="সম্পূর্ণ">সম্পূর্ণ</option>
+                <option value="বাতিল">বাতিল</option>
+              </select>
+              <select id="ticketContactFilter" onchange="renderTickets()" style="padding:8px 11px;border:1px solid #cbd5e1;border-radius:8px;">
+                <option value="">All Contact</option>
+                <option value="yes">Contacted</option>
+                <option value="no">Not Contacted</option>
+              </select>
             </div>
           </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>📣 Shared Work Updates (সবার কাজের আপডেট)</h3>
-        <p style="font-size:13px;color:var(--muted);">সবার কাজের আপডেট একজন আরেকজন দেখতে পারবেন; Super Admin-এর আপডেট সবার কাছে বিশেষভাবে হাইলাইট হবে।</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px;">
-          <input type="text" id="workUpdateInput" placeholder="আজকের কাজের আপডেট লিখুন..." style="flex:1;min-width:220px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:9px;" />
-          <button type="button" class="btn btn-sm" onclick="postWorkUpdate()">Post Update</button>
-        </div>
-        <div id="workUpdatesFeed" style="display:grid;gap:8px;"></div>
-      </div>
-    </section>
-
-    <!-- 1. Customer List -->
-    <section id="tab-tickets" class="admin-tab-panel" style="display:none;">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-          <div>
-            <h3>📋 Customer List</h3>
-            <p style="font-size:13px;color:var(--muted);">সব স্টাফ স্ট্যাটাস ও Contacted টিক দিতে পারবেন; Total/Paid ফি শুধু Super Admin ও Accounts পরিবর্তন করতে পারবেন।</p>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <input type="text" id="ticketSearch" oninput="renderTickets()" placeholder="Ticket No / নাম / মোবাইল..." style="padding:8px 11px;border:1px solid #cbd5e1;border-radius:8px;width:200px;" />
-            <select id="ticketStatusFilter" onchange="renderTickets()" style="padding:8px 11px;border:1px solid #cbd5e1;border-radius:8px;">
-              <option value="">All Status</option>
-              <option value="অপেক্ষমাণ">অপেক্ষমাণ</option>
-              <option value="যাচাইবাছাই চলছে">যাচাইবাছাই চলছে</option>
-              <option value="প্রক্রিয়াধীন">প্রক্রিয়াধীন</option>
-              <option value="সম্পূর্ণ">সম্পূর্ণ</option>
-              <option value="বাতিল">বাতিল</option>
-            </select>
-            <select id="ticketContactFilter" onchange="renderTickets()" style="padding:8px 11px;border:1px solid #cbd5e1;border-radius:8px;">
-              <option value="">All Contact</option>
-              <option value="yes">Contacted</option>
-              <option value="no">Not Contacted</option>
-            </select>
-          </div>
-        </div>
-        <div style="overflow-x:auto;">
-          <table>
-            <thead>
-              <tr>
-                <th>Ticket No</th><th>Name</th><th>Mobile</th><th>Service</th><th>Priority</th>
-                <th>Total (৳)</th><th>Paid (৳)</th><th>Due (৳)</th><th>Status</th><th>Contacted</th><th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="ticketsTableBody">
-              <tr><td colspan="11" style="color:var(--muted);">লোকাল ও সার্ভার টিকিট তালিকা এখানে দেখাবে।</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="msg-ok" id="ticketMsg"></div>
-        <div class="msg-err" id="ticketErr"></div>
-      </div>
-    </section>
-
-    <!-- 2. Home Desk -->
-    <section id="tab-home" class="admin-tab-panel" style="display:none;">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-          <div>
-            <h3>🏠 Home Desk</h3>
-            <p style="font-size:13px;color:var(--muted);">Custom internal workspace (empty by default). All govt links are inside the Govt Sites tab.</p>
-          </div>
-          <input type="text" id="homeDeskSearch" oninput="renderHomeDeskItems()" placeholder="Search Home Desk..." style="padding:8px 12px;border:1px solid #cbd5e1;border-radius:9px;width:240px;" />
-        </div>
-        <div id="homeDeskAddBox" style="display:none;margin-bottom:14px;">
-          <div class="create-grid">
-            <input type="text" id="newHomeTitle" placeholder="Item Title" />
-            <input type="text" id="newHomeCat" placeholder="Category" />
-            <input type="text" id="newHomeUrl" placeholder="URL (optional)" />
-            <button type="button" class="btn" onclick="addHomeDeskItem()">+ Add to Desk</button>
-          </div>
-        </div>
-        <div id="homeDeskGrid" class="create-grid"></div>
-      </div>
-    </section>
-
-    <!-- 3. Overview -->
-    <section id="tab-overview" class="admin-tab-panel" style="display:none;">
-      <div class="stats-grid">
-        <div class="stat-box"><span>Total Tickets</span><strong id="statTotal">0</strong></div>
-        <div class="stat-box"><span>Pending</span><strong id="statPending">0</strong></div>
-        <div class="stat-box"><span>Completed</span><strong id="statDone">0</strong></div>
-        <div class="stat-box"><span>Staff Accounts</span><strong id="statStaff">6</strong></div>
-      </div>
-      <div class="stats-grid">
-        <div class="stat-box"><span>Total Work Amount</span><strong id="statMoneyTotal">৳0</strong></div>
-        <div class="stat-box"><span>Paid Amount</span><strong id="statMoneyPaid">৳0</strong></div>
-        <div class="stat-box"><span>Due Amount</span><strong id="statMoneyDue">৳0</strong></div>
-        <div class="stat-box"><span>Paid Rate</span><strong id="statPaidRate">0%</strong></div>
-      </div>
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <div>
-            <h3>📢 Homepage Notices (Max 6)</h3>
-            <p style="font-size:13px;color:var(--muted);">হোমপেজের ৬টি নোটিশ এখান থেকে Edit, Delete ও Publish/Hide করতে পারবেন।</p>
-          </div>
-          <span class="pill" id="noticeCountBadge">0 / 6</span>
-        </div>
-        <div class="create-grid" style="margin-bottom:10px;">
-          <input type="text" id="nTitle" placeholder="নোটিশের লেখা লিখুন..." />
-          <input type="text" id="nDate" placeholder="Dec 21, 2026" />
-          <input type="text" id="nHref" placeholder="apply.html" value="apply.html" />
-        </div>
-        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
-          <label style="display:inline-flex;align-items:center;gap:6px;font-size:13.5px;cursor:pointer;">
-            <input type="checkbox" id="nActive" checked style="width:auto;" />
-            <span>Published</span>
-          </label>
-          <button type="button" class="btn btn-sm" id="nSaveBtn" onclick="saveNoticeItem()">Add / Update Notice</button>
-          <button type="button" class="btn btn-sm btn-outline" onclick="clearNoticeForm()">Clear</button>
-        </div>
-        <div id="adminNoticeList" style="display:grid;gap:8px;"></div>
-        <div class="msg-ok" id="noticeMsg">✅ নোটিশ সেভ হয়েছে।</div>
-        <div class="msg-err" id="noticeErr"></div>
-      </div>
-    </section>
-
-    <!-- 4. Staff & Roles -->
-    <section id="tab-staff" class="admin-tab-panel" style="display:none;">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <h3>👥 Staff & Roles (Sheet: Staff_Roles)</h3>
-          <span style="font-size:12.5px;color:var(--muted);" id="staffSyncMeta">Synced with Tech_Print_Hub_Staff_Roles_5_Categories</span>
-        </div>
-
-        <details class="dropdown-box" id="superAdminCreateBox" style="display:none;">
-          <summary><span>➕ Create Staff / User Account <span class="pill">Super Admin</span></span></summary>
-          <div class="dropdown-body">
-            <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">নতুন অ্যাকাউন্ট তৈরি করলে তা সরাসরি <strong>Staff_Roles</strong> শিটে salt ও SHA-256 hash সহ সেভ হবে এবং পরবর্তীতে Active/Inactive করা যাবে।</p>
-            <div class="create-grid">
-              <input type="text" id="newStaffId" placeholder="staff_id (auto if blank)" />
-              <input type="text" id="newStaffName" placeholder="Full Name" />
-              <input type="email" id="newStaffEmail" placeholder="Email / Username" />
-              <select id="newStaffCategory">
-                <option value="Operator">Operator</option>
-                <option value="Designer">Designer</option>
-                <option value="Accounts">Accounts</option>
-                <option value="Verifier">Verifier</option>
-                <option value="Super Admin">Super Admin</option>
-              </select>
-              <input type="text" id="newStaffDesignation" placeholder="Designation (optional)" />
-              <select id="newStaffStatus">
-                <option value="Active">Active</option>
-                <option value="Inactive">Inactive</option>
-              </select>
-              <input type="password" id="newStaffPass" placeholder="Password (min 4 chars)" />
-              <button type="button" class="btn" id="createStaffBtn" onclick="createStaffAccount()">Create Account</button>
-            </div>
-            <div class="msg-ok" id="createStaffMsg"></div>
-            <div class="msg-err" id="createStaffErr"></div>
-          </div>
-        </details>
-
-        <div style="margin:12px 0;padding:14px;border:1px solid var(--border);border-radius:12px;">
-          <h4 style="margin-bottom:8px;color:var(--primary);">🔐 Password Reset / Change Request</h4>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <input type="text" id="passReqReason" placeholder="পাসওয়ার্ড পরিবর্তনের কারণ লিখুন..." style="flex:1;min-width:220px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:9px;" />
-            <button type="button" class="btn btn-outline" onclick="requestPasswordReset()">Request Reset</button>
-          </div>
-          <div class="msg-ok" id="passReqMsg"></div>
-        </div>
-
-        <details class="dropdown-box" id="passReqAdminBox" style="display:none;">
-          <summary><span>🔑 Pending Password Reset Requests <span class="pill pill-warn" id="passReqCountBadge">0</span></span></summary>
-          <div class="dropdown-body" style="overflow-x:auto;">
-            <table>
-              <thead><tr><th>Time</th><th>Email</th><th>Reason</th><th>Status</th><th>Decision</th></tr></thead>
-              <tbody id="passReqTableBody">
-                <tr><td colspan="5" style="color:var(--muted);">কোনো অনুরোধ নেই।</td></tr>
-              </tbody>
-            </table>
-            <div class="msg-ok" id="passReqActionMsg"></div>
-          </div>
-        </details>
-
-        <details class="dropdown-box" id="staffListDropdown">
-          <summary><span>👥 Admin / Staff List <span class="pill" id="staffCountBadge">6</span></span></summary>
-          <div class="dropdown-body" style="overflow-x:auto;">
+          <div style="overflow-x:auto;">
             <table>
               <thead>
                 <tr>
-                  <th>staff_id</th><th>name</th><th>email</th><th>category</th><th>designation</th><th>branch_hub</th><th>status</th><th>Active / Inactive</th><th>New Password</th>
+                  <th>Ticket No</th><th>Name</th><th>Mobile</th><th>Service</th><th>Priority</th>
+                  <th>Total (৳)</th><th>Paid (৳)</th><th>Due (৳)</th><th>Status</th><th>Contacted</th><th>Action</th>
                 </tr>
               </thead>
-              <tbody id="staffTableBody"></tbody>
+              <tbody id="ticketsTableBody">
+                <tr><td colspan="11" style="color:var(--muted);">লোকাল ও সার্ভার টিকিট তালিকা এখানে দেখাবে।</td></tr>
+              </tbody>
             </table>
-            <div class="msg-ok" id="staffStatusMsg"></div>
           </div>
-        </details>
-      </div>
-    </section>
-
-    <!-- 5. Form Builder with Live Preview -->
-    <section id="tab-formBuilder" class="admin-tab-panel" style="display:none;">
-      <div class="card">
-        <h3>📝 Apply Form Builder & Live Preview</h3>
-        <div class="form-status-banner" id="formStatusBanner">
-          <div><strong>বর্তমান অবস্থা:</strong> <span id="formStatusBadge" class="pill">Checking...</span></div>
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            <span style="font-size:12.5px;color:var(--muted);" id="formStatusNote">ক্যাশ/সার্ভার থেকে যাচাই হচ্ছে</span>
-            <a href="apply.html" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">↗ Open apply.html</a>
-          </div>
+          <div class="msg-ok" id="ticketMsg"></div>
+          <div class="msg-err" id="ticketErr"></div>
         </div>
-        <div class="create-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start;gap:16px;">
-          <div>
-            <div class="form-group"><label>Form Title</label><input type="text" id="fbTitle" oninput="renderFormPreview()" value="ডিজিটাল সকল সার্ভিসের জন্য সরাসরি আবেদন করুন" /></div>
-            <div class="form-group"><label>Form Subtitle</label><input type="text" id="fbSubtitle" oninput="renderFormPreview()" value="আগে Preview দেখে যাচাই করুন, তারপর Submit করুন।" /></div>
-            <div class="form-group">
-              <label>Form Fields</label>
-              <div style="display:flex;gap:8px;margin-bottom:8px;">
-                <input type="text" id="fbNewFieldLabel" placeholder="নতুন ফিল্ডের নাম (যেমন: NID No)" />
-                <select id="fbNewFieldType" style="width:125px;">
-                  <option value="text">Text</option>
-                  <option value="tel">Phone</option>
-                  <option value="select">Dropdown</option>
-                  <option value="file">File</option>
+      </section>
+
+      <!-- 2. Home Desk -->
+      <section id="tab-home" class="admin-tab-panel" style="display:none;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <div>
+              <h3>🏠 Home Desk</h3>
+              <p style="font-size:13px;color:var(--muted);">Custom internal workspace (empty by default). All govt links are inside the Govt Sites tab.</p>
+            </div>
+            <input type="text" id="homeDeskSearch" oninput="renderHomeDeskItems()" placeholder="Search Home Desk..." style="padding:8px 12px;border:1px solid #cbd5e1;border-radius:9px;width:240px;" />
+          </div>
+          <div id="homeDeskAddBox" style="display:none;margin-bottom:14px;">
+            <div class="create-grid">
+              <input type="text" id="newHomeTitle" placeholder="Item Title" />
+              <input type="text" id="newHomeCat" placeholder="Category" />
+              <input type="text" id="newHomeUrl" placeholder="URL (optional)" />
+              <button type="button" class="btn" onclick="addHomeDeskItem()">+ Add to Desk</button>
+            </div>
+          </div>
+          <div id="homeDeskGrid" class="create-grid"></div>
+        </div>
+      </section>
+
+      <!-- 3. Overview -->
+      <section id="tab-overview" class="admin-tab-panel" style="display:none;">
+        <div class="stats-grid">
+          <div class="stat-box"><span>Total Tickets</span><strong id="statTotal">0</strong></div>
+          <div class="stat-box"><span>Pending</span><strong id="statPending">0</strong></div>
+          <div class="stat-box"><span>Completed</span><strong id="statDone">0</strong></div>
+          <div class="stat-box"><span>Staff Accounts</span><strong id="statStaff">6</strong></div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box"><span>Total Work Amount</span><strong id="statMoneyTotal">৳0</strong></div>
+          <div class="stat-box"><span>Paid Amount</span><strong id="statMoneyPaid">৳0</strong></div>
+          <div class="stat-box"><span>Due Amount</span><strong id="statMoneyDue">৳0</strong></div>
+          <div class="stat-box"><span>Paid Rate</span><strong id="statPaidRate">0%</strong></div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <div>
+              <h3>📢 Homepage Notices (Max 6)</h3>
+              <p style="font-size:13px;color:var(--muted);">হোমপেজের ৬টি নোটিশ এখান থেকে Edit, Delete ও Publish/Hide করতে পারবেন।</p>
+            </div>
+            <span class="pill" id="noticeCountBadge">0 / 6</span>
+          </div>
+          <div class="create-grid" style="margin-bottom:10px;">
+            <input type="text" id="nTitle" placeholder="নোটিশের লেখা লিখুন..." />
+            <input type="text" id="nDate" placeholder="Dec 21, 2026" />
+            <input type="text" id="nHref" placeholder="apply.html" value="apply.html" />
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:13.5px;cursor:pointer;">
+              <input type="checkbox" id="nActive" checked style="width:auto;" />
+              <span>Published</span>
+            </label>
+            <button type="button" class="btn btn-sm" id="nSaveBtn" onclick="saveNoticeItem()">Add / Update Notice</button>
+            <button type="button" class="btn btn-sm btn-outline" onclick="clearNoticeForm()">Clear</button>
+          </div>
+          <div id="adminNoticeList" style="display:grid;gap:8px;"></div>
+          <div class="msg-ok" id="noticeMsg">✅ নোটিশ সেভ হয়েছে।</div>
+          <div class="msg-err" id="noticeErr"></div>
+        </div>
+      </section>
+
+      <!-- 4. Staff & Roles -->
+      <section id="tab-staff" class="admin-tab-panel" style="display:none;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <h3>👥 Staff & Roles (Sheet: Staff_Roles)</h3>
+            <span style="font-size:12.5px;color:var(--muted);" id="staffSyncMeta">Synced with Tech_Print_Hub_Staff_Roles_5_Categories</span>
+          </div>
+
+          <details class="dropdown-box" id="superAdminCreateBox" style="display:none;">
+            <summary><span>➕ Create Staff / User Account <span class="pill">Super Admin</span></span></summary>
+            <div class="dropdown-body">
+              <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">নতুন অ্যাকাউন্ট তৈরি করলে তা সরাসরি <strong>Staff_Roles</strong> শিটে salt ও SHA-256 hash সহ সেভ হবে এবং পরবর্তীতে Active/Inactive করা যাবে।</p>
+              <div class="create-grid">
+                <input type="text" id="newStaffId" placeholder="staff_id (auto if blank)" />
+                <input type="text" id="newStaffName" placeholder="Full Name" />
+                <input type="email" id="newStaffEmail" placeholder="Email / Username" />
+                <select id="newStaffCategory">
+                  <option value="Operator">Operator</option>
+                  <option value="Designer">Designer</option>
+                  <option value="Accounts">Accounts</option>
+                  <option value="Verifier">Verifier</option>
+                  <option value="Super Admin">Super Admin</option>
                 </select>
-                <button type="button" class="btn btn-sm" onclick="addFormField()">+ Add</button>
+                <input type="text" id="newStaffDesignation" placeholder="Designation (optional)" />
+                <select id="newStaffStatus">
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                </select>
+                <input type="password" id="newStaffPass" placeholder="Password (min 4 chars)" />
+                <button type="button" class="btn" id="createStaffBtn" onclick="createStaffAccount()">Create Account</button>
               </div>
-              <div id="fbFieldsList" style="display:grid;gap:6px;"></div>
+              <div class="msg-ok" id="createStaffMsg"></div>
+              <div class="msg-err" id="createStaffErr"></div>
             </div>
+          </details>
+
+          <div style="margin:12px 0;padding:14px;border:1px solid var(--border);border-radius:12px;">
+            <h4 style="margin-bottom:8px;color:var(--primary);">🔐 Password Reset / Change Request</h4>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <button type="button" class="btn" onclick="saveFormConfig(true)">Publish Form</button>
-              <button type="button" class="btn btn-outline" onclick="saveFormConfig(false)">Save Draft (Hide)</button>
+              <input type="text" id="passReqReason" placeholder="পাসওয়ার্ড পরিবর্তনের কারণ লিখুন..." style="flex:1;min-width:220px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:9px;" />
+              <button type="button" class="btn btn-outline" onclick="requestPasswordReset()">Request Reset</button>
             </div>
-            <div class="msg-ok" id="fbMsg">✅ ফরম কনফিগারেশন সেভ হয়েছে।</div>
-            <div class="msg-err" id="fbErr"></div>
+            <div class="msg-ok" id="passReqMsg"></div>
           </div>
-          <div style="border:1px solid var(--border);border-radius:14px;padding:16px;background:#f8fafc;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-              <strong style="color:var(--primary);font-size:14px;">👁️ Live Form Preview</strong>
-              <span class="pill" id="fbPreviewMode">Preview</span>
+
+          <details class="dropdown-box" id="passReqAdminBox" style="display:none;">
+            <summary><span>🔑 Pending Password Reset Requests <span class="pill pill-warn" id="passReqCountBadge">0</span></span></summary>
+            <div class="dropdown-body" style="overflow-x:auto;">
+              <table>
+                <thead><tr><th>Time</th><th>Email</th><th>Reason</th><th>Status</th><th>Decision</th></tr></thead>
+                <tbody id="passReqTableBody">
+                  <tr><td colspan="5" style="color:var(--muted);">কোনো অনুরোধ নেই।</td></tr>
+                </tbody>
+              </table>
+              <div class="msg-ok" id="passReqActionMsg"></div>
             </div>
-            <div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;">
-              <h4 id="fbPreviewTitle" style="color:var(--primary);font-size:17px;margin-bottom:4px;">ডিজিটাল সকল সার্ভিসের জন্য সরাসরি আবেদন করুন</h4>
-              <p id="fbPreviewSubtitle" style="font-size:13px;color:var(--muted);margin-bottom:14px;">আগে Preview দেখে যাচাই করুন, তারপর Submit করুন।</p>
-              <div id="fbPreviewFields"></div>
-              <button type="button" class="btn" style="width:100%;margin-top:8px;" onclick="alert('এটি শুধু Preview। আসল সাবমিট apply.html-এ হবে।')">Submit Application</button>
+          </details>
+
+          <details class="dropdown-box" id="staffListDropdown">
+            <summary><span>👥 Admin / Staff List <span class="pill" id="staffCountBadge">6</span></span></summary>
+            <div class="dropdown-body" style="overflow-x:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>staff_id</th><th>name</th><th>email</th><th>category</th><th>designation</th><th>branch_hub</th><th>status</th><th>Active / Inactive</th><th>New Password</th>
+                  </tr>
+                </thead>
+                <tbody id="staffTableBody"></tbody>
+              </table>
+              <div class="msg-ok" id="staffStatusMsg"></div>
             </div>
-          </div>
+          </details>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 6. Digital Services -->
-    <section id="tab-services" class="admin-tab-panel" style="display:none;">
-      <div class="card">
-        <h3>🪪 Digital e-Service Quick Forms</h3>
-        <div class="create-grid" style="margin-top:10px;">
-          <a class="btn btn-outline govt-card" href="apply.html?service=National%20ID%20Card">🪪 National ID Card</a>
-          <a class="btn btn-outline govt-card" href="apply.html?service=Jatiyota%20Sonod">📜 Jatiyota Sonod</a>
-          <a class="btn btn-outline govt-card" href="apply.html?service=Prottoyon%20Potro">📄 Prottoyon Potro</a>
-          <a class="btn btn-outline govt-card" href="apply.html?service=Trade%20Licence">🏢 Trade Licence</a>
-          <a class="btn btn-outline govt-card" href="apply.html?service=Birth%20Certificate">👶 Birth Certificate</a>
-          <a class="btn btn-outline govt-card" href="apply.html?service=e-Passport">🛂 e-Passport</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. Print & Orders -->
-    <section id="tab-orders" class="admin-tab-panel" style="display:none;">
-      <div class="card"><h3>🖨️ Design & Printing Orders</h3><div style="font-size:14px;color:var(--muted);">ব্যানার, ভিজিটিং কার্ড, ক্যাশ মেমো ও প্রিন্ট অর্ডার।</div></div>
-    </section>
-
-    <!-- 8. Govt Sites (All 20 preserved) -->
-    <section id="tab-govt" class="admin-tab-panel" style="display:none;">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-          <h3>🏛️ Govt Sites Quick Launcher</h3>
-          <input type="text" id="govtSearchInput" oninput="filterGovtSites()" placeholder="Voter List, NID, BDRIS, Passport..." style="padding:8px 12px;border:1px solid #cbd5e1;border-radius:9px;width:250px;" />
-        </div>
-        <div id="govtSitesGrid" class="create-grid">
-          <a class="btn btn-outline govt-card govt-item" data-title="Voter List Palash Ghorashal voter-slip" href="voter-slip.html">Voter List</a>
-          <a class="btn btn-outline govt-card govt-item" data-title="NID Online Copy EC" href="https://services.nidw.gov.bd/nid-pub" target="_blank" rel="noopener noreferrer">NID Online Copy</a>
-          <a class="btn btn-outline govt-card govt-item" data-title="NID Server Copy EC" href="https://services.nidw.gov.bd/nid-pub" target="_blank" rel="noopener noreferrer">NID Server Copy</a>
-          <a class="btn btn-outline govt-card govt-item" data-title="NID Correction Reissue EC" href="https://services.nidw.gov.bd/nid-pub" target="_blank" rel="noopener noreferrer">NID Correction & Reissue</a>
-          <a class="btn btn-outline govt-card govt-item" data-title="Birth Certificate Online Copy BDRIS" href="https://bdris.gov.bd/" target="_blank" rel="noopener noreferrer">Birth Certificate Online Copy</a>
-          <a class="btn btn-outline govt-card govt-item" data-title="Birth Registration Verification BDRIS Verify" href="https://everify.bdris.gov.bd/" target="_blank" rel="noopener noreferrer">Birth Registration Verification</a>
-          <a class="btn btn-outline govt-card govt-item" data-title="Birth Certificate Correction BDRIS" href="https://bdris.gov.bd/br/correction" target="_blank" rel="noopener noreferrer">Birth Certificate Correction</a>
-          <a class="btn btn-outline govt-card govt-item" data-title="Death Registration Portal BDRIS" href="https://bdris.gov.bd/" target="_blank" rel="noopener noreferrer">Death Registration Portal</a>
-          <a class="btn btn-outline govt-card govt-item" data-title="e-Passport Application Portal" href="https://www.epassport.gov.bd/" target="_blank" rel="noopener noreferrer">e-Passport Application Portal</a>
-          <a class="btn btn-outline govt-card govt-item" data-title="e-TIN Registration NBR Tax" href="https://secure.incometax.gov.bd/TINHome" target="_blank" rel="noopener noreferrer">e-TIN Registration (NBR)</a>
-          <a class="btn btn-outline govt-card govt-item" data-title="e-Tax Return Portal NBR" href="https://etaxnbr.gov.bd/" target="_blank" rel="noopener noreferrer">e-Tax Return Portal</a>
-          <a class="btn btn-outline govt-card govt-item" data-title="Police Clearance Certificate PCC" href="https://pcc.police.gov.bd/" target="_blank" rel="noopener noreferrer">Police Clearance Certificate</a>
-          <a class="btn btn-outline govt-card govt-item" data-title="BRTA Service Portal BSP Transport" href="https://bsp.brta.gov.bd/" target="_blank" rel="noopener noreferrer">BRTA Service Portal (BSP)</a>
-          <a class="btn btn-outline govt-card govt-item" data-title="Land e-Mutation Khatian" href="https://mutation.land.gov.bd/" target="_blank" rel="noopener noreferrer">Land e-Mutation & Khatian</a>
-          <a class="btn btn-outline govt-card govt-item" data-title="Land Tax Payment LD Tax" href="https://ldtax.gov.bd/" target="_blank" rel="noopener noreferrer">Land Tax Payment (LD Tax)</a>
-          <a class="btn btn-outline govt-card govt-item" data-title="BMET Ami Probashi Foreign" href="https://www.amiprobashi.com/" target="_blank" rel="noopener noreferrer">BMET / Ami Probashi Portal</a>
-          <a class="btn btn-outline govt-card govt-item" data-title="Surokkha Vaccine Certificate Health" href="https://surokkha.gov.bd/" target="_blank" rel="noopener noreferrer">Surokkha Vaccine Certificate</a>
-          <a class="btn btn-outline govt-card govt-item" data-title="Education Board Result" href="http://www.educationboardresults.gov.bd/" target="_blank" rel="noopener noreferrer">Education Board Result</a>
-          <a class="btn btn-outline govt-card govt-item" data-title="National University Portal NU Education" href="https://www.nu.ac.bd/" target="_blank" rel="noopener noreferrer">National University Portal</a>
-          <a class="btn btn-outline govt-card govt-item" data-title="National Web Portal BD Govt" href="https://bangladesh.gov.bd/" target="_blank" rel="noopener noreferrer">National Web Portal (BD)</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 9. Voter List (District -> Thana -> Pourashava/Union -> Ward + Separate Pages) -->
-    <section id="tab-voterList" class="admin-tab-panel" style="display:none;">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-          <div>
-            <h3>🗳️ ভোটার লিস্ট (জেলা → থানা → পৌরসভা/ইউনিয়ন → ওয়ার্ড)</h3>
-            <p style="font-size:13px;color:var(--muted);">নাম, জন্ম সাল এবং পিতার নাম দিয়ে সার্চ করুন অথবা প্রতিটি পেজ আলাদাভাবে ওপেন করুন।</p>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a href="voter-list.html?view=districts" target="_blank" rel="noopener noreferrer" class="btn btn-sm">↗ Districts Page</a>
-            <a href="voter-list.html?view=voters" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">↗ Search Page</a>
-            <a href="voter-slip.html" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">↗ Voter Slip</a>
-          </div>
-        </div>
-
-        <div class="create-grid" style="margin-bottom:12px;">
-          <div>
-            <label style="font-size:12px;font-weight:700;color:var(--primary);">জেলা (District)</label>
-            <select id="vlDistrict" onchange="onVlDistrictChange()"></select>
-          </div>
-          <div>
-            <label style="font-size:12px;font-weight:700;color:var(--primary);">থানা / উপজেলা (Thana)</label>
-            <select id="vlThana" onchange="onVlThanaChange()"></select>
-          </div>
-          <div>
-            <label style="font-size:12px;font-weight:700;color:var(--primary);">পৌরসভা / ইউনিয়ন</label>
-            <select id="vlLocalBody" onchange="onVlLocalBodyChange()"></select>
-          </div>
-          <div>
-            <label style="font-size:12px;font-weight:700;color:var(--primary);">ওয়ার্ড নং (Ward)</label>
-            <select id="vlWard" onchange="renderVoterList()">
-              <option value="">সকল ওয়ার্ড</option>
-              <option value="01">ওয়ার্ড ০১</option>
-              <option value="02">ওয়ার্ড ০২</option>
-              <option value="03">ওয়ার্ড ০৩</option>
-              <option value="04">ওয়ার্ড ০৪</option>
-              <option value="05">ওয়ার্ড ০৫</option>
-              <option value="06">ওয়ার্ড ০৬</option>
-              <option value="07">ওয়ার্ড ০৭</option>
-              <option value="08">ওয়ার্ড ০৮</option>
-              <option value="09">ওয়ার্ড ০৯</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="create-grid" style="margin-bottom:12px;">
-          <input type="text" id="vlSearchName" oninput="renderVoterList()" placeholder="নাম দিয়ে সার্চ..." />
-          <input type="text" id="vlSearchYear" oninput="renderVoterList()" maxlength="4" inputmode="numeric" placeholder="জন্ম সাল (যেমন: 1995 বা ১৯৯৫)" />
-          <input type="text" id="vlSearchFather" oninput="renderVoterList()" placeholder="পিতার নাম দিয়ে সার্চ..." />
-          <span class="pill" id="vlCountBadge" style="justify-self:start;">0 জন</span>
-        </div>
-
-        <details class="dropdown-box" id="vlAddBox">
-          <summary><span>➕ নতুন ভোটার / ওয়ার্ড ডাটা যুক্ত করুন</span></summary>
-          <div class="dropdown-body">
-            <div class="create-grid" style="margin-bottom:10px;">
-              <input type="text" id="vlAddName" placeholder="ভোটারের নাম" />
-              <input type="text" id="vlAddFather" placeholder="পিতার নাম" />
-              <input type="text" id="vlAddVoterNo" placeholder="ভোটার নম্বর" />
-              <input type="text" id="vlAddDob" placeholder="জন্ম তারিখ (DD/MM/YYYY বা YYYY)" />
-              <input type="text" id="vlAddArea" placeholder="গ্রাম / মহল্লা / হোল্ডিং" />
-              <input type="text" id="vlAddFileUrl" placeholder="PDF / Google Drive লিঙ্ক (ঐচ্ছিক)" />
-              <button type="button" class="btn btn-sm" onclick="addVoterEntry()">Save Voter</button>
-            </div>
-            <div class="msg-ok" id="vlMsg"></div>
-          </div>
-        </details>
-
-        <div style="overflow-x:auto;">
-          <table>
-            <thead>
-              <tr>
-                <th>নাম</th>
-                <th>পিতার নাম</th>
-                <th>ভোটার নং</th>
-                <th>জন্ম তারিখ</th>
-                <th>জেলা / থানা</th>
-                <th>পৌরসভা / ইউনিয়ন</th>
-                <th>ওয়ার্ড</th>
-                <th>এলাকা / আলাদা পেজ</th>
-              </tr>
-            </thead>
-            <tbody id="vlTableBody">
-              <tr><td colspan="8" style="color:var(--muted);">উপরের ফিল্টার নির্বাচন করুন বা নতুন ভোটার যুক্ত করুন।</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10. Payment Methods -->
-    <section id="tab-payments" class="admin-tab-panel" style="display:none;">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-          <h3>💳 Payment Methods Setup</h3>
-          <span class="pill pill-warn" id="payBadge">Draft / Coming Soon</span>
-        </div>
-        <div class="form-group"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="payEnabled" style="width:auto;" /><span>Online Payment চালু করুন</span></label></div>
-        <div class="create-grid" style="margin-bottom:12px;">
-          <div class="form-group"><label>bKash</label><input type="text" id="payBkash" placeholder="01XXXXXXXXX" /></div>
-          <div class="form-group"><label>Nagad</label><input type="text" id="payNagad" placeholder="01XXXXXXXXX" /></div>
-          <div class="form-group"><label>Rocket</label><input type="text" id="payRocket" placeholder="01XXXXXXXXX-X" /></div>
-          <div class="form-group"><label>Bank</label><input type="text" id="payBank" placeholder="Bank / A/C" /></div>
-        </div>
-        <div class="form-group"><label>Instructions</label><textarea id="payNote" rows="2"></textarea></div>
-        <button type="button" class="btn" onclick="savePaymentConfig()">Save Payment Settings</button>
-        <div class="msg-ok" id="payMsg"></div>
-      </div>
-    </section>
-
-    <!-- 11. Calculator -->
-    <section id="tab-calculator" class="admin-tab-panel" style="display:none;">
-      <div class="card">
-        <h3>🧮 Admin Calculator</h3>
-        <div class="create-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start;margin-top:10px;">
-          <div class="stat-box" style="background:#fff;">
-            <input type="text" id="calcDisplay" readonly value="0" style="width:100%;padding:12px 14px;font-size:22px;font-weight:700;text-align:right;color:var(--primary);background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:10px;" />
-            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
-              <button type="button" class="btn btn-outline" onclick="calcClear()">C</button>
-              <button type="button" class="btn btn-outline" onclick="calcBack()">⌫</button>
-              <button type="button" class="btn btn-outline" onclick="calcInput('%')">%</button>
-              <button type="button" class="btn btn-outline" onclick="calcInput('/')">÷</button>
-              <button type="button" class="btn btn-outline" onclick="calcInput('7')">7</button>
-              <button type="button" class="btn btn-outline" onclick="calcInput('8')">8</button>
-              <button type="button" class="btn btn-outline" onclick="calcInput('9')">9</button>
-              <button type="button" class="btn btn-outline" onclick="calcInput('*')">×</button>
-              <button type="button" class="btn btn-outline" onclick="calcInput('4')">4</button>
-              <button type="button" class="btn btn-outline" onclick="calcInput('5')">5</button>
-              <button type="button" class="btn btn-outline" onclick="calcInput('6')">6</button>
-              <button type="button" class="btn btn-outline" onclick="calcInput('-')">−</button>
-              <button type="button" class="btn btn-outline" onclick="calcInput('1')">1</button>
-              <button type="button" class="btn btn-outline" onclick="calcInput('2')">2</button>
-              <button type="button" class="btn btn-outline" onclick="calcInput('3')">3</button>
-              <button type="button" class="btn btn-outline" onclick="calcInput('+')">+</button>
-              <button type="button" class="btn btn-outline" onclick="calcInput('0')" style="grid-column:span 2;">0</button>
-              <button type="button" class="btn btn-outline" onclick="calcInput('.')">.</button>
-              <button type="button" class="btn" onclick="calcEquals()">=</button>
+      <!-- 5. Form Builder with Live Preview -->
+      <section id="tab-formBuilder" class="admin-tab-panel" style="display:none;">
+        <div class="card">
+          <h3>📝 Apply Form Builder & Live Preview</h3>
+          <div class="form-status-banner" id="formStatusBanner">
+            <div><strong>বর্তমান অবস্থা:</strong> <span id="formStatusBadge" class="pill">Checking...</span></div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <span style="font-size:12.5px;color:var(--muted);" id="formStatusNote">ক্যাশ/সার্ভার থেকে যাচাই হচ্ছে</span>
+              <a href="apply.html" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">↗ Open apply.html</a>
             </div>
           </div>
-          <div class="stat-box" style="background:#fff;">
-            <h4 style="color:var(--primary);margin-bottom:10px;">Billing Helper</h4>
-            <div class="form-group"><label>Work Amount (৳)</label><input type="number" id="billWork" oninput="calcBilling()" placeholder="0" /></div>
-            <div class="create-grid" style="grid-template-columns:1fr 1fr;">
-              <div class="form-group"><label>Discount (৳)</label><input type="number" id="billDiscount" oninput="calcBilling()" placeholder="0" /></div>
-              <div class="form-group"><label>Paid (৳)</label><input type="number" id="billPaid" oninput="calcBilling()" placeholder="0" /></div>
+          <div class="create-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start;gap:16px;">
+            <div>
+              <div class="form-group"><label>Form Title</label><input type="text" id="fbTitle" oninput="renderFormPreview()" value="ডিজিটাল সকল সার্ভিসের জন্য সরাসরি আবেদন করুন" /></div>
+              <div class="form-group"><label>Form Subtitle</label><input type="text" id="fbSubtitle" oninput="renderFormPreview()" value="আগে Preview দেখে যাচাই করুন, তারপর Submit করুন।" /></div>
+              <div class="form-group">
+                <label>Form Fields</label>
+                <div style="display:flex;gap:8px;margin-bottom:8px;">
+                  <input type="text" id="fbNewFieldLabel" placeholder="নতুন ফিল্ডের নাম (যেমন: NID No)" />
+                  <select id="fbNewFieldType" style="width:125px;">
+                    <option value="text">Text</option>
+                    <option value="tel">Phone</option>
+                    <option value="select">Dropdown</option>
+                    <option value="file">File</option>
+                  </select>
+                  <button type="button" class="btn btn-sm" onclick="addFormField()">+ Add</button>
+                </div>
+                <div id="fbFieldsList" style="display:grid;gap:6px;"></div>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="btn" onclick="saveFormConfig(true)">Publish Form</button>
+                <button type="button" class="btn btn-outline" onclick="saveFormConfig(false)">Save Draft (Hide)</button>
+              </div>
+              <div class="msg-ok" id="fbMsg">✅ ফরম কনফিগারেশন সেভ হয়েছে।</div>
+              <div class="msg-err" id="fbErr"></div>
             </div>
-            <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);margin:10px 0 12px;">
-              <div class="stat-box"><span>Net</span><strong id="billNet">৳0</strong></div>
-              <div class="stat-box"><span>Paid</span><strong id="billPaidView">৳0</strong></div>
-              <div class="stat-box"><span>Due</span><strong id="billDue">৳0</strong></div>
+            <div style="border:1px solid var(--border);border-radius:14px;padding:16px;background:#f8fafc;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <strong style="color:var(--primary);font-size:14px;">👁️ Live Form Preview</strong>
+                <span class="pill" id="fbPreviewMode">Preview</span>
+              </div>
+              <div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;">
+                <h4 id="fbPreviewTitle" style="color:var(--primary);font-size:17px;margin-bottom:4px;">ডিজিটাল সকল সার্ভিসের জন্য সরাসরি আবেদন করুন</h4>
+                <p id="fbPreviewSubtitle" style="font-size:13px;color:var(--muted);margin-bottom:14px;">আগে Preview দেখে যাচাই করুন, তারপর Submit করুন।</p>
+                <div id="fbPreviewFields"></div>
+                <button type="button" class="btn" style="width:100%;margin-top:8px;" onclick="alert('এটি শুধু Preview। আসল সাবমিট apply.html-এ হবে।')">Submit Application</button>
+              </div>
             </div>
-            <button type="button" class="btn btn-sm" onclick="copyBillingSummary()">Copy Summary</button>
-            <div class="msg-ok" id="billCopyMsg">✅ কপি হয়েছে।</div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 12. Logs -->
-    <section id="tab-logs" class="admin-tab-panel" style="display:none;">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-          <h3>🕒 Activity & Status Logs (Sheet: Activity_Log)</h3>
-          <span class="pill" id="logsScopeBadge">My Logs Only</span>
+      <!-- 6. Digital Services -->
+      <section id="tab-services" class="admin-tab-panel" style="display:none;">
+        <div class="card">
+          <h3>🪪 Digital e-Service Quick Forms</h3>
+          <div class="create-grid" style="margin-top:10px;">
+            <a class="btn btn-outline govt-card" href="apply.html?service=National%20ID%20Card">🪪 National ID Card</a>
+            <a class="btn btn-outline govt-card" href="apply.html?service=Jatiyota%20Sonod">📜 Jatiyota Sonod</a>
+            <a class="btn btn-outline govt-card" href="apply.html?service=Prottoyon%20Potro">📄 Prottoyon Potro</a>
+            <a class="btn btn-outline govt-card" href="apply.html?service=Trade%20Licence">🏢 Trade Licence</a>
+            <a class="btn btn-outline govt-card" href="apply.html?service=Birth%20Certificate">👶 Birth Certificate</a>
+            <a class="btn btn-outline govt-card" href="apply.html?service=e-Passport">🛂 e-Passport</a>
+          </div>
         </div>
-        <div id="logsBox" style="font-size:14px;color:var(--muted);">সেশন ও আপডেট লগ লোড হচ্ছে...</div>
-      </div>
-    </section>
-  </main>
+      </section>
+
+      <!-- 7. Print & Orders -->
+      <section id="tab-orders" class="admin-tab-panel" style="display:none;">
+        <div class="card"><h3>🖨️ Design & Printing Orders</h3><div style="font-size:14px;color:var(--muted);">ব্যানার, ভিজিটিং কার্ড, ক্যাশ মেমো ও প্রিন্ট অর্ডার।</div></div>
+      </section>
+
+      <!-- 8. Govt Sites (All 20 preserved + Shared Custom Add/Sync) -->
+      <section id="tab-govt" class="admin-tab-panel" style="display:none;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <h3>🏛️ Govt Sites Quick Launcher</h3>
+            <input type="text" id="govtSearchInput" oninput="filterGovtSites()" placeholder="Voter List, NID, BDRIS, Passport..." style="padding:8px 12px;border:1px solid #cbd5e1;border-radius:9px;width:250px;" />
+          </div>
+          <div class="create-grid" style="margin-bottom:12px;">
+            <input type="text" id="govtNameInput" placeholder="Site Name (যেমন: Election Commission BD)" />
+            <input type="url" id="govtUrlInput" placeholder="URL (https://...)" />
+            <button type="button" class="btn btn-sm" onclick="addSharedGovtSite()">+ Add & Share Site</button>
+          </div>
+          <div id="govtSitesGrid" class="create-grid">
+            <a class="btn btn-outline govt-card govt-item" data-title="Voter List Palash Ghorashal voter-slip" href="voter-slip.html">Voter List</a>
+            <a class="btn btn-outline govt-card govt-item" data-title="NID Online Copy EC" href="https://services.nidw.gov.bd/nid-pub" target="_blank" rel="noopener noreferrer">NID Online Copy</a>
+            <a class="btn btn-outline govt-card govt-item" data-title="NID Server Copy EC" href="https://services.nidw.gov.bd/nid-pub" target="_blank" rel="noopener noreferrer">NID Server Copy</a>
+            <a class="btn btn-outline govt-card govt-item" data-title="NID Correction Reissue EC" href="https://services.nidw.gov.bd/nid-pub" target="_blank" rel="noopener noreferrer">NID Correction & Reissue</a>
+            <a class="btn btn-outline govt-card govt-item" data-title="Birth Certificate Online Copy BDRIS" href="https://bdris.gov.bd/" target="_blank" rel="noopener noreferrer">Birth Certificate Online Copy</a>
+            <a class="btn btn-outline govt-card govt-item" data-title="Birth Registration Verification BDRIS Verify" href="https://everify.bdris.gov.bd/" target="_blank" rel="noopener noreferrer">Birth Registration Verification</a>
+            <a class="btn btn-outline govt-card govt-item" data-title="Birth Certificate Correction BDRIS" href="https://bdris.gov.bd/br/correction" target="_blank" rel="noopener noreferrer">Birth Certificate Correction</a>
+            <a class="btn btn-outline govt-card govt-item" data-title="Death Registration Portal BDRIS" href="https://bdris.gov.bd/" target="_blank" rel="noopener noreferrer">Death Registration Portal</a>
+            <a class="btn btn-outline govt-card govt-item" data-title="e-Passport Application Portal" href="https://www.epassport.gov.bd/" target="_blank" rel="noopener noreferrer">e-Passport Application Portal</a>
+            <a class="btn btn-outline govt-card govt-item" data-title="e-TIN Registration NBR Tax" href="https://secure.incometax.gov.bd/TINHome" target="_blank" rel="noopener noreferrer">e-TIN Registration (NBR)</a>
+            <a class="btn btn-outline govt-card govt-item" data-title="e-Tax Return Portal NBR" href="https://etaxnbr.gov.bd/" target="_blank" rel="noopener noreferrer">e-Tax Return Portal</a>
+            <a class="btn btn-outline govt-card govt-item" data-title="Police Clearance Certificate PCC" href="https://pcc.police.gov.bd/" target="_blank" rel="noopener noreferrer">Police Clearance Certificate</a>
+            <a class="btn btn-outline govt-card govt-item" data-title="BRTA Service Portal BSP Transport" href="https://bsp.brta.gov.bd/" target="_blank" rel="noopener noreferrer">BRTA Service Portal (BSP)</a>
+            <a class="btn btn-outline govt-card govt-item" data-title="Land e-Mutation Khatian" href="https://mutation.land.gov.bd/" target="_blank" rel="noopener noreferrer">Land e-Mutation & Khatian</a>
+            <a class="btn btn-outline govt-card govt-item" data-title="Land Tax Payment LD Tax" href="https://ldtax.gov.bd/" target="_blank" rel="noopener noreferrer">Land Tax Payment (LD Tax)</a>
+            <a class="btn btn-outline govt-card govt-item" data-title="BMET Ami Probashi Foreign" href="https://www.amiprobashi.com/" target="_blank" rel="noopener noreferrer">BMET / Ami Probashi Portal</a>
+            <a class="btn btn-outline govt-card govt-item" data-title="Surokkha Vaccine Certificate Health" href="https://surokkha.gov.bd/" target="_blank" rel="noopener noreferrer">Surokkha Vaccine Certificate</a>
+            <a class="btn btn-outline govt-card govt-item" data-title="Education Board Result" href="http://www.educationboardresults.gov.bd/" target="_blank" rel="noopener noreferrer">Education Board Result</a>
+            <a class="btn btn-outline govt-card govt-item" data-title="National University Portal NU Education" href="https://www.nu.ac.bd/" target="_blank" rel="noopener noreferrer">National University Portal</a>
+            <a class="btn btn-outline govt-card govt-item" data-title="National Web Portal BD Govt" href="https://bangladesh.gov.bd/" target="_blank" rel="noopener noreferrer">National Web Portal (BD)</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Voter List -->
+      <section id="tab-voterList" class="admin-tab-panel" style="display:none;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <div>
+              <h3>🗳️ ভোটার লিস্ট (জেলা → থানা → পৌরসভা/ইউনিয়ন → ওয়ার্ড)</h3>
+              <p style="font-size:13px;color:var(--muted);">নাম, জন্ম সাল এবং পিতার নাম দিয়ে সার্চ করুন অথবা প্রতিটি পেজ আলাদাভাবে ওপেন করুন।</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="voter-list.html?view=districts" target="_blank" rel="noopener noreferrer" class="btn btn-sm">↗ Districts Page</a>
+              <a href="voter-list.html?view=voters" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">↗ Search Page</a>
+              <a href="voter-slip.html" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">↗ Voter Slip</a>
+            </div>
+          </div>
+
+          <div class="create-grid" style="margin-bottom:12px;">
+            <div>
+              <label style="font-size:12px;font-weight:700;color:var(--primary);">জেলা (District)</label>
+              <select id="vlDistrict" onchange="onVlDistrictChange()"></select>
+            </div>
+            <div>
+              <label style="font-size:12px;font-weight:700;color:var(--primary);">থানা / উপজেলা (Thana)</label>
+              <select id="vlThana" onchange="onVlThanaChange()"></select>
+            </div>
+            <div>
+              <label style="font-size:12px;font-weight:700;color:var(--primary);">পৌরসভা / ইউনিয়ন</label>
+              <select id="vlLocalBody" onchange="onVlLocalBodyChange()"></select>
+            </div>
+            <div>
+              <label style="font-size:12px;font-weight:700;color:var(--primary);">ওয়ার্ড নং (Ward)</label>
+              <select id="vlWard" onchange="renderVoterList()">
+                <option value="">সকল ওয়ার্ড</option>
+                <option value="01">ওয়ার্ড ০১</option>
+                <option value="02">ওয়ার্ড ০২</option>
+                <option value="03">ওয়ার্ড ০৩</option>
+                <option value="04">ওয়ার্ড ০৪</option>
+                <option value="05">ওয়ার্ড ০৫</option>
+                <option value="06">ওয়ার্ড ০৬</option>
+                <option value="07">ওয়ার্ড ০৭</option>
+                <option value="08">ওয়ার্ড ০৮</option>
+                <option value="09">ওয়ার্ড ০৯</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="create-grid" style="margin-bottom:12px;">
+            <input type="text" id="vlSearchName" oninput="renderVoterList()" placeholder="নাম দিয়ে সার্চ..." />
+            <input type="text" id="vlSearchYear" oninput="renderVoterList()" maxlength="4" inputmode="numeric" placeholder="জন্ম সাল (যেমন: 1995 বা ১৯৯৫)" />
+            <input type="text" id="vlSearchFather" oninput="renderVoterList()" placeholder="পিতার নাম দিয়ে সার্চ..." />
+            <span class="pill" id="vlCountBadge" style="justify-self:start;">0 জন</span>
+          </div>
+
+          <details class="dropdown-box" id="vlAddBox">
+            <summary><span>➕ নতুন ভোটার / ওয়ার্ড ডাটা যুক্ত করুন</span></summary>
+            <div class="dropdown-body">
+              <div class="create-grid" style="margin-bottom:10px;">
+                <input type="text" id="vlAddName" placeholder="ভোটারের নাম" />
+                <input type="text" id="vlAddFather" placeholder="পিতার নাম" />
+                <input type="text" id="vlAddVoterNo" placeholder="ভোটার নম্বর" />
+                <input type="text" id="vlAddDob" placeholder="জন্ম তারিখ (DD/MM/YYYY বা YYYY)" />
+                <input type="text" id="vlAddArea" placeholder="গ্রাম / মহল্লা / হোল্ডিং" />
+                <input type="text" id="vlAddFileUrl" placeholder="PDF / Google Drive লিঙ্ক (ঐচ্ছিক)" />
+                <button type="button" class="btn btn-sm" onclick="addVoterEntry()">Save Voter</button>
+              </div>
+              <div class="msg-ok" id="vlMsg"></div>
+            </div>
+          </details>
+
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>নাম</th>
+                  <th>পিতার নাম</th>
+                  <th>ভোটার নং</th>
+                  <th>জন্ম তারিখ</th>
+                  <th>জেলা / থানা</th>
+                  <th>পৌরসভা / ইউনিয়ন</th>
+                  <th>ওয়ার্ড</th>
+                  <th>এলাকা / আলাদা পেজ</th>
+                </tr>
+              </thead>
+              <tbody id="vlTableBody">
+                <tr><td colspan="8" style="color:var(--muted);">উপরের ফিল্টার নির্বাচন করুন বা নতুন ভোটার যুক্ত করুন।</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. Payment Methods -->
+      <section id="tab-payments" class="admin-tab-panel" style="display:none;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <h3>💳 Payment Methods Setup</h3>
+            <span class="pill pill-warn" id="payBadge">Draft / Coming Soon</span>
+          </div>
+          <div class="form-group"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="payEnabled" style="width:auto;" /><span>Online Payment চালু করুন</span></label></div>
+          <div class="create-grid" style="margin-bottom:12px;">
+            <div class="form-group"><label>bKash</label><input type="text" id="payBkash" placeholder="01XXXXXXXXX" /></div>
+            <div class="form-group"><label>Nagad</label><input type="text" id="payNagad" placeholder="01XXXXXXXXX" /></div>
+            <div class="form-group"><label>Rocket</label><input type="text" id="payRocket" placeholder="01XXXXXXXXX-X" /></div>
+            <div class="form-group"><label>Bank</label><input type="text" id="payBank" placeholder="Bank / A/C" /></div>
+          </div>
+          <div class="form-group"><label>Instructions</label><textarea id="payNote" rows="2"></textarea></div>
+          <button type="button" class="btn" onclick="savePaymentConfig()">Save Payment Settings</button>
+          <div class="msg-ok" id="payMsg"></div>
+        </div>
+      </section>
+
+      <!-- 11. Calculator -->
+      <section id="tab-calculator" class="admin-tab-panel" style="display:none;">
+        <div class="card">
+          <h3>🧮 Admin Calculator</h3>
+          <div class="create-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start;margin-top:10px;">
+            <div class="stat-box" style="background:#fff;">
+              <input type="text" id="calcDisplay" readonly value="0" style="width:100%;padding:12px 14px;font-size:22px;font-weight:700;text-align:right;color:var(--primary);background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:10px;" />
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+                <button type="button" class="btn btn-outline" onclick="calcClear()">C</button>
+                <button type="button" class="btn btn-outline" onclick="calcBack()">⌫</button>
+                <button type="button" class="btn btn-outline" onclick="calcInput('%')">%</button>
+                <button type="button" class="btn btn-outline" onclick="calcInput('/')">÷</button>
+                <button type="button" class="btn btn-outline" onclick="calcInput('7')">7</button>
+                <button type="button" class="btn btn-outline" onclick="calcInput('8')">8</button>
+                <button type="button" class="btn btn-outline" onclick="calcInput('9')">9</button>
+                <button type="button" class="btn btn-outline" onclick="calcInput('*')">×</button>
+                <button type="button" class="btn btn-outline" onclick="calcInput('4')">4</button>
+                <button type="button" class="btn btn-outline" onclick="calcInput('5')">5</button>
+                <button type="button" class="btn btn-outline" onclick="calcInput('6')">6</button>
+                <button type="button" class="btn btn-outline" onclick="calcInput('-')">−</button>
+                <button type="button" class="btn btn-outline" onclick="calcInput('1')">1</button>
+                <button type="button" class="btn btn-outline" onclick="calcInput('2')">2</button>
+                <button type="button" class="btn btn-outline" onclick="calcInput('3')">3</button>
+                <button type="button" class="btn btn-outline" onclick="calcInput('+')">+</button>
+                <button type="button" class="btn btn-outline" onclick="calcInput('0')" style="grid-column:span 2;">0</button>
+                <button type="button" class="btn btn-outline" onclick="calcInput('.')">.</button>
+                <button type="button" class="btn" onclick="calcEquals()">=</button>
+              </div>
+            </div>
+            <div class="stat-box" style="background:#fff;">
+              <h4 style="color:var(--primary);margin-bottom:10px;">Billing Helper</h4>
+              <div class="form-group"><label>Work Amount (৳)</label><input type="number" id="billWork" oninput="calcBilling()" placeholder="0" /></div>
+              <div class="create-grid" style="grid-template-columns:1fr 1fr;">
+                <div class="form-group"><label>Discount (৳)</label><input type="number" id="billDiscount" oninput="calcBilling()" placeholder="0" /></div>
+                <div class="form-group"><label>Paid (৳)</label><input type="number" id="billPaid" oninput="calcBilling()" placeholder="0" /></div>
+              </div>
+              <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);margin:10px 0 12px;">
+                <div class="stat-box"><span>Net</span><strong id="billNet">৳0</strong></div>
+                <div class="stat-box"><span>Paid</span><strong id="billPaidView">৳0</strong></div>
+                <div class="stat-box"><span>Due</span><strong id="billDue">৳0</strong></div>
+              </div>
+              <button type="button" class="btn btn-sm" onclick="copyBillingSummary()">Copy Summary</button>
+              <div class="msg-ok" id="billCopyMsg">✅ কপি হয়েছে।</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. Logs -->
+      <section id="tab-logs" class="admin-tab-panel" style="display:none;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <h3>🕒 Activity & Status Logs (Sheet: Activity_Log)</h3>
+            <span class="pill" id="logsScopeBadge">My Logs Only</span>
+          </div>
+          <div id="logsBox" style="font-size:14px;color:var(--muted);">সেশন ও আপডেট লগ লোড হচ্ছে...</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Separate Bottom-Right Message Button -->
+  <button type="button" class="fab-msg-btn" onclick="switchAdminTab('messages')" aria-label="Messages">
+    <span>💬</span>
+    <span>Messages</span>
+  </button>
 
   <footer>© ২০২৬ Tech & Print Hub (Graphic Studio) — Operated by <strong>Istiake Mahin</strong></footer>
 
@@ -720,8 +794,8 @@
     const UPDATES_KEY = "tph_work_updates_v1";
     const MESSAGES_KEY = "tph_staff_messages_v1";
     const BELL_READ_KEY = "tph_bell_last_read_v1";
-    const ACTIVE_TAB_KEY = "tph_admin_active_tab_v1";
     const VOTER_LIST_KEY = "tph_voter_list_master_v1";
+    const GOVT_SITES_KEY = "tph_custom_govt_sites_v1";
     const BACKEND_URL = "https://script.google.com/macros/s/AKfycbzZoNWvsAuona01bYbJsfC3hUwwh85xQoG2FF6r4DHQw5A5JQBCqo_Xoe69ngkCinby/exec";
 
     const DEFAULT_STAFF = [
@@ -760,8 +834,24 @@
       }
     };
 
+    const TAB_TITLES = {
+      messages: "💬 Messages & Work Updates",
+      tickets: "📋 Customer List",
+      home: "🏠 Home Desk",
+      overview: "📊 Overview",
+      staff: "👥 Staff & Roles",
+      formBuilder: "📝 Form Builder",
+      services: "🪪 Digital Services",
+      orders: "🖨️ Print & Orders",
+      govt: "🏛️ Govt Sites",
+      voterList: "🗳️ Voter List",
+      payments: "💳 Payments",
+      calculator: "🧮 Calculator",
+      logs: "🕒 Logs"
+    };
+
     let adminNotices = [], editNoticeIdx = -1, currentStaff = DEFAULT_STAFF.slice(), currentPassRequests = [], currentTickets = [];
-    let workUpdates = [], staffMessages = [], activeThreadEmail = "", voterListData = [];
+    let workUpdates = [], staffMessages = [], activeThreadEmail = "", voterListData = [], customGovtSites = [];
     let fbFields = [
       { label: "আবেদনকারীর নাম", type: "text" },
       { label: "মোবাইল নম্বর", type: "tel" },
@@ -812,6 +902,11 @@
     function toggleBellPopover(e) {
       if (e) e.stopPropagation();
       const pop = document.getElementById("bellPopover");
+      const topbar = document.querySelector(".admin-topbar");
+      if (topbar && pop) {
+        const rect = topbar.getBoundingClientRect();
+        pop.style.top = `${Math.max(72, Math.round(rect.bottom + 8))}px`;
+      }
       pop.classList.toggle("open");
       if (pop.classList.contains("open")) renderBellFeed();
     }
@@ -952,68 +1047,121 @@
       try { await postBackend({ action: "send_staff_message", message: msg }); } catch (_) {}
     }
 
-    function logoutAdmin() {
-      for (const k of SESSION_KEYS) { sessionStorage.removeItem(k); localStorage.removeItem(k); }
-      sessionStorage.removeItem(ACTIVE_TAB_KEY);
-      location.replace("admin-login.html?next=admin.html");
-    }
-
     function updateClock() {
       document.getElementById("adminClock").textContent = new Date().toLocaleTimeString("bn-BD", { hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:true, timeZone:"Asia/Dhaka" });
     }
     updateClock(); setInterval(updateClock, 1000);
 
-    function getTabFromHash() {
-      const m = String(location.hash || "").match(/^#tab=([a-zA-Z0-9_-]+)$/);
-      return m ? m[1] : "";
+    function closeWorkspace() {
+      history.pushState({ tab: "" }, "", location.pathname + location.search);
+      applyTabView("");
     }
 
-    function applyTabView(tabName, options = {}) {
-      const { scrollOnMobile = false } = options;
-      const validTabs = Array.from(document.querySelectorAll("#adminTabs .tab-btn")).map(b => b.dataset.tab);
+    function applyTabView(tabName) {
+      const ws = document.getElementById("workspaceView");
+      const validTabs = Object.keys(TAB_TITLES);
       if (!tabName || !validTabs.includes(tabName)) {
         document.querySelectorAll("#adminTabs .tab-btn").forEach(b => b.classList.remove("active"));
         document.querySelectorAll(".admin-tab-panel").forEach(p => { p.style.display = "none"; });
-        const lbl = document.getElementById("mobileActiveTabLabel");
-        if (lbl) lbl.textContent = "";
-        sessionStorage.removeItem(ACTIVE_TAB_KEY);
+        if (ws) ws.classList.remove("open");
         return;
       }
-      let activeLabel = "";
-      document.querySelectorAll("#adminTabs .tab-btn").forEach((b) => {
-        const isMatch = b.dataset.tab === tabName;
-        b.classList.toggle("active", isMatch);
-        if (isMatch) activeLabel = b.querySelector(".tab-left span:last-child")?.textContent || tabName;
-      });
-      document.querySelectorAll(".admin-tab-panel").forEach((p) => { p.style.display = p.id === "tab-" + tabName ? "block" : "none"; });
-      const lbl = document.getElementById("mobileActiveTabLabel");
-      if (lbl) lbl.textContent = activeLabel;
-      sessionStorage.setItem(ACTIVE_TAB_KEY, tabName);
+      document.querySelectorAll("#adminTabs .tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".admin-tab-panel").forEach(p => { p.style.display = p.id === "tab-" + tabName ? "block" : "none"; });
+      document.getElementById("workspaceTitle").textContent = TAB_TITLES[tabName] || tabName;
+      if (ws) { ws.classList.add("open"); ws.scrollTop = 0; }
       if (tabName === "messages") { renderWorkUpdatesFeed(); renderChatThreads(); }
       if (tabName === "formBuilder") { renderFormPreview(); }
       if (tabName === "voterList") { renderVoterList(); }
-      if (scrollOnMobile && window.matchMedia("(max-width:860px)").matches) {
-        document.getElementById("tab-" + tabName)?.scrollIntoView({ behavior:"smooth", block:"start" });
-      }
+      if (tabName === "govt") { renderCustomGovtSites(); }
     }
 
     function switchAdminTab(tabName) {
-      const targetHash = "#tab=" + tabName;
+      const targetHash = "#view=" + tabName;
       if (location.hash !== targetHash) history.pushState({ tab: tabName }, "", targetHash);
-      applyTabView(tabName, { scrollOnMobile: true });
+      applyTabView(tabName);
     }
 
     window.addEventListener("popstate", (e) => {
       const tabFromState = e.state && e.state.tab;
-      const tabFromHash = getTabFromHash();
-      applyTabView(tabFromState || tabFromHash || "", { scrollOnMobile: false });
+      applyTabView(tabFromState || "");
     });
 
-    window.addEventListener("hashchange", () => {
-      applyTabView(getTabFromHash() || "", { scrollOnMobile: false });
-    });
+    /* Shared Govt Sites Manager */
+    function normalizeGovtUrl(raw) {
+      const u = String(raw || "").trim();
+      if (!u) return "";
+      return /^https?:\/\//i.test(u) ? u : "https://" + u;
+    }
 
-    function scrollToAdminTabs() { document.getElementById("adminTabs")?.scrollIntoView({ behavior:"smooth", block:"start" }); }
+    function renderCustomGovtSites() {
+      const grid = document.getElementById("govtSitesGrid");
+      if (!grid) return;
+      grid.querySelectorAll(".custom-govt-item").forEach(el => el.remove());
+      customGovtSites.forEach((site, idx) => {
+        const wrap = document.createElement("div");
+        wrap.className = "govt-item custom-govt-item";
+        wrap.dataset.title = `${site.name || ""} ${site.url || ""}`.toLowerCase();
+        wrap.style.cssText = "display:flex;align-items:center;gap:6px;";
+
+        const link = document.createElement("a");
+        link.className = "btn btn-outline govt-card";
+        link.style.flex = "1";
+        link.href = normalizeGovtUrl(site.url);
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = `🌐 ${site.name || "Govt Site"}`;
+
+        wrap.appendChild(link);
+
+        if (isSuperAdmin) {
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "btn btn-sm btn-danger";
+          del.textContent = "✕";
+          del.onclick = () => removeSharedGovtSite(idx);
+          wrap.appendChild(del);
+        }
+
+        grid.prepend(wrap);
+      });
+      filterGovtSites();
+    }
+
+    async function addSharedGovtSite() {
+      const name = (document.getElementById("govtNameInput")?.value || "").trim();
+      const url = normalizeGovtUrl(document.getElementById("govtUrlInput")?.value || "");
+      if (!name || !url) return alert("Site Name এবং URL দিন।");
+
+      const entry = {
+        id: "GOV-" + Date.now(),
+        name,
+        url,
+        added_by: myEmail,
+        added_at: new Date().toISOString()
+      };
+
+      customGovtSites.unshift(entry);
+      localStorage.setItem(GOVT_SITES_KEY, JSON.stringify(customGovtSites));
+      renderCustomGovtSites();
+
+      document.getElementById("govtNameInput").value = "";
+      document.getElementById("govtUrlInput").value = "";
+
+      try {
+        await postBackend({ action: "save_govt_site", site: entry, sites: customGovtSites });
+      } catch (_) {}
+    }
+
+    async function removeSharedGovtSite(idx) {
+      if (!isSuperAdmin || !customGovtSites[idx]) return;
+      customGovtSites.splice(idx, 1);
+      localStorage.setItem(GOVT_SITES_KEY, JSON.stringify(customGovtSites));
+      renderCustomGovtSites();
+      try {
+        await postBackend({ action: "save_govt_sites", sites: customGovtSites });
+      } catch (_) {}
+    }
 
     /* Form Builder Live Preview */
     function renderFormPreview() {
@@ -1416,6 +1564,7 @@
           if (Array.isArray(data.passwordRequests)) renderPassRequests(data.passwordRequests);
           if (Array.isArray(data.workUpdates)) { workUpdates = data.workUpdates; localStorage.setItem(UPDATES_KEY, JSON.stringify(workUpdates)); renderWorkUpdatesFeed(); }
           if (Array.isArray(data.messages)) { staffMessages = data.messages; localStorage.setItem(MESSAGES_KEY, JSON.stringify(staffMessages)); renderChatThreads(); }
+          if (Array.isArray(data.govtSites)) { customGovtSites = data.govtSites; localStorage.setItem(GOVT_SITES_KEY, JSON.stringify(customGovtSites)); renderCustomGovtSites(); }
           updateBellBadge();
           if (Array.isArray(data.notices) && data.notices.length) { adminNotices = data.notices.slice(0, 6); localStorage.setItem(NOTICE_KEY, JSON.stringify(adminNotices)); renderAdminNotices(); }
           if (typeof data.published === "boolean") updateFormStatusUI(data.published);
@@ -1441,7 +1590,7 @@
     }
     function filterGovtSites() {
       const q = (document.getElementById("govtSearchInput")?.value || "").trim().toLowerCase();
-      document.querySelectorAll("#govtSitesGrid .govt-item").forEach(el => { el.style.display = !q || (el.dataset.title || "").toLowerCase().includes(q) ? "inline-flex" : "none"; });
+      document.querySelectorAll("#govtSitesGrid .govt-item").forEach(el => { el.style.display = !q || (el.dataset.title || "").toLowerCase().includes(q) ? (el.classList.contains("custom-govt-item") ? "flex" : "inline-flex") : "none"; });
     }
 
     (function init() {
@@ -1450,7 +1599,8 @@
       renderAdminNotices();
       try { workUpdates = JSON.parse(localStorage.getItem(UPDATES_KEY) || "[]") || []; } catch (_) { workUpdates = []; }
       try { staffMessages = JSON.parse(localStorage.getItem(MESSAGES_KEY) || "[]") || []; } catch (_) { staffMessages = []; }
-      renderWorkUpdatesFeed(); renderChatThreads(); updateBellBadge();
+      try { customGovtSites = JSON.parse(localStorage.getItem(GOVT_SITES_KEY) || "[]") || []; } catch (_) { customGovtSites = []; }
+      renderWorkUpdatesFeed(); renderChatThreads(); updateBellBadge(); renderCustomGovtSites();
       try {
         const savedForm = JSON.parse(localStorage.getItem(FORM_CFG_KEY) || "null");
         if (savedForm && typeof savedForm === "object") {
@@ -1464,13 +1614,8 @@
       loadVoterList(); initVlDistricts();
       try { const st = JSON.parse(localStorage.getItem(STATE_KEY) || "{}"); currentTickets = st.tickets || []; renderFinanceStats(currentTickets); renderTickets(); if (st.logs) renderLogs(st.logs); } catch (_) {}
 
-      const initialTab = getTabFromHash() || sessionStorage.getItem(ACTIVE_TAB_KEY) || "";
-      if (initialTab) {
-        if (location.hash !== "#tab=" + initialTab) history.replaceState({ tab: initialTab }, "", "#tab=" + initialTab);
-        applyTabView(initialTab, { scrollOnMobile: false });
-      } else {
-        applyTabView("", { scrollOnMobile: false });
-      }
+      if (location.hash) history.replaceState({ tab: "" }, "", location.pathname + location.search);
+      applyTabView("");
       if (session) syncFromSheet();
     })();
   </script>
