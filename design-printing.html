@@ -85,20 +85,20 @@
         .hero {
             background: linear-gradient(135deg, var(--navy) 0%, #1e293b 100%);
             color: #fff;
-            padding: 32px 16px;
+            padding: 22px 16px;
             text-align: center;
         }
-        .hero h1 { font-size: 1.85rem; font-weight: 700; margin-bottom: 6px; }
-        .hero p { color: #e2e8f0; max-width: 780px; margin: 0 auto 6px; font-size: 0.95rem; }
-        .hero-sub { color: #99f6e4 !important; font-size: 0.9rem !important; font-weight: 500; }
-        .hero-sub a { color: #fff; text-decoration: underline; }
+        .hero h1 { font-size: 1.65rem; font-weight: 700; margin-bottom: 4px; }
+        .hero p { color: #e2e8f0; max-width: 780px; margin: 0 auto 4px; font-size: 0.9rem; }
+        .hero-sub { color: #99f6e4 !important; font-size: 0.88rem !important; font-weight: 500; }
+        .hero-sub a { color: #fff; text-decoration: underline; white-space: nowrap; }
 
         main {
             flex: 1;
             max-width: 1200px;
             width: 100%;
             margin: 0 auto;
-            padding: 22px 16px 52px;
+            padding: 20px 16px 52px;
         }
 
         .admin-toolbar {
@@ -342,9 +342,10 @@
             .nav-container { height: 48px; padding: 0 10px; }
             .brand-title { font-size: 1rem; }
             .brand-sub { font-size: 0.66rem; }
-            .hero { padding: 14px 10px; }
-            .hero h1 { font-size: 1.15rem; margin-bottom: 3px; }
-            .hero p { font-size: 0.76rem; line-height: 1.32; }
+            .hero { padding: 10px 10px; }
+            .hero h1 { font-size: 1.1rem; margin-bottom: 2px; }
+            .hero p { font-size: 0.74rem; line-height: 1.25; }
+            .hero-sub { font-size: 0.76rem !important; }
             main { padding: 10px 10px 24px; }
             .sections-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
             .section-card { padding: 12px 8px; border-radius: 12px; gap: 6px; }
@@ -385,9 +386,9 @@
     </header>
 
     <section class="hero">
-        <h1>Design &amp; Printing Services-এ আপনাকে স্বাগতম</h1>
-        <p>গ্রাফিক্স ডিজাইন ও প্রিন্টিংয়ের মূল প্রতিষ্ঠান <strong>ভূইয়া অফসেট প্রিন্টিং প্রেস</strong> — যার সহযোগিতায় Tech &amp; Print Hub (Graphic Studio)-এ দ্রুত ও মানসম্মত সেবা দেওয়া হয়।</p>
-        <p class="hero-sub">প্রিন্টিংয়ের জন্য সরাসরি WhatsApp-এ যোগাযোগ করুন: <a href="https://wa.me/8801781230028?text=Hello%20Tech%20%26%20Print%20Hub%2C%20I%20want%20to%20contact%20for%20printing." target="_blank" rel="noopener">+880 1781-230028</a></p>
+        <h1>Design &amp; Printing</h1>
+        <p><strong>ভূইয়া অফসেট প্রিন্টিং প্রেস</strong> • Tech &amp; Print Hub</p>
+        <p class="hero-sub">WhatsApp: <a href="https://wa.me/8801781230028?text=Hello%20Tech%20%26%20Print%20Hub%2C%20I%20want%20to%20contact%20for%20printing." target="_blank" rel="noopener">+880 1781-230028</a></p>
     </section>
 
     <main>
@@ -426,7 +427,7 @@
                 </div>
                 <div class="field">
                     <label for="ordService">সেবা / ডিজাইন</label>
-                    <input type="text" id="ordService" placeholder="যেমন: পোস্টার 01">
+                    <select id="ordService" required></select>
                 </div>
                 <div class="field">
                     <label for="ordPaper">পেপার / ম্যাটেরিয়াল</label>
@@ -519,7 +520,6 @@
             { key: 'sticker', name: 'স্টিকার ও ল্যামিনেশন', icon: 'idcard', prefix: 'sticker', ratio: '4 / 3' }
         ];
 
-        // Multi-admin session check (all admin accounts get full category access)
         const isAdmin = ['tph_admin_session', 'tph_admin_session_v1', 'tph_user_session_v1', 'tph_admin_role']
             .some(k => Boolean(sessionStorage.getItem(k) || localStorage.getItem(k)));
         if (isAdmin) {
@@ -535,6 +535,51 @@
         function getStateMap() {
             try { return JSON.parse(localStorage.getItem(STATE_KEY) || '{}') || {}; }
             catch (_) { return {}; }
+        }
+
+        function populateOrderDropdown(selectedValue = '') {
+            const sel = document.getElementById('ordService');
+            if (!sel) return;
+
+            const fragment = document.createDocumentFragment();
+            const defaultOpt = document.createElement('option');
+            defaultOpt.value = '';
+            defaultOpt.textContent = '-- সেবা বা ডিজাইন নির্বাচন করুন --';
+            fragment.appendChild(defaultOpt);
+
+            SECTIONS.forEach(sec => {
+                const group = document.createElement('optgroup');
+                group.label = sec.name;
+
+                const secOpt = document.createElement('option');
+                secOpt.value = sec.name;
+                secOpt.textContent = `${sec.name} (সাধারণ / কাস্টম)`;
+                group.appendChild(secOpt);
+
+                for (let i = 1; i <= PER_SECTION; i++) {
+                    const title = `${sec.name} ${pad2(i)}`;
+                    const opt = document.createElement('option');
+                    opt.value = title;
+                    opt.textContent = title;
+                    group.appendChild(opt);
+                }
+
+                fragment.appendChild(group);
+            });
+
+            sel.innerHTML = '';
+            sel.appendChild(fragment);
+
+            if (selectedValue) {
+                const exists = Array.from(sel.options).some(o => o.value === selectedValue);
+                if (!exists) {
+                    const customOpt = document.createElement('option');
+                    customOpt.value = selectedValue;
+                    customOpt.textContent = selectedValue;
+                    sel.appendChild(customOpt);
+                }
+                sel.value = selectedValue;
+            }
         }
 
         function renderSectionsHub() {
@@ -610,7 +655,7 @@
         }
 
         function selectForOrder(title) {
-            document.getElementById('ordService').value = title;
+            populateOrderDropdown(title);
             document.getElementById('orderPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
@@ -653,7 +698,7 @@
                 'Tech & Print Hub (Bhuiyan Offset Printing Press) — Printing Inquiry',
                 'Name: ' + (document.getElementById('ordName').value.trim() || 'N/A'),
                 'Mobile: ' + (document.getElementById('ordMobile').value.trim() || 'N/A'),
-                'Service: ' + (document.getElementById('ordService').value.trim() || 'General Printing'),
+                'Service: ' + (document.getElementById('ordService').value || 'General Printing'),
                 'Paper: ' + document.getElementById('ordPaper').value,
                 'Qty: ' + (document.getElementById('ordQty').value || 1),
                 'Size: ' + (document.getElementById('ordSize').value.trim() || '-'),
@@ -701,6 +746,7 @@
             await pullCloudState();
         }
 
+        populateOrderDropdown();
         renderSectionsHub();
         pullCloudState();
     </script>
