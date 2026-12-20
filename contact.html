@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Contact Us | Tech & Print Hub (Graphic Studio)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,10 +28,11 @@
             font-family: 'Inter', 'Hind Siliguri', sans-serif;
             background-color: var(--bg);
             color: var(--text-main);
-            line-height: 1.6;
+            line-height: 1.5;
             display: flex;
             flex-direction: column;
             min-height: 100vh;
+            min-height: 100dvh;
         }
 
         header {
@@ -91,19 +92,19 @@
         .page-hero {
             background: linear-gradient(135deg, var(--navy) 0%, #1e293b 100%);
             color: #ffffff;
-            padding: 48px 20px;
+            padding: 44px 20px;
             text-align: center;
         }
 
-        .page-hero h1 { font-size: 2rem; font-weight: 700; margin-bottom: 10px; }
-        .page-hero p { color: #cbd5e1; max-width: 700px; margin: 0 auto; font-size: 1rem; }
+        .page-hero h1 { font-size: 2rem; font-weight: 700; margin-bottom: 8px; }
+        .page-hero p { color: #cbd5e1; max-width: 700px; margin: 0 auto; font-size: 0.98rem; }
 
         main {
             flex: 1;
             max-width: 1200px;
             width: 100%;
             margin: 0 auto;
-            padding: 36px 20px 60px;
+            padding: 32px 20px 56px;
         }
 
         .admin-toolbar {
@@ -117,7 +118,7 @@
             color: #065f46;
             padding: 12px 18px;
             border-radius: 10px;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
             font-size: 0.92rem;
             font-weight: 600;
         }
@@ -143,15 +144,15 @@
         .info-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-            margin-bottom: 28px;
+            gap: 18px;
+            margin-bottom: 24px;
         }
 
         .info-card {
             background: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 24px 20px;
+            padding: 22px 18px;
             text-align: center;
             box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -163,36 +164,36 @@
         .info-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08); }
 
         .icon-box {
-            width: 50px;
-            height: 50px;
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
             background-color: rgba(15, 118, 110, 0.1);
             color: var(--accent);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
-        .info-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; color: var(--navy); }
+        .info-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 5px; color: var(--navy); }
 
         .badge-24 {
             display: inline-block;
             background-color: rgba(15, 118, 110, 0.12);
             color: var(--accent);
-            font-size: 0.76rem;
+            font-size: 0.74rem;
             font-weight: 600;
-            padding: 2px 10px;
+            padding: 2px 9px;
             border-radius: 20px;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
         .info-card a, .info-card p {
             color: var(--text-muted);
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             text-decoration: none;
             word-break: break-word;
-            margin-bottom: 4px;
+            margin-bottom: 2px;
         }
 
         .info-card a:hover { color: var(--accent); text-decoration: underline; }
@@ -202,19 +203,19 @@
             border: 1px solid var(--border);
             border-left: 5px solid var(--accent);
             border-radius: 12px;
-            padding: 22px 26px;
-            margin-bottom: 24px;
+            padding: 20px 24px;
+            margin-bottom: 20px;
             box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 16px;
+            gap: 14px;
         }
 
-        .hub-notice-text { flex: 1; min-width: 260px; }
-        .hub-notice-text h3 { font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
-        .hub-notice-text p { color: var(--text-muted); font-size: 0.94rem; }
+        .hub-notice-text { flex: 1; min-width: 240px; }
+        .hub-notice-text h3 { font-size: 1.08rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+        .hub-notice-text p { color: var(--text-muted); font-size: 0.92rem; }
 
         .hub-email-btn {
             display: inline-flex;
@@ -223,23 +224,22 @@
             background-color: var(--accent);
             color: #ffffff;
             text-decoration: none;
-            padding: 11px 18px;
+            padding: 10px 16px;
             border-radius: 8px;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             font-weight: 600;
             transition: background-color 0.2s ease;
         }
 
         .hub-email-btn:hover { background-color: var(--accent-hover); }
 
-        /* Dropdown Sections (Payment Methods, FAQ, Privacy Policy, Refund Policy) */
         .dropdown-card {
             background: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 20px 28px;
+            padding: 18px 26px;
             box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-            margin-bottom: 18px;
+            margin-bottom: 14px;
         }
 
         .dropdown-toggle {
@@ -249,14 +249,14 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
+            gap: 14px;
             text-align: left;
             cursor: pointer;
-            padding: 4px 0;
+            padding: 2px 0;
         }
 
-        .panel-title { font-size: 1.25rem; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
-        .panel-subtitle { color: var(--text-muted); font-size: 0.9rem; }
+        .panel-title { font-size: 1.2rem; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+        .panel-subtitle { color: var(--text-muted); font-size: 0.88rem; }
 
         .dropdown-arrow { transition: transform 0.25s ease; color: var(--accent); flex-shrink: 0; }
         .dropdown-card.open .dropdown-arrow { transform: rotate(180deg); }
@@ -264,36 +264,35 @@
         .dropdown-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
         .dropdown-card.open .dropdown-body { max-height: 2400px; padding-top: 14px; }
 
-        /* Payment Grid inside Dropdown */
         .payment-intro {
             border-top: 1px solid var(--border);
-            padding-top: 14px;
-            margin-bottom: 16px;
+            padding-top: 12px;
+            margin-bottom: 14px;
             color: var(--text-muted);
-            font-size: 0.94rem;
+            font-size: 0.92rem;
         }
 
-        .payment-intro strong { color: var(--navy); display: block; margin-bottom: 4px; font-size: 1rem; }
+        .payment-intro strong { color: var(--navy); display: block; margin-bottom: 4px; font-size: 0.98rem; }
 
         .payment-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-            margin-bottom: 16px;
+            gap: 14px;
+            margin-bottom: 14px;
         }
 
         .payment-box {
             border: 1px solid var(--border);
             border-radius: 10px;
-            padding: 16px;
+            padding: 14px;
             background: #f8fafc;
         }
 
         .payment-box h3 {
-            font-size: 0.98rem;
+            font-size: 0.96rem;
             font-weight: 700;
             color: var(--navy);
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             padding-bottom: 6px;
             border-bottom: 1px solid var(--border);
         }
@@ -302,8 +301,8 @@
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 6px;
-            font-size: 0.92rem;
+            gap: 5px;
+            font-size: 0.9rem;
             color: var(--text-main);
         }
 
@@ -315,13 +314,13 @@
 
         .payment-footer-note {
             border-top: 1px solid var(--border);
-            padding-top: 14px;
+            padding-top: 12px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 10px;
-            font-size: 0.92rem;
+            gap: 8px;
+            font-size: 0.9rem;
             color: var(--text-muted);
         }
 
@@ -334,47 +333,42 @@
             background: none;
             border: none;
             text-align: left;
-            padding: 14px 0;
+            padding: 12px 0;
             font-family: inherit;
-            font-size: 0.98rem;
+            font-size: 0.95rem;
             font-weight: 600;
             color: var(--navy);
             cursor: pointer;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
         }
 
         .faq-question:hover { color: var(--accent); }
         .faq-icon { transition: transform 0.25s ease; flex-shrink: 0; color: var(--accent); }
         .faq-item.open .faq-icon { transform: rotate(180deg); }
-        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; color: var(--text-muted); font-size: 0.93rem; }
-        .faq-answer p { padding-bottom: 14px; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; color: var(--text-muted); font-size: 0.9rem; }
+        .faq-answer p { padding-bottom: 12px; }
 
-        .policy-block { border-top: 1px solid var(--border); padding: 13px 0; }
-        .policy-block h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
-        .policy-block p { font-size: 0.93rem; color: var(--text-muted); line-height: 1.65; }
+        .policy-block { border-top: 1px solid var(--border); padding: 11px 0; }
+        .policy-block h3 { font-size: 0.96rem; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+        .policy-block p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
         .policy-block a { color: var(--accent); font-weight: 600; text-decoration: none; }
         .policy-block a:hover { text-decoration: underline; }
 
-        /* Founder Profile */
-        .dev-profile-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 28px;
-            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+        .dev-profile-inner {
+            border-top: 1px solid var(--border);
+            padding-top: 16px;
             display: flex;
             align-items: center;
-            gap: 24px;
+            gap: 22px;
             flex-wrap: wrap;
-            margin-top: 28px;
         }
 
         .dev-avatar-wrap {
-            width: 108px;
-            height: 108px;
+            width: 96px;
+            height: 96px;
             border-radius: 50%;
             overflow: hidden;
             border: 3px solid var(--accent);
@@ -383,31 +377,19 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2rem;
+            font-size: 1.8rem;
             font-weight: 700;
             flex-shrink: 0;
         }
 
         .dev-avatar-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .dev-info { flex: 1; min-width: 260px; }
+        .dev-info { flex: 1; min-width: 240px; }
 
-        .dev-badge {
-            display: inline-block;
-            background-color: rgba(15, 118, 110, 0.12);
-            color: var(--accent);
-            font-size: 0.78rem;
-            font-weight: 700;
-            padding: 3px 12px;
-            border-radius: 999px;
-            margin-bottom: 8px;
-        }
-
-        .dev-info h2 { font-size: 1.35rem; color: var(--navy); margin-bottom: 4px; }
-        .dev-role { font-size: 0.92rem; font-weight: 600; color: var(--accent); margin-bottom: 10px; line-height: 1.45; }
-        .dev-info p { color: var(--text-muted); font-size: 0.94rem; }
+        .dev-info h3 { font-size: 1.25rem; color: var(--navy); margin-bottom: 4px; }
+        .dev-role { font-size: 0.9rem; font-weight: 600; color: var(--accent); margin-bottom: 8px; line-height: 1.4; }
+        .dev-info p { color: var(--text-muted); font-size: 0.92rem; }
         .dev-mission { margin-top: 8px; color: var(--navy) !important; font-weight: 500; }
 
-        /* Admin Editor Modal */
         .editor-backdrop {
             position: fixed;
             inset: 0;
@@ -415,7 +397,7 @@
             display: none;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 16px;
             z-index: 2000;
         }
 
@@ -428,36 +410,36 @@
             max-height: 90vh;
             overflow-y: auto;
             border-radius: 14px;
-            padding: 24px;
+            padding: 20px;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
         }
 
-        .editor-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 16px 0; }
+        .editor-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0; }
         .editor-field { display: flex; flex-direction: column; gap: 4px; }
         .editor-field.full { grid-column: 1 / -1; }
         .editor-field label { font-size: 0.84rem; font-weight: 600; color: var(--navy); }
         .editor-field input, .editor-field textarea {
             width: 100%;
-            padding: 9px 12px;
+            padding: 8px 10px;
             border: 1px solid #cbd5e1;
             border-radius: 8px;
             font-family: inherit;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
         }
 
-        .editor-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; margin-top: 16px; }
+        .editor-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; margin-top: 12px; }
 
-        footer { background-color: var(--navy); color: #cbd5e1; padding: 24px 20px; margin-top: auto; }
-        .footer-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.88rem; }
+        footer { background-color: var(--navy); color: #cbd5e1; padding: 20px 18px; margin-top: auto; }
+        .footer-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 0.86rem; }
         .footer-right { color: #94a3b8; font-weight: 500; }
         .footer-right strong { color: #ffffff; }
 
         .floating-wa {
             position: fixed;
-            bottom: 24px;
-            right: 24px;
-            width: 58px;
-            height: 58px;
+            bottom: 22px;
+            right: 22px;
+            width: 54px;
+            height: 54px;
             background-color: var(--whatsapp);
             color: #ffffff;
             border-radius: 50%;
@@ -477,13 +459,89 @@
             .payment-grid { grid-template-columns: 1fr; }
         }
 
+        /* Mobile Single-Screen Fit Optimization */
         @media (max-width: 768px) {
             .nav-links { display: none !important; }
-            .info-grid, .editor-grid { grid-template-columns: 1fr; }
-            .page-hero h1 { font-size: 1.65rem; }
-            .hub-notice { flex-direction: column; align-items: flex-start; }
-            .dev-profile-card { flex-direction: column; text-align: center; }
-            .footer-container { flex-direction: column; text-align: center; }
+            .nav-container { height: 50px; padding: 0 12px; }
+            .brand-title { font-size: 1rem; }
+            .brand-sub { font-size: 0.68rem; }
+
+            .page-hero { padding: 12px 12px; }
+            .page-hero h1 { font-size: 1.18rem; margin-bottom: 2px; }
+            .page-hero p { font-size: 0.74rem; line-height: 1.3; }
+
+            main { padding: 10px 10px 16px; }
+
+            .admin-toolbar { padding: 8px 10px; margin-bottom: 8px; font-size: 0.76rem; gap: 6px; }
+            .admin-btn { padding: 5px 10px; font-size: 0.75rem; }
+
+            .info-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+                margin-bottom: 8px;
+            }
+            .info-card {
+                padding: 10px 8px;
+                border-radius: 10px;
+            }
+            .icon-box {
+                width: 30px;
+                height: 30px;
+                margin-bottom: 5px;
+            }
+            .icon-box svg { width: 15px; height: 15px; }
+            .info-card h3 { font-size: 0.78rem; margin-bottom: 2px; }
+            .badge-24 { font-size: 0.62rem; padding: 1px 6px; margin-bottom: 2px; }
+            .info-card a, .info-card p { font-size: 0.7rem; line-height: 1.25; }
+
+            .hub-notice {
+                padding: 10px 12px;
+                margin-bottom: 8px;
+                border-radius: 10px;
+                border-left-width: 4px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+            }
+            .hub-notice-text { min-width: 0; }
+            .hub-notice-text h3 { font-size: 0.82rem; margin-bottom: 2px; }
+            .hub-notice-text p { font-size: 0.72rem; line-height: 1.3; }
+            .hub-email-btn {
+                padding: 6px 10px;
+                font-size: 0.74rem;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .dropdown-card {
+                padding: 9px 12px;
+                margin-bottom: 6px;
+                border-radius: 10px;
+            }
+            .dropdown-toggle { gap: 8px; }
+            .panel-title { font-size: 0.88rem; margin-bottom: 0; line-height: 1.25; }
+            .panel-subtitle { font-size: 0.7rem; line-height: 1.2; }
+            .dropdown-arrow { width: 18px; height: 18px; }
+
+            .dev-profile-inner { flex-direction: column; text-align: center; gap: 10px; padding-top: 12px; }
+            .dev-avatar-wrap { width: 76px; height: 76px; }
+            .dev-info { min-width: 0; }
+            .dev-info h3 { font-size: 1.05rem; }
+            .dev-role { font-size: 0.8rem; }
+            .dev-info p { font-size: 0.8rem; line-height: 1.45; }
+
+            .editor-grid { grid-template-columns: 1fr; }
+
+            footer { padding: 8px 10px; }
+            .footer-container { flex-direction: column; text-align: center; gap: 1px; font-size: 0.7rem; }
+
+            .floating-wa {
+                width: 44px;
+                height: 44px;
+                bottom: 12px;
+                right: 12px;
+            }
+            .floating-wa svg { width: 24px; height: 24px; }
         }
     </style>
 </head>
@@ -514,9 +572,9 @@
 
     <main>
         <div class="admin-toolbar" id="adminToolbar">
-            <span>Admin Control Active — এই পেজের সব তথ্য, পেমেন্ট মেথড ও নীতিমালা এডিট করতে পারবেন।</span>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button type="button" class="admin-btn" id="openEditorBtn">Edit Contact Page</button>
+            <span>Admin Control Active — এই পেজের সব তথ্য এডিট করতে পারবেন।</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="admin-btn" id="openEditorBtn">Edit Page</button>
                 <a href="admin.html" class="admin-btn secondary">Admin Panel</a>
             </div>
         </div>
@@ -572,7 +630,7 @@
                 <p>Graphic Studio-এর একটি অংশ হিসেবে Tech &amp; Print Hub সকল প্রয়োজনীয় কাগজপত্র বা ডকুমেন্টস প্রস্তুত ও সরবরাহ করে। দ্রুত ডেলিভারির জন্য Tech &amp; Print Hub-এর ইমেইলে যোগাযোগ করতে পারেন।</p>
             </div>
             <a id="hubEmailBtn" href="mailto:techprinthub2022@gmail.com" class="hub-email-btn">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                     <polyline points="22,6 12,13 2,6"></polyline>
                 </svg>
@@ -580,7 +638,7 @@
             </a>
         </section>
 
-        <!-- 1. Payment Methods Dropdown (placed upper in page flow) -->
+        <!-- 1. Payment Methods Dropdown -->
         <section class="dropdown-card" id="paymentSection">
             <button type="button" class="dropdown-toggle" data-target="paymentSection" aria-expanded="false">
                 <div>
@@ -651,17 +709,27 @@
             <div class="dropdown-body" id="refundList"></div>
         </section>
 
-        <!-- About the Founder -->
-        <section class="dev-profile-card" aria-label="About the Founder">
-            <div class="dev-avatar-wrap">
-                <img id="founderPhoto" src="developer-photo.jpg" alt="Istiake Jahan Mahin Bhuyan (ai)" onerror="this.style.display='none'; this.parentElement.textContent='IM';">
-            </div>
-            <div class="dev-info">
-                <span class="dev-badge">About the Founder</span>
-                <h2 id="founderName">Istiake Jahan Mahin Bhuyan (ai)</h2>
-                <div class="dev-role" id="founderRole">Founder &amp; Graphic Designer<br>Digital Service Specialist</div>
-                <p id="founderBio">নিজ উদ্যোগে Tech &amp; Print Hub (Graphic Studio) এবং Bhuiyan Offset Printing Press-এর ডিজাইন, প্রিন্টিং ও ওয়েবভিত্তিক টুলস তৈরি ও উন্নয়নে কাজ করছেন।</p>
-                <p class="dev-mission" id="founderMission"><strong>আমাদের লক্ষ্য:</strong> সবার জন্য প্রয়োজনীয় ডিজিটাল সেবা, গ্রাফিক ডিজাইন ও প্রিন্টিং সেবাকে একটি নির্ভরযোগ্য প্ল্যাটফর্মে একত্রিত করার লক্ষ্যে এগিয়ে যাওয়া।</p>
+        <!-- 5. About the Founder Dropdown -->
+        <section class="dropdown-card" id="founderSection">
+            <button type="button" class="dropdown-toggle" data-target="founderSection" aria-expanded="false">
+                <div>
+                    <h2 class="panel-title">About the Founder</h2>
+                    <p class="panel-subtitle">Istiake Jahan Mahin Bhuyan (ai) • ক্লিক করে বিস্তারিত দেখুন</p>
+                </div>
+                <svg class="dropdown-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="dropdown-body">
+                <div class="dev-profile-inner">
+                    <div class="dev-avatar-wrap">
+                        <img id="founderPhoto" src="developer-photo.jpg" alt="Istiake Jahan Mahin Bhuyan (ai)" onerror="this.style.display='none'; this.parentElement.textContent='IM';">
+                    </div>
+                    <div class="dev-info">
+                        <h3 id="founderName">Istiake Jahan Mahin Bhuyan (ai)</h3>
+                        <div class="dev-role" id="founderRole">Founder &amp; Graphic Designer | Digital Service Specialist</div>
+                        <p id="founderBio">নিজ উদ্যোগে Tech &amp; Print Hub (Graphic Studio) এবং কাস্টম গিফট ব্র্যান্ড MemoryFrame BD পরিচালনা করছেন; পাশাপাশি ২০১৯ সাল থেকে পারিবারিক Bhuiyan Offset Printing Press-এর ডিজাইন, প্রিন্টিং ও ওয়েবভিত্তিক টুলস তৈরি ও উন্নয়নে কাজ করছেন। সংযুক্ত আরব আমিরাতে (দুবাই) IT ডিপ্লোমার অভিজ্ঞতা, কম্পিউটার সায়েন্সে পড়াশোনা এবং IT Support, Cloud ও Software Engineering-এ দক্ষতা নিয়ে সকল অনলাইন ই-সেবা, গ্রাফিক্স ডিজাইন, কাস্টম ফটো ফ্রেম, কোলাজ ও ডকুমেন্টস সেবা দিচ্ছেন।</p>
+                        <p class="dev-mission" id="founderMission"><strong>আমাদের লক্ষ্য:</strong> সকল অনলাইন ই-সেবা, গ্রাফিক্স ডিজাইন, ডকুমেন্ট প্রস্তুতি এবং ডিজিটাল ও অফসেট প্রিন্টিং সেবাকে একটি সহজ, দ্রুত ও নির্ভরযোগ্য প্ল্যাটফর্মে একত্রিত করা—এবং তথ্যপ্রযুক্তির এই উদ্যোগকে ভবিষ্যতে আরও এগিয়ে নিয়ে একটি স্মার্ট বাংলাদেশ গঠনে কার্যকর ভূমিকা রাখা।</p>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
@@ -669,7 +737,7 @@
     <!-- Admin Editor Modal -->
     <div class="editor-backdrop" id="editorBackdrop" aria-hidden="true">
         <div class="editor-modal">
-            <h3 style="color:var(--navy); font-size:1.2rem;">Contact Page Admin Editor</h3>
+            <h3 style="color:var(--navy); font-size:1.15rem;">Contact Page Admin Editor</h3>
             <div class="editor-grid">
                 <div class="editor-field">
                     <label for="edHelpline">হেল্পলাইন নম্বর</label>
@@ -725,11 +793,11 @@
                 </div>
                 <div class="editor-field full">
                     <label for="edFounderBio">বিবরণী</label>
-                    <textarea id="edFounderBio" rows="2"></textarea>
+                    <textarea id="edFounderBio" rows="4"></textarea>
                 </div>
                 <div class="editor-field full">
                     <label for="edFounderMission">আমাদের লক্ষ্য</label>
-                    <textarea id="edFounderMission" rows="2"></textarea>
+                    <textarea id="edFounderMission" rows="3"></textarea>
                 </div>
                 <div class="editor-field full">
                     <label for="edFaqJson">FAQ (JSON: [{"q":"...","a":"..."}])</label>
@@ -783,9 +851,9 @@
             address: 'পলাশ বিআইডিসি মোড়ের দক্ষিণ পাশে, পলাশ ভাগ্যেরপাড়া, পলাশ-১৬১০, নরসিংদী।',
             founderPhoto: 'developer-photo.jpg',
             founderName: 'Istiake Jahan Mahin Bhuyan (ai)',
-            founderRole: 'Founder & Graphic Designer|Digital Service Specialist',
-            founderBio: 'নিজ উদ্যোগে Tech & Print Hub (Graphic Studio) এবং Bhuiyan Offset Printing Press-এর ডিজাইন, প্রিন্টিং ও ওয়েবভিত্তিক টুলস তৈরি ও উন্নয়নে কাজ করছেন।',
-            founderMission: 'সবার জন্য প্রয়োজনীয় ডিজিটাল সেবা, গ্রাফিক ডিজাইন ও প্রিন্টিং সেবাকে একটি নির্ভরযোগ্য প্ল্যাটফর্মে একত্রিত করার লক্ষ্যে এগিয়ে যাওয়া।',
+            founderRole: 'Founder & Graphic Designer | Digital Service Specialist',
+            founderBio: 'নিজ উদ্যোগে Tech & Print Hub (Graphic Studio) এবং কাস্টম গিফট ব্র্যান্ড MemoryFrame BD পরিচালনা করছেন; পাশাপাশি ২০১৯ সাল থেকে পারিবারিক Bhuiyan Offset Printing Press-এর ডিজাইন, প্রিন্টিং ও ওয়েবভিত্তিক টুলস তৈরি ও উন্নয়নে কাজ করছেন। সংযুক্ত আরব আমিরাতে (দুবাই) IT ডিপ্লোমার অভিজ্ঞতা, কম্পিউটার সায়েন্সে পড়াশোনা এবং IT Support, Cloud ও Software Engineering-এ দক্ষতা নিয়ে সকল অনলাইন ই-সেবা, গ্রাফিক্স ডিজাইন, কাস্টম ফটো ফ্রেম, কোলাজ ও ডকুমেন্টস সেবা দিচ্ছেন।',
+            founderMission: 'সকল অনলাইন ই-সেবা, গ্রাফিক্স ডিজাইন, ডকুমেন্ট প্রস্তুতি এবং ডিজিটাল ও অফসেট প্রিন্টিং সেবাকে একটি সহজ, দ্রুত ও নির্ভরযোগ্য প্ল্যাটফর্মে একত্রিত করা—এবং তথ্যপ্রযুক্তির এই উদ্যোগকে ভবিষ্যতে আরও এগিয়ে নিয়ে একটি স্মার্ট বাংলাদেশ গঠনে কার্যকর ভূমিকা রাখা।',
             faqs: [
                 {
                     q: 'অনলাইনে কীভাবে অর্ডার বা আবেদন করবো?',
@@ -820,11 +888,32 @@
             ]
         };
 
+        function esc(v) {
+            return String(v ?? '').replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        function safeEmailHref(v, fallback = 'techprinthub2022@gmail.com') {
+            const clean = String(v || '').trim();
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean) ? 'mailto:' + clean : 'mailto:' + fallback;
+        }
+
         function loadConfig() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (!raw) return structuredClone(DEFAULT_CONFIG);
-                return { ...structuredClone(DEFAULT_CONFIG), ...JSON.parse(raw) };
+                const parsed = JSON.parse(raw);
+                return {
+                    ...structuredClone(DEFAULT_CONFIG),
+                    ...parsed,
+                    mobileBanking: Array.isArray(parsed.mobileBanking) && parsed.mobileBanking.length ? parsed.mobileBanking : DEFAULT_CONFIG.mobileBanking,
+                    bankTransfer: Array.isArray(parsed.bankTransfer) && parsed.bankTransfer.length ? parsed.bankTransfer : DEFAULT_CONFIG.bankTransfer,
+                    qrPayment: Array.isArray(parsed.qrPayment) && parsed.qrPayment.length ? parsed.qrPayment : DEFAULT_CONFIG.qrPayment,
+                    faqs: Array.isArray(parsed.faqs) && parsed.faqs.length ? parsed.faqs : DEFAULT_CONFIG.faqs,
+                    privacy: Array.isArray(parsed.privacy) && parsed.privacy.length ? parsed.privacy : DEFAULT_CONFIG.privacy,
+                    refund: Array.isArray(parsed.refund) && parsed.refund.length ? parsed.refund : DEFAULT_CONFIG.refund
+                };
             } catch (_) {
                 return structuredClone(DEFAULT_CONFIG);
             }
@@ -846,11 +935,28 @@
             (items || []).forEach(p => {
                 const block = document.createElement('div');
                 block.className = 'policy-block';
-                const linkedBody = String(p.body || '').replace(
-                    /([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g,
-                    '<a href="mailto:$1">$1</a>'
-                );
-                block.innerHTML = `<h3>${p.title || ''}</h3><p>${linkedBody}</p>`;
+                const h3 = document.createElement('h3');
+                h3.textContent = p.title || '';
+                const para = document.createElement('p');
+                const rawBody = String(p.body || '');
+                const emailRegex = /([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g;
+                let lastIdx = 0;
+                let match;
+                while ((match = emailRegex.exec(rawBody)) !== null) {
+                    if (match.index > lastIdx) {
+                        para.appendChild(document.createTextNode(rawBody.slice(lastIdx, match.index)));
+                    }
+                    const a = document.createElement('a');
+                    a.href = 'mailto:' + match[1];
+                    a.textContent = match[1];
+                    para.appendChild(a);
+                    lastIdx = match.index + match[0].length;
+                }
+                if (lastIdx < rawBody.length) {
+                    para.appendChild(document.createTextNode(rawBody.slice(lastIdx)));
+                }
+                block.appendChild(h3);
+                block.appendChild(para);
                 box.appendChild(block);
             });
         }
@@ -873,12 +979,12 @@
 
             const emailLink = document.getElementById('emailLink');
             emailLink.textContent = cfg.email;
-            emailLink.href = 'mailto:' + cfg.email;
+            emailLink.href = safeEmailHref(cfg.email, 'graphicstudio2026@gmail.com');
 
             document.getElementById('addressText').textContent = cfg.address;
 
             const hubBtn = document.getElementById('hubEmailBtn');
-            hubBtn.href = 'mailto:' + cfg.hubEmail;
+            hubBtn.href = safeEmailHref(cfg.hubEmail);
             document.getElementById('hubEmailText').textContent = cfg.hubEmail;
 
             renderSimpleList('mobileBankingList', cfg.mobileBanking);
@@ -886,7 +992,7 @@
             renderSimpleList('qrPaymentList', cfg.qrPayment);
             const paySupport = document.getElementById('paymentSupportLink');
             paySupport.textContent = cfg.paymentSupport || cfg.hubEmail;
-            paySupport.href = 'mailto:' + (cfg.paymentSupport || cfg.hubEmail);
+            paySupport.href = safeEmailHref(cfg.paymentSupport || cfg.hubEmail);
 
             const photo = document.getElementById('founderPhoto');
             photo.style.display = 'block';
@@ -894,10 +1000,13 @@
             photo.alt = cfg.founderName;
 
             document.getElementById('founderName').textContent = cfg.founderName;
-            document.getElementById('founderRole').innerHTML =
-                (cfg.founderRole || '').split('|').map(s => s.trim()).filter(Boolean).join('<br>');
+            const roleLines = (cfg.founderRole || '').split('|').map(s => s.trim()).filter(Boolean);
+            const roleEl = document.getElementById('founderRole');
+            roleEl.innerHTML = roleLines.map(s => esc(s)).join('<br>');
             document.getElementById('founderBio').textContent = cfg.founderBio;
-            document.getElementById('founderMission').innerHTML = '<strong>আমাদের লক্ষ্য:</strong> ' + cfg.founderMission;
+
+            const missionEl = document.getElementById('founderMission');
+            missionEl.innerHTML = '<strong>আমাদের লক্ষ্য:</strong> ' + esc(cfg.founderMission);
 
             const faqList = document.getElementById('faqList');
             faqList.innerHTML = '';
@@ -906,10 +1015,10 @@
                 div.className = 'faq-item';
                 div.innerHTML = `
                     <button class="faq-question" type="button">
-                        <span>${item.q}</span>
+                        <span>${esc(item.q)}</span>
                         <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                     </button>
-                    <div class="faq-answer"><p>${item.a}</p></div>
+                    <div class="faq-answer"><p>${esc(item.a)}</p></div>
                 `;
                 const btn = div.querySelector('.faq-question');
                 const ans = div.querySelector('.faq-answer');
