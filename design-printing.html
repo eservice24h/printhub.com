@@ -1,278 +1,631 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>সার্ভার রক্ষণাবেক্ষণ — Tech &amp; Print Hub / Graphic Studio</title>
-  <style>
-    :root {
-      --bg-page: #f8fafc;
-      --bg-card: #ffffff;
-      --brand-dark: #0f172a;
-      --brand-accent: #0f766e;
-      --brand-accent-hover: #115e59;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --border: #e2e8f0;
-      --badge-bg: #f0fdfa;
-      --badge-border: #99f6e4;
-      --whatsapp: #16a34a;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Design &amp; Printing | Tech &amp; Print Hub (Graphic Studio)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0f172a;
+            --navy-light: #1e293b;
+            --accent: #0f766e;
+            --accent-hover: #0d9488;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #e2e8f0;
+            --wa: #25d366;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', 'Hind Siliguri', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+        header {
+            background: var(--navy);
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .brand { text-decoration: none; color: #fff; display: flex; flex-direction: column; flex-shrink: 0; }
+        .brand-title { font-size: 1.2rem; font-weight: 700; line-height: 1.15; }
+        .brand-sub { font-size: 0.74rem; color: #94a3b8; }
+        .nav-links { display: flex; align-items: center; gap: 6px; list-style: none; margin-left: auto; }
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+        .nav-links a:hover { color: #fff; background: var(--navy-light); }
+        .nav-links a.active { color: #fff; background: var(--accent); }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+        .hero {
+            background: linear-gradient(135deg, var(--navy) 0%, #1e293b 100%);
+            color: #fff;
+            padding: 32px 16px;
+            text-align: center;
+        }
+        .hero h1 { font-size: 1.85rem; font-weight: 700; margin-bottom: 6px; }
+        .hero p { color: #e2e8f0; max-width: 780px; margin: 0 auto 6px; font-size: 0.95rem; }
+        .hero-sub { color: #99f6e4 !important; font-size: 0.9rem !important; font-weight: 500; }
+        .hero-sub a { color: #fff; text-decoration: underline; }
 
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      line-height: 1.6;
-    }
+        main {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 22px 16px 52px;
+        }
 
-    header {
-      background-color: var(--brand-dark);
-      color: #ffffff;
-      padding: 16px 24px;
-      border-bottom: 3px solid var(--brand-accent);
-    }
+        .admin-toolbar {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+            padding: 10px 14px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            font-size: 0.86rem;
+            font-weight: 600;
+        }
+        .admin-toolbar.visible { display: flex; }
 
-    .header-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+        /* Center Hub: All Sections with Logo & Name */
+        .sections-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+        .section-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px 12px;
+            box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+        }
+        .section-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 20px rgba(15,23,42,0.08);
+        }
+        .logo-badge {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(15,118,110,0.14), rgba(15,23,42,0.06));
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(15,118,110,0.22);
+        }
+        .section-name { font-size: 1.02rem; font-weight: 700; color: var(--navy); line-height: 1.25; }
 
-    .brand {
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: 0.2px;
-    }
+        /* Inside Section Gallery View */
+        .gallery-view { display: none; margin-bottom: 24px; }
+        .gallery-view.active { display: block; }
+        .gallery-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 14px;
+        }
+        .gallery-title-wrap { display: flex; align-items: center; gap: 10px; }
+        .gallery-title-wrap h2 { font-size: 1.22rem; color: var(--navy); }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            align-items: start;
+        }
+        .photo-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px;
+            box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .photo-thumb {
+            width: 100%;
+            border-radius: 9px;
+            overflow: hidden;
+            background: #e2e8f0;
+        }
+        .photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .photo-fallback {
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8px;
+            background: linear-gradient(135deg, #e2e8f0, #f1f5f9);
+            color: var(--navy);
+            font-size: 0.74rem;
+            font-weight: 700;
+            gap: 2px;
+        }
+        .photo-name { font-size: 0.9rem; font-weight: 700; color: var(--navy); }
+        .photo-file { display: none; font-size: 0.68rem; color: var(--muted); word-break: break-all; }
+        .photo-actions { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+        body.is-admin .photo-file { display: block; }
 
-    .brand span {
-      color: #5eead4;
-      font-weight: 500;
-      font-size: 0.9rem;
-      margin-left: 6px;
-    }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 13px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .btn:hover { background: var(--accent-hover); }
+        .btn-sm { padding: 5px 8px; font-size: 0.72rem; }
+        .btn-outline { background: #fff; color: var(--navy); border: 1px solid #cbd5e1; }
+        .btn-navy { background: var(--navy); color: #fff; }
+        .btn-warn { background: #d97706; color: #fff; }
+        .btn-wa { background: var(--wa); color: #0f172a; }
 
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-    }
+        .order-panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 4px 16px rgba(15,23,42,0.05);
+        }
+        .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .field { display: flex; flex-direction: column; gap: 4px; }
+        .field.full { grid-column: 1 / -1; }
+        .field label { font-size: 0.84rem; font-weight: 600; color: var(--navy); }
+        .field input, .field select, .field textarea {
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 0.92rem;
+            background: #f8fafc;
+            width: 100%;
+        }
 
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #fbbf24;
-      animation: pulse 1.6s infinite;
-    }
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15,23,42,0.65);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            z-index: 2000;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-card {
+            background: #fff;
+            width: 100%;
+            max-width: 520px;
+            max-height: 88vh;
+            overflow-y: auto;
+            border-radius: 14px;
+            padding: 18px;
+        }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
-    }
+        footer { background: var(--navy); color: #cbd5e1; padding: 20px 16px; margin-top: auto; }
+        .footer-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.86rem; }
+        .footer-right strong { color: #fff; }
 
-    main {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 36px 18px;
-    }
+        .floating-wa {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--wa);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 14px rgba(37,211,102,0.45);
+            z-index: 999;
+        }
 
-    .card {
-      width: 100%;
-      max-width: 620px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 36px 28px;
-      text-align: center;
-      box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.12);
-    }
-
-    .icon-wrap {
-      width: 68px;
-      height: 68px;
-      margin: 0 auto 20px;
-      border-radius: 18px;
-      background: var(--badge-bg);
-      border: 1px solid var(--badge-border);
-      color: var(--brand-accent);
-      display: grid;
-      place-items: center;
-    }
-
-    h1 {
-      font-size: 1.55rem;
-      line-height: 1.35;
-      margin-bottom: 12px;
-      color: var(--brand-dark);
-    }
-
-    .message {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-    }
-
-    .meta-box {
-      background: var(--bg-page);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 18px;
-      margin-bottom: 26px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.92rem;
-      color: var(--text-muted);
-    }
-
-    .meta-box strong {
-      color: var(--text-main);
-    }
-
-    .actions {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 20px;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      text-decoration: none;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .btn-primary {
-      background: var(--brand-accent);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--brand-accent-hover);
-    }
-
-    .btn-whatsapp {
-      background: var(--whatsapp);
-      color: #ffffff;
-    }
-
-    .btn-whatsapp:hover {
-      filter: brightness(0.94);
-    }
-
-    footer {
-      background: var(--brand-dark);
-      color: #cbd5e1;
-      text-align: center;
-      padding: 16px 20px;
-      font-size: 0.88rem;
-    }
-
-    @media (max-width: 480px) {
-      .card {
-        padding: 28px 20px;
-      }
-      h1 {
-        font-size: 1.32rem;
-      }
-    }
-  </style>
+        @media (max-width: 1024px) {
+            .sections-grid, .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none !important; }
+            .nav-container { height: 48px; padding: 0 10px; }
+            .brand-title { font-size: 1rem; }
+            .brand-sub { font-size: 0.66rem; }
+            .hero { padding: 14px 10px; }
+            .hero h1 { font-size: 1.15rem; margin-bottom: 3px; }
+            .hero p { font-size: 0.76rem; line-height: 1.32; }
+            main { padding: 10px 10px 24px; }
+            .sections-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+            .section-card { padding: 12px 8px; border-radius: 12px; gap: 6px; }
+            .logo-badge { width: 44px; height: 44px; border-radius: 12px; }
+            .section-name { font-size: 0.86rem; }
+            .gallery-head { padding: 10px; gap: 6px; }
+            .gallery-title-wrap h2 { font-size: 1rem; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+            .photo-card { padding: 7px; border-radius: 10px; gap: 5px; }
+            .photo-name { font-size: 0.8rem; }
+            .order-panel { padding: 12px; border-radius: 12px; }
+            .order-panel h2 { font-size: 1.02rem; }
+            .form-grid { grid-template-columns: 1fr; gap: 8px; }
+            .field input, .field select, .field textarea { padding: 8px 10px; font-size: 0.86rem; }
+            footer { padding: 12px 10px; }
+            .footer-container { flex-direction: column; text-align: center; font-size: 0.72rem; }
+            .floating-wa { width: 44px; height: 44px; bottom: 12px; right: 12px; font-size: 0.8rem; }
+        }
+    </style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <div class="brand">Tech &amp; Print Hub <span>Graphic Studio</span></div>
-      <div class="status-pill">
-        <span class="dot" aria-hidden="true"></span>
-        <span>রক্ষণাবেক্ষণ চলছে</span>
-      </div>
-    </div>
-  </header>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <span class="brand-title">Tech &amp; Print Hub</span>
+                <span class="brand-sub">Graphic Studio</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="digital-eservice.html">Digital e-Service</a></li>
+                <li><a href="design-printing.html" class="active">Design &amp; Printing</a></li>
+                <li><a href="tools.html">Free Tools</a></li>
+                <li><a href="apply.html">Application/Tracking</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </header>
 
-  <main>
-    <section class="card" aria-labelledby="maintenance-title">
-      <div class="icon-wrap" aria-hidden="true">
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
-        </svg>
-      </div>
-
-      <h1 id="maintenance-title">সার্ভার রক্ষণাবেক্ষণ ও আপডেটের কাজ চলছে</h1>
-      <p class="message">
-        সাময়িক অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখিত। খুব শীঘ্রই সেবাটি পুনরায় চালু হবে।
-      </p>
-
-      <div class="meta-box">
-        <div>অবস্থা: <strong>আপডেট চলমান</strong></div>
-        <div>বর্তমান সময়: <strong id="live-clock">--:--:--</strong></div>
-      </div>
-
-      <div class="actions">
-        <button type="button" class="btn btn-primary" onclick="window.location.reload()">
-          আবার চেষ্টা করুন
-        </button>
-        <a
-          class="btn btn-whatsapp"
-          href="https://wa.me/8801781230028"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          WhatsApp-এ যোগাযোগ
-        </a>
-      </div>
+    <section class="hero">
+        <h1>Design &amp; Printing Services-এ আপনাকে স্বাগতম</h1>
+        <p>গ্রাফিক্স ডিজাইন ও প্রিন্টিংয়ের মূল প্রতিষ্ঠান <strong>ভূইয়া অফসেট প্রিন্টিং প্রেস</strong> — যার সহযোগিতায় Tech &amp; Print Hub (Graphic Studio)-এ দ্রুত ও মানসম্মত সেবা দেওয়া হয়।</p>
+        <p class="hero-sub">প্রিন্টিংয়ের জন্য সরাসরি WhatsApp-এ যোগাযোগ করুন: <a href="https://wa.me/8801781230028?text=Hello%20Tech%20%26%20Print%20Hub%2C%20I%20want%20to%20contact%20for%20printing." target="_blank" rel="noopener">+880 1781-230028</a></p>
     </section>
-  </main>
 
-  <footer>
-    Operated by Istiake Mahin &bull; Tech &amp; Print Hub (Graphic Studio)
-  </footer>
+    <main>
+        <div class="admin-toolbar" id="adminToolbar">
+            <span>Admin Control Active</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm" id="openSyncModal">Cloud Sync URL</button>
+                <a href="admin.html" class="btn btn-sm btn-navy">Admin Panel</a>
+            </div>
+        </div>
 
-  <script>
-    function updateClock() {
-      const el = document.getElementById("live-clock");
-      if (!el) return;
-      const now = new Date();
-      el.textContent = now.toLocaleTimeString("bn-BD", {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit"
-      });
-    }
-    updateClock();
-    setInterval(updateClock, 1000);
-  </script>
+        <!-- Center Hub: All Sections with Logo & Name -->
+        <section class="sections-grid" id="sectionsGrid"></section>
+
+        <!-- Inside Section Gallery View -->
+        <section class="gallery-view" id="galleryView">
+            <div class="gallery-head">
+                <div class="gallery-title-wrap">
+                    <button type="button" class="btn btn-sm btn-outline" onclick="backToHub()">← সব সেকশন</button>
+                    <h2 id="galleryTitle"></h2>
+                </div>
+                <a id="galleryWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-wa">WhatsApp Printing</a>
+            </div>
+            <div class="gallery-grid" id="galleryGrid"></div>
+        </section>
+
+        <section class="order-panel" id="orderPanel">
+            <h2 style="font-size:1.18rem;color:var(--navy);margin-bottom:4px;">Quick Order / Inquiry</h2>
+            <p style="font-size:0.86rem;color:var(--muted);margin-bottom:12px;">প্রিন্টিংয়ের জন্য সরাসরি WhatsApp-এ যোগাযোগ করুন অথবা নিচের ফর্ম থেকে অর্ডার পাঠান।</p>
+            <form class="form-grid" id="quickOrderForm">
+                <div class="field">
+                    <label for="ordName">গ্রাহকের নাম</label>
+                    <input type="text" id="ordName" required placeholder="নাম লিখুন">
+                </div>
+                <div class="field">
+                    <label for="ordMobile">মোবাইল / WhatsApp</label>
+                    <input type="text" id="ordMobile" required placeholder="01XXXXXXXXX">
+                </div>
+                <div class="field">
+                    <label for="ordService">সেবা / ডিজাইন</label>
+                    <input type="text" id="ordService" placeholder="যেমন: পোস্টার #01">
+                </div>
+                <div class="field">
+                    <label for="ordPaper">পেপার / ম্যাটেরিয়াল</label>
+                    <select id="ordPaper">
+                        <option value="Blue Sky 200 GSM">Blue Sky 200 GSM</option>
+                        <option value="120-250 GSM Cardstock">120-250 GSM Cardstock</option>
+                        <option value="Glossy / Waterproof Coating">Glossy / Waterproof Coating</option>
+                        <option value="Offset Bulk Print">Offset Bulk Print</option>
+                        <option value="Custom Frame / Acrylic">Custom Frame / Acrylic</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="ordQty">পরিমাণ / কপি</label>
+                    <input type="number" id="ordQty" min="1" value="1">
+                </div>
+                <div class="field">
+                    <label for="ordSize">সাইজ</label>
+                    <input type="text" id="ordSize" placeholder="3:4 Poster, A4, A5, 4x6">
+                </div>
+                <div class="field full">
+                    <label for="ordNote">বিশেষ নির্দেশনা</label>
+                    <textarea id="ordNote" rows="2" placeholder="সিলের লেখা, পোস্টারের বিবরণ বা ডিজাইন নোট..."></textarea>
+                </div>
+            </form>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+                <button type="button" class="btn btn-wa" onclick="sendOrderWhatsApp()">WhatsApp Printing</button>
+                <button type="button" class="btn btn-outline" onclick="sendOrderEmail()">Send via Email</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Admin Cloud Sync Modal -->
+    <div class="modal-backdrop" id="syncModal" aria-hidden="true">
+        <div class="modal-card">
+            <h3 style="color:var(--navy);margin-bottom:8px;">Google Apps Script Cloud Sync</h3>
+            <input type="url" id="gasApiInput" placeholder="Web App URL (https://script.google.com/macros/s/.../exec)" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:0.88rem;">
+            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+                <button type="button" class="btn btn-sm btn-outline" onclick="closeSyncModal()">Cancel</button>
+                <button type="button" class="btn btn-sm" onclick="saveSyncUrl()">Save &amp; Sync</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div>&copy; 2026 Tech &amp; Print Hub (Graphic Studio) • Bhuiyan Offset Printing Press.</div>
+            <div class="footer-right">Operated by <strong>Istiake Mahin</strong></div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/8801781230028?text=Hello%20Tech%20%26%20Print%20Hub%2C%20I%20want%20to%20contact%20for%20printing." class="floating-wa" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+
+    <script>
+        const PUB_STATE_KEY = 'tph_section_pub_v2';
+        const GAS_KEY = 'tph_design_print_gas_url_v1';
+        const IMG_BASE = 'images/design-printing/';
+        const PER_SECTION = 25;
+        let currentSectionKey = null;
+
+        const ICONS = {
+            card: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>',
+            poster: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="16" y2="11"/></svg>',
+            leaflet: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/></svg>',
+            wedding: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg>',
+            banner: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v10H4z"/><path d="M8 14v6M16 14v6"/></svg>',
+            seal: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="5"/><path d="M9 14l-2 7 5-3 5 3-2-7"/></svg>',
+            idcard: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M13 10h5M13 14h5"/></svg>',
+            frame: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="10" height="10"/></svg>',
+            polaroid: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="1.5"/><circle cx="12" cy="10" r="3"/></svg>',
+            memo: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="8" y1="13" x2="16" y2="13"/></svg>',
+            typo: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>',
+            print: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><rect x="6" y="14" width="12" height="8"/><rect x="3" y="9" width="18" height="7" rx="2"/></svg>'
+        };
+
+        const SECTIONS = [
+            { key: 'poster', name: 'পোস্টার', icon: 'poster', prefix: 'poster', ratio: '3 / 4' },
+            { key: 'card', name: 'ভিজিটিং কার্ড', icon: 'card', prefix: 'card', ratio: '4 / 3' },
+            { key: 'leaflet', name: 'লিফলেট', icon: 'leaflet', prefix: 'leaflet', ratio: '3 / 4' },
+            { key: 'wedding', name: 'বিয়ের কার্ড', icon: 'wedding', prefix: 'wedding', ratio: '4 / 3' },
+            { key: 'banner', name: 'ব্যানার', icon: 'banner', prefix: 'banner', ratio: '4 / 3' },
+            { key: 'seal', name: 'সীল', icon: 'seal', prefix: 'seal', ratio: '4 / 3' },
+            { key: 'idcard', name: 'আইডি কার্ড', icon: 'idcard', prefix: 'idcard', ratio: '4 / 3' },
+            { key: 'frame', name: 'ফটো ফ্রেম', icon: 'frame', prefix: 'frame', ratio: '4 / 3' },
+            { key: 'polaroid', name: 'পোলারয়েড', icon: 'polaroid', prefix: 'polaroid', ratio: '4 / 3' },
+            { key: 'memo', name: 'ক্যাশ মেমো', icon: 'memo', prefix: 'memo', ratio: '4 / 3' },
+            { key: 'bill', name: 'বিল ও চালান বই', icon: 'memo', prefix: 'bill', ratio: '4 / 3' },
+            { key: 'typo', name: 'টাইপোগ্রাফি', icon: 'typo', prefix: 'typography', ratio: '3 / 4' },
+            { key: 'political', name: 'রাজনৈতিক পোস্টার', icon: 'poster', prefix: 'political', ratio: '3 / 4' },
+            { key: 'letterhead', name: 'লেটারহেড ও খাম', icon: 'print', prefix: 'letterhead', ratio: '4 / 3' },
+            { key: 'brochure', name: 'ব্রশিওর ও মেনু কার্ড', icon: 'leaflet', prefix: 'brochure', ratio: '4 / 3' },
+            { key: 'sticker', name: 'স্টিকার ও ল্যামিনেশন', icon: 'idcard', prefix: 'sticker', ratio: '4 / 3' }
+        ];
+
+        const isAdmin = ['tph_admin_session', 'tph_admin_session_v1', 'tph_user_session_v1']
+            .some(k => Boolean(sessionStorage.getItem(k) || localStorage.getItem(k)));
+        if (isAdmin) {
+            document.body.classList.add('is-admin');
+            document.getElementById('adminToolbar').classList.add('visible');
+        }
+
+        function pad2(n) { return String(n).padStart(2, '0'); }
+        function esc(v) {
+            return String(v ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+        }
+
+        function getPubMap() {
+            try { return JSON.parse(localStorage.getItem(PUB_STATE_KEY) || '{}') || {}; }
+            catch (_) { return {}; }
+        }
+
+        function renderSectionsHub() {
+            document.getElementById('sectionsGrid').innerHTML = SECTIONS.map(s => `
+                <article class="section-card" onclick="openSection('${esc(s.key)}')">
+                    <div class="logo-badge">${ICONS[s.icon] || ICONS.print}</div>
+                    <h3 class="section-name">${esc(s.name)}</h3>
+                </article>
+            `).join('');
+        }
+
+        function openSection(key) {
+            const sec = SECTIONS.find(x => x.key === key);
+            if (!sec) return;
+            currentSectionKey = key;
+
+            const pubMap = getPubMap();
+            document.getElementById('sectionsGrid').style.display = 'none';
+            document.getElementById('galleryView').classList.add('active');
+            document.getElementById('galleryTitle').textContent = sec.name;
+            document.getElementById('galleryWaBtn').href =
+                `https://wa.me/8801781230028?text=${encodeURIComponent('প্রিন্টিংয়ের জন্য যোগাযোগ: ' + sec.name)}`;
+
+            const cards = [];
+            for (let i = 1; i <= PER_SECTION; i++) {
+                const fileName = `${sec.prefix}-${pad2(i)}.jpg`;
+                const pubKey = `${sec.key}/${fileName}`;
+                const isPub = pubMap[pubKey] !== false;
+                const title = `${sec.name} ${pad2(i)}`;
+
+                cards.push(`
+                    <article class="photo-card">
+                        <div class="photo-thumb" style="aspect-ratio:${esc(sec.ratio)};">
+                            ${isPub ? `
+                                <img src="${esc(IMG_BASE + fileName)}" alt="${esc(title)}" loading="lazy"
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="photo-fallback"><div>${esc(sec.name)}</div></div>
+                            ` : `
+                                <div class="photo-fallback" style="display:flex;"><div>Hidden</div></div>
+                            `}
+                        </div>
+                        <div class="photo-name">${esc(title)}</div>
+                        <div class="photo-file">${esc(fileName)}</div>
+                        <div class="photo-actions">
+                            <button type="button" class="btn btn-sm" onclick="selectForOrder('${esc(title)}')">Select</button>
+                            ${isAdmin ? `
+                                <button type="button" class="btn btn-sm ${isPub ? 'btn-outline' : ''}" onclick="setPhotoPub('${esc(pubKey)}', true)">Publish</button>
+                                <button type="button" class="btn btn-sm ${!isPub ? 'btn-warn' : 'btn-outline'}" onclick="setPhotoPub('${esc(pubKey)}', false)">Hide</button>
+                            ` : ''}
+                        </div>
+                    </article>
+                `);
+            }
+            document.getElementById('galleryGrid').innerHTML = cards.join('');
+            document.getElementById('galleryView').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function backToHub() {
+            currentSectionKey = null;
+            document.getElementById('galleryView').classList.remove('active');
+            document.getElementById('sectionsGrid').style.display = 'grid';
+        }
+
+        function selectForOrder(title) {
+            document.getElementById('ordService').value = title;
+            document.getElementById('orderPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        async function setPhotoPub(pubKey, pub) {
+            const map = getPubMap();
+            map[pubKey] = Boolean(pub);
+            localStorage.setItem(PUB_STATE_KEY, JSON.stringify(map));
+            if (currentSectionKey) openSection(currentSectionKey);
+            await pushCloudPubMap(map);
+        }
+
+        async function pushCloudPubMap(map) {
+            const url = (localStorage.getItem(GAS_KEY) || '').trim();
+            if (!url) return;
+            try {
+                await fetch(url, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'save_section_pub', pubMap: map })
+                });
+            } catch (_) {}
+        }
+
+        async function pullCloudPubMap() {
+            const url = (localStorage.getItem(GAS_KEY) || '').trim();
+            if (!url) return;
+            try {
+                const res = await fetch(`${url}?action=get_section_pub`, { cache: 'no-store' });
+                const data = await res.json();
+                if (data?.pubMap && typeof data.pubMap === 'object') {
+                    localStorage.setItem(PUB_STATE_KEY, JSON.stringify(data.pubMap));
+                    if (currentSectionKey) openSection(currentSectionKey);
+                }
+            } catch (_) {}
+        }
+
+        function buildOrderText() {
+            return [
+                'Tech & Print Hub (Bhuiyan Offset Printing Press) — Printing Inquiry',
+                'Name: ' + (document.getElementById('ordName').value.trim() || 'N/A'),
+                'Mobile: ' + (document.getElementById('ordMobile').value.trim() || 'N/A'),
+                'Service: ' + (document.getElementById('ordService').value.trim() || 'General Printing'),
+                'Paper: ' + document.getElementById('ordPaper').value,
+                'Qty: ' + (document.getElementById('ordQty').value || 1),
+                'Size: ' + (document.getElementById('ordSize').value.trim() || '-'),
+                'Note: ' + (document.getElementById('ordNote').value.trim() || '-')
+            ].join('\n');
+        }
+        function sendOrderWhatsApp() {
+            window.open('https://wa.me/8801781230028?text=' + encodeURIComponent(buildOrderText()), '_blank', 'noopener');
+        }
+        function sendOrderEmail() {
+            location.href = 'mailto:techprinthub2022@gmail.com?subject=' + encodeURIComponent('Printing Inquiry') + '&body=' + encodeURIComponent(buildOrderText());
+        }
+
+        const syncModal = document.getElementById('syncModal');
+        document.getElementById('openSyncModal')?.addEventListener('click', () => {
+            document.getElementById('gasApiInput').value = localStorage.getItem(GAS_KEY) || '';
+            syncModal.classList.add('open');
+        });
+        function closeSyncModal() { syncModal.classList.remove('open'); }
+        async function saveSyncUrl() {
+            const url = document.getElementById('gasApiInput').value.trim();
+            localStorage.setItem(GAS_KEY, url);
+            closeSyncModal();
+            await pushCloudPubMap(getPubMap());
+            await pullCloudPubMap();
+        }
+
+        renderSectionsHub();
+        pullCloudPubMap();
+    </script>
+    <script src="admin-bar.js?v=20261220f"></script>
 </body>
 </html>
