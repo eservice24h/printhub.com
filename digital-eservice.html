@@ -67,74 +67,27 @@
         .nav-links a:hover { color: #fff; background: var(--navy-light); }
         .nav-links a.active { color: #fff; background: var(--accent); }
 
-        .dots-wrap {
-            position: relative;
-            flex-shrink: 0;
-        }
-        .menu-btn {
+        /* admin-bar.js order: Profile (G) first, 3-dot menu second */
+        .tph-dots-wrap {
             display: inline-flex !important;
-            background: var(--navy-light);
-            color: #fff;
-            border: 1px solid rgba(255,255,255,0.22);
-            border-radius: 8px;
-            width: 38px;
-            height: 38px;
-            font-size: 1.3rem;
-            line-height: 1;
-            cursor: pointer;
-            align-items: center;
-            justify-content: center;
+            flex-direction: row !important;
+            align-items: center !important;
+            gap: 8px !important;
+            margin-left: auto !important;
             flex-shrink: 0;
+            position: relative;
+            z-index: 1200;
         }
-        .dots-menu {
-            display: none;
-            position: absolute;
-            right: 0;
-            top: 46px;
-            min-width: 215px;
-            background: var(--navy);
-            border: 1px solid rgba(255,255,255,0.18);
-            border-radius: 10px;
-            padding: 6px;
-            box-shadow: 0 12px 28px rgba(0,0,0,0.4);
-            z-index: 2500;
-            flex-direction: column;
-            gap: 4px;
+        .tph-avatar-btn {
+            order: 1 !important;
+            display: inline-flex !important;
         }
-        .dots-menu.open { display: flex; }
-        .dots-menu a {
-            width: 100%;
-            text-align: left;
-            color: #e2e8f0;
-            border-radius: 7px;
-            padding: 9px 12px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            text-decoration: none;
-            display: block;
+        .tph-dots-btn {
+            order: 2 !important;
+            display: inline-flex !important;
         }
-        .dots-menu a:hover {
-            background: var(--navy-light);
-            color: #fff;
-        }
-        .dots-menu a.active {
-            background: var(--accent);
-            color: #fff;
-        }
-        .dots-divider {
-            height: 1px;
-            background: rgba(255,255,255,0.14);
-            margin: 4px 0;
-        }
-
-        header .menu-btn ~ .menu-btn,
-        header button[aria-label*="Menu"]:not(#mobileMenuBtn),
-        header [class*="dot-btn"],
-        header [class*="three-dot"],
-        .tph-admin-toggle,
-        .admin-menu-dot,
-        .admin-bar-toggle {
-            display: none !important;
+        .tph-dots-menu {
+            z-index: 2500 !important;
         }
 
         main {
@@ -177,12 +130,7 @@
             box-shadow: 0 4px 14px rgba(15,23,42,0.06);
             flex-shrink: 0;
         }
-        .top-display-banner img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
+        .top-display-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .top-display-overlay {
             position: absolute;
             inset: 0;
@@ -218,11 +166,7 @@
             transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
             min-height: 0;
         }
-        .cat-card:hover {
-            transform: translateY(-1px);
-            border-color: var(--accent);
-            box-shadow: 0 6px 14px rgba(15,23,42,0.08);
-        }
+        .cat-card:hover { transform: translateY(-1px); border-color: var(--accent); box-shadow: 0 6px 14px rgba(15,23,42,0.08); }
         .logo-badge {
             width: 30px;
             height: 30px;
@@ -249,13 +193,7 @@
             overflow: hidden;
         }
 
-        .detail-view {
-            display: none;
-            flex: 1;
-            min-height: 0;
-            flex-direction: column;
-            gap: 10px;
-        }
+        .detail-view { display: none; flex: 1; min-height: 0; flex-direction: column; gap: 10px; }
         .detail-view.active { display: flex; }
         .detail-head {
             display: flex;
@@ -272,13 +210,7 @@
         .detail-title-wrap { display: flex; align-items: center; gap: 10px; }
         .detail-title-wrap h2 { font-size: 1.08rem; color: var(--navy); }
 
-        .sub-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            overflow-y: auto;
-            padding-right: 2px;
-        }
+        .sub-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; overflow-y: auto; padding-right: 2px; }
         .sub-card {
             background: var(--card);
             border: 1px solid var(--border);
@@ -294,21 +226,9 @@
         .sub-price { font-size: 0.82rem; font-weight: 700; color: var(--accent); }
         .sub-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
-        .admin-price-box {
-            display: none;
-            gap: 4px;
-            align-items: center;
-            flex-wrap: wrap;
-            margin-top: 2px;
-        }
+        .admin-price-box { display: none; gap: 4px; align-items: center; flex-wrap: wrap; margin-top: 2px; }
         body.is-admin .admin-price-box { display: flex; }
-        .admin-price-box input {
-            width: 82px;
-            padding: 4px 6px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            font-size: 0.75rem;
-        }
+        .admin-price-box input { width: 82px; padding: 4px 6px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.75rem; }
 
         .btn {
             display: inline-flex;
@@ -367,89 +287,27 @@
             transition: transform 0.2s ease;
         }
         .order-panel.open .order-toggle-icon { transform: rotate(180deg); }
-        .order-collapse {
-            display: none;
-            margin-top: 12px;
-            padding-top: 12px;
-            border-top: 1px solid var(--border);
-            max-height: 280px;
-            overflow-y: auto;
-        }
+        .order-collapse { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); max-height: 280px; overflow-y: auto; }
         .order-panel.open .order-collapse { display: block; }
 
         .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
         .field { display: flex; flex-direction: column; gap: 4px; }
         .field.full { grid-column: 1 / -1; }
         .field label { font-size: 0.82rem; font-weight: 600; color: var(--navy); }
-        .field input, .field select, .field textarea {
-            padding: 8px 10px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-family: inherit;
-            font-size: 0.88rem;
-            background: #f8fafc;
-            width: 100%;
-        }
+        .field input, .field select, .field textarea { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 0.88rem; background: #f8fafc; width: 100%; }
 
-        .apply-result {
-            display: none;
-            margin-top: 10px;
-            padding: 8px 12px;
-            border-radius: 8px;
-            background: #ecfdf5;
-            border: 1px solid #a7f3d0;
-            color: #065f46;
-            font-size: 0.84rem;
-            font-weight: 600;
-        }
+        .apply-result { display: none; margin-top: 10px; padding: 8px 12px; border-radius: 8px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 0.84rem; font-weight: 600; }
         .my-apps-box { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
         .my-apps-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
         .my-apps-list { display: grid; gap: 6px; font-size: 0.82rem; }
-        .app-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 10px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            background: #f8fafc;
-            flex-wrap: wrap;
-        }
-        .app-status {
-            padding: 2px 8px;
-            border-radius: 999px;
-            background: #e0f2fe;
-            color: #0369a1;
-            font-size: 0.72rem;
-            font-weight: 700;
-        }
+        .app-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: #f8fafc; flex-wrap: wrap; }
+        .app-status { padding: 2px 8px; border-radius: 999px; background: #e0f2fe; color: #0369a1; font-size: 0.72rem; font-weight: 700; }
 
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(15,23,42,0.65);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 14px;
-            z-index: 2000;
-        }
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.65); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 2000; }
         .modal-backdrop.open { display: flex; }
-        .modal-card {
-            background: #fff;
-            width: 100%;
-            max-width: 520px;
-            border-radius: 14px;
-            padding: 18px;
-        }
+        .modal-card { background: #fff; width: 100%; max-width: 520px; border-radius: 14px; padding: 18px; }
 
-        footer {
-            background: var(--navy);
-            color: #cbd5e1;
-            padding: 12px 16px;
-            flex-shrink: 0;
-        }
+        footer { background: var(--navy); color: #cbd5e1; padding: 12px 16px; flex-shrink: 0; }
         .footer-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.82rem; }
         .footer-right strong { color: #fff; }
 
@@ -472,22 +330,13 @@
             font-size: 0.82rem;
         }
 
-        @media (min-width: 1025px) {
-            body {
-                height: 100dvh;
-                overflow: hidden;
-            }
-        }
+        @media (min-width: 1025px) { body { height: 100dvh; overflow: hidden; } }
         @media (max-width: 1024px) and (min-width: 769px) {
             .cat-grid { grid-template-columns: repeat(3, 1fr); }
             .sub-grid { grid-template-columns: repeat(2, 1fr); }
         }
         @media (max-width: 768px) {
-            body {
-                height: auto;
-                min-height: 100dvh;
-                overflow-y: auto;
-            }
+            body { height: auto; min-height: 100dvh; overflow-y: auto; }
             .nav-links { display: none !important; }
             main { padding: 12px 10px 28px; }
             .top-display-banner { height: 144px; border-radius: 12px; }
@@ -505,7 +354,7 @@
 </head>
 <body>
     <header>
-        <div class="nav-container">
+        <div class="nav-container" id="mainNavContainer">
             <a href="index.html" class="brand">
                 <span class="brand-title">Tech &amp; Print Hub</span>
                 <span class="brand-sub">Digital e-Service</span>
@@ -518,22 +367,6 @@
                 <li><a href="tools.html">Free Tools</a></li>
                 <li><a href="apply.html">Application/Tracking</a></li>
             </ul>
-
-            <div class="dots-wrap">
-                <button type="button" class="menu-btn" id="mobileMenuBtn" aria-label="Menu" aria-expanded="false">⋮</button>
-                <div class="dots-menu" id="dotsMenu" role="menu">
-                    <div id="mobileMenuItems">
-                        <a href="index.html" role="menuitem">Home</a>
-                        <a href="digital-eservice.html" class="active" role="menuitem">Digital e-Service</a>
-                        <a href="design-printing.html" role="menuitem">Design &amp; Printing</a>
-                        <a href="tools.html" role="menuitem">Free Tools</a>
-                        <a href="apply.html" role="menuitem">Application/Tracking</a>
-                        <div class="dots-divider"></div>
-                    </div>
-                    <a href="contact.html" role="menuitem">Contact</a>
-                    <a href="admin.html" role="menuitem">Admin Login</a>
-                </div>
-            </div>
         </div>
     </header>
 
@@ -715,12 +548,10 @@
         function esc(v) {
             return String(v ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
         }
-
         function getStateMap() {
             try { return JSON.parse(localStorage.getItem(STATE_KEY) || '{}') || {}; }
             catch (_) { return {}; }
         }
-
         function getApps() {
             try { return JSON.parse(localStorage.getItem(APP_KEY) || '[]') || []; }
             catch (_) { return []; }
@@ -773,40 +604,37 @@
             document.getElementById('detailWaBtn').href =
                 `https://wa.me/8801781230028?text=${encodeURIComponent('Digital e-Service: ' + cat.name)}`;
 
-            const cards = cat.subs
-                .map(sub => {
-                    const key = `${cat.code}:${sub}`;
-                    const st = stateMap[key] || {};
-                    const isPub = st.published !== false;
-                    if (!isPub && !isAdmin) return '';
-                    const priceVal = st.price || '';
-                    const pricePub = Boolean(st.pricePublished) && Boolean(priceVal);
-                    const fullName = `${cat.name} - ${sub}`;
-
-                    return `
-                        <article class="sub-card">
-                            <div>
-                                <div class="sub-name">${esc(sub)}</div>
-                                ${pricePub ? `<div class="sub-price">৳ ${esc(priceVal)}</div>` : ''}
-                            </div>
-                            <div class="sub-actions">
-                                <button type="button" class="btn btn-sm" onclick="selectService('${esc(fullName)}')">Apply Now</button>
-                                ${isAdmin ? `
-                                    <button type="button" class="btn btn-sm ${isPub ? 'btn-outline' : ''}" onclick="setField('${esc(key)}','published',true)">Pub</button>
-                                    <button type="button" class="btn btn-sm ${!isPub ? 'btn-warn' : 'btn-outline'}" onclick="setField('${esc(key)}','published',false)">Hide</button>
-                                ` : ''}
-                            </div>
+            const cards = cat.subs.map(sub => {
+                const key = `${cat.code}:${sub}`;
+                const st = stateMap[key] || {};
+                const isPub = st.published !== false;
+                if (!isPub && !isAdmin) return '';
+                const priceVal = st.price || '';
+                const pricePub = Boolean(st.pricePublished) && Boolean(priceVal);
+                const fullName = `${cat.name} - ${sub}`;
+                return `
+                    <article class="sub-card">
+                        <div>
+                            <div class="sub-name">${esc(sub)}</div>
+                            ${pricePub ? `<div class="sub-price">৳ ${esc(priceVal)}</div>` : ''}
+                        </div>
+                        <div class="sub-actions">
+                            <button type="button" class="btn btn-sm" onclick="selectService('${esc(fullName)}')">Apply Now</button>
                             ${isAdmin ? `
-                                <div class="admin-price-box">
-                                    <input type="text" value="${esc(priceVal)}" placeholder="দাম" onchange="setField('${esc(key)}','price',this.value)">
-                                    <button type="button" class="btn btn-sm ${pricePub ? 'btn-outline' : ''}" onclick="setField('${esc(key)}','pricePublished',true)">Price Pub</button>
-                                    <button type="button" class="btn btn-sm ${!pricePub ? 'btn-warn' : 'btn-outline'}" onclick="setField('${esc(key)}','pricePublished',false)">Price Hide</button>
-                                </div>
+                                <button type="button" class="btn btn-sm ${isPub ? 'btn-outline' : ''}" onclick="setField('${esc(key)}','published',true)">Pub</button>
+                                <button type="button" class="btn btn-sm ${!isPub ? 'btn-warn' : 'btn-outline'}" onclick="setField('${esc(key)}','published',false)">Hide</button>
                             ` : ''}
-                        </article>
-                    `;
-                })
-                .filter(Boolean);
+                        </div>
+                        ${isAdmin ? `
+                            <div class="admin-price-box">
+                                <input type="text" value="${esc(priceVal)}" placeholder="দাম" onchange="setField('${esc(key)}','price',this.value)">
+                                <button type="button" class="btn btn-sm ${pricePub ? 'btn-outline' : ''}" onclick="setField('${esc(key)}','pricePublished',true)">Price Pub</button>
+                                <button type="button" class="btn btn-sm ${!pricePub ? 'btn-warn' : 'btn-outline'}" onclick="setField('${esc(key)}','pricePublished',false)">Price Hide</button>
+                            </div>
+                        ` : ''}
+                    </article>
+                `;
+            }).filter(Boolean);
 
             document.getElementById('subGrid').innerHTML = cards.join('');
             if (window.innerWidth <= 768) {
@@ -832,9 +660,7 @@
         function selectService(fullName) {
             populateDropdown(fullName);
             setOrderOpen(true);
-            if (window.innerWidth <= 768) {
-                orderPanel?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
+            if (window.innerWidth <= 768) orderPanel?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
         function renderMyApps() {
@@ -861,13 +687,9 @@
                 alert('অনুগ্রহ করে নাম, মোবাইল নম্বর এবং সেবা নির্বাচন করুন।');
                 return;
             }
-
             const trackingId = 'TPH-' + Date.now().toString().slice(-8);
             const record = {
-                trackingId,
-                name,
-                mobile,
-                service,
+                trackingId, name, mobile, service,
                 refNo: document.getElementById('ordRef').value.trim() || '-',
                 urgency: document.getElementById('ordUrgency').value,
                 delivery: document.getElementById('ordDelivery').value,
@@ -875,7 +697,6 @@
                 status: 'Submitted',
                 createdAt: new Date().toISOString()
             };
-
             const apps = getApps();
             apps.unshift(record);
             localStorage.setItem(APP_KEY, JSON.stringify(apps));
@@ -884,14 +705,12 @@
             if (url) {
                 try {
                     await fetch(url, {
-                        method: 'POST',
-                        mode: 'no-cors',
+                        method: 'POST', mode: 'no-cors',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({ action: 'create_application', application: record })
                     });
                 } catch (_) {}
             }
-
             const resBox = document.getElementById('applyResult');
             resBox.style.display = 'block';
             resBox.innerHTML = `আবেদন জমা হয়েছে! আপনার Tracking ID: <u>${esc(trackingId)}</u>`;
@@ -905,20 +724,17 @@
             if (currentCatCode) openCategory(currentCatCode);
             await pushCloud(map);
         }
-
         async function pushCloud(map) {
             const url = (localStorage.getItem(GAS_KEY) || '').trim();
             if (!url) return;
             try {
                 await fetch(url, {
-                    method: 'POST',
-                    mode: 'no-cors',
+                    method: 'POST', mode: 'no-cors',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify({ action: 'save_eservice_state', stateMap: map })
                 });
             } catch (_) {}
         }
-
         async function pullCloud() {
             const url = (localStorage.getItem(GAS_KEY) || '').trim();
             if (!url) return;
@@ -944,43 +760,8 @@
                 'Note: ' + (document.getElementById('ordNote').value.trim() || '-')
             ].join('\n');
         }
-        function sendWhatsApp() {
-            window.open('https://wa.me/8801781230028?text=' + encodeURIComponent(buildText()), '_blank', 'noopener');
-        }
-        function sendEmail() {
-            location.href = 'mailto:techprinthub2022@gmail.com?subject=' + encodeURIComponent('Digital e-Service Inquiry') + '&body=' + encodeURIComponent(buildText());
-        }
-
-        const menuBtn = document.getElementById('mobileMenuBtn');
-        const dotsMenu = document.getElementById('dotsMenu');
-        const mobileMenuItems = document.getElementById('mobileMenuItems');
-
-        function syncDotsMenuItems() {
-            if (!mobileMenuItems) return;
-            mobileMenuItems.style.display = window.innerWidth <= 768 ? 'block' : 'none';
-        }
-        syncDotsMenuItems();
-        window.addEventListener('resize', syncDotsMenuItems);
-
-        menuBtn?.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const isOpen = dotsMenu.classList.toggle('open');
-            menuBtn.setAttribute('aria-expanded', String(isOpen));
-        });
-
-        dotsMenu?.querySelectorAll('a').forEach((a) => {
-            a.addEventListener('click', () => {
-                dotsMenu.classList.remove('open');
-                menuBtn?.setAttribute('aria-expanded', 'false');
-            });
-        });
-
-        document.addEventListener('click', (e) => {
-            if (!e.target.closest('.dots-wrap')) {
-                dotsMenu?.classList.remove('open');
-                menuBtn?.setAttribute('aria-expanded', 'false');
-            }
-        });
+        function sendWhatsApp() { window.open('https://wa.me/8801781230028?text=' + encodeURIComponent(buildText()), '_blank', 'noopener'); }
+        function sendEmail() { location.href = 'mailto:techprinthub2022@gmail.com?subject=' + encodeURIComponent('Digital e-Service Inquiry') + '&body=' + encodeURIComponent(buildText()); }
 
         const syncModal = document.getElementById('syncModal');
         document.getElementById('openSyncModal')?.addEventListener('click', () => {
@@ -1001,6 +782,6 @@
         renderMyApps();
         pullCloud();
     </script>
-    <script src="admin-bar.js?v=20261220f"></script>
+    <script src="admin-bar.js?v=20261221j"></script>
 </body>
 </html>
