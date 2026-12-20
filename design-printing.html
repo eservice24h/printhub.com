@@ -66,33 +66,6 @@
         .nav-links a:hover { color: #fff; background: var(--navy-light); }
         .nav-links a.active { color: #fff; background: var(--accent); }
 
-        .menu-btn {
-            display: none;
-            background: var(--navy-light);
-            color: #fff;
-            border: 1px solid rgba(255,255,255,0.18);
-            border-radius: 8px;
-            width: 38px;
-            height: 36px;
-            font-size: 1.2rem;
-            line-height: 1;
-            cursor: pointer;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        /* admin-bar.js থেকে আসা বাড়তি ডট/টগল বাটন লুকানো */
-        header .menu-btn ~ .menu-btn,
-        header [id*="dot"],
-        header [class*="dot-btn"],
-        header [class*="three-dot"],
-        .tph-admin-toggle,
-        .admin-menu-dot,
-        .admin-bar-toggle {
-            display: none !important;
-        }
-
         .hero {
             background: linear-gradient(135deg, var(--navy) 0%, #1e293b 100%);
             color: #fff;
@@ -367,7 +340,6 @@
             .sections-grid, .gallery-grid { grid-template-columns: repeat(3, 1fr); }
         }
         @media (max-width: 768px) {
-            .menu-btn { display: inline-flex; }
             .nav-links {
                 display: none;
                 position: fixed;
@@ -419,7 +391,6 @@
                 <span class="brand-title">Tech &amp; Print Hub</span>
                 <span class="brand-sub">Graphic Studio</span>
             </a>
-            <button type="button" class="menu-btn" id="mobileMenuBtn" aria-label="Menu" aria-expanded="false">⋮</button>
             <ul class="nav-links" id="navLinks">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="digital-eservice.html">Digital e-Service</a></li>
@@ -779,24 +750,11 @@
             location.href = 'mailto:techprinthub2022@gmail.com?subject=' + encodeURIComponent('Printing Inquiry') + '&body=' + encodeURIComponent(buildOrderText());
         }
 
-        const menuBtn = document.getElementById('mobileMenuBtn');
         const navLinks = document.getElementById('navLinks');
-        menuBtn?.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const isOpen = navLinks.classList.toggle('open');
-            menuBtn.setAttribute('aria-expanded', String(isOpen));
-        });
         navLinks?.querySelectorAll('a').forEach(a => {
             a.addEventListener('click', () => {
                 navLinks.classList.remove('open');
-                menuBtn?.setAttribute('aria-expanded', 'false');
             });
-        });
-        document.addEventListener('click', (e) => {
-            if (!e.target.closest('header')) {
-                navLinks?.classList.remove('open');
-                menuBtn?.setAttribute('aria-expanded', 'false');
-            }
         });
 
         const syncModal = document.getElementById('syncModal');
