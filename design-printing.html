@@ -66,6 +66,22 @@
         .nav-links a:hover { color: #fff; background: var(--navy-light); }
         .nav-links a.active { color: #fff; background: var(--accent); }
 
+        .menu-btn {
+            display: none;
+            background: var(--navy-light);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 8px;
+            width: 38px;
+            height: 36px;
+            font-size: 1.2rem;
+            line-height: 1;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
         .hero {
             background: linear-gradient(135deg, var(--navy) 0%, #1e293b 100%);
             color: #fff;
@@ -102,7 +118,6 @@
         }
         .admin-toolbar.visible { display: flex; }
 
-        /* Center Hub: All Sections with Logo & Name */
         .sections-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -141,7 +156,6 @@
         }
         .section-name { font-size: 1.02rem; font-weight: 700; color: var(--navy); line-height: 1.25; }
 
-        /* Inside Section Gallery View */
         .gallery-view { display: none; margin-bottom: 24px; }
         .gallery-view.active { display: block; }
         .gallery-head {
@@ -197,9 +211,26 @@
             gap: 2px;
         }
         .photo-name { font-size: 0.9rem; font-weight: 700; color: var(--navy); }
+        .photo-price { font-size: 0.82rem; font-weight: 700; color: var(--accent); }
         .photo-file { display: none; font-size: 0.68rem; color: var(--muted); word-break: break-all; }
         .photo-actions { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
         body.is-admin .photo-file { display: block; }
+
+        .admin-price-box {
+            display: none;
+            gap: 4px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 2px;
+        }
+        body.is-admin .admin-price-box { display: flex; }
+        .admin-price-box input {
+            width: 82px;
+            padding: 4px 6px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.74rem;
+        }
 
         .btn {
             display: inline-flex;
@@ -217,7 +248,7 @@
             text-decoration: none;
         }
         .btn:hover { background: var(--accent-hover); }
-        .btn-sm { padding: 5px 8px; font-size: 0.72rem; }
+        .btn-sm { padding: 4px 8px; font-size: 0.7rem; }
         .btn-outline { background: #fff; color: var(--navy); border: 1px solid #cbd5e1; }
         .btn-navy { background: var(--navy); color: #fff; }
         .btn-warn { background: #d97706; color: #fff; }
@@ -290,7 +321,24 @@
             .sections-grid, .gallery-grid { grid-template-columns: repeat(3, 1fr); }
         }
         @media (max-width: 768px) {
-            .nav-links { display: none !important; }
+            .menu-btn { display: inline-flex; }
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 48px;
+                left: 0;
+                right: 0;
+                background: var(--navy);
+                flex-direction: column;
+                align-items: stretch;
+                padding: 8px 12px 12px;
+                gap: 4px;
+                margin-left: 0;
+                box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+                z-index: 1001;
+            }
+            .nav-links.open { display: flex; }
+            .nav-links a { padding: 10px 12px; border-radius: 8px; }
             .nav-container { height: 48px; padding: 0 10px; }
             .brand-title { font-size: 1rem; }
             .brand-sub { font-size: 0.66rem; }
@@ -324,7 +372,8 @@
                 <span class="brand-title">Tech &amp; Print Hub</span>
                 <span class="brand-sub">Graphic Studio</span>
             </a>
-            <ul class="nav-links">
+            <button type="button" class="menu-btn" id="mobileMenuBtn" aria-label="Menu" aria-expanded="false">⋮</button>
+            <ul class="nav-links" id="navLinks">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="digital-eservice.html">Digital e-Service</a></li>
                 <li><a href="design-printing.html" class="active">Design &amp; Printing</a></li>
@@ -343,17 +392,15 @@
 
     <main>
         <div class="admin-toolbar" id="adminToolbar">
-            <span>Admin Control Active</span>
+            <span>Admin Control (All Categories Unlocked for Admin Accounts)</span>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button type="button" class="btn btn-sm" id="openSyncModal">Cloud Sync URL</button>
                 <a href="admin.html" class="btn btn-sm btn-navy">Admin Panel</a>
             </div>
         </div>
 
-        <!-- Center Hub: All Sections with Logo & Name -->
         <section class="sections-grid" id="sectionsGrid"></section>
 
-        <!-- Inside Section Gallery View -->
         <section class="gallery-view" id="galleryView">
             <div class="gallery-head">
                 <div class="gallery-title-wrap">
@@ -379,7 +426,7 @@
                 </div>
                 <div class="field">
                     <label for="ordService">সেবা / ডিজাইন</label>
-                    <input type="text" id="ordService" placeholder="যেমন: পোস্টার #01">
+                    <input type="text" id="ordService" placeholder="যেমন: পোস্টার 01">
                 </div>
                 <div class="field">
                     <label for="ordPaper">পেপার / ম্যাটেরিয়াল</label>
@@ -411,7 +458,6 @@
         </section>
     </main>
 
-    <!-- Admin Cloud Sync Modal -->
     <div class="modal-backdrop" id="syncModal" aria-hidden="true">
         <div class="modal-card">
             <h3 style="color:var(--navy);margin-bottom:8px;">Google Apps Script Cloud Sync</h3>
@@ -433,7 +479,7 @@
     <a href="https://wa.me/8801781230028?text=Hello%20Tech%20%26%20Print%20Hub%2C%20I%20want%20to%20contact%20for%20printing." class="floating-wa" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
 
     <script>
-        const PUB_STATE_KEY = 'tph_section_pub_v2';
+        const STATE_KEY = 'tph_section_state_v3';
         const GAS_KEY = 'tph_design_print_gas_url_v1';
         const IMG_BASE = 'images/design-printing/';
         const PER_SECTION = 25;
@@ -473,7 +519,8 @@
             { key: 'sticker', name: 'স্টিকার ও ল্যামিনেশন', icon: 'idcard', prefix: 'sticker', ratio: '4 / 3' }
         ];
 
-        const isAdmin = ['tph_admin_session', 'tph_admin_session_v1', 'tph_user_session_v1']
+        // Multi-admin session check (all admin accounts get full category access)
+        const isAdmin = ['tph_admin_session', 'tph_admin_session_v1', 'tph_user_session_v1', 'tph_admin_role']
             .some(k => Boolean(sessionStorage.getItem(k) || localStorage.getItem(k)));
         if (isAdmin) {
             document.body.classList.add('is-admin');
@@ -485,8 +532,8 @@
             return String(v ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
         }
 
-        function getPubMap() {
-            try { return JSON.parse(localStorage.getItem(PUB_STATE_KEY) || '{}') || {}; }
+        function getStateMap() {
+            try { return JSON.parse(localStorage.getItem(STATE_KEY) || '{}') || {}; }
             catch (_) { return {}; }
         }
 
@@ -504,7 +551,7 @@
             if (!sec) return;
             currentSectionKey = key;
 
-            const pubMap = getPubMap();
+            const stateMap = getStateMap();
             document.getElementById('sectionsGrid').style.display = 'none';
             document.getElementById('galleryView').classList.add('active');
             document.getElementById('galleryTitle').textContent = sec.name;
@@ -514,8 +561,11 @@
             const cards = [];
             for (let i = 1; i <= PER_SECTION; i++) {
                 const fileName = `${sec.prefix}-${pad2(i)}.jpg`;
-                const pubKey = `${sec.key}/${fileName}`;
-                const isPub = pubMap[pubKey] !== false;
+                const itemKey = `${sec.key}/${fileName}`;
+                const st = stateMap[itemKey] || {};
+                const isPub = st.published !== false;
+                const priceVal = st.price || '';
+                const pricePub = Boolean(st.pricePublished) && Boolean(priceVal);
                 const title = `${sec.name} ${pad2(i)}`;
 
                 cards.push(`
@@ -530,14 +580,22 @@
                             `}
                         </div>
                         <div class="photo-name">${esc(title)}</div>
+                        ${pricePub ? `<div class="photo-price">৳ ${esc(priceVal)}</div>` : ''}
                         <div class="photo-file">${esc(fileName)}</div>
                         <div class="photo-actions">
                             <button type="button" class="btn btn-sm" onclick="selectForOrder('${esc(title)}')">Select</button>
                             ${isAdmin ? `
-                                <button type="button" class="btn btn-sm ${isPub ? 'btn-outline' : ''}" onclick="setPhotoPub('${esc(pubKey)}', true)">Publish</button>
-                                <button type="button" class="btn btn-sm ${!isPub ? 'btn-warn' : 'btn-outline'}" onclick="setPhotoPub('${esc(pubKey)}', false)">Hide</button>
+                                <button type="button" class="btn btn-sm ${isPub ? 'btn-outline' : ''}" onclick="setItemField('${esc(itemKey)}','published',true)">Img Pub</button>
+                                <button type="button" class="btn btn-sm ${!isPub ? 'btn-warn' : 'btn-outline'}" onclick="setItemField('${esc(itemKey)}','published',false)">Img Hide</button>
                             ` : ''}
                         </div>
+                        ${isAdmin ? `
+                            <div class="admin-price-box">
+                                <input type="text" value="${esc(priceVal)}" placeholder="দাম" onchange="setItemField('${esc(itemKey)}','price',this.value)">
+                                <button type="button" class="btn btn-sm ${pricePub ? 'btn-outline' : ''}" onclick="setItemField('${esc(itemKey)}','pricePublished',true)">Price Pub</button>
+                                <button type="button" class="btn btn-sm ${!pricePub ? 'btn-warn' : 'btn-outline'}" onclick="setItemField('${esc(itemKey)}','pricePublished',false)">Price Hide</button>
+                            </div>
+                        ` : ''}
                     </article>
                 `);
             }
@@ -556,15 +614,15 @@
             document.getElementById('orderPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
-        async function setPhotoPub(pubKey, pub) {
-            const map = getPubMap();
-            map[pubKey] = Boolean(pub);
-            localStorage.setItem(PUB_STATE_KEY, JSON.stringify(map));
+        async function setItemField(itemKey, field, value) {
+            const map = getStateMap();
+            map[itemKey] = { ...(map[itemKey] || {}), [field]: value };
+            localStorage.setItem(STATE_KEY, JSON.stringify(map));
             if (currentSectionKey) openSection(currentSectionKey);
-            await pushCloudPubMap(map);
+            await pushCloudState(map);
         }
 
-        async function pushCloudPubMap(map) {
+        async function pushCloudState(map) {
             const url = (localStorage.getItem(GAS_KEY) || '').trim();
             if (!url) return;
             try {
@@ -572,19 +630,19 @@
                     method: 'POST',
                     mode: 'no-cors',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ action: 'save_section_pub', pubMap: map })
+                    body: JSON.stringify({ action: 'save_section_state', stateMap: map })
                 });
             } catch (_) {}
         }
 
-        async function pullCloudPubMap() {
+        async function pullCloudState() {
             const url = (localStorage.getItem(GAS_KEY) || '').trim();
             if (!url) return;
             try {
-                const res = await fetch(`${url}?action=get_section_pub`, { cache: 'no-store' });
+                const res = await fetch(`${url}?action=get_section_state`, { cache: 'no-store' });
                 const data = await res.json();
-                if (data?.pubMap && typeof data.pubMap === 'object') {
-                    localStorage.setItem(PUB_STATE_KEY, JSON.stringify(data.pubMap));
+                if (data?.stateMap && typeof data.stateMap === 'object') {
+                    localStorage.setItem(STATE_KEY, JSON.stringify(data.stateMap));
                     if (currentSectionKey) openSection(currentSectionKey);
                 }
             } catch (_) {}
@@ -609,6 +667,26 @@
             location.href = 'mailto:techprinthub2022@gmail.com?subject=' + encodeURIComponent('Printing Inquiry') + '&body=' + encodeURIComponent(buildOrderText());
         }
 
+        const menuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        menuBtn?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = navLinks.classList.toggle('open');
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+        navLinks?.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                menuBtn?.setAttribute('aria-expanded', 'false');
+            });
+        });
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('header')) {
+                navLinks?.classList.remove('open');
+                menuBtn?.setAttribute('aria-expanded', 'false');
+            }
+        });
+
         const syncModal = document.getElementById('syncModal');
         document.getElementById('openSyncModal')?.addEventListener('click', () => {
             document.getElementById('gasApiInput').value = localStorage.getItem(GAS_KEY) || '';
@@ -619,12 +697,12 @@
             const url = document.getElementById('gasApiInput').value.trim();
             localStorage.setItem(GAS_KEY, url);
             closeSyncModal();
-            await pushCloudPubMap(getPubMap());
-            await pullCloudPubMap();
+            await pushCloudState(getStateMap());
+            await pullCloudState();
         }
 
         renderSectionsHub();
-        pullCloudPubMap();
+        pullCloudState();
     </script>
     <script src="admin-bar.js?v=20261220f"></script>
 </body>
