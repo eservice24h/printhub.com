@@ -32,6 +32,10 @@
         localStorage.removeItem(k);
       } catch (_) {}
     });
+    try {
+      sessionStorage.removeItem("tph_admin_token");
+      localStorage.removeItem("tph_admin_token");
+    } catch (_) {}
   }
 
   const session = getSession();
@@ -54,6 +58,17 @@
         'a[href="contact.html"], a[href="admin-login.html"], a[href="profile.html"], .nav-logout-btn'
       )
       .forEach((el) => el.remove());
+
+    const labelMap = {
+      "index.html": "Home",
+      "digital-eservice.html": "Digitally Service",
+      "design-printing.html": "Design Print",
+      "tools.html": "Free Tools"
+    };
+    nav.querySelectorAll("a").forEach((a) => {
+      const file = (a.getAttribute("href") || "").split("?")[0].split("/").pop();
+      if (labelMap[file]) a.textContent = labelMap[file];
+    });
   }
 
   if (!document.getElementById("tphDotsStyle")) {
@@ -63,7 +78,7 @@
       .tph-dots-wrap { position:relative; display:inline-flex; align-items:center; gap:8px; flex-shrink:0; }
       .tph-avatar-btn { width:34px; height:34px; border-radius:999px; background:#0f766e; color:#fff; border:2px solid #2dd4bf; font-weight:700; font-size:13px; display:inline-flex; align-items:center; justify-content:center; text-decoration:none; }
       .tph-dots-btn { width:38px; height:38px; border-radius:8px; background:rgba(255,255,255,0.14); color:#fff; border:1px solid rgba(255,255,255,0.22); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
-      .tph-dots-menu { display:none; position:absolute; top:calc(100% + 8px); right:0; min-width:225px; max-width:calc(100vw - 24px); background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px; box-shadow:0 12px 28px rgba(0,0,0,0.35); z-index:2000; flex-direction:column; gap:2px; }
+      .tph-dots-menu { display:none; position:absolute; top:calc(100% + 8px); right:0; min-width:225px; max-width:calc(100vw - 24px); background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px; box-shadow:0 12px 28px rgba(0,0,0,0.35); z-index:2500; flex-direction:column; gap:2px; }
       .tph-dots-menu.open { display:flex; }
       .tph-dots-menu a, .tph-dots-menu button { width:100%; text-align:left; background:transparent; border:none; color:#e2e8f0; text-decoration:none; padding:10px 12px; border-radius:7px; font-size:14px; cursor:pointer; }
       .tph-dots-menu a:hover { background:rgba(255,255,255,0.12); color:#fff; }
@@ -74,6 +89,7 @@
       @media (max-width: 768px) {
         #mainNav, .nav-links { display:none !important; }
         .tph-dots-menu .tph-mob-only { display:block; }
+        .tph-dots-menu { right:0; min-width:210px; }
       }
     `;
     document.head.appendChild(st);
@@ -111,8 +127,8 @@
   };
 
   addLink("index.html", "Home", true);
-  addLink("digital-eservice.html", "Digital e-Service", true);
-  addLink("design-printing.html", "Design & Printing", true);
+  addLink("digital-eservice.html", "Digitally Service", true);
+  addLink("design-printing.html", "Design Print", true);
   addLink("tools.html", "Free Tools", true);
   addLink("apply.html", "Application/Tracking", false);
   addLink("contact.html", "Contact", false);
