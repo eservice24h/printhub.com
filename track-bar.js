@@ -86,11 +86,38 @@
       color:#f8fafc;
       font-size:12.5px;
       display:none;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
     }
     .tph-track-result.err{
       border-color:#f87171;
       color:#fecaca;
     }
+    .tph-st-pill{
+      display:inline-block;
+      padding:2px 8px;
+      border-radius:999px;
+      font-weight:700;
+      font-size:11.5px;
+      background:#334155;
+      color:#f8fafc;
+    }
+    .tph-st-pill.ok{background:#14532d;color:#bbf7d0;}
+    .tph-st-pill.warn{background:#78350f;color:#fde68a;}
+    .tph-st-pill.bad{background:#7f1d1d;color:#fecaca;}
+    .tph-track-print{
+      background:transparent;
+      color:#2dd4bf;
+      border:1px solid rgba(45,212,191,.45);
+      border-radius:6px;
+      padding:3px 9px;
+      font-size:11.5px;
+      font-weight:700;
+      cursor:pointer;
+    }
+    .tph-track-print:hover{background:rgba(45,212,191,.14);}
     @media print{.tph-track-bar{display:none!important;}}
   `;
   document.head.appendChild(style);
@@ -99,6 +126,14 @@
     return String(v ?? "").replace(/[&<>"']/g, function (m) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
     });
+  }
+
+  function statusClass(st) {
+    const s = String(st || "");
+    if (s.includes("সম্পূর্ণ")) return "ok";
+    if (s.includes("বাতিল")) return "bad";
+    if (s.includes("প্রক্রিয়াধীন") || s.includes("প্রক্রিয়াধীন") || s.includes("যাচাই")) return "warn";
+    return "";
   }
 
   function mountBar() {
@@ -154,7 +189,7 @@
     if (!query) {
       resBox.className = "tph-track-result err";
       resBox.textContent = "অনুগ্রহ করে Ticket No (যেমন: TPH-00001) বা মোবাইল নম্বর দিন।";
-      resBox.style.display = "block";
+      resBox.style.display = "flex";
       return;
     }
 
@@ -162,7 +197,7 @@
     btn.textContent = "...";
     resBox.className = "tph-track-result";
     resBox.textContent = "তথ্য যাচাই করা হচ্ছে...";
-    resBox.style.display = "block";
+    resBox.style.display = "flex";
 
     try {
       const resp = await fetch(API_URL, {
@@ -174,25 +209,29 @@
 
       if (!data || !data.ok || !data.record) {
         resBox.className = "tph-track-result err";
-        resBox.textContent = "কোনো আবেদন পাওয়া যায়নি। সঠিক Ticket No বা মোবাইল নম্বর যাচাই করুন।";
+        resBox.textContent = "কোনো আবেদন পাওয়া যায়নি। সঠিক Ticket No বা মোবাইল নম্বর যাচাই করুন।";
         return;
       }
 
       const r = data.record;
+      const status = r.status || "অপেক্ষমাণ";
       const total = r.amountTotal ?? 0;
       const paid = r.amountPaid ?? 0;
       const due = r.amountDue !== undefined && r.amountDue !== "" ? r.amountDue : Math.max(0, Number(total) - Number(paid));
 
       resBox.className = "tph-track-result";
       resBox.innerHTML =
+        `<div>` +
         `<strong>${esc(r.ticketNo)}</strong> | ` +
         `নাম: <strong>${esc(r.name)}</strong> | ` +
         `সার্ভিস: ${esc(r.service)} | ` +
-        `স্ট্যাটাস: <strong>${esc(r.status || "অপেক্ষমাণ")}</strong> | ` +
-        `Total: ৳${esc(total)} | Paid: ৳${esc(paid)} | Due: ৳${esc(due)}`;
+        `<span class="tph-st-pill ${statusClass(status)}">${esc(status)}</span> | ` +
+        `Total: ৳${esc(total)} | Paid: ৳${esc(paid)} | Due: ৳${esc(due)}` +
+        `</div>` +
+        `<button type="button" class="tph-track-print" onclick="window.print()">Print</button>`;
     } catch (_) {
       resBox.className = "tph-track-result err";
-      resBox.textContent = "সার্ভারের সাথে সংযোগ করা যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।";
+      resBox.textContent = "সার্ভারের সাথে সংযোগ করা যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।";
     } finally {
       btn.disabled = false;
       btn.textContent = "খুঁজুন";
