@@ -60,7 +60,7 @@
     <section class="card">
       <div class="profile-head">
         <div class="avatar-lg" id="avatarLg">A</div>
-        <div><h2 id="profileName">Admin Account</h2><span id="profileRole" style="font-size:13px;color:var(--accent);font-weight:700;">Operator</span></div>
+        <div><h2 id="profileName">Admin Account</h2><span id="profileRole" style="font-size:13px;color:var(--accent);font-weight:700;">Staff</span></div>
       </div>
       <div class="info-grid">
         <div class="info-box"><span>Username / Email</span><strong id="profileUser">-</strong></div>
@@ -81,7 +81,7 @@
         <div class="form-group"><label for="prefDisplayName">Display Name</label><input type="text" id="prefDisplayName" /></div>
         <div class="form-group"><label for="prefNote">Personal Work Note</label><textarea id="prefNote" rows="3"></textarea></div>
         <button type="submit" class="btn" style="margin-top:12px;">Save Profile Note</button>
-        <div class="msg-ok" id="saveMsg">✅ প্রোফাইল তথ্য সেভ হয়েছে।</div>
+        <div class="msg-ok" id="saveMsg">✅ প্রোফাইল তথ্য সেভ হয়েছে।</div>
       </form>
     </section>
   </main>
@@ -115,11 +115,16 @@
       let prefs = {};
       try { prefs = JSON.parse(localStorage.getItem(PREF_KEY) || "{}"); } catch (_) {}
       const displayName = (prefs.displayName && prefs.displayName.trim()) || session.name || rawUser;
+      const roleLabel = session.category || session.role || "Staff";
+      const sectorsText = Array.isArray(session.sectors) && session.sectors.length
+        ? session.sectors.join(", ")
+        : (session.allowed_sectors || "All Services");
+
       document.getElementById("profileName").textContent = displayName;
       document.getElementById("avatarLg").textContent = String(displayName).trim().charAt(0).toUpperCase() || "A";
       document.getElementById("profileUser").textContent = rawUser;
-      document.getElementById("profileRole").textContent = session.role || "Operator";
-      document.getElementById("profileSectors").textContent = Array.isArray(session.sectors) && session.sectors.length ? session.sectors.join(", ") : "All Services";
+      document.getElementById("profileRole").textContent = roleLabel;
+      document.getElementById("profileSectors").textContent = sectorsText;
       if (session.expiresAt) document.getElementById("profileExpiry").textContent = new Date(Number(session.expiresAt)).toLocaleString("bn-BD");
       document.getElementById("prefDisplayName").value = prefs.displayName || "";
       document.getElementById("prefNote").value = prefs.note || "";
