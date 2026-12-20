@@ -82,6 +82,17 @@
             flex-shrink: 0;
         }
 
+        /* admin-bar.js থেকে আসা বাড়তি ডট/টগল বাটন লুকানো */
+        header .menu-btn ~ .menu-btn,
+        header [id*="dot"],
+        header [class*="dot-btn"],
+        header [class*="three-dot"],
+        .tph-admin-toggle,
+        .admin-menu-dot,
+        .admin-bar-toggle {
+            display: none !important;
+        }
+
         .hero {
             background: linear-gradient(135deg, var(--navy) 0%, #1e293b 100%);
             color: #fff;
@@ -258,9 +269,44 @@
             background: var(--card);
             border: 1px solid var(--border);
             border-radius: 14px;
-            padding: 20px;
+            padding: 18px 20px;
             box-shadow: 0 4px 16px rgba(15,23,42,0.05);
         }
+        .order-toggle {
+            width: 100%;
+            background: none;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            text-align: left;
+            cursor: pointer;
+            padding: 0;
+        }
+        .order-toggle-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            background: #ecfdf5;
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            transition: transform 0.2s ease;
+        }
+        .order-panel.open .order-toggle-icon { transform: rotate(180deg); }
+        .order-collapse {
+            display: none;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+        .order-panel.open .order-collapse { display: block; }
+
         .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
         .field { display: flex; flex-direction: column; gap: 4px; }
         .field.full { grid-column: 1 / -1; }
@@ -414,47 +460,55 @@
         </section>
 
         <section class="order-panel" id="orderPanel">
-            <h2 style="font-size:1.18rem;color:var(--navy);margin-bottom:4px;">Quick Order / Inquiry</h2>
-            <p style="font-size:0.86rem;color:var(--muted);margin-bottom:12px;">প্রিন্টিংয়ের জন্য সরাসরি WhatsApp-এ যোগাযোগ করুন অথবা নিচের ফর্ম থেকে অর্ডার পাঠান।</p>
-            <form class="form-grid" id="quickOrderForm">
-                <div class="field">
-                    <label for="ordName">গ্রাহকের নাম</label>
-                    <input type="text" id="ordName" required placeholder="নাম লিখুন">
+            <button type="button" class="order-toggle" id="orderToggleBtn" aria-expanded="false" aria-controls="orderCollapse">
+                <div>
+                    <h2 style="font-size:1.18rem;color:var(--navy);margin-bottom:2px;">Quick Order / Inquiry</h2>
+                    <p style="font-size:0.86rem;color:var(--muted);">প্রিন্টিংয়ের জন্য সরাসরি WhatsApp-এ যোগাযোগ করুন অথবা নিচের ফর্ম থেকে অর্ডার পাঠান।</p>
                 </div>
-                <div class="field">
-                    <label for="ordMobile">মোবাইল / WhatsApp</label>
-                    <input type="text" id="ordMobile" required placeholder="01XXXXXXXXX">
+                <span class="order-toggle-icon" aria-hidden="true">▾</span>
+            </button>
+
+            <div class="order-collapse" id="orderCollapse">
+                <form class="form-grid" id="quickOrderForm">
+                    <div class="field">
+                        <label for="ordName">গ্রাহকের নাম</label>
+                        <input type="text" id="ordName" required placeholder="নাম লিখুন">
+                    </div>
+                    <div class="field">
+                        <label for="ordMobile">মোবাইল / WhatsApp</label>
+                        <input type="text" id="ordMobile" required placeholder="01XXXXXXXXX">
+                    </div>
+                    <div class="field">
+                        <label for="ordService">সেবা / ডিজাইন</label>
+                        <select id="ordService" required></select>
+                    </div>
+                    <div class="field">
+                        <label for="ordPaper">পেপার / ম্যাটেরিয়াল</label>
+                        <select id="ordPaper">
+                            <option value="Blue Sky 200 GSM">Blue Sky 200 GSM</option>
+                            <option value="120-250 GSM Cardstock">120-250 GSM Cardstock</option>
+                            <option value="Glossy / Waterproof Coating">Glossy / Waterproof Coating</option>
+                            <option value="Offset Bulk Print">Offset Bulk Print</option>
+                            <option value="Custom Frame / Acrylic">Custom Frame / Acrylic</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="ordQty">পরিমাণ / কপি</label>
+                        <input type="number" id="ordQty" min="1" value="1">
+                    </div>
+                    <div class="field">
+                        <label for="ordSize">সাইজ</label>
+                        <input type="text" id="ordSize" placeholder="3:4 Poster, A4, A5, 4x6">
+                    </div>
+                    <div class="field full">
+                        <label for="ordNote">বিশেষ নির্দেশনা</label>
+                        <textarea id="ordNote" rows="2" placeholder="সিলের লেখা, পোস্টারের বিবরণ বা ডিজাইন নোট..."></textarea>
+                    </div>
+                </form>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+                    <button type="button" class="btn btn-wa" onclick="sendOrderWhatsApp()">WhatsApp Printing</button>
+                    <button type="button" class="btn btn-outline" onclick="sendOrderEmail()">Send via Email</button>
                 </div>
-                <div class="field">
-                    <label for="ordService">সেবা / ডিজাইন</label>
-                    <select id="ordService" required></select>
-                </div>
-                <div class="field">
-                    <label for="ordPaper">পেপার / ম্যাটেরিয়াল</label>
-                    <select id="ordPaper">
-                        <option value="Blue Sky 200 GSM">Blue Sky 200 GSM</option>
-                        <option value="120-250 GSM Cardstock">120-250 GSM Cardstock</option>
-                        <option value="Glossy / Waterproof Coating">Glossy / Waterproof Coating</option>
-                        <option value="Offset Bulk Print">Offset Bulk Print</option>
-                        <option value="Custom Frame / Acrylic">Custom Frame / Acrylic</option>
-                    </select>
-                </div>
-                <div class="field">
-                    <label for="ordQty">পরিমাণ / কপি</label>
-                    <input type="number" id="ordQty" min="1" value="1">
-                </div>
-                <div class="field">
-                    <label for="ordSize">সাইজ</label>
-                    <input type="text" id="ordSize" placeholder="3:4 Poster, A4, A5, 4x6">
-                </div>
-                <div class="field full">
-                    <label for="ordNote">বিশেষ নির্দেশনা</label>
-                    <textarea id="ordNote" rows="2" placeholder="সিলের লেখা, পোস্টারের বিবরণ বা ডিজাইন নোট..."></textarea>
-                </div>
-            </form>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-                <button type="button" class="btn btn-wa" onclick="sendOrderWhatsApp()">WhatsApp Printing</button>
-                <button type="button" class="btn btn-outline" onclick="sendOrderEmail()">Send via Email</button>
             </div>
         </section>
     </main>
@@ -654,9 +708,22 @@
             document.getElementById('sectionsGrid').style.display = 'grid';
         }
 
+        const orderPanel = document.getElementById('orderPanel');
+        const orderToggleBtn = document.getElementById('orderToggleBtn');
+
+        function setOrderPanelOpen(open) {
+            orderPanel?.classList.toggle('open', Boolean(open));
+            orderToggleBtn?.setAttribute('aria-expanded', String(Boolean(open)));
+        }
+
+        orderToggleBtn?.addEventListener('click', () => {
+            setOrderPanelOpen(!orderPanel.classList.contains('open'));
+        });
+
         function selectForOrder(title) {
             populateOrderDropdown(title);
-            document.getElementById('orderPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setOrderPanelOpen(true);
+            orderPanel?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
         async function setItemField(itemKey, field, value) {
