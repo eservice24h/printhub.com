@@ -61,8 +61,8 @@
 
     const labelMap = {
       "index.html": "Home",
-      "digital-eservice.html": "Digitally Service",
-      "design-printing.html": "Design Print",
+      "digital-eservice.html": "Digital e-Service",
+      "design-printing.html": "Design & Print",
       "tools.html": "Free Tools"
     };
     nav.querySelectorAll("a").forEach((a) => {
@@ -126,12 +126,24 @@
     menu.appendChild(a);
   };
 
-  addLink("index.html", "Home", true);
-  addLink("digital-eservice.html", "Digitally Service", true);
-  addLink("design-printing.html", "Design Print", true);
-  addLink("tools.html", "Free Tools", true);
-  addLink("apply.html", "Application/Tracking", false);
-  addLink("contact.html", "Contact", false);
+  if (Array.isArray(window.TPH_DOTS_MENU_ITEMS) && window.TPH_DOTS_MENU_ITEMS.length) {
+    const mobFiles = new Set(["index.html", "digital-eservice.html", "design-printing.html", "tools.html"]);
+    const authFiles = new Set(["admin.html", "admin-login.html", "profile.html"]);
+
+    window.TPH_DOTS_MENU_ITEMS.forEach((item) => {
+      if (!item || !item.href || !item.label) return;
+      const file = String(item.href).split("?")[0].split("/").pop();
+      if (authFiles.has(file)) return;
+      addLink(item.href, item.label, mobFiles.has(file));
+    });
+  } else {
+    addLink("index.html", "Home", true);
+    addLink("digital-eservice.html", "Digital e-Service", true);
+    addLink("design-printing.html", "Design & Print", true);
+    addLink("tools.html", "Free Tools", true);
+    addLink("apply.html", "Application/Tracking", false);
+    addLink("contact.html", "Contact", false);
+  }
 
   const div = document.createElement("div");
   div.className = "tph-divider";
