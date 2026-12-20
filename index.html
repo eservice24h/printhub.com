@@ -99,9 +99,14 @@
       flex-direction:column;
       gap:9px;
     }
-    .hero-top { display:grid; grid-template-columns:1.1fr 0.9fr; gap:14px; align-items:center; }
-    .hero h2 { font-size:19.5px; color:var(--primary); line-height:1.22; margin-bottom:4px; }
-    .hero p.lead { color:var(--muted); font-size:13px; }
+    /* Side-by-side on desktop; stacked on mobile */
+    .hero-top { display:grid; grid-template-columns:1.15fr 0.85fr; gap:18px; align-items:center; }
+    .hero-copy { min-width:0; display:flex; flex-direction:column; gap:6px; }
+    .hero h2 { font-size:21px; color:var(--primary); line-height:1.25; }
+    .hero p.lead { color:var(--muted); font-size:13.5px; line-height:1.5; }
+    .hero-pills { display:flex; flex-wrap:wrap; gap:6px; margin-top:2px; }
+    .hero-pill { font-size:11.5px; font-weight:600; color:#0f766e; background:#f0fdfa; border:1px solid #99f6e4; padding:3px 9px; border-radius:999px; }
+
     .hero-badge-box { background:linear-gradient(135deg,#f0fdfa,#eff6ff); border:1px solid #ccfbf1; border-radius:11px; padding:8px; text-align:center; display:flex; flex-direction:column; align-items:stretch; min-width:0; }
 
     /* Full image visible without cropping on both desktop and mobile */
@@ -261,9 +266,14 @@
 
     <section class="hero">
       <div class="hero-top">
-        <div>
+        <div class="hero-copy">
           <h2>ডিজাইন, প্রিন্টিং এবং অনলাইনের সকল কাজ এখন এক প্ল্যাটফর্মে।</h2>
           <p class="lead">কোনো ঝামেলা বা অ্যাকাউন্ট ছাড়াই সরকারি ও অনলাইন আবেদন, গ্রাফিক্স ডিজাইন, অফসেট প্রিন্টিং এবং প্রয়োজনীয় সকল ফ্রি টুলস ব্যবহার করুন—দ্রুত, নিরাপদ ও নির্ভরযোগ্যভাবে।</p>
+          <div class="hero-pills">
+            <span class="hero-pill">Digitally Service</span>
+            <span class="hero-pill">Design Print</span>
+            <span class="hero-pill">Free Tools</span>
+          </div>
         </div>
         <div class="hero-badge-box">
           <div class="hero-photo-frame">
@@ -481,6 +491,6 @@
       } catch (_) {}
     })();
   </script>
-  <script src="admin-bar.js?v=20261221j"></script>
+  <script src="admin-bar.js?v=20261221k"></script>
 </body>
 </html>
