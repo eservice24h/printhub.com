@@ -24,7 +24,9 @@
     /* Desktop horizontal tabs */
     .admin-tabs { display:flex; gap:8px; flex-wrap:wrap; padding-bottom:6px; margin-bottom:16px; }
     .tab-btn { background:#fff; color:var(--primary); border:1px solid var(--border); padding:9px 14px; border-radius:10px; font-size:13.5px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; justify-content:space-between; gap:8px; }
-    .tab-btn .tab-arrow { display:none; font-size:14px; opacity:.75; }
+    .tab-left { display:inline-flex; align-items:center; gap:9px; }
+    .tab-icon { display:none; font-size:16px; line-height:1; }
+    .tab-arrow { display:none; font-size:14px; opacity:.75; }
     .tab-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
 
     .mobile-back-bar { display:none; margin-bottom:12px; }
@@ -57,7 +59,7 @@
     footer { padding:16px; font-size:13px; text-align:center; color:#94a3b8; }
     footer strong { color:#2dd4bf; }
 
-    /* Mobile vertical list menu */
+    /* Mobile vertical list menu with icons */
     @media (max-width:860px) {
       .stats-grid { grid-template-columns:repeat(2,1fr); }
       .nav-links { overflow-x:auto; flex-wrap:nowrap; max-width:100%; scrollbar-width:none; }
@@ -79,7 +81,8 @@
         font-size:15px;
         background:#f8fafc;
       }
-      .tab-btn .tab-arrow { display:inline; }
+      .tab-icon { display:inline-flex; }
+      .tab-arrow { display:inline; }
       .mobile-back-bar { display:flex; justify-content:space-between; align-items:center; gap:8px; }
       .card { padding:16px; }
     }
@@ -113,77 +116,30 @@
     </div>
 
     <div class="admin-tabs" id="adminTabs" role="navigation" aria-label="Admin Sections">
-      <button type="button" class="tab-btn active" data-tab="home" onclick="switchAdminTab('home')"><span>Home Desk</span><span class="tab-arrow">→</span></button>
-      <button type="button" class="tab-btn" data-tab="overview" onclick="switchAdminTab('overview')"><span>Overview</span><span class="tab-arrow">→</span></button>
-      <button type="button" class="tab-btn" data-tab="tickets" onclick="switchAdminTab('tickets')"><span>Tickets & Receipts</span><span class="tab-arrow">→</span></button>
-      <button type="button" class="tab-btn" data-tab="staff" onclick="switchAdminTab('staff')"><span>Staff & Roles</span><span class="tab-arrow">→</span></button>
-      <button type="button" class="tab-btn" data-tab="formBuilder" onclick="switchAdminTab('formBuilder')"><span>Form Builder</span><span class="tab-arrow">→</span></button>
-      <button type="button" class="tab-btn" data-tab="services" onclick="switchAdminTab('services')"><span>Digital Services</span><span class="tab-arrow">→</span></button>
-      <button type="button" class="tab-btn" data-tab="orders" onclick="switchAdminTab('orders')"><span>Print & Orders</span><span class="tab-arrow">→</span></button>
-      <button type="button" class="tab-btn" data-tab="govt" onclick="switchAdminTab('govt')"><span>Govt Sites</span><span class="tab-arrow">→</span></button>
-      <button type="button" class="tab-btn" data-tab="payments" onclick="switchAdminTab('payments')"><span>Payment Methods</span><span class="tab-arrow">→</span></button>
-      <button type="button" class="tab-btn" data-tab="calculator" onclick="switchAdminTab('calculator')"><span>Calculator</span><span class="tab-arrow">→</span></button>
-      <button type="button" class="tab-btn" data-tab="logs" onclick="switchAdminTab('logs')"><span>Logs</span><span class="tab-arrow">→</span></button>
+      <button type="button" class="tab-btn active" data-tab="tickets" onclick="switchAdminTab('tickets')"><span class="tab-left"><span class="tab-icon">📋</span><span>Customer List</span></span><span class="tab-arrow">→</span></button>
+      <button type="button" class="tab-btn" data-tab="home" onclick="switchAdminTab('home')"><span class="tab-left"><span class="tab-icon">🏠</span><span>Home Desk</span></span><span class="tab-arrow">→</span></button>
+      <button type="button" class="tab-btn" data-tab="overview" onclick="switchAdminTab('overview')"><span class="tab-left"><span class="tab-icon">📊</span><span>Overview</span></span><span class="tab-arrow">→</span></button>
+      <button type="button" class="tab-btn" data-tab="staff" onclick="switchAdminTab('staff')"><span class="tab-left"><span class="tab-icon">👥</span><span>Staff & Roles</span></span><span class="tab-arrow">→</span></button>
+      <button type="button" class="tab-btn" data-tab="formBuilder" onclick="switchAdminTab('formBuilder')"><span class="tab-left"><span class="tab-icon">📝</span><span>Form Builder</span></span><span class="tab-arrow">→</span></button>
+      <button type="button" class="tab-btn" data-tab="services" onclick="switchAdminTab('services')"><span class="tab-left"><span class="tab-icon">🪪</span><span>Digital Services</span></span><span class="tab-arrow">→</span></button>
+      <button type="button" class="tab-btn" data-tab="orders" onclick="switchAdminTab('orders')"><span class="tab-left"><span class="tab-icon">🖨️</span><span>Print & Orders</span></span><span class="tab-arrow">→</span></button>
+      <button type="button" class="tab-btn" data-tab="govt" onclick="switchAdminTab('govt')"><span class="tab-left"><span class="tab-icon">🏛️</span><span>Govt Sites</span></span><span class="tab-arrow">→</span></button>
+      <button type="button" class="tab-btn" data-tab="payments" onclick="switchAdminTab('payments')"><span class="tab-left"><span class="tab-icon">💳</span><span>Payment Methods</span></span><span class="tab-arrow">→</span></button>
+      <button type="button" class="tab-btn" data-tab="calculator" onclick="switchAdminTab('calculator')"><span class="tab-left"><span class="tab-icon">🧮</span><span>Calculator</span></span><span class="tab-arrow">→</span></button>
+      <button type="button" class="tab-btn" data-tab="logs" onclick="switchAdminTab('logs')"><span class="tab-left"><span class="tab-icon">🕒</span><span>Logs</span></span><span class="tab-arrow">→</span></button>
     </div>
 
     <div class="mobile-back-bar" id="mobileBackBar">
       <button type="button" class="btn btn-sm btn-outline" onclick="scrollToAdminTabs()">↑ Menu List</button>
-      <span id="mobileActiveTabLabel" style="font-size:13px;font-weight:700;color:var(--primary);">Home Desk</span>
+      <span id="mobileActiveTabLabel" style="font-size:13px;font-weight:700;color:var(--primary);">Customer List</span>
     </div>
 
-    <!-- 0. Home Desk (Empty by default) -->
-    <section id="tab-home" class="admin-tab-panel">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-          <div>
-            <h3>Home Desk</h3>
-            <p style="font-size:13px;color:var(--muted);">Custom internal workspace (empty by default). All govt links are inside the Govt Sites tab.</p>
-          </div>
-          <input type="text" id="homeDeskSearch" oninput="renderHomeDeskItems()" placeholder="Search Home Desk..." style="padding:8px 12px;border:1px solid #cbd5e1;border-radius:9px;width:240px;" />
-        </div>
-
-        <div id="homeDeskAddBox" style="display:none;margin-bottom:14px;">
-          <div class="create-grid">
-            <input type="text" id="newHomeTitle" placeholder="Item Title" />
-            <input type="text" id="newHomeCat" placeholder="Category" />
-            <input type="text" id="newHomeUrl" placeholder="URL (optional)" />
-            <button type="button" class="btn" onclick="addHomeDeskItem()">+ Add to Desk</button>
-          </div>
-        </div>
-
-        <div id="homeDeskGrid" class="create-grid"></div>
-      </div>
-    </section>
-
-    <!-- 1. Overview -->
-    <section id="tab-overview" class="admin-tab-panel" style="display:none;">
-      <div class="stats-grid">
-        <div class="stat-box"><span>Total Tickets</span><strong id="statTotal">0</strong></div>
-        <div class="stat-box"><span>Pending</span><strong id="statPending">0</strong></div>
-        <div class="stat-box"><span>Completed</span><strong id="statDone">0</strong></div>
-        <div class="stat-box"><span>Staff Accounts</span><strong id="statStaff">6</strong></div>
-      </div>
-      <div class="stats-grid">
-        <div class="stat-box"><span>Total Work Amount</span><strong id="statMoneyTotal">৳0</strong></div>
-        <div class="stat-box"><span>Paid Amount</span><strong id="statMoneyPaid">৳0</strong></div>
-        <div class="stat-box"><span>Due Amount</span><strong id="statMoneyDue">৳0</strong></div>
-        <div class="stat-box"><span>Paid Rate</span><strong id="statPaidRate">0%</strong></div>
-      </div>
-      <div class="card">
-        <h3>Homepage Notice</h3>
-        <div class="form-group"><textarea id="noticeInput" rows="3"></textarea></div>
-        <button type="button" class="btn" onclick="saveNotice()">Save Notice</button>
-        <div class="msg-ok" id="noticeMsg">✅ নোটিশ সেভ হয়েছে।</div>
-        <div class="msg-err" id="noticeErr"></div>
-      </div>
-    </section>
-
-    <!-- 2. Tickets & Receipts -->
-    <section id="tab-tickets" class="admin-tab-panel" style="display:none;">
+    <!-- 1. Customer List (Default active) -->
+    <section id="tab-tickets" class="admin-tab-panel">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
           <div>
-            <h3>Tickets & Receipts (Applications Sheet)</h3>
+            <h3>Customer List</h3>
             <p style="font-size:13px;color:var(--muted);">সব স্টাফ স্ট্যাটাস ও Contacted টিক দিতে পারবেন; Total/Paid ফি শুধু Super Admin ও Accounts পরিবর্তন করতে পারবেন।</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -221,7 +177,54 @@
       </div>
     </section>
 
-    <!-- 3. Staff & Roles -->
+    <!-- 2. Home Desk (Empty by default) -->
+    <section id="tab-home" class="admin-tab-panel" style="display:none;">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <h3>Home Desk</h3>
+            <p style="font-size:13px;color:var(--muted);">Custom internal workspace (empty by default). All govt links are inside the Govt Sites tab.</p>
+          </div>
+          <input type="text" id="homeDeskSearch" oninput="renderHomeDeskItems()" placeholder="Search Home Desk..." style="padding:8px 12px;border:1px solid #cbd5e1;border-radius:9px;width:240px;" />
+        </div>
+
+        <div id="homeDeskAddBox" style="display:none;margin-bottom:14px;">
+          <div class="create-grid">
+            <input type="text" id="newHomeTitle" placeholder="Item Title" />
+            <input type="text" id="newHomeCat" placeholder="Category" />
+            <input type="text" id="newHomeUrl" placeholder="URL (optional)" />
+            <button type="button" class="btn" onclick="addHomeDeskItem()">+ Add to Desk</button>
+          </div>
+        </div>
+
+        <div id="homeDeskGrid" class="create-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. Overview -->
+    <section id="tab-overview" class="admin-tab-panel" style="display:none;">
+      <div class="stats-grid">
+        <div class="stat-box"><span>Total Tickets</span><strong id="statTotal">0</strong></div>
+        <div class="stat-box"><span>Pending</span><strong id="statPending">0</strong></div>
+        <div class="stat-box"><span>Completed</span><strong id="statDone">0</strong></div>
+        <div class="stat-box"><span>Staff Accounts</span><strong id="statStaff">6</strong></div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box"><span>Total Work Amount</span><strong id="statMoneyTotal">৳0</strong></div>
+        <div class="stat-box"><span>Paid Amount</span><strong id="statMoneyPaid">৳0</strong></div>
+        <div class="stat-box"><span>Due Amount</span><strong id="statMoneyDue">৳0</strong></div>
+        <div class="stat-box"><span>Paid Rate</span><strong id="statPaidRate">0%</strong></div>
+      </div>
+      <div class="card">
+        <h3>Homepage Notice</h3>
+        <div class="form-group"><textarea id="noticeInput" rows="3"></textarea></div>
+        <button type="button" class="btn" onclick="saveNotice()">Save Notice</button>
+        <div class="msg-ok" id="noticeMsg">✅ নোটিশ সেভ হয়েছে।</div>
+        <div class="msg-err" id="noticeErr"></div>
+      </div>
+    </section>
+
+    <!-- 4. Staff & Roles -->
     <section id="tab-staff" class="admin-tab-panel" style="display:none;">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
@@ -283,7 +286,7 @@
       </div>
     </section>
 
-    <!-- 4. Form Builder -->
+    <!-- 5. Form Builder -->
     <section id="tab-formBuilder" class="admin-tab-panel" style="display:none;">
       <div class="card">
         <h3>Apply Form Builder & Publish Gate</h3>
@@ -304,7 +307,7 @@
       </div>
     </section>
 
-    <!-- 5. Digital Services -->
+    <!-- 6. Digital Services -->
     <section id="tab-services" class="admin-tab-panel" style="display:none;">
       <div class="card">
         <h3>Digital e-Service Quick Forms</h3>
@@ -320,12 +323,12 @@
       </div>
     </section>
 
-    <!-- 6. Print & Orders -->
+    <!-- 7. Print & Orders -->
     <section id="tab-orders" class="admin-tab-panel" style="display:none;">
       <div class="card"><h3>Design & Printing Orders</h3><div style="font-size:14px;color:var(--muted);">ব্যানার, ভিজিটিং কার্ড, ক্যাশ মেমো ও প্রিন্ট অর্ডার।</div></div>
     </section>
 
-    <!-- 7. Govt Sites (All 20 English Portals + Voter List) -->
+    <!-- 8. Govt Sites -->
     <section id="tab-govt" class="admin-tab-panel" style="display:none;">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
@@ -360,7 +363,7 @@
       </div>
     </section>
 
-    <!-- 8. Payment Methods -->
+    <!-- 9. Payment Methods -->
     <section id="tab-payments" class="admin-tab-panel" style="display:none;">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
@@ -388,7 +391,7 @@
       </div>
     </section>
 
-    <!-- 9. Calculator -->
+    <!-- 10. Calculator -->
     <section id="tab-calculator" class="admin-tab-panel" style="display:none;">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
@@ -451,7 +454,7 @@
       </div>
     </section>
 
-    <!-- 10. Logs -->
+    <!-- 11. Logs -->
     <section id="tab-logs" class="admin-tab-panel" style="display:none;">
       <div class="card"><h3>Activity & Status Logs (Sheet: Activity_Log)</h3><div id="logsBox" style="font-size:14px;color:var(--muted);">সেশন ও আপডেট লগ লোড হচ্ছে...</div></div>
     </section>
@@ -522,7 +525,7 @@
       document.querySelectorAll("#adminTabs .tab-btn").forEach((b) => {
         const isMatch = b.dataset.tab === tabName;
         b.classList.toggle("active", isMatch);
-        if (isMatch) activeLabel = b.querySelector("span")?.textContent || tabName;
+        if (isMatch) activeLabel = b.querySelector(".tab-left span:last-child")?.textContent || tabName;
       });
       document.querySelectorAll(".admin-tab-panel").forEach((p) => { p.style.display = p.id === "tab-" + tabName ? "block" : "none"; });
       const lbl = document.getElementById("mobileActiveTabLabel");
@@ -614,16 +617,38 @@
       }
     }
 
-    function numMoney(v) { const n = Number(String(v ?? 0).replace(/[^\d.-]/g, "")); return isNaN(n) ? 0 : n; }
+    function pickMoney(obj, keys) {
+      for (const k of keys) {
+        if (obj && obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== "") {
+          const cleaned = String(obj[k])
+            .replace(/[০-৯]/g, (d) => "0123456789"["০১২৩৪৫৬৭৮৯".indexOf(d)])
+            .replace(/[^\d.-]/g, "");
+          const n = Number(cleaned);
+          if (!Number.isNaN(n)) return n;
+        }
+      }
+      return 0;
+    }
+
+    function getTicketAmounts(t) {
+      const total = pickMoney(t, ["amountTotal", "total", "totalAmount", "total_amount", "fee", "amount", "grand_total"]);
+      const paid = pickMoney(t, ["amountPaid", "paid", "paidAmount", "paid_amount", "advance", "received"]);
+      const explicitDue = ["amountDue", "due", "dueAmount", "due_amount", "remaining"].some(
+        (k) => t && t[k] !== undefined && t[k] !== null && String(t[k]).trim() !== ""
+      );
+      const due = explicitDue
+        ? Math.max(0, pickMoney(t, ["amountDue", "due", "dueAmount", "due_amount", "remaining"]))
+        : Math.max(0, total - paid);
+      return { total, paid, due };
+    }
+
     let currentTickets = [];
 
     function renderFinanceStats(tickets) {
       let total = 0, paid = 0, due = 0;
       (tickets || []).forEach((t) => {
-        const tot = numMoney(t.amountTotal ?? t.total);
-        const pd = numMoney(t.amountPaid ?? t.paid);
-        const d = t.amountDue !== undefined && t.amountDue !== "" ? numMoney(t.amountDue) : Math.max(0, tot - pd);
-        total += tot; paid += pd; due += d;
+        const a = getTicketAmounts(t);
+        total += a.total; paid += a.paid; due += a.due;
       });
       const rate = total > 0 ? Math.round((paid / total) * 100) : 0;
       document.getElementById("statMoneyTotal").textContent = "৳" + total.toLocaleString("en-US");
@@ -663,9 +688,7 @@
       const statuses = ["অপেক্ষমাণ", "যাচাইবাছাই চলছে", "প্রক্রিয়াধীন", "সম্পূর্ণ", "বাতিল"];
       tbody.innerHTML = list.map((t, idx) => {
         const code = String(t.ticketNo || t.ticket || t.ticket_id || "");
-        const tot = numMoney(t.amountTotal ?? t.total);
-        const pd = numMoney(t.amountPaid ?? t.paid);
-        const due = Math.max(0, tot - pd);
+        const { total: tot, paid: pd, due } = getTicketAmounts(t);
         const opts = statuses.map((s) => `<option value="${esc(s)}" ${s === t.status ? "selected" : ""}>${esc(s)}</option>`).join("");
         const cRec = getContactRecord(code);
         const isDone = !!cRec?.done;
@@ -676,9 +699,9 @@
             <td>${esc(t.mobile || "")}</td>
             <td>${esc(t.service || "")}</td>
             <td><span class="pill ${t.priority === "URGENT" ? "pill-warn" : ""}">${esc(t.priority || "NORMAL")}</span></td>
-            <td><input type="number" id="tkTot_${idx}" value="${tot}" ${canEditFee ? "" : "disabled"} style="width:78px;padding:5px 7px;border:1px solid #cbd5e1;border-radius:6px;" /></td>
-            <td><input type="number" id="tkPaid_${idx}" value="${pd}" ${canEditFee ? "" : "disabled"} style="width:78px;padding:5px 7px;border:1px solid #cbd5e1;border-radius:6px;" /></td>
-            <td>৳${due}</td>
+            <td><input type="number" id="tkTot_${idx}" value="${tot}" ${canEditFee ? "" : "disabled"} oninput="recalcTicketRow(${idx}, '${escAttr(code)}')" style="width:78px;padding:5px 7px;border:1px solid #cbd5e1;border-radius:6px;" /></td>
+            <td><input type="number" id="tkPaid_${idx}" value="${pd}" ${canEditFee ? "" : "disabled"} oninput="recalcTicketRow(${idx}, '${escAttr(code)}')" style="width:78px;padding:5px 7px;border:1px solid #cbd5e1;border-radius:6px;" /></td>
+            <td id="tkDue_${idx}">৳${due.toLocaleString("en-US")}</td>
             <td><select id="tkSt_${idx}" style="padding:5px 7px;border:1px solid #cbd5e1;border-radius:6px;">${opts}</select></td>
             <td>
               <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
@@ -691,6 +714,17 @@
           </tr>
         `;
       }).join("");
+    }
+
+    function recalcTicketRow(idx, ticketNo) {
+      const tot = Math.max(0, pickMoney({ v: document.getElementById("tkTot_" + idx)?.value }, ["v"]));
+      const pd = Math.max(0, pickMoney({ v: document.getElementById("tkPaid_" + idx)?.value }, ["v"]));
+      const due = Math.max(0, tot - pd);
+      const dueEl = document.getElementById("tkDue_" + idx);
+      if (dueEl) dueEl.textContent = "৳" + due.toLocaleString("en-US");
+      const target = currentTickets.find((x) => String(x.ticketNo || x.ticket || x.ticket_id || "") === String(ticketNo));
+      if (target) { target.amountTotal = tot; target.amountPaid = pd; target.amountDue = due; }
+      renderFinanceStats(currentTickets);
     }
 
     async function toggleTicketContact(idx, ticketNo) {
@@ -928,17 +962,17 @@
           const tickets = (appsData && appsData.ok && Array.isArray(appsData.applications))
             ? appsData.applications
             : (Array.isArray(data.tickets) ? data.tickets : []);
-          if (tickets.length || appsData?.ok) {
+          if (tickets.length) {
             currentTickets = tickets;
             const st = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
             st.tickets = tickets;
             localStorage.setItem(STATE_KEY, JSON.stringify(st));
-            document.getElementById("statTotal").textContent = tickets.length;
-            document.getElementById("statPending").textContent = tickets.filter((t) => !String(t.status || "").includes("সম্পূর্ণ") && !String(t.status || "").includes("বাতিল")).length;
-            document.getElementById("statDone").textContent = tickets.filter((t) => String(t.status || "").includes("সম্পূর্ণ")).length;
-            renderFinanceStats(tickets);
-            renderTickets();
           }
+          document.getElementById("statTotal").textContent = currentTickets.length;
+          document.getElementById("statPending").textContent = currentTickets.filter((t) => !String(t.status || "").includes("সম্পূর্ণ") && !String(t.status || "").includes("বাতিল")).length;
+          document.getElementById("statDone").textContent = currentTickets.filter((t) => String(t.status || "").includes("সম্পূর্ণ")).length;
+          renderFinanceStats(currentTickets);
+          renderTickets();
           meta.textContent = "Last synced: " + new Date().toLocaleTimeString("bn-BD");
         } else { meta.textContent = "Sync failed (check Apps Script response)"; }
       } catch (_) { meta.textContent = "Offline / Network error (using local cache)"; }
