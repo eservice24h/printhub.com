@@ -20,9 +20,15 @@
     .nav-links a { color:#e2e8f0; text-decoration:none; font-size:14px; padding:6px 11px; border-radius:6px; white-space:nowrap; }
     .nav-links a:hover { background:rgba(255,255,255,.1); }
     .container { flex:1; max-width:1160px; width:100%; margin:auto; padding:22px 16px 48px; }
-    .admin-tabs { display:flex; gap:8px; overflow-x:auto; white-space:nowrap; padding-bottom:6px; margin-bottom:16px; }
-    .tab-btn { background:#fff; color:var(--primary); border:1px solid var(--border); padding:9px 14px; border-radius:10px; font-size:13.5px; font-weight:700; cursor:pointer; }
+
+    /* Desktop horizontal tabs */
+    .admin-tabs { display:flex; gap:8px; flex-wrap:wrap; padding-bottom:6px; margin-bottom:16px; }
+    .tab-btn { background:#fff; color:var(--primary); border:1px solid var(--border); padding:9px 14px; border-radius:10px; font-size:13.5px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; justify-content:space-between; gap:8px; }
+    .tab-btn .tab-arrow { display:none; font-size:14px; opacity:.75; }
     .tab-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+
+    .mobile-back-bar { display:none; margin-bottom:12px; }
+
     .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px; box-shadow:0 4px 14px rgba(15,23,42,0.04); margin-bottom:16px; }
     .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px; }
     .stat-box { background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:14px; }
@@ -50,7 +56,33 @@
     .govt-card { justify-content:flex-start; text-align:left; padding:13px 14px; }
     footer { padding:16px; font-size:13px; text-align:center; color:#94a3b8; }
     footer strong { color:#2dd4bf; }
-    @media (max-width:860px) { .stats-grid { grid-template-columns:repeat(2,1fr); } .nav-links { overflow-x:auto; flex-wrap:nowrap; max-width:100%; scrollbar-width:none; } .nav-links::-webkit-scrollbar { display:none; } }
+
+    /* Mobile vertical list menu */
+    @media (max-width:860px) {
+      .stats-grid { grid-template-columns:repeat(2,1fr); }
+      .nav-links { overflow-x:auto; flex-wrap:nowrap; max-width:100%; scrollbar-width:none; }
+      .nav-links::-webkit-scrollbar { display:none; }
+      .admin-tabs {
+        display:flex;
+        flex-direction:column;
+        gap:8px;
+        background:#fff;
+        border:1px solid var(--border);
+        border-radius:16px;
+        padding:12px;
+        box-shadow:0 4px 14px rgba(15,23,42,0.04);
+      }
+      .tab-btn {
+        width:100%;
+        padding:13px 16px;
+        border-radius:12px;
+        font-size:15px;
+        background:#f8fafc;
+      }
+      .tab-btn .tab-arrow { display:inline; }
+      .mobile-back-bar { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+      .card { padding:16px; }
+    }
   </style>
 </head>
 <body>
@@ -80,37 +112,42 @@
       </div>
     </div>
 
-    <div class="admin-tabs" id="adminTabs">
-      <button type="button" class="tab-btn active" data-tab="home" onclick="switchAdminTab('home')">Home Desk</button>
-      <button type="button" class="tab-btn" data-tab="overview" onclick="switchAdminTab('overview')">Overview</button>
-      <button type="button" class="tab-btn" data-tab="tickets" onclick="switchAdminTab('tickets')">Tickets & Receipts</button>
-      <button type="button" class="tab-btn" data-tab="staff" onclick="switchAdminTab('staff')">Staff & Roles</button>
-      <button type="button" class="tab-btn" data-tab="formBuilder" onclick="switchAdminTab('formBuilder')">Form Builder</button>
-      <button type="button" class="tab-btn" data-tab="services" onclick="switchAdminTab('services')">Digital Services</button>
-      <button type="button" class="tab-btn" data-tab="orders" onclick="switchAdminTab('orders')">Print & Orders</button>
-      <button type="button" class="tab-btn" data-tab="govt" onclick="switchAdminTab('govt')">Govt Sites</button>
-      <button type="button" class="tab-btn" data-tab="payments" onclick="switchAdminTab('payments')">Payment Methods</button>
-      <button type="button" class="tab-btn" data-tab="calculator" onclick="switchAdminTab('calculator')">Calculator</button>
-      <button type="button" class="tab-btn" data-tab="logs" onclick="switchAdminTab('logs')">Logs</button>
+    <div class="admin-tabs" id="adminTabs" role="navigation" aria-label="Admin Sections">
+      <button type="button" class="tab-btn active" data-tab="home" onclick="switchAdminTab('home')"><span>Home Desk</span><span class="tab-arrow">→</span></button>
+      <button type="button" class="tab-btn" data-tab="overview" onclick="switchAdminTab('overview')"><span>Overview</span><span class="tab-arrow">→</span></button>
+      <button type="button" class="tab-btn" data-tab="tickets" onclick="switchAdminTab('tickets')"><span>Tickets & Receipts</span><span class="tab-arrow">→</span></button>
+      <button type="button" class="tab-btn" data-tab="staff" onclick="switchAdminTab('staff')"><span>Staff & Roles</span><span class="tab-arrow">→</span></button>
+      <button type="button" class="tab-btn" data-tab="formBuilder" onclick="switchAdminTab('formBuilder')"><span>Form Builder</span><span class="tab-arrow">→</span></button>
+      <button type="button" class="tab-btn" data-tab="services" onclick="switchAdminTab('services')"><span>Digital Services</span><span class="tab-arrow">→</span></button>
+      <button type="button" class="tab-btn" data-tab="orders" onclick="switchAdminTab('orders')"><span>Print & Orders</span><span class="tab-arrow">→</span></button>
+      <button type="button" class="tab-btn" data-tab="govt" onclick="switchAdminTab('govt')"><span>Govt Sites</span><span class="tab-arrow">→</span></button>
+      <button type="button" class="tab-btn" data-tab="payments" onclick="switchAdminTab('payments')"><span>Payment Methods</span><span class="tab-arrow">→</span></button>
+      <button type="button" class="tab-btn" data-tab="calculator" onclick="switchAdminTab('calculator')"><span>Calculator</span><span class="tab-arrow">→</span></button>
+      <button type="button" class="tab-btn" data-tab="logs" onclick="switchAdminTab('logs')"><span>Logs</span><span class="tab-arrow">→</span></button>
     </div>
 
-    <!-- 0. Home Desk -->
+    <div class="mobile-back-bar" id="mobileBackBar">
+      <button type="button" class="btn btn-sm btn-outline" onclick="scrollToAdminTabs()">↑ Menu List</button>
+      <span id="mobileActiveTabLabel" style="font-size:13px;font-weight:700;color:var(--primary);">Home Desk</span>
+    </div>
+
+    <!-- 0. Home Desk (Empty by default) -->
     <section id="tab-home" class="admin-tab-panel">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
           <div>
             <h3>Home Desk</h3>
-            <p style="font-size:13px;color:var(--muted);">Quick access to Voter List and essential service portals.</p>
+            <p style="font-size:13px;color:var(--muted);">Custom internal workspace (empty by default). All govt links are inside the Govt Sites tab.</p>
           </div>
-          <input type="text" id="homeDeskSearch" oninput="renderHomeDeskItems()" placeholder="Search Voter List, NID, BDRIS..." style="padding:8px 12px;border:1px solid #cbd5e1;border-radius:9px;width:240px;" />
+          <input type="text" id="homeDeskSearch" oninput="renderHomeDeskItems()" placeholder="Search Home Desk..." style="padding:8px 12px;border:1px solid #cbd5e1;border-radius:9px;width:240px;" />
         </div>
 
         <div id="homeDeskAddBox" style="display:none;margin-bottom:14px;">
           <div class="create-grid">
-            <input type="text" id="newHomeTitle" placeholder="Item Title (e.g. Police Clearance)" />
-            <input type="text" id="newHomeCat" placeholder="Category (e.g. Voter / NID)" />
-            <input type="text" id="newHomeUrl" placeholder="URL (e.g. voter-slip.html or https://...)" />
-            <button type="button" class="btn" onclick="addHomeDeskItem()">+ Add to List</button>
+            <input type="text" id="newHomeTitle" placeholder="Item Title" />
+            <input type="text" id="newHomeCat" placeholder="Category" />
+            <input type="text" id="newHomeUrl" placeholder="URL (optional)" />
+            <button type="button" class="btn" onclick="addHomeDeskItem()">+ Add to Desk</button>
           </div>
         </div>
 
@@ -288,23 +325,37 @@
       <div class="card"><h3>Design & Printing Orders</h3><div style="font-size:14px;color:var(--muted);">ব্যানার, ভিজিটিং কার্ড, ক্যাশ মেমো ও প্রিন্ট অর্ডার।</div></div>
     </section>
 
-    <!-- 7. Govt Sites -->
+    <!-- 7. Govt Sites (All 20 English Portals + Voter List) -->
     <section id="tab-govt" class="admin-tab-panel" style="display:none;">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
           <div>
             <h3>Govt Sites Quick Launcher</h3>
-            <p style="font-size:13px;color:var(--muted);">সব সরকারি সার্ভারের সরাসরি লিংক—নতুন ট্যাবে খুলবে।</p>
+            <p style="font-size:13px;color:var(--muted);">All 20 quick links including Voter List and essential Bangladesh government portals.</p>
           </div>
-          <input type="text" id="govtSearchInput" oninput="filterGovtSites()" placeholder="NID, BDRIS, Passport, Tax..." style="padding:8px 12px;border:1px solid #cbd5e1;border-radius:9px;width:250px;" />
+          <input type="text" id="govtSearchInput" oninput="filterGovtSites()" placeholder="Voter List, NID, BDRIS, Passport..." style="padding:8px 12px;border:1px solid #cbd5e1;border-radius:9px;width:250px;" />
         </div>
         <div id="govtSitesGrid" class="create-grid">
-          <a class="btn btn-outline govt-card govt-item" data-title="NID Services Portal নির্বাচন কমিশন" href="https://services.nidw.gov.bd/nid-pub" target="_blank" rel="noopener noreferrer">🪪 NID Services Portal (EC)</a>
-          <a class="btn btn-outline govt-card govt-item" data-title="BDRIS জন্ম নিবন্ধন" href="https://bdris.gov.bd/" target="_blank" rel="noopener noreferrer">👶 জন্ম নিবন্ধন আবেদন (BDRIS)</a>
-          <a class="btn btn-outline govt-card govt-item" data-title="BDRIS Verify যাচাই" href="https://everify.bdris.gov.bd/" target="_blank" rel="noopener noreferrer">✅ জন্ম নিবন্ধন যাচাই</a>
-          <a class="btn btn-outline govt-card govt-item" data-title="e-Passport পাসপোর্ট" href="https://www.epassport.gov.bd/" target="_blank" rel="noopener noreferrer">🛂 e-Passport Portal</a>
-          <a class="btn btn-outline govt-card govt-item" data-title="NBR e-Tax e-TIN" href="https://etaxnbr.gov.bd/" target="_blank" rel="noopener noreferrer">💼 NBR e-Tax / e-TIN</a>
-          <a class="btn btn-outline govt-card govt-item" data-title="National Portal বাংলাদেশ বাতায়ন" href="https://bangladesh.gov.bd/" target="_blank" rel="noopener noreferrer">🇧🇩 জাতীয় তথ্য বাতায়ন</a>
+          <a class="btn btn-outline govt-card govt-item" data-title="Voter List Palash Ghorashal voter-slip" href="voter-slip.html">Voter List</a>
+          <a class="btn btn-outline govt-card govt-item" data-title="NID Online Copy EC" href="https://services.nidw.gov.bd/nid-pub" target="_blank" rel="noopener noreferrer">NID Online Copy</a>
+          <a class="btn btn-outline govt-card govt-item" data-title="NID Server Copy EC" href="https://services.nidw.gov.bd/nid-pub" target="_blank" rel="noopener noreferrer">NID Server Copy</a>
+          <a class="btn btn-outline govt-card govt-item" data-title="NID Correction Reissue EC" href="https://services.nidw.gov.bd/nid-pub" target="_blank" rel="noopener noreferrer">NID Correction & Reissue</a>
+          <a class="btn btn-outline govt-card govt-item" data-title="Birth Certificate Online Copy BDRIS" href="https://bdris.gov.bd/" target="_blank" rel="noopener noreferrer">Birth Certificate Online Copy</a>
+          <a class="btn btn-outline govt-card govt-item" data-title="Birth Registration Verification BDRIS Verify" href="https://everify.bdris.gov.bd/" target="_blank" rel="noopener noreferrer">Birth Registration Verification</a>
+          <a class="btn btn-outline govt-card govt-item" data-title="Birth Certificate Correction BDRIS" href="https://bdris.gov.bd/br/correction" target="_blank" rel="noopener noreferrer">Birth Certificate Correction</a>
+          <a class="btn btn-outline govt-card govt-item" data-title="Death Registration Portal BDRIS" href="https://bdris.gov.bd/" target="_blank" rel="noopener noreferrer">Death Registration Portal</a>
+          <a class="btn btn-outline govt-card govt-item" data-title="e-Passport Application Portal" href="https://www.epassport.gov.bd/" target="_blank" rel="noopener noreferrer">e-Passport Application Portal</a>
+          <a class="btn btn-outline govt-card govt-item" data-title="e-TIN Registration NBR Tax" href="https://secure.incometax.gov.bd/TINHome" target="_blank" rel="noopener noreferrer">e-TIN Registration (NBR)</a>
+          <a class="btn btn-outline govt-card govt-item" data-title="e-Tax Return Portal NBR" href="https://etaxnbr.gov.bd/" target="_blank" rel="noopener noreferrer">e-Tax Return Portal</a>
+          <a class="btn btn-outline govt-card govt-item" data-title="Police Clearance Certificate PCC" href="https://pcc.police.gov.bd/" target="_blank" rel="noopener noreferrer">Police Clearance Certificate</a>
+          <a class="btn btn-outline govt-card govt-item" data-title="BRTA Service Portal BSP Transport" href="https://bsp.brta.gov.bd/" target="_blank" rel="noopener noreferrer">BRTA Service Portal (BSP)</a>
+          <a class="btn btn-outline govt-card govt-item" data-title="Land e-Mutation Khatian" href="https://mutation.land.gov.bd/" target="_blank" rel="noopener noreferrer">Land e-Mutation & Khatian</a>
+          <a class="btn btn-outline govt-card govt-item" data-title="Land Tax Payment LD Tax" href="https://ldtax.gov.bd/" target="_blank" rel="noopener noreferrer">Land Tax Payment (LD Tax)</a>
+          <a class="btn btn-outline govt-card govt-item" data-title="BMET Ami Probashi Foreign" href="https://www.amiprobashi.com/" target="_blank" rel="noopener noreferrer">BMET / Ami Probashi Portal</a>
+          <a class="btn btn-outline govt-card govt-item" data-title="Surokkha Vaccine Certificate Health" href="https://surokkha.gov.bd/" target="_blank" rel="noopener noreferrer">Surokkha Vaccine Certificate</a>
+          <a class="btn btn-outline govt-card govt-item" data-title="Education Board Result" href="http://www.educationboardresults.gov.bd/" target="_blank" rel="noopener noreferrer">Education Board Result</a>
+          <a class="btn btn-outline govt-card govt-item" data-title="National University Portal NU Education" href="https://www.nu.ac.bd/" target="_blank" rel="noopener noreferrer">National University Portal</a>
+          <a class="btn btn-outline govt-card govt-item" data-title="National Web Portal BD Govt" href="https://bangladesh.gov.bd/" target="_blank" rel="noopener noreferrer">National Web Portal (BD)</a>
         </div>
       </div>
     </section>
@@ -412,31 +463,8 @@
     const SESSION_KEYS = ["tph_admin_session", "tph_admin_session_v1", "tph_user_session_v1"];
     const STATE_KEY = "tph_admin_state_v1";
     const FORM_CFG_KEY = "tph_apply_form_cfg_v1";
-    const HOME_DESK_KEY = "tph_admin_home_desk_v1";
+    const HOME_DESK_KEY = "tph_admin_home_desk_custom_v1";
     const BACKEND_URL = "https://script.google.com/macros/s/AKfycbzZoNWvsAuona01bYbJsfC3hUwwh85xQoG2FF6r4DHQw5A5JQBCqo_Xoe69ngkCinby/exec";
-
-    const DEFAULT_HOME_DESK = [
-      { title: "Voter List", cat: "Voter Directory", url: "voter-slip.html" },
-      { title: "NID Online Copy", cat: "NID Service", url: "https://services.nidw.gov.bd/nid-pub" },
-      { title: "NID Server Copy", cat: "NID Service", url: "https://services.nidw.gov.bd/nid-pub" },
-      { title: "NID Correction & Reissue", cat: "NID Service", url: "https://services.nidw.gov.bd/nid-pub" },
-      { title: "Birth Certificate Online Copy", cat: "BDRIS", url: "https://bdris.gov.bd/" },
-      { title: "Birth Registration Verification", cat: "BDRIS Verify", url: "https://everify.bdris.gov.bd/" },
-      { title: "Birth Certificate Correction", cat: "BDRIS", url: "https://bdris.gov.bd/br/correction" },
-      { title: "Death Registration Portal", cat: "BDRIS", url: "https://bdris.gov.bd/" },
-      { title: "e-Passport Application Portal", cat: "Passport", url: "https://www.epassport.gov.bd/" },
-      { title: "e-TIN Registration (NBR)", cat: "Tax", url: "https://secure.incometax.gov.bd/TINHome" },
-      { title: "e-Tax Return Portal", cat: "Tax", url: "https://etaxnbr.gov.bd/" },
-      { title: "Police Clearance Certificate", cat: "Verification", url: "https://pcc.police.gov.bd/" },
-      { title: "BRTA Service Portal (BSP)", cat: "Transport", url: "https://bsp.brta.gov.bd/" },
-      { title: "Land e-Mutation & Khatian", cat: "Land Service", url: "https://mutation.land.gov.bd/" },
-      { title: "Land Tax Payment (LD Tax)", cat: "Land Service", url: "https://ldtax.gov.bd/" },
-      { title: "BMet / Ami Probashi Portal", cat: "Foreign", url: "https://www.amiprobashi.com/" },
-      { title: "Surokkha Vaccine Certificate", cat: "Health", url: "https://surokkha.gov.bd/" },
-      { title: "Education Board Result", cat: "Education", url: "http://www.educationboardresults.gov.bd/" },
-      { title: "National University Portal", cat: "Education", url: "https://www.nu.ac.bd/" },
-      { title: "National Web Portal (BD)", cat: "Govt Portal", url: "https://bangladesh.gov.bd/" }
-    ];
 
     const DEFAULT_STAFF = [
       { staff_id:"STF-001", name:"Istiake Jahan Mahin Bhuyan", email:"graphicstudio2026@gmail.com", category:"Super Admin", designation:"Founder & Graphic Designer", branch_hub:"Tech & Print Hub / Bhuiyan Offset Printing Press", status:"Active" },
@@ -490,17 +518,32 @@
     updateClock(); setInterval(updateClock, 1000);
 
     function switchAdminTab(tabName) {
-      document.querySelectorAll("#adminTabs .tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
+      let activeLabel = "";
+      document.querySelectorAll("#adminTabs .tab-btn").forEach((b) => {
+        const isMatch = b.dataset.tab === tabName;
+        b.classList.toggle("active", isMatch);
+        if (isMatch) activeLabel = b.querySelector("span")?.textContent || tabName;
+      });
       document.querySelectorAll(".admin-tab-panel").forEach((p) => { p.style.display = p.id === "tab-" + tabName ? "block" : "none"; });
+      const lbl = document.getElementById("mobileActiveTabLabel");
+      if (lbl) lbl.textContent = activeLabel;
+      if (window.matchMedia("(max-width:860px)").matches) {
+        const panel = document.getElementById("tab-" + tabName);
+        panel?.scrollIntoView({ behavior:"smooth", block:"start" });
+      }
+    }
+
+    function scrollToAdminTabs() {
+      document.getElementById("adminTabs")?.scrollIntoView({ behavior:"smooth", block:"start" });
     }
 
     /* Home Desk */
     function getHomeDeskItems() {
       try {
         const saved = JSON.parse(localStorage.getItem(HOME_DESK_KEY) || "null");
-        if (Array.isArray(saved) && saved.length) return saved;
+        if (Array.isArray(saved)) return saved;
       } catch (_) {}
-      return DEFAULT_HOME_DESK.slice();
+      return [];
     }
 
     function addHomeDeskItem() {
@@ -533,7 +576,10 @@
       const filtered = getHomeDeskItems()
         .map((item, idx) => ({ item, idx }))
         .filter(({ item }) => !q || `${item.title} ${item.cat}`.toLowerCase().includes(q));
-      if (!filtered.length) { grid.innerHTML = `<div style="color:var(--muted);font-size:13.5px;">No matching items.</div>`; return; }
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="color:var(--muted);font-size:13.5px;">Home Desk is currently empty. Add items using the form above.</div>`;
+        return;
+      }
       grid.innerHTML = filtered.map(({ item, idx }) => {
         const safeUrl = /^(https?:\/\/|[\w./-]+\.html(\?.*)?$)/i.test(item.url || "") ? item.url : "#";
         const ext = /^https?:\/\//i.test(safeUrl);
@@ -781,6 +827,16 @@
       const m = document.getElementById("billCopyMsg");
       if (m) { m.style.display = "block"; setTimeout(() => { m.style.display = "none"; }, 1800); }
     }
+
+    document.addEventListener("keydown", (e) => {
+      const panel = document.getElementById("tab-calculator");
+      if (!panel || panel.style.display === "none") return;
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+      if (/^[0-9+\-*/.]$/.test(e.key)) calcInput(e.key);
+      else if (e.key === "Enter") { e.preventDefault(); calcEquals(); }
+      else if (e.key === "Backspace") calcBack();
+      else if (e.key === "Escape") calcClear();
+    });
 
     (function loadState() {
       renderHomeDeskItems();
