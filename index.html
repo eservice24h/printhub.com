@@ -37,6 +37,15 @@
     .cta-btn:hover { background:var(--accent-hover); }
     .cta-panel p { font-size:13.5px; color:#065f46; }
     .cta-disabled-note { font-size:13.5px; color:var(--muted); background:#f1f5f9; border:1px dashed #cbd5e1; padding:10px 14px; border-radius:10px; display:inline-block; margin-bottom:8px; }
+    .payment-box { display:none; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; box-shadow:0 4px 14px rgba(15,23,42,0.04); margin-bottom:22px; }
+    .payment-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+    .payment-head h3 { font-size:18px; color:var(--primary); }
+    .payment-badge { background:#ecfdf5; color:#065f46; border:1px solid #6ee7b7; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:700; }
+    .payment-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
+    .payment-item { background:#f8fafc; border:1px solid #cbd5e1; border-radius:11px; padding:12px; }
+    .payment-item strong { display:block; font-size:13px; color:var(--primary); }
+    .payment-item span { display:block; font-size:15px; color:var(--accent); font-weight:700; margin-top:2px; word-break:break-word; }
+    .payment-note { display:none; margin-top:10px; font-size:13px; color:#475569; background:#f8fafc; padding:10px 12px; border-radius:9px; border:1px solid var(--border); }
     .section-title { font-size:21px; color:var(--primary); margin:22px 0 12px; }
     .steps-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
     .step-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
@@ -90,25 +99,38 @@
       <div class="cta-panel">
         <a href="apply.html" class="cta-btn" id="homeApplyCta" style="display:none;">ডিজিটাল সকল সার্ভিসের জন্য সরাসরি আবেদন করুন →</a>
         <div class="cta-disabled-note" id="applyUnpublishedNote">আবেদন ফরম বর্তমানে প্রকাশের অপেক্ষায় রয়েছে।</div>
-        <p id="ctaSubtext">আপনার আবেদন প্রেরণের পর অটোমেটিক একটি <strong>Ticket No (GS2026-XXXX)</strong> তৈরি হবে এবং অ্যাডমিন দেখা মাত্রই আপনার সাথে যোগাযোগ করবেন।</p>
+        <p id="ctaSubtext">আপনার আবেদন প্রেরণের পর অটোমেটিক একটি <strong>Ticket No (TPH-XXXXX)</strong> তৈরি হবে এবং অ্যাডমিন দেখা মাত্রই আপনার সাথে যোগাযোগ করবেন।</p>
       </div>
+    </section>
+
+    <section class="payment-box" id="publicPaymentBox">
+      <div class="payment-head">
+        <h3>পেমেন্ট পদ্ধতি (Payment Options)</h3>
+        <span class="payment-badge">Active</span>
+      </div>
+      <div class="payment-grid" id="publicPaymentGrid"></div>
+      <div class="payment-note" id="publicPaymentNote"></div>
     </section>
 
     <h3 class="section-title">কীভাবে সেবা গ্রহণ করবেন?</h3>
     <div class="steps-grid">
       <div class="step-card"><span class="step-num">ধাপ ১</span><h4>আবেদন জমা দিন</h4><p>আবেদন বাটন প্রকাশিত থাকলে ক্লিক করে নাম, ফোন ও কাজের বিবরণ দিয়ে সাবমিট করুন।</p></div>
-      <div class="step-card"><span class="step-num">ধাপ ২</span><h4>Ticket No সংরক্ষণ করুন</h4><p>সাবমিট করার সাথে সাথে পাওয়া GS2026-XXXX নম্বরটি সেভ করে রাখুন।</p></div>
+      <div class="step-card"><span class="step-num">ধাপ ২</span><h4>Ticket No সংরক্ষণ করুন</h4><p>সাবমিট করার সাথে সাথে পাওয়া <strong>TPH-XXXXX</strong> নম্বরটি সেভ করে রাখুন।</p></div>
       <div class="step-card"><span class="step-num">ধাপ ৩</span><h4>ট্র্যাকিং ও ডেলিভারি</h4><p>Application/Tracking পেজে গিয়ে কাজের অবস্থা দেখুন এবং কাজ শেষে রিসিটসহ সংগ্রহ করুন।</p></div>
     </div>
   </main>
 
-  <a href="https://wa.me/8801781230028" target="_blank" class="floating-wa">WhatsApp</a>
+  <a href="https://wa.me/8801781230028" target="_blank" rel="noopener noreferrer" class="floating-wa">WhatsApp</a>
   <footer><div class="footer-inner"><div>© ২০২৬ Tech & Print Hub (Graphic Studio)</div><div>Operated by <strong>Istiake Mahin</strong></div></div></footer>
 
   <script>
     const STATE_KEY = "tph_admin_state_v1";
     const FORM_CFG_KEY = "tph_apply_form_cfg_v1";
-    const BACKEND_URL = "https://script.google.com/macros/s/AKfycbx_1aLQGxcELfqG9gDB3FPf_QArGSlKlFnzSA30dw02hHjByXkyxVlEHjrbWG9q6YT98Q/exec";
+    const BACKEND_URL = "https://script.google.com/macros/s/AKfycbzZoNWvsAuona01bYbJsfC3hUwwh85xQoG2FF6r4DHQw5A5JQBCqo_Xoe69ngkCinby/exec";
+
+    function esc(v) {
+      return String(v ?? "").replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
 
     function updateBanglaClock() {
       const now = new Date();
@@ -140,10 +162,45 @@
       }
     }
 
+    function applyPaymentUI(p) {
+      const box = document.getElementById("publicPaymentBox");
+      const grid = document.getElementById("publicPaymentGrid");
+      const noteEl = document.getElementById("publicPaymentNote");
+      if (!box || !grid) return;
+
+      if (!p || !p.enabled) {
+        box.style.display = "none";
+        return;
+      }
+
+      const cards = [];
+      if (p.bkash) cards.push(`<div class="payment-item"><strong>bKash</strong><span>${esc(p.bkash)}</span></div>`);
+      if (p.nagad) cards.push(`<div class="payment-item"><strong>Nagad</strong><span>${esc(p.nagad)}</span></div>`);
+      if (p.rocket) cards.push(`<div class="payment-item"><strong>Rocket</strong><span>${esc(p.rocket)}</span></div>`);
+      if (p.bank) cards.push(`<div class="payment-item"><strong>Bank</strong><span>${esc(p.bank)}</span></div>`);
+
+      if (!cards.length) {
+        box.style.display = "none";
+        return;
+      }
+
+      grid.innerHTML = cards.join("");
+      if (p.note && noteEl) {
+        noteEl.textContent = p.note;
+        noteEl.style.display = "block";
+      } else if (noteEl) {
+        noteEl.style.display = "none";
+      }
+      box.style.display = "block";
+    }
+
     (async function syncPublishGate() {
       try {
         const cached = JSON.parse(localStorage.getItem(FORM_CFG_KEY) || "null");
-        if (cached) applyPublishUI(!!cached.published, cached.title);
+        if (cached) {
+          applyPublishUI(!!cached.published, cached.title);
+          if (cached.paymentConfig) applyPaymentUI(cached.paymentConfig);
+        }
       } catch (_) {}
       try {
         const res = await fetch(`${BACKEND_URL}?action=form_config`, { cache:"no-store" });
@@ -151,12 +208,15 @@
         if (data && data.ok) {
           const published = !!data.published;
           const title = (data.form && data.form.title) || "ডিজিটাল সকল সার্ভিসের জন্য সরাসরি আবেদন করুন";
-          localStorage.setItem(FORM_CFG_KEY, JSON.stringify({ published, ...(data.form || {}) }));
+          const paymentConfig = data.paymentConfig || null;
+          localStorage.setItem(FORM_CFG_KEY, JSON.stringify({ published, ...(data.form || {}), paymentConfig }));
           applyPublishUI(published, title);
+          applyPaymentUI(paymentConfig);
         }
       } catch (_) {}
     })();
   </script>
-  <script src="admin-bar.js?v=20261220e"></script>
+  <script src="track-bar.js?v=20261220" defer></script>
+  <script src="admin-bar.js?v=20261220e" defer></script>
 </body>
 </html>
