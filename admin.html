@@ -231,7 +231,6 @@
   </header>
 
   <main class="container">
-    <!-- Solid Slim Top Bar (No Logout) -->
     <div class="admin-topbar">
       <div class="admin-topbar-title">
         <h2>Admin Dashboard</h2>
@@ -259,7 +258,6 @@
       </div>
     </div>
 
-    <!-- Large 2-per-row Grid (Messages moved to floating bottom-right button) -->
     <div class="admin-tabs" id="adminTabs" role="navigation" aria-label="Admin Sections">
       <button type="button" class="tab-btn" data-tab="tickets" onclick="switchAdminTab('tickets')"><span class="tab-left"><span class="tab-icon">📋</span><span>Customer List</span></span></button>
       <button type="button" class="tab-btn" data-tab="home" onclick="switchAdminTab('home')"><span class="tab-left"><span class="tab-icon">🏠</span><span>Home Desk</span></span></button>
@@ -276,7 +274,6 @@
     </div>
   </main>
 
-  <!-- Separate New Interface Workspace (Full-Screen View on Click) -->
   <div class="workspace-view" id="workspaceView" role="dialog" aria-modal="true" aria-labelledby="workspaceTitle">
     <div class="workspace-inner">
       <div class="workspace-header">
@@ -287,7 +284,6 @@
         <button type="button" class="btn btn-sm btn-outline" onclick="closeWorkspace()">✕ Close</button>
       </div>
 
-      <!-- Messages & Shared Work Updates Panel -->
       <section id="tab-messages" class="admin-tab-panel" style="display:none;">
         <div class="card">
           <h3>💬 Super Admin Inbox & Replies</h3>
@@ -316,7 +312,6 @@
         </div>
       </section>
 
-      <!-- 1. Customer List -->
       <section id="tab-tickets" class="admin-tab-panel" style="display:none;">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
@@ -359,7 +354,6 @@
         </div>
       </section>
 
-      <!-- 2. Home Desk -->
       <section id="tab-home" class="admin-tab-panel" style="display:none;">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
@@ -381,7 +375,6 @@
         </div>
       </section>
 
-      <!-- 3. Overview -->
       <section id="tab-overview" class="admin-tab-panel" style="display:none;">
         <div class="stats-grid">
           <div class="stat-box"><span>Total Tickets</span><strong id="statTotal">0</strong></div>
@@ -422,7 +415,6 @@
         </div>
       </section>
 
-      <!-- 4. Staff & Roles -->
       <section id="tab-staff" class="admin-tab-panel" style="display:none;">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
@@ -497,7 +489,6 @@
         </div>
       </section>
 
-      <!-- 5. Form Builder with Live Preview -->
       <section id="tab-formBuilder" class="admin-tab-panel" style="display:none;">
         <div class="card">
           <h3>📝 Apply Form Builder & Live Preview</h3>
@@ -549,7 +540,6 @@
         </div>
       </section>
 
-      <!-- 6. Digital Services -->
       <section id="tab-services" class="admin-tab-panel" style="display:none;">
         <div class="card">
           <h3>🪪 Digital e-Service Quick Forms</h3>
@@ -564,12 +554,10 @@
         </div>
       </section>
 
-      <!-- 7. Print & Orders -->
       <section id="tab-orders" class="admin-tab-panel" style="display:none;">
         <div class="card"><h3>🖨️ Design & Printing Orders</h3><div style="font-size:14px;color:var(--muted);">ব্যানার, ভিজিটিং কার্ড, ক্যাশ মেমো ও প্রিন্ট অর্ডার।</div></div>
       </section>
 
-      <!-- 8. Govt Sites (All 20 preserved + Shared Custom Add/Sync) -->
       <section id="tab-govt" class="admin-tab-panel" style="display:none;">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
@@ -606,13 +594,12 @@
         </div>
       </section>
 
-      <!-- 9. Voter List -->
       <section id="tab-voterList" class="admin-tab-panel" style="display:none;">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
             <div>
               <h3>🗳️ ভোটার লিস্ট (জেলা → থানা → পৌরসভা/ইউনিয়ন → ওয়ার্ড)</h3>
-              <p style="font-size:13px;color:var(--muted);">নাম, জন্ম সাল এবং পিতার নাম দিয়ে সার্চ করুন অথবা প্রতিটি পেজ আলাদাভাবে ওপেন করুন।</p>
+              <p style="font-size:13px;color:var(--muted);">নাম, জন্ম সাল এবং পিতার নাম দিয়ে সার্চ করুন অথবা প্রতিটি পেজ আলাদাভাবে ওপেন করুন।</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <a href="voter-list.html?view=districts" target="_blank" rel="noopener noreferrer" class="btn btn-sm">↗ Districts Page</a>
@@ -652,9 +639,9 @@
           </div>
 
           <div class="create-grid" style="margin-bottom:12px;">
-            <input type="text" id="vlSearchName" oninput="renderVoterList()" placeholder="নাম দিয়ে সার্চ..." />
+            <input type="text" id="vlSearchName" oninput="renderVoterList()" placeholder="নাম দিয়ে সার্চ..." />
             <input type="text" id="vlSearchYear" oninput="renderVoterList()" maxlength="4" inputmode="numeric" placeholder="জন্ম সাল (যেমন: 1995 বা ১৯৯৫)" />
-            <input type="text" id="vlSearchFather" oninput="renderVoterList()" placeholder="পিতার নাম দিয়ে সার্চ..." />
+            <input type="text" id="vlSearchFather" oninput="renderVoterList()" placeholder="পিতার নাম দিয়ে সার্চ..." />
             <span class="pill" id="vlCountBadge" style="justify-self:start;">0 জন</span>
           </div>
 
@@ -696,7 +683,6 @@
         </div>
       </section>
 
-      <!-- 10. Payment Methods -->
       <section id="tab-payments" class="admin-tab-panel" style="display:none;">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
@@ -716,7 +702,6 @@
         </div>
       </section>
 
-      <!-- 11. Calculator -->
       <section id="tab-calculator" class="admin-tab-panel" style="display:none;">
         <div class="card">
           <h3>🧮 Admin Calculator</h3>
@@ -758,13 +743,12 @@
                 <div class="stat-box"><span>Due</span><strong id="billDue">৳0</strong></div>
               </div>
               <button type="button" class="btn btn-sm" onclick="copyBillingSummary()">Copy Summary</button>
-              <div class="msg-ok" id="billCopyMsg">✅ কপি হয়েছে।</div>
+              <div class="msg-ok" id="billCopyMsg">✅ কপি হয়েছে।</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 12. Logs -->
       <section id="tab-logs" class="admin-tab-panel" style="display:none;">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
@@ -777,7 +761,6 @@
     </div>
   </div>
 
-  <!-- Separate Bottom-Right Message Button -->
   <button type="button" class="fab-msg-btn" onclick="switchAdminTab('messages')" aria-label="Messages">
     <span>💬</span>
     <span>Messages</span>
@@ -796,7 +779,7 @@
     const BELL_READ_KEY = "tph_bell_last_read_v1";
     const VOTER_LIST_KEY = "tph_voter_list_master_v1";
     const GOVT_SITES_KEY = "tph_custom_govt_sites_v1";
-    const BACKEND_URL = "https://script.google.com/macros/s/AKfycbzZoNWvsAuona01bYbJsfC3hUwwh85xQoG2FF6r4DHQw5A5JQBCqo_Xoe69ngkCinby/exec";
+    const BACKEND_URL = "https://script.google.com/macros/s/AKfycbyC51-iRw6Q1z8PVOKZxe3tqSpROBhe4GKNVwWHSxEiVZX_b2pwzWEuBtW7ggQLUlo/exec";
 
     const DEFAULT_STAFF = [
       { staff_id:"STF-001", name:"Istiake Jahan Mahin Bhuyan", email:"graphicstudio2026@gmail.com", category:"Super Admin", designation:"Founder & Graphic Designer", branch_hub:"Tech & Print Hub / Bhuiyan Offset Printing Press", status:"Active" },
@@ -810,9 +793,9 @@
     const DEFAULT_NOTICES = [
       { date: "Dec 21, 2026", title: "স্বাগতম! আমাদের সকল ডিজাইন, প্রিন্টিং ও অনলাইন সার্ভিস নিয়মিত চালু রয়েছে।", href: "apply.html", active: true },
       { date: "Dec 19, 2026", title: "NID, পাসপোর্ট, ভূমি ও চাকরির আবেদনে Ticket No (TPH-XXXXX) সংরক্ষণ করুন।", href: "digital-eservice.html", active: true },
-      { date: "Dec 16, 2026", title: "ব্যানার, পোস্টার ও অফসেট প্রিন্টিংয়ের জন্য সরাসরি WhatsApp-এ যোগাযোগ করুন।", href: "design-printing.html", active: true },
+      { date: "Dec 16, 2026", title: "ব্যানার, পোস্টার ও অফসেট প্রিন্টিংয়ের জন্য সরাসরি WhatsApp-এ যোগাযোগ করুন।", href: "design-printing.html", active: true },
       { date: "Dec 14, 2026", title: "জরুরি ডকুমেন্ট টাইপিং ও ফর্ম পূরণে দ্রুত ডেলিভারি সুবিধা চালু আছে।", href: "digital-eservice.html", active: true },
-      { date: "Dec 12, 2026", title: "ফ্রি টুলস সেকশন থেকে প্রয়োজনীয় ইউটিলিটি ব্যবহার করতে পারবেন।", href: "tools.html", active: true },
+      { date: "Dec 12, 2026", title: "ফ্রি টুলস সেকশন থেকে প্রয়োজনীয় ইউটিলিটি ব্যবহার করতে পারবেন।", href: "tools.html", active: true },
       { date: "Dec 10, 2026", title: "আবেদনের সর্বশেষ অবস্থা জানতে Application/Tracking পেজ চেক করুন।", href: "apply.html", active: true }
     ];
 
@@ -1087,7 +1070,6 @@
       applyTabView(tabFromState || "");
     });
 
-    /* Shared Govt Sites Manager */
     function normalizeGovtUrl(raw) {
       const u = String(raw || "").trim();
       if (!u) return "";
@@ -1133,24 +1115,14 @@
       const url = normalizeGovtUrl(document.getElementById("govtUrlInput")?.value || "");
       if (!name || !url) return alert("Site Name এবং URL দিন।");
 
-      const entry = {
-        id: "GOV-" + Date.now(),
-        name,
-        url,
-        added_by: myEmail,
-        added_at: new Date().toISOString()
-      };
-
+      const entry = { id: "GOV-" + Date.now(), name, url, added_by: myEmail, added_at: new Date().toISOString() };
       customGovtSites.unshift(entry);
       localStorage.setItem(GOVT_SITES_KEY, JSON.stringify(customGovtSites));
       renderCustomGovtSites();
 
       document.getElementById("govtNameInput").value = "";
       document.getElementById("govtUrlInput").value = "";
-
-      try {
-        await postBackend({ action: "save_govt_site", site: entry, sites: customGovtSites });
-      } catch (_) {}
+      try { await postBackend({ action: "save_govt_site", site: entry, sites: customGovtSites }); } catch (_) {}
     }
 
     async function removeSharedGovtSite(idx) {
@@ -1158,12 +1130,9 @@
       customGovtSites.splice(idx, 1);
       localStorage.setItem(GOVT_SITES_KEY, JSON.stringify(customGovtSites));
       renderCustomGovtSites();
-      try {
-        await postBackend({ action: "save_govt_sites", sites: customGovtSites });
-      } catch (_) {}
+      try { await postBackend({ action: "save_govt_sites", sites: customGovtSites }); } catch (_) {}
     }
 
-    /* Form Builder Live Preview */
     function renderFormPreview() {
       const title = document.getElementById("fbTitle")?.value || "";
       const subtitle = document.getElementById("fbSubtitle")?.value || "";
@@ -1198,7 +1167,6 @@
     }
     function removeFormField(i) { fbFields.splice(i, 1); renderFormPreview(); }
 
-    /* Voter List Manager */
     function loadVoterList() { try { voterListData = JSON.parse(localStorage.getItem(VOTER_LIST_KEY) || "[]") || []; } catch (_) { voterListData = []; } }
     function initVlDistricts() {
       const distSel = document.getElementById("vlDistrict");
@@ -1249,7 +1217,7 @@
       const tbody = document.getElementById("vlTableBody");
       if (!tbody) return;
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="8" style="color:var(--muted);">এই ফিল্টার বা নাম/জন্ম সাল/পিতার নামে কোনো ভোটার পাওয়া যায়নি।</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" style="color:var(--muted);">এই ফিল্টার বা নাম/জন্ম সাল/পিতার নামে কোনো ভোটার পাওয়া যায়নি।</td></tr>`;
         return;
       }
       tbody.innerHTML = filtered.map(v => {
@@ -1287,7 +1255,7 @@
       try { await postBackend({ action: "add_voter_entry", voter: entry }); } catch (_) {}
       ["vlAddName","vlAddFather","vlAddVoterNo","vlAddDob","vlAddArea","vlAddFileUrl"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
       const msg = document.getElementById("vlMsg");
-      if (msg) { msg.textContent = "✅ ভোটার তথ্য যুক্ত হয়েছে।"; msg.style.display = "block"; }
+      if (msg) { msg.textContent = "✅ ভোটার তথ্য যুক্ত হয়েছে।"; msg.style.display = "block"; }
       renderVoterList();
     }
 
@@ -1328,10 +1296,24 @@
     }
     async function persistNotices() {
       localStorage.setItem(NOTICE_KEY, JSON.stringify(adminNotices));
-      try { await postBackend({ action: "save_notices", notices: adminNotices }); } catch (_) {}
       const ok = document.getElementById("noticeMsg");
-      ok.textContent = "✅ নোটিশ সেভ ও সিঙ্ক হয়েছে।"; ok.style.display = "block";
-      setTimeout(() => { ok.style.display = "none"; }, 2200);
+      const err = document.getElementById("noticeErr");
+      ok.style.display = "none";
+      err.style.display = "none";
+      try {
+        const res = await postBackend({ action: "save_notices", notices: adminNotices });
+        if (res && res.ok) {
+          ok.textContent = "✅ নোটিশ সেভ ও সবার জন্য সিঙ্ক হয়েছে।";
+          ok.style.display = "block";
+          setTimeout(() => { ok.style.display = "none"; }, 2500);
+        } else {
+          err.textContent = "⚠️ সার্ভারে সেভ হয়নি: " + (res?.error || "আবার লগইন করুন");
+          err.style.display = "block";
+        }
+      } catch (_) {
+        err.textContent = "⚠️ সার্ভারের সাথে সংযোগ করা যায়নি।";
+        err.style.display = "block";
+      }
     }
     async function saveNoticeItem() {
       const title = (document.getElementById("nTitle").value || "").trim();
@@ -1619,6 +1601,6 @@
       if (session) syncFromSheet();
     })();
   </script>
-  <script src="admin-bar.js?v=20261220e"></script>
+  <script src="admin-bar.js?v=20261221r"></script>
 </body>
 </html>
