@@ -1,6 +1,6 @@
 /**
  * Tech & Print Hub (Graphic Studio) - Global Ticket Tracking Bar
- * Usage: <script src="track-bar.js?v=20261220" defer></script>
+ * Usage: <script src="track-bar.js?v=20261221" defer></script>
  */
 (function () {
   if (window.__tphTrackBarLoaded) return;
@@ -8,7 +8,8 @@
 
   const API_URL =
     window.TPH_API_URL ||
-    "https://script.google.com/macros/s/AKfycbzZoNWvsAuona01bYbJsfC3hUwwh85xQoG2FF6r4DHQw5A5JQBCqo_Xoe69ngkCinby/exec";
+    window.TPH_BACKEND_URL ||
+    "https://script.google.com/macros/s/AKfycbyC51-iRw6Q1z8PVOKZxe3tqSpROBhe4GKNVwWHSxEiVZX_b2pwzWEuBtW7ggQLUlo/exec";
 
   const style = document.createElement("style");
   style.textContent = `
@@ -69,6 +70,7 @@
       white-space:nowrap;
     }
     .tph-track-btn:hover{background:#115e59;}
+    .tph-track-btn:disabled{opacity:.65;cursor:not-allowed;}
     .tph-track-link{
       color:#cbd5e1;
       text-decoration:none;
@@ -118,7 +120,11 @@
       cursor:pointer;
     }
     .tph-track-print:hover{background:rgba(45,212,191,.14);}
-    @media print{.tph-track-bar{display:none!important;}}
+    @media print{
+      .tph-track-form, .tph-track-link, .tph-track-print{display:none!important;}
+      .tph-track-bar{background:#fff;color:#0f172a;border:none;}
+      .tph-track-result{background:#fff;color:#0f172a;border:1px solid #cbd5e1;}
+    }
   `;
   document.head.appendChild(style);
 
@@ -130,9 +136,9 @@
 
   function statusClass(st) {
     const s = String(st || "");
-    if (s.includes("সম্পূর্ণ")) return "ok";
-    if (s.includes("বাতিল")) return "bad";
-    if (s.includes("প্রক্রিয়াধীন") || s.includes("প্রক্রিয়াধীন") || s.includes("যাচাই")) return "warn";
+    if (s.includes("সম্পূর্ণ") || s.toLowerCase().includes("completed")) return "ok";
+    if (s.includes("বাতিল") || s.toLowerCase().includes("cancel")) return "bad";
+    if (s.includes("প্রক্রিয়াধীন") || s.includes("যাচাই") || s.toLowerCase().includes("pending")) return "warn";
     return "";
   }
 
@@ -170,7 +176,7 @@
     }
 
     const params = new URLSearchParams(location.search);
-    const preset = params.get("ticket") || params.get("track") || "";
+    const preset = (params.get("ticket") || params.get("track") || "").trim();
     const input = document.getElementById("tphTrackBarInput");
     if (preset) {
       input.value = preset;
@@ -199,11 +205,15 @@
     resBox.textContent = "তথ্য যাচাই করা হচ্ছে...";
     resBox.style.display = "flex";
 
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+
     try {
       const resp = await fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "track_ticket", query: query })
+        body: JSON.stringify({ action: "track_ticket", query: query }),
+        signal: controller.signal
       });
       const data = await resp.json();
 
@@ -215,9 +225,9 @@
 
       const r = data.record;
       const status = r.status || "অপেক্ষমাণ";
-      const total = r.amountTotal ?? 0;
-      const paid = r.amountPaid ?? 0;
-      const due = r.amountDue !== undefined && r.amountDue !== "" ? r.amountDue : Math.max(0, Number(total) - Number(paid));
+      const total = Number(r.amountTotal ?? 0) || 0;
+      const paid = Number(r.amountPaid ?? 0) || 0;
+      const due = r.amountDue !== undefined && r.amountDue !== "" ? Number(r.amountDue) : Math.max(0, total - paid);
 
       resBox.className = "tph-track-result";
       resBox.innerHTML =
@@ -229,10 +239,14 @@
         `Total: ৳${esc(total)} | Paid: ৳${esc(paid)} | Due: ৳${esc(due)}` +
         `</div>` +
         `<button type="button" class="tph-track-print" onclick="window.print()">Print</button>`;
-    } catch (_) {
+    } catch (err) {
       resBox.className = "tph-track-result err";
-      resBox.textContent = "সার্ভারের সাথে সংযোগ করা যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।";
+      resBox.textContent =
+        err && err.name === "AbortError"
+          ? "সার্ভার সাড়া দিতে দেরি করছে। আবার চেষ্টা করুন।"
+          : "সার্ভারের সাথে সংযোগ করা যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।";
     } finally {
+      clearTimeout(timer);
       btn.disabled = false;
       btn.textContent = "খুঁজুন";
     }
