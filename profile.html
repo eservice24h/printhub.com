@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Admin Profile | Tech & Print Hub</title>
+  <title>Admin Profile | Tech &amp; Print Hub</title>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root { --primary:#0f172a; --accent:#0f766e; --bg:#f8fafc; --card:#fff; --text:#1e293b; --muted:#64748b; --border:#e2e8f0; }
@@ -45,11 +45,11 @@
 <body>
   <header>
     <div class="nav-container">
-      <a href="index.html" class="brand"><h1>Tech & Print Hub</h1><span>Graphic Studio</span></a>
+      <a href="index.html" class="brand"><h1>Tech &amp; Print Hub</h1><span>Graphic Studio</span></a>
       <nav class="nav-links" id="mainNav">
         <a href="index.html">Home</a>
         <a href="digital-eservice.html">Digital e-Service</a>
-        <a href="design-printing.html">Design & Printing</a>
+        <a href="design-printing.html">Design &amp; Printing</a>
         <a href="tools.html">Free Tools</a>
         <a href="apply.html" id="navApplyLink">Application/Tracking</a>
       </nav>
@@ -65,7 +65,7 @@
       <div class="info-grid">
         <div class="info-box"><span>Username / Email</span><strong id="profileUser">-</strong></div>
         <div class="info-box"><span>Assigned Sectors</span><strong id="profileSectors">-</strong></div>
-        <div class="info-box"><span>Workspace</span><strong>Tech & Print Hub (Palash, Narsingdi)</strong></div>
+        <div class="info-box"><span>Workspace</span><strong>Tech &amp; Print Hub (Palash, Narsingdi)</strong></div>
         <div class="info-box"><span>Session Expiry</span><strong id="profileExpiry">Active</strong></div>
       </div>
       <div class="actions">
@@ -76,7 +76,7 @@
     </section>
 
     <section class="card">
-      <h3>Display Name & Quick Note</h3>
+      <h3>Display Name &amp; Quick Note</h3>
       <form onsubmit="saveProfilePrefs(event)">
         <div class="form-group"><label for="prefDisplayName">Display Name</label><input type="text" id="prefDisplayName" /></div>
         <div class="form-group"><label for="prefNote">Personal Work Note</label><textarea id="prefNote" rows="3"></textarea></div>
@@ -86,11 +86,16 @@
     </section>
   </main>
 
-  <footer><div class="footer-inner"><div>© ২০২৬ Tech & Print Hub (Graphic Studio)</div><div>Operated by <strong>Istiake Mahin</strong></div></div></footer>
+  <footer><div class="footer-inner"><div>&copy; ২০২৬ Tech &amp; Print Hub (Graphic Studio)</div><div>Operated by <strong>Istiake Mahin</strong></div></div></footer>
 
   <script>
     const SESSION_KEYS = ["tph_admin_session", "tph_admin_session_v1", "tph_user_session_v1"];
     const PREF_KEY = "tph_admin_profile_pref_v1";
+    const GAS_KEY = "tph_eservice_gas_url_v1";
+    const DEFAULT_GAS_URL =
+      window.TPH_BACKEND_URL ||
+      window.TPH_API_URL ||
+      "https://script.google.com/macros/s/AKfycbyC51-iRw6Q1z8PVOKZxe3tqSpROBhe4GKNVwWHSxEiVZX_b2pwzWEuBtW7ggQLUlo/exec";
 
     function getSession() {
       for (const k of SESSION_KEYS) {
@@ -130,18 +135,41 @@
       document.getElementById("prefNote").value = prefs.note || "";
     }
 
-    function saveProfilePrefs(e) {
+    async function saveProfilePrefs(e) {
       e.preventDefault();
-      const prefs = { displayName: document.getElementById("prefDisplayName").value.trim(), note: document.getElementById("prefNote").value.trim() };
+      const prefs = {
+        displayName: document.getElementById("prefDisplayName").value.trim(),
+        note: document.getElementById("prefNote").value.trim()
+      };
       localStorage.setItem(PREF_KEY, JSON.stringify(prefs));
       if (prefs.displayName) {
         document.getElementById("profileName").textContent = prefs.displayName;
         document.getElementById("avatarLg").textContent = prefs.displayName.charAt(0).toUpperCase();
       }
-      const msg = document.getElementById("saveMsg"); msg.style.display = "block";
+
+      const url = (localStorage.getItem(GAS_KEY) || "").trim() || DEFAULT_GAS_URL;
+      if (url && session) {
+        try {
+          await fetch(url, {
+            method: "POST",
+            mode: "no-cors",
+            cache: "no-store",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "save_profile_pref",
+              user: session.email || session.user || "",
+              token: session.token || "",
+              prefs
+            })
+          });
+        } catch (_) {}
+      }
+
+      const msg = document.getElementById("saveMsg");
+      msg.style.display = "block";
       setTimeout(() => { msg.style.display = "none"; }, 2500);
     }
   </script>
-  <script src="admin-bar.js?v=20261220e"></script>
+  <script src="admin-bar.js?v=20261221r"></script>
 </body>
 </html>
