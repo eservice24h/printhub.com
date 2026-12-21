@@ -291,7 +291,7 @@
 
       <div class="cta-panel">
         <a href="apply.html" class="cta-btn" id="homeApplyCta" style="display:none;">ডিজিটাল সকল সার্ভিসের জন্য সরাসরি আবেদন করুন →</a>
-        <div class="cta-disabled-note" id="applyUnpublishedNote">আবেদন ফরম বর্তমানে প্রকাশের অপেক্ষায় রয়েছে।</div>
+        <div class="cta-disabled-note" id="applyUnpublishedNote">আবেদন ফরম বর্তমানে প্রকাশের অপেক্ষায় রয়েছে।</div>
         <p id="ctaSubtext">আপনার আবেদন প্রেরণের পর অটোমেটিক একটি <strong>Ticket No (TPH-XXXXX)</strong> তৈরি হবে এবং অ্যাডমিন দেখা মাত্রই আপনার সাথে যোগাযোগ করবেন।</p>
       </div>
     </section>
@@ -319,9 +319,9 @@
     <section class="steps-block">
       <h3 class="section-title">কীভাবে সেবা গ্রহণ করবেন?</h3>
       <div class="steps-grid">
-        <div class="step-card"><span class="step-num">ধাপ ১</span><h4>আবেদন জমা দিন</h4><p>আবেদন বাটন প্রকাশিত থাকলে ক্লিক করে নাম, ফোন ও কাজের বিবরণ দিয়ে সাবমিট করুন।</p></div>
-        <div class="step-card"><span class="step-num">ধাপ ২</span><h4>Ticket No সংরক্ষণ করুন</h4><p>সাবমিট করার সাথে সাথে পাওয়া <strong>TPH-XXXXX</strong> নম্বরটি সেভ করে রাখুন।</p></div>
-        <div class="step-card"><span class="step-num">ধাপ ৩</span><h4>ট্র্যাকিং ও ডেলিভারি</h4><p>Application/Tracking পেজে গিয়ে কাজের অবস্থা দেখুন এবং কাজ শেষে রিসিটসহ সংগ্রহ করুন।</p></div>
+        <div class="step-card"><span class="step-num">ধাপ ১</span><h4>আবেদন জমা দিন</h4><p>আবেদন বাটন প্রকাশিত থাকলে ক্লিক করে নাম, ফোন ও কাজের বিবরণ দিয়ে সাবমিট করুন।</p></div>
+        <div class="step-card"><span class="step-num">ধাপ ২</span><h4>Ticket No সংরক্ষণ করুন</h4><p>সাবমিট করার সাথে সাথে পাওয়া <strong>TPH-XXXXX</strong> নম্বরটি সেভ করে রাখুন।</p></div>
+        <div class="step-card"><span class="step-num">ধাপ ৩</span><h4>ট্র্যাকিং ও ডেলিভারি</h4><p>Application/Tracking পেজে গিয়ে কাজের অবস্থা দেখুন এবং কাজ শেষে রিসিটসহ সংগ্রহ করুন।</p></div>
       </div>
     </section>
   </main>
@@ -333,7 +333,7 @@
     const STATE_KEY = "tph_admin_state_v1";
     const NOTICE_KEY = "tph_notices_v1";
     const FORM_CFG_KEY = "tph_apply_form_cfg_v1";
-    const BACKEND_URL = "https://script.google.com/macros/s/AKfycbzZoNWvsAuona01bYbJsfC3hUwwh85xQoG2FF6r4DHQw5A5JQBCqo_Xoe69ngkCinby/exec";
+    const BACKEND_URL = "https://script.google.com/macros/s/AKfycbyC51-iRw6Q1z8PVOKZxe3tqSpROBhe4GKNVwWHSxEiVZX_b2pwzWEuBtW7ggQLUlo/exec";
 
     window.TPH_DOTS_MENU_ITEMS = [
       { label: "Home", href: "index.html" },
@@ -347,19 +347,20 @@
 
     (function lockHeaderNav() {
       const allowed = new Set(["index.html", "digital-eservice.html", "design-printing.html", "tools.html"]);
+      const nav = document.getElementById("mainNav");
+      if (!nav) return;
+      let busy = false;
       const enforce = () => {
-        const nav = document.getElementById("mainNav");
-        if (!nav) return;
+        if (busy) return;
+        busy = true;
         nav.querySelectorAll("a").forEach((a) => {
           const file = (a.getAttribute("href") || "").split("?")[0].split("/").pop();
           if (!allowed.has(file)) a.remove();
         });
+        busy = false;
       };
       enforce();
-      const header = document.querySelector("header");
-      if (header) {
-        new MutationObserver(enforce).observe(header, { childList: true, subtree: true });
-      }
+      new MutationObserver(enforce).observe(nav, { childList: true });
     })();
 
     function esc(v) {
@@ -385,9 +386,9 @@
       const fallbackNotices = [
         { date: "Dec 21, 2026", title: "স্বাগতম! আমাদের সকল ডিজাইন, প্রিন্টিং ও অনলাইন সার্ভিস নিয়মিত চালু রয়েছে।", href: "apply.html", active: true },
         { date: "Dec 19, 2026", title: "NID, পাসপোর্ট, ভূমি ও চাকরির আবেদনে Ticket No (TPH-XXXXX) সংরক্ষণ করুন।", href: "digital-eservice.html", active: true },
-        { date: "Dec 16, 2026", title: "ব্যানার, পোস্টার ও অফসেট প্রিন্টিংয়ের জন্য সরাসরি WhatsApp-এ যোগাযোগ করুন।", href: "design-printing.html", active: true },
+        { date: "Dec 16, 2026", title: "ব্যানার, পোস্টার ও অফসেট প্রিন্টিংয়ের জন্য সরাসরি WhatsApp-এ যোগাযোগ করুন।", href: "design-printing.html", active: true },
         { date: "Dec 14, 2026", title: "জরুরি ডকুমেন্ট টাইপিং ও ফর্ম পূরণে দ্রুত ডেলিভারি সুবিধা চালু আছে।", href: "digital-eservice.html", active: true },
-        { date: "Dec 12, 2026", title: "ফ্রি টুলস সেকশন থেকে প্রয়োজনীয় ইউটিলিটি ব্যবহার করতে পারবেন।", href: "tools.html", active: true },
+        { date: "Dec 12, 2026", title: "ফ্রি টুলস সেকশন থেকে প্রয়োজনীয় ইউটিলিটি ব্যবহার করতে পারবেন।", href: "tools.html", active: true },
         { date: "Dec 10, 2026", title: "আবেদনের সর্বশেষ অবস্থা জানতে Application/Tracking পেজ চেক করুন।", href: "apply.html", active: true }
       ];
 
@@ -405,7 +406,7 @@
       } catch (_) {}
 
       if (!notices.length) {
-        listEl.innerHTML = '<div class="notice-item"><div class="notice-title">বর্তমানে কোনো সক্রিয় নোটিশ নেই।</div></div>';
+        listEl.innerHTML = '<div class="notice-item"><div class="notice-title">বর্তমানে কোনো সক্রিয় নোটিশ নেই।</div></div>';
         return;
       }
 
@@ -425,6 +426,7 @@
       const ctaBtn = document.getElementById("homeApplyCta");
       const note = document.getElementById("applyUnpublishedNote");
       const sub = document.getElementById("ctaSubtext");
+      if (!ctaBtn || !note || !sub) return;
       if (published) {
         ctaBtn.style.display = "inline-block";
         if (title) ctaBtn.textContent = `${title} →`;
