@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Free Tools | Tech & Print Hub</title>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -22,31 +22,40 @@
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Hind Siliguri', sans-serif; }
-    body { background-color: var(--bg); color: var(--text); line-height: 1.5; }
+    body { background-color: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-x: hidden; }
 
     /* Header & Footer */
-    header, footer { background: var(--primary); color: #e2e8f0; }
+    header, footer { background: var(--primary); color: #e2e8f0; flex-shrink: 0; }
     header { position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
-    .nav-container { max-width: 1120px; margin: auto; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; position: relative; }
-    .brand { display: flex; flex-direction: column; text-decoration: none; color: #fff; }
-    .brand h1 { font-size: 20px; font-weight: 700; line-height: 1.1; }
-    .brand span { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
-    .nav-links { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .nav-links a, .nav-links button.nav-logout-btn { color: #e2e8f0; text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 6px; transition: 0.2s; white-space: nowrap; border: none; background: transparent; cursor: pointer; }
+    .nav-container { max-width: 1120px; margin: auto; padding: 0 16px; min-height: 58px; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: relative; }
+    .brand { display: flex; flex-direction: column; text-decoration: none; color: #fff; flex-shrink: 0; }
+    .brand h1 { font-size: 19px; font-weight: 700; line-height: 1.1; }
+    .brand span { font-size: 10.5px; color: #cbd5e1; margin-top: 1px; }
+    .nav-links { display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; margin-left: auto; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 13px; padding: 5px 10px; border-radius: 6px; transition: 0.2s; white-space: nowrap; }
     .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.15); color: #fff; }
-    .nav-links a.admin-link { background: rgba(15, 118, 110, 0.35); border: 1px solid #0f766e; color: #fff; font-weight: 600; }
-    .nav-links a.admin-link:hover { background: #0f766e; }
-    .nav-links button.nav-logout-btn { background: #dc2626; color: #fff; font-weight: 600; border: 1px solid #f87171; }
-    .nav-links button.nav-logout-btn:hover { background: #b91c1c; }
-    .mobile-menu-btn { display: none; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); color: #fff; width: 40px; height: 40px; border-radius: 8px; cursor: pointer; align-items: center; justify-content: center; }
+
+    .tph-dots-wrap {
+      display: inline-flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      gap: 8px !important;
+      margin-left: 8px !important;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1200;
+    }
+    .tph-avatar-btn { order: 1 !important; display: inline-flex !important; }
+    .tph-dots-btn { order: 2 !important; display: inline-flex !important; }
+    .tph-dots-menu { z-index: 2500 !important; }
 
     /* Main Container */
-    .container { max-width: 1120px; margin: auto; padding: 24px 16px 40px; }
+    main.container { flex: 1; width: 100%; max-width: 1120px; margin: auto; padding: 24px 16px 40px; }
     .page-header { text-align: center; margin-bottom: 24px; }
     .page-header h2 { font-size: 26px; color: var(--primary); margin-bottom: 6px; }
     .page-header p { color: var(--muted); font-size: 14.5px; }
     .search-bar { max-width: 480px; margin: 16px auto 0; }
-    .search-bar input { width: 100%; padding: 11px 16px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; outline: none; }
+    .search-bar input { width: 100%; padding: 11px 16px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; outline: none; background: #fff; }
     .search-bar input:focus { border-color: var(--accent); }
 
     /* Tools Grid */
@@ -133,21 +142,22 @@
     .swatch { height: 70px; border-radius: 8px; display: flex; align-items: flex-end; justify-content: center; padding: 6px; font-size: 11px; font-weight: 700; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.6); cursor: pointer; }
 
     /* Floating WhatsApp */
-    .floating-wa { position: fixed; bottom: 20px; right: 20px; background: #22c55e; color: #fff; padding: 12px 18px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 14px; box-shadow: 0 4px 14px rgba(34, 197, 94, 0.45); z-index: 999; display: flex; align-items: center; gap: 6px; }
+    .floating-wa { position: fixed; bottom: 16px; right: 16px; background: #22c55e; color: #fff; padding: 10px 15px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 13px; box-shadow: 0 4px 14px rgba(34, 197, 94, 0.45); z-index: 999; display: flex; align-items: center; gap: 6px; }
 
     /* Footer */
-    footer { padding: 18px 16px; font-size: 13px; margin-top: 30px; }
+    footer { padding: 11px 16px; font-size: 12.5px; margin-top: auto; }
     .footer-inner { max-width: 1120px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .operated-by { font-size: 12.5px; color: #94a3b8; font-weight: 500; }
-    .operated-by strong { color: #2dd4bf; }
+    .footer-inner strong { color: #2dd4bf; }
 
-    @media (max-width: 900px) { .tools-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 640px) {
-      .mobile-menu-btn { display: flex; }
-      .nav-links { display: none; flex-direction: column; align-items: stretch; position: absolute; top: 100%; left: 0; right: 0; background: var(--primary); padding: 10px 16px 14px; border-top: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
-      .nav-links.show { display: flex; }
-      .nav-links a, .nav-links button.nav-logout-btn { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: center; }
-      .nav-links > :last-child { border-bottom: none; margin-top: 6px; }
+    @media (max-width: 1024px) {
+      .nav-container { padding: 0 12px; gap: 8px; min-height: 62px; }
+      .brand h1 { font-size: 17px; }
+      .nav-links a { font-size: 12.5px; padding: 5px 8px; }
+      .tools-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none !important; }
+      main.container { padding: 16px 10px 76px; }
       .tools-grid { grid-template-columns: 1fr; }
       .grid-2 { grid-template-columns: 1fr; }
       .palette-row { grid-template-columns: repeat(2, 1fr); }
@@ -163,20 +173,11 @@
         <h1>Tech & Print Hub</h1>
         <span>Graphic Studio</span>
       </a>
-      <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
       <nav class="nav-links" id="mainNav">
         <a href="index.html">Home</a>
         <a href="digital-eservice.html">Digital e-Service</a>
-        <a href="design-printing.html">Design & Printing</a>
+        <a href="design-printing.html">Design &amp; Print</a>
         <a href="tools.html" class="active">Free Tools</a>
-        <a href="contact.html">Contact</a>
-        <a href="admin-login.html" class="admin-link" id="navAdminAuthLink">Admin Login</a>
       </nav>
     </div>
   </header>
@@ -184,7 +185,7 @@
   <main class="container">
     <div class="page-header">
       <h2>Free Online Tools Portal</h2>
-      <p>All tools run directly in your browser. Interactive crop/zoom for photos, vCard QR codes & PDF preview with footer.</p>
+      <p>All tools run directly in your browser. Interactive crop/zoom for photos, vCard QR codes &amp; PDF preview with footer.</p>
       <div class="search-bar">
         <input type="text" id="toolSearch" placeholder="Search tools (e.g. PDF, Resize, QR, vCard, Age, Land)..." onkeyup="filterTools()" />
       </div>
@@ -204,24 +205,43 @@
     </div>
   </div>
 
-  <a href="https://wa.me/8801781230028" target="_blank" class="floating-wa">WhatsApp</a>
+  <a href="https://wa.me/8801781230028" target="_blank" rel="noopener noreferrer" class="floating-wa">WhatsApp</a>
 
   <footer>
     <div class="footer-inner">
       <div>© 2026 Tech & Print Hub (Graphic Studio)</div>
-      <div class="operated-by">Operated by <strong>Istiake Mahin</strong></div>
+      <div>Operated by <strong>Istiake Mahin</strong></div>
     </div>
   </footer>
 
   <script>
-    function toggleMobileMenu() { document.getElementById("mainNav").classList.toggle("show"); }
-    window.addEventListener('click', function(e) {
+    window.TPH_DOTS_MENU_ITEMS = [
+      { label: "Home", href: "index.html" },
+      { label: "Digital e-Service", href: "digital-eservice.html" },
+      { label: "Design & Print", href: "design-printing.html" },
+      { label: "Free Tools", href: "tools.html" },
+      { label: "Application/Tracking", href: "apply.html" },
+      { label: "Contact", href: "contact.html" },
+      { label: "Admin Login", href: "admin.html" }
+    ];
+
+    (function lockHeaderNav() {
+      const allowed = new Set(["index.html", "digital-eservice.html", "design-printing.html", "tools.html"]);
       const nav = document.getElementById("mainNav");
-      const btn = document.querySelector(".mobile-menu-btn");
-      if (nav && btn && !nav.contains(e.target) && !btn.contains(e.target)) {
-        nav.classList.remove("show");
-      }
-    });
+      if (!nav) return;
+      let busy = false;
+      const enforce = () => {
+        if (busy) return;
+        busy = true;
+        nav.querySelectorAll("a").forEach((a) => {
+          const file = (a.getAttribute("href") || "").split("?")[0].split("/").pop();
+          if (!allowed.has(file)) a.remove();
+        });
+        busy = false;
+      };
+      enforce();
+      new MutationObserver(enforce).observe(nav, { childList: true });
+    })();
 
     function filterTools() {
       const q = document.getElementById('toolSearch').value.toLowerCase();
@@ -230,7 +250,6 @@
       });
     }
 
-    // Crisp custom SVG logos for every tool
     const icons = {
       doc: `<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`,
       pdf: `<svg viewBox="0 0 24 24"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v5h5"/><rect x="2" y="12" width="12" height="7" rx="1"/><path d="M5 17v-3h1.5a1 1 0 0 1 0 2H5"/></svg>`,
@@ -710,31 +729,31 @@
     function drawRot() { const c = document.getElementById('rotCanvas'), swap = Math.abs(rotDeg) === 90 || Math.abs(rotDeg) === 270; c.width = swap ? rotObj.height : rotObj.width; c.height = swap ? rotObj.width : rotObj.height; const ctx = c.getContext('2d'); ctx.translate(c.width/2, c.height/2); ctx.rotate(rotDeg * Math.PI / 180); ctx.drawImage(rotObj, -rotObj.width/2, -rotObj.height/2); c.style.display = 'block'; const dl = document.getElementById('rotDl'); dl.href = c.toDataURL('image/jpeg', 0.92); dl.download = 'rotated.jpg'; dl.style.display = 'inline-flex'; }
 
     function convDigits() { const map = {0:'০',1:'১',2:'২',3:'৩',4:'৪',5:'৫',6:'৬',7:'৭',8:'৮',9:'৯'}; const el = document.getElementById('enDigOut'); el.style.display = 'block'; el.textContent = document.getElementById('enDigIn').value.replace(/[0-9]/g, d => map[d]); }
-    function convToBnDate() { const v = document.getElementById('bnDateIn').value; if (!v) return; const el = document.getElementById('bnDateOut'); el.style.display = 'block'; el.textContent = new Date(v).toLocaleDateString('bn-BD', { weekday:'long', day:'numeric', month:'long', year:'numeric' }); }
-    function formatEnDate() { const v = document.getElementById('enDateIn').value; if (!v) return; const el = document.getElementById('enDateOut'); el.style.display = 'block'; el.textContent = new Date(v).toLocaleDateString('en-US', { weekday:'long', day:'numeric', month:'long', year:'numeric' }); }
-    function calcAge() { const d = new Date(document.getElementById('dobIn').value), r = new Date(document.getElementById('ageRefIn').value); let y = r.getFullYear()-d.getFullYear(), m = r.getMonth()-d.getMonth(), da = r.getDate()-d.getDate(); if (da<0){m--;da+=new Date(r.getFullYear(),r.getMonth(),0).getDate();} if (m<0){y--;m+=12;} const el = document.getElementById('ageOut'); el.style.display = 'block'; el.textContent = `${y} Years, ${m} Months, ${da} Days`; }
-    function calcLand() { const sqft = parseFloat(document.getElementById('landL').value)*parseFloat(document.getElementById('landW').value), dec = (sqft/435.6).toFixed(2); const el = document.getElementById('landOut'); el.style.display = 'block'; el.textContent = `Area: ${sqft.toFixed(2)} sq.ft | Decimal: ${dec} | Katha: ${(sqft/720).toFixed(2)} | Bigha: ${(dec/33).toFixed(2)}`; }
-    function calcDateDiff() { const days = Math.ceil(Math.abs(new Date(document.getElementById('dEnd').value)-new Date(document.getElementById('dStart').value))/86400000); const el = document.getElementById('dDiffOut'); el.style.display = 'block'; el.textContent = `Difference: ${days} Days`; }
-    function calcPercent() { const el = document.getElementById('pOut'); el.style.display = 'block'; el.textContent = `Result: ${((parseFloat(document.getElementById('pVal').value)/100)*parseFloat(document.getElementById('pTotal').value)).toFixed(2)}`; }
-    function calcUnit() { const v = parseFloat(document.getElementById('uVal').value), t = document.getElementById('uType').value; const res = { ft2m:`${(v*0.3048).toFixed(3)} m`, m2ft:`${(v*3.28084).toFixed(3)} ft`, kg2lb:`${(v*2.20462).toFixed(3)} lbs`, c2f:`${((v*9/5)+32).toFixed(2)} °F` }[t]; const el = document.getElementById('uOut'); el.style.display = 'block'; el.textContent = `Result: ${res}`; }
-    function calcVAT() { const a = parseFloat(document.getElementById('vAmt').value), vat = a*parseFloat(document.getElementById('vRate').value)/100; const el = document.getElementById('vOut'); el.style.display = 'block'; el.textContent = `VAT: ${vat.toFixed(2)} | Total with VAT: ${(a+vat).toFixed(2)}`; }
-    function calcEMI() { const p = parseFloat(document.getElementById('eAmt').value), r = parseFloat(document.getElementById('eRate').value)/1200, n = parseFloat(document.getElementById('eMon').value); const emi = (p*r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1); const el = document.getElementById('eOut'); el.style.display = 'block'; el.textContent = `Monthly EMI: ${emi.toFixed(2)} | Total Payable: ${(emi*n).toFixed(2)}`; }
+    function convToBnDate() { const v = document.getElementById('bnDateIn').value; if (!v) return alert('Please select a date.'); const el = document.getElementById('bnDateOut'); el.style.display = 'block'; el.textContent = new Date(v).toLocaleDateString('bn-BD', { weekday:'long', day:'numeric', month:'long', year:'numeric' }); }
+    function formatEnDate() { const v = document.getElementById('enDateIn').value; if (!v) return alert('Please select a date.'); const el = document.getElementById('enDateOut'); el.style.display = 'block'; el.textContent = new Date(v).toLocaleDateString('en-US', { weekday:'long', day:'numeric', month:'long', year:'numeric' }); }
+    function calcAge() { const dobVal = document.getElementById('dobIn').value, refVal = document.getElementById('ageRefIn').value; if (!dobVal || !refVal) return alert('Please select both dates.'); const d = new Date(dobVal), r = new Date(refVal); let y = r.getFullYear()-d.getFullYear(), m = r.getMonth()-d.getMonth(), da = r.getDate()-d.getDate(); if (da<0){m--;da+=new Date(r.getFullYear(),r.getMonth(),0).getDate();} if (m<0){y--;m+=12;} const el = document.getElementById('ageOut'); el.style.display = 'block'; el.textContent = `${y} Years, ${m} Months, ${da} Days`; }
+    function calcLand() { const l = parseFloat(document.getElementById('landL').value), w = parseFloat(document.getElementById('landW').value); if (isNaN(l) || isNaN(w)) return alert('Enter valid length and width.'); const sqft = l*w, dec = (sqft/435.6).toFixed(2); const el = document.getElementById('landOut'); el.style.display = 'block'; el.textContent = `Area: ${sqft.toFixed(2)} sq.ft | Decimal: ${dec} | Katha: ${(sqft/720).toFixed(2)} | Bigha: ${(dec/33).toFixed(2)}`; }
+    function calcDateDiff() { const s = document.getElementById('dStart').value, e = document.getElementById('dEnd').value; if (!s || !e) return alert('Select start and end dates.'); const days = Math.ceil(Math.abs(new Date(e)-new Date(s))/86400000); const el = document.getElementById('dDiffOut'); el.style.display = 'block'; el.textContent = `Difference: ${days} Days`; }
+    function calcPercent() { const p = parseFloat(document.getElementById('pVal').value), t = parseFloat(document.getElementById('pTotal').value); if (isNaN(p) || isNaN(t)) return alert('Enter valid numbers.'); const el = document.getElementById('pOut'); el.style.display = 'block'; el.textContent = `Result: ${((p/100)*t).toFixed(2)}`; }
+    function calcUnit() { const v = parseFloat(document.getElementById('uVal').value), t = document.getElementById('uType').value; if (isNaN(v)) return alert('Enter a value.'); const res = { ft2m:`${(v*0.3048).toFixed(3)} m`, m2ft:`${(v*3.28084).toFixed(3)} ft`, kg2lb:`${(v*2.20462).toFixed(3)} lbs`, c2f:`${((v*9/5)+32).toFixed(2)} °F` }[t]; const el = document.getElementById('uOut'); el.style.display = 'block'; el.textContent = `Result: ${res}`; }
+    function calcVAT() { const a = parseFloat(document.getElementById('vAmt').value), r = parseFloat(document.getElementById('vRate').value); if (isNaN(a) || isNaN(r)) return alert('Enter valid amount and VAT %.'); const vat = a*r/100; const el = document.getElementById('vOut'); el.style.display = 'block'; el.textContent = `VAT: ${vat.toFixed(2)} | Total with VAT: ${(a+vat).toFixed(2)}`; }
+    function calcEMI() { const p = parseFloat(document.getElementById('eAmt').value), rAnn = parseFloat(document.getElementById('eRate').value), n = parseFloat(document.getElementById('eMon').value); if (isNaN(p) || isNaN(rAnn) || isNaN(n) || n <= 0) return alert('Enter valid loan details.'); const r = rAnn/1200; const emi = r === 0 ? p/n : (p*r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1); const el = document.getElementById('eOut'); el.style.display = 'block'; el.textContent = `Monthly EMI: ${emi.toFixed(2)} | Total Payable: ${(emi*n).toFixed(2)}`; }
 
     let sigDrawing = false, sigCtx = null;
     function initSigPad() {
       const c = document.getElementById('sigCanvas'); sigCtx = c.getContext('2d');
       sigCtx.lineWidth = 2.5; sigCtx.lineCap = 'round'; sigCtx.strokeStyle = '#0f172a';
-      const pos = e => { const r = c.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; return { x: t.clientX - r.left, y: t.clientY - r.top }; };
+      const pos = e => { const r = c.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; return { x: (t.clientX - r.left) * (c.width / r.width), y: (t.clientY - r.top) * (c.height / r.height) }; };
       c.onmousedown = c.ontouchstart = e => { sigDrawing = true; const p = pos(e); sigCtx.beginPath(); sigCtx.moveTo(p.x, p.y); };
       c.onmousemove = c.ontouchmove = e => { if (!sigDrawing) return; const p = pos(e); sigCtx.lineTo(p.x, p.y); sigCtx.stroke(); e.preventDefault(); };
       window.onmouseup = window.ontouchend = () => { sigDrawing = false; };
     }
     function clearSig() { const c = document.getElementById('sigCanvas'); sigCtx.clearRect(0, 0, c.width, c.height); }
     function dlSig() { const a = document.createElement('a'); a.href = document.getElementById('sigCanvas').toDataURL('image/png'); a.download = 'signature.png'; a.click(); }
-    function makePass() { const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*', len = parseInt(document.getElementById('pwLen').value)||14; let pw = ''; for (let i=0; i<len; i++) pw += chars[Math.floor(Math.random()*chars.length)]; const el = document.getElementById('pwOut'); el.style.display = 'block'; el.textContent = pw; }
+    function makePass() { const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*', len = Math.min(32, Math.max(8, parseInt(document.getElementById('pwLen').value)||14)); let pw = ''; for (let i=0; i<len; i++) pw += chars[Math.floor(Math.random()*chars.length)]; const el = document.getElementById('pwOut'); el.style.display = 'block'; el.textContent = pw; }
     function makePalette() { const row = document.getElementById('palRow'); row.innerHTML = ''; for (let i=0; i<5; i++) { const hex = '#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0'); const d = document.createElement('div'); d.className = 'swatch'; d.style.background = hex; d.textContent = hex.toUpperCase(); d.onclick = () => { navigator.clipboard.writeText(hex); alert(`Copied ${hex}`); }; row.appendChild(d); } }
   </script>
 
-  <script src="admin-bar.js"></script>
+  <script src="admin-bar.js?v=20261221r"></script>
 </body>
 </html>
