@@ -453,7 +453,7 @@
                     </div>
                     <div class="field full">
                         <label for="ordNote">বিস্তারিত তথ্য</label>
-                        <textarea id="ordNote" rows="2" placeholder="সংশোধনের তথ্য, ভ্রমণের তারিখ বা প্রয়োজনীয় নোট..."></textarea>
+                        <textarea id="ordNote" rows="2" placeholder="সংশোধনের তথ্য, ভ্রমণের তারিখ বা প্রয়োজনীয় নোট..."></textarea>
                     </div>
                 </form>
 
@@ -513,6 +513,10 @@
         const STATE_KEY = 'tph_eservice_state_v1';
         const APP_KEY = 'tph_applications_v1';
         const GAS_KEY = 'tph_eservice_gas_url_v1';
+        const DEFAULT_GAS_URL =
+            window.TPH_BACKEND_URL ||
+            window.TPH_API_URL ||
+            'https://script.google.com/macros/s/AKfycbyC51-iRw6Q1z8PVOKZxe3tqSpROBhe4GKNVwWHSxEiVZX_b2pwzWEuBtW7ggQLUlo/exec';
         let currentCatCode = null;
 
         const CATEGORIES = [
@@ -522,7 +526,7 @@
             { code: '04', name: 'Passport Services', subs: ['New E-Passport Application','Passport Re-issue','Passport Information Correction','Passport Application Form Fill-up','Passport Fee Payment Assistance','Passport Application Status','Passport Appointment Assistance'] },
             { code: '05', name: 'Visa Services', subs: ['Indian Visa Application','Visa Application Form Fill-up','Visa Appointment Assistance','Visa Application Status','Visa Document Preparation Assistance'] },
             { code: '06', name: 'Driving Licence', subs: ['Learner Driving Licence','Smart Driving Licence Application','Driving Licence Renewal','Driving Licence Information Correction','Driving Licence Application Status','Driving Licence Verification'] },
-            { code: '07', name: 'Certificate Services (প্রত্যয়নপত্র)', subs: ['Citizenship Certificate','Character Certificate','Nationality Certificate','Unmarried Certificate','Marriage Certificate / Marital Status Certificate','Family Certificate','Warish Certificate','Income Certificate','Landless Certificate','Permanent Resident Certificate','Student Certificate','Living Certificate','Same Person Certificate','Guardianship Certificate','Disability Certificate','Re-marriage Status Certificate','Death-related Certificate','Other Special Certificates'] },
+            { code: '07', name: 'Certificate Services (প্রত্যয়নপত্র)', subs: ['Citizenship Certificate','Character Certificate','Nationality Certificate','Unmarried Certificate','Marriage Certificate / Marital Status Certificate','Family Certificate','Warish Certificate','Income Certificate','Landless Certificate','Permanent Resident Certificate','Student Certificate','Living Certificate','Same Person Certificate','Guardianship Certificate','Disability Certificate','Re-marriage Status Certificate','Death-related Certificate','Other Special Certificates'] },
             { code: '08', name: 'Police Services', subs: ['Police Clearance Certificate','Online General Diary (GD)','Police Verification Assistance','Police Clearance Application Status'] },
             { code: '09', name: 'Trade Licence', subs: ['New Trade Licence Application','Trade Licence Renewal','Trade Licence Information Correction','Trade Licence Fee Payment Assistance'] },
             { code: '10', name: 'Land Services', subs: ['E-Porcha / Khatian Application','Certified Khatian Copy','Mouza Map Application','E-Mutation / Namjari','Land Development Tax Payment','Land Record Verification','Dakhila Download'] },
@@ -538,8 +542,23 @@
             { code: '20', name: 'Digital Documentation', subs: ['Bangla Typing','English Typing','Official Letter Preparation','Application Writing','Agreement Draft Typing','Affidavit Draft Preparation','Form Fill-up Assistance','Data Entry'] }
         ];
 
-        const isAdmin = ['tph_admin_session', 'tph_admin_session_v1', 'tph_user_session_v1', 'tph_admin_role']
-            .some(k => Boolean(sessionStorage.getItem(k) || localStorage.getItem(k)));
+        function hasValidSession() {
+            const keys = ['tph_admin_session', 'tph_admin_session_v1', 'tph_user_session_v1'];
+            return keys.some(k => {
+                try {
+                    const raw = sessionStorage.getItem(k) || localStorage.getItem(k);
+                    if (!raw) return false;
+                    const s = JSON.parse(raw);
+                    if (!s) return false;
+                    if (s.expiresAt && Date.now() > Number(s.expiresAt)) return false;
+                    return Boolean(s.token || s.loggedIn || s.email || s.user);
+                } catch (_) {
+                    return false;
+                }
+            });
+        }
+
+        const isAdmin = hasValidSession();
         if (isAdmin) {
             document.body.classList.add('is-admin');
             document.getElementById('adminToolbar').classList.add('visible');
@@ -555,6 +574,9 @@
         function getApps() {
             try { return JSON.parse(localStorage.getItem(APP_KEY) || '[]') || []; }
             catch (_) { return []; }
+        }
+        function getGasUrl() {
+            return (localStorage.getItem(GAS_KEY) || '').trim() || DEFAULT_GAS_URL;
         }
 
         function populateDropdown(selected = '') {
@@ -668,7 +690,7 @@
             if (!box) return;
             const apps = getApps().slice(0, 5);
             if (!apps.length) {
-                box.innerHTML = '<div style="color:var(--muted);">এখনো কোনো আবেদন জমা দেওয়া হয়নি।</div>';
+                box.innerHTML = '<div style="color:var(--muted);">এখনো কোনো আবেদন জমা দেওয়া হয়নি।</div>';
                 return;
             }
             box.innerHTML = apps.map(a => `
@@ -681,39 +703,59 @@
 
         async function submitApplication() {
             const name = document.getElementById('ordName').value.trim();
-            const mobile = document.getElementById('ordMobile').value.trim();
+            const mobile = document.getElementById('ordMobile').value.replace(/\D/g, '');
             const service = document.getElementById('ordService').value;
             if (!name || !mobile || !service) {
                 alert('অনুগ্রহ করে নাম, মোবাইল নম্বর এবং সেবা নির্বাচন করুন।');
                 return;
             }
-            const trackingId = 'TPH-' + Date.now().toString().slice(-8);
+            const refNo = document.getElementById('ordRef').value.trim() || '-';
+            const urgency = document.getElementById('ordUrgency').value;
+            const delivery = document.getElementById('ordDelivery').value;
+            const note = document.getElementById('ordNote').value.trim() || '-';
+
+            let ticketNo = 'TPH-' + Date.now().toString().slice(-8);
+            let status = 'Submitted';
+            const url = getGasUrl();
+
+            if (url) {
+                try {
+                    const res = await fetch(url, {
+                        method: 'POST',
+                        cache: 'no-store',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            action: 'submit_application',
+                            name,
+                            mobile,
+                            priority: urgency.toUpperCase(),
+                            mainCategory: 'DIGITAL_ESERVICE',
+                            service,
+                            idValue: refNo === '-' ? '' : refNo,
+                            note: `Delivery: ${delivery} | ${note}`
+                        })
+                    });
+                    const data = await res.json();
+                    if (data?.ok && data.ticketNo) {
+                        ticketNo = data.ticketNo;
+                        status = data.status || status;
+                    }
+                } catch (_) {}
+            }
+
             const record = {
-                trackingId, name, mobile, service,
-                refNo: document.getElementById('ordRef').value.trim() || '-',
-                urgency: document.getElementById('ordUrgency').value,
-                delivery: document.getElementById('ordDelivery').value,
-                note: document.getElementById('ordNote').value.trim() || '-',
-                status: 'Submitted',
+                trackingId: ticketNo, name, mobile, service,
+                refNo, urgency, delivery, note,
+                status,
                 createdAt: new Date().toISOString()
             };
             const apps = getApps();
             apps.unshift(record);
             localStorage.setItem(APP_KEY, JSON.stringify(apps));
 
-            const url = (localStorage.getItem(GAS_KEY) || '').trim();
-            if (url) {
-                try {
-                    await fetch(url, {
-                        method: 'POST', mode: 'no-cors',
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({ action: 'create_application', application: record })
-                    });
-                } catch (_) {}
-            }
             const resBox = document.getElementById('applyResult');
             resBox.style.display = 'block';
-            resBox.innerHTML = `আবেদন জমা হয়েছে! আপনার Tracking ID: <u>${esc(trackingId)}</u>`;
+            resBox.innerHTML = `আবেদন জমা হয়েছে! আপনার Tracking ID: <u>${esc(ticketNo)}</u>`;
             renderMyApps();
         }
 
@@ -725,18 +767,18 @@
             await pushCloud(map);
         }
         async function pushCloud(map) {
-            const url = (localStorage.getItem(GAS_KEY) || '').trim();
+            const url = getGasUrl();
             if (!url) return;
             try {
                 await fetch(url, {
-                    method: 'POST', mode: 'no-cors',
+                    method: 'POST', mode: 'no-cors', cache: 'no-store',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify({ action: 'save_eservice_state', stateMap: map })
                 });
             } catch (_) {}
         }
         async function pullCloud() {
-            const url = (localStorage.getItem(GAS_KEY) || '').trim();
+            const url = getGasUrl();
             if (!url) return;
             try {
                 const res = await fetch(`${url}?action=get_eservice_state`, { cache: 'no-store' });
@@ -765,13 +807,14 @@
 
         const syncModal = document.getElementById('syncModal');
         document.getElementById('openSyncModal')?.addEventListener('click', () => {
-            document.getElementById('gasApiInput').value = localStorage.getItem(GAS_KEY) || '';
+            document.getElementById('gasApiInput').value = localStorage.getItem(GAS_KEY) || DEFAULT_GAS_URL;
             syncModal.classList.add('open');
         });
         function closeSyncModal() { syncModal.classList.remove('open'); }
         async function saveSyncUrl() {
             const url = document.getElementById('gasApiInput').value.trim();
-            localStorage.setItem(GAS_KEY, url);
+            if (url) localStorage.setItem(GAS_KEY, url);
+            else localStorage.removeItem(GAS_KEY);
             closeSyncModal();
             await pushCloud(getStateMap());
             await pullCloud();
@@ -782,6 +825,6 @@
         renderMyApps();
         pullCloud();
     </script>
-    <script src="admin-bar.js?v=20261221j"></script>
+    <script src="admin-bar.js?v=20261221r"></script>
 </body>
 </html>
