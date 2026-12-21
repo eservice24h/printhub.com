@@ -404,7 +404,7 @@
 
     <section class="hero">
         <h1>Design &amp; Printing</h1>
-        <p><strong>ভূইয়া অফসেট প্রিন্টিং প্রেস</strong> • Tech &amp; Print Hub</p>
+        <p><strong>ভূইয়া অফসেট প্রিন্টিং প্রেস</strong> • Tech &amp; Print Hub</p>
         <p class="hero-sub">WhatsApp: <a href="https://wa.me/8801781230028?text=Hello%20Tech%20%26%20Print%20Hub%2C%20I%20want%20to%20contact%20for%20printing." target="_blank" rel="noopener">+880 1781-230028</a></p>
     </section>
 
@@ -434,7 +434,7 @@
             <button type="button" class="order-toggle" id="orderToggleBtn" aria-expanded="false" aria-controls="orderCollapse">
                 <div>
                     <h2 style="font-size:1.18rem;color:var(--navy);margin-bottom:2px;">Quick Order / Inquiry</h2>
-                    <p style="font-size:0.86rem;color:var(--muted);">প্রিন্টিংয়ের জন্য সরাসরি WhatsApp-এ যোগাযোগ করুন অথবা নিচের ফর্ম থেকে অর্ডার পাঠান।</p>
+                    <p style="font-size:0.86rem;color:var(--muted);">প্রিন্টিংয়ের জন্য সরাসরি WhatsApp-এ যোগাযোগ করুন অথবা নিচের ফর্ম থেকে অর্ডার পাঠান।</p>
                 </div>
                 <span class="order-toggle-icon" aria-hidden="true">▾</span>
             </button>
@@ -454,7 +454,7 @@
                         <select id="ordService" required></select>
                     </div>
                     <div class="field">
-                        <label for="ordPaper">পেপার / ম্যাটেরিয়াল</label>
+                        <label for="ordPaper">পেপার / ম্যাটেরিয়াল</label>
                         <select id="ordPaper">
                             <option value="Blue Sky 200 GSM">Blue Sky 200 GSM</option>
                             <option value="120-250 GSM Cardstock">120-250 GSM Cardstock</option>
@@ -507,6 +507,10 @@
     <script>
         const STATE_KEY = 'tph_section_state_v3';
         const GAS_KEY = 'tph_design_print_gas_url_v1';
+        const DEFAULT_GAS_URL =
+            window.TPH_BACKEND_URL ||
+            window.TPH_API_URL ||
+            'https://script.google.com/macros/s/AKfycbyC51-iRw6Q1z8PVOKZxe3tqSpROBhe4GKNVwWHSxEiVZX_b2pwzWEuBtW7ggQLUlo/exec';
         const IMG_BASE = 'images/design-printing/';
         const PER_SECTION = 25;
         let currentSectionKey = null;
@@ -530,12 +534,12 @@
             { key: 'poster', name: 'পোস্টার', icon: 'poster', prefix: 'poster', ratio: '3 / 4' },
             { key: 'card', name: 'ভিজিটিং কার্ড', icon: 'card', prefix: 'card', ratio: '4 / 3' },
             { key: 'leaflet', name: 'লিফলেট', icon: 'leaflet', prefix: 'leaflet', ratio: '3 / 4' },
-            { key: 'wedding', name: 'বিয়ের কার্ড', icon: 'wedding', prefix: 'wedding', ratio: '4 / 3' },
+            { key: 'wedding', name: 'বিয়ের কার্ড', icon: 'wedding', prefix: 'wedding', ratio: '4 / 3' },
             { key: 'banner', name: 'ব্যানার', icon: 'banner', prefix: 'banner', ratio: '4 / 3' },
             { key: 'seal', name: 'সীল', icon: 'seal', prefix: 'seal', ratio: '4 / 3' },
             { key: 'idcard', name: 'আইডি কার্ড', icon: 'idcard', prefix: 'idcard', ratio: '4 / 3' },
             { key: 'frame', name: 'ফটো ফ্রেম', icon: 'frame', prefix: 'frame', ratio: '4 / 3' },
-            { key: 'polaroid', name: 'পোলারয়েড', icon: 'polaroid', prefix: 'polaroid', ratio: '4 / 3' },
+            { key: 'polaroid', name: 'পোলারয়েড', icon: 'polaroid', prefix: 'polaroid', ratio: '4 / 3' },
             { key: 'memo', name: 'ক্যাশ মেমো', icon: 'memo', prefix: 'memo', ratio: '4 / 3' },
             { key: 'bill', name: 'বিল ও চালান বই', icon: 'memo', prefix: 'bill', ratio: '4 / 3' },
             { key: 'typo', name: 'টাইপোগ্রাফি', icon: 'typo', prefix: 'typography', ratio: '3 / 4' },
@@ -545,8 +549,23 @@
             { key: 'sticker', name: 'স্টিকার ও ল্যামিনেশন', icon: 'idcard', prefix: 'sticker', ratio: '4 / 3' }
         ];
 
-        const isAdmin = ['tph_admin_session', 'tph_admin_session_v1', 'tph_user_session_v1', 'tph_admin_role']
-            .some(k => Boolean(sessionStorage.getItem(k) || localStorage.getItem(k)));
+        function hasValidSession() {
+            const keys = ['tph_admin_session', 'tph_admin_session_v1', 'tph_user_session_v1'];
+            return keys.some(k => {
+                try {
+                    const raw = sessionStorage.getItem(k) || localStorage.getItem(k);
+                    if (!raw) return false;
+                    const s = JSON.parse(raw);
+                    if (!s) return false;
+                    if (s.expiresAt && Date.now() > Number(s.expiresAt)) return false;
+                    return Boolean(s.token || s.loggedIn || s.email || s.user);
+                } catch (_) {
+                    return false;
+                }
+            });
+        }
+
+        const isAdmin = hasValidSession();
         if (isAdmin) {
             document.body.classList.add('is-admin');
             document.getElementById('adminToolbar').classList.add('visible');
@@ -560,6 +579,10 @@
         function getStateMap() {
             try { return JSON.parse(localStorage.getItem(STATE_KEY) || '{}') || {}; }
             catch (_) { return {}; }
+        }
+
+        function getGasUrl() {
+            return (localStorage.getItem(GAS_KEY) || '').trim() || DEFAULT_GAS_URL;
         }
 
         function populateOrderDropdown(selectedValue = '') {
@@ -626,7 +649,7 @@
             document.getElementById('galleryView').classList.add('active');
             document.getElementById('galleryTitle').textContent = sec.name;
             document.getElementById('galleryWaBtn').href =
-                `https://wa.me/8801781230028?text=${encodeURIComponent('প্রিন্টিংয়ের জন্য যোগাযোগ: ' + sec.name)}`;
+                `https://wa.me/8801781230028?text=${encodeURIComponent('প্রিন্টিংয়ের জন্য যোগাযোগ: ' + sec.name)}`;
 
             const cards = [];
             for (let i = 1; i <= PER_SECTION; i++) {
@@ -706,12 +729,13 @@
         }
 
         async function pushCloudState(map) {
-            const url = (localStorage.getItem(GAS_KEY) || '').trim();
+            const url = getGasUrl();
             if (!url) return;
             try {
                 await fetch(url, {
                     method: 'POST',
                     mode: 'no-cors',
+                    cache: 'no-store',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify({ action: 'save_section_state', stateMap: map })
                 });
@@ -719,7 +743,7 @@
         }
 
         async function pullCloudState() {
-            const url = (localStorage.getItem(GAS_KEY) || '').trim();
+            const url = getGasUrl();
             if (!url) return;
             try {
                 const res = await fetch(`${url}?action=get_section_state`, { cache: 'no-store' });
@@ -759,13 +783,14 @@
 
         const syncModal = document.getElementById('syncModal');
         document.getElementById('openSyncModal')?.addEventListener('click', () => {
-            document.getElementById('gasApiInput').value = localStorage.getItem(GAS_KEY) || '';
+            document.getElementById('gasApiInput').value = localStorage.getItem(GAS_KEY) || DEFAULT_GAS_URL;
             syncModal.classList.add('open');
         });
         function closeSyncModal() { syncModal.classList.remove('open'); }
         async function saveSyncUrl() {
             const url = document.getElementById('gasApiInput').value.trim();
-            localStorage.setItem(GAS_KEY, url);
+            if (url) localStorage.setItem(GAS_KEY, url);
+            else localStorage.removeItem(GAS_KEY);
             closeSyncModal();
             await pushCloudState(getStateMap());
             await pullCloudState();
@@ -775,6 +800,6 @@
         renderSectionsHub();
         pullCloudState();
     </script>
-    <script src="admin-bar.js?v=20261220f"></script>
+    <script src="admin-bar.js?v=20261221r"></script>
 </body>
 </html>
