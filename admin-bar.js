@@ -40,8 +40,11 @@
 
   const session = getSession();
   window.TPH_SESSION = session;
-  window.TPH_IS_SUPER_ADMIN =
-    String(session?.category || session?.role || "").trim().toLowerCase() === "super admin";
+  const roleNormalized = String(session?.category || session?.role || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[_-]+/g, " ");
+  window.TPH_IS_SUPER_ADMIN = roleNormalized === "super admin";
 
   const nav = document.querySelector("#mainNav, .nav-links");
   const headerContainer =
@@ -104,7 +107,7 @@
     const avatar = document.createElement("a");
     avatar.href = PROFILE_URL;
     avatar.className = "tph-avatar-btn";
-    avatar.title = `${session.email || session.user || "Profile"}${session.category ? ` (${session.category})` : ""}`;
+    avatar.title = `${session.email || session.user || "Profile"}${session.category ? ` (${session.category})` : session.role ? ` (${session.role})` : ""}`;
     avatar.textContent = label;
     wrap.appendChild(avatar);
   }
