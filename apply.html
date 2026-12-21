@@ -213,8 +213,9 @@
 
   <script>
     const API_URL =
+      window.TPH_BACKEND_URL ||
       window.TPH_API_URL ||
-      "https://script.google.com/macros/s/AKfycbzZoNWvsAuona01bYbJsfC3hUwwh85xQoG2FF6r4DHQw5A5JQBCqo_Xoe69ngkCinby/exec";
+      "https://script.google.com/macros/s/AKfycbyC51-iRw6Q1z8PVOKZxe3tqSpROBhe4GKNVwWHSxEiVZX_b2pwzWEuBtW7ggQLUlo/exec";
 
     let isSubmitting = false;
 
@@ -237,7 +238,7 @@
 
     (async function loadFormConfig() {
       try {
-        const res = await fetch(API_URL + "?action=form_config");
+        const res = await fetch(API_URL + "?action=form_config", { cache: "no-store" });
         const data = await res.json();
         if (data && data.ok) {
           if (data.form?.title) document.getElementById("formTitle").textContent = data.form.title;
@@ -334,6 +335,7 @@
       try {
         const res = await fetch(API_URL, {
           method: "POST",
+          cache: "no-store",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(p)
         });
@@ -368,6 +370,7 @@
       try {
         const res = await fetch(API_URL, {
           method: "POST",
+          cache: "no-store",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({ action: "track_ticket", query: q })
         });
