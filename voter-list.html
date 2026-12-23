@@ -1,1 +1,498 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voter List Manager | Tech & Print Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- PDF.js Library for Reading PDF in Browser -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    // লগইন ছাড়া কেউ ঢুকতে পারবে না
+    (function () {
+      const keys = ['tph_admin_session_v1', 'tph_admin_session'];
+      let valid = false;
+      for (const k of keys) {
+        try {
+          const raw = sessionStorage.getItem(k) || localStorage.getItem(k);
+          if (raw) {
+            const s = JSON.parse(raw);
+            if (s && s.token) { valid = true; break; }
+          }
+        } catch (_) {}
+      }
+      if (!valid) {
+        window.location.replace('admin-login.html?next=voter-list.html');
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #64748b;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Hind Siliguri', sans-serif; }
+    body { background: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100vh; }
 
+    /* Standard Header (Same as index.html) */
+    header { background: var(--primary); color: #fff; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+    .nav-container { max-width: 1160px; margin: auto; padding: 0 16px; min-height: 58px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .brand { display: flex; flex-direction: column; text-decoration: none; color: #fff; flex-shrink: 0; }
+    .brand h1 { font-size: 19px; font-weight: 700; line-height: 1.1; }
+    .brand span { font-size: 10.5px; color: #cbd5e1; margin-top: 1px; }
+    .nav-links { display: flex; gap: 6px; align-items: center; list-style: none; margin-left: auto; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 13px; padding: 5px 10px; border-radius: 6px; white-space: nowrap; }
+    .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.15); color: #fff; }
+
+    main { flex: 1; max-width: 1160px; width: 100%; margin: 18px auto 40px; padding: 0 16px; display: flex; flex-direction: column; gap: 16px; }
+    .page-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; }
+    .page-head h2 { font-size: 18px; color: var(--primary); }
+    .page-head p { font-size: 12.5px; color: var(--muted); }
+
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }
+    .card h3 { font-size: 15px; color: var(--primary); margin-bottom: 12px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .field label { font-size: 12px; font-weight: 700; color: #334155; }
+    .field input, .field select, .field textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; background: #fff; }
+    .field input:focus { outline: none; border-color: var(--accent); }
+
+    .btn { background: var(--accent); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn:hover { background: var(--accent-hover); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-dark { background: var(--primary); }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--border); }
+    .btn-danger { background: #dc2626; }
+
+    .status-msg { margin-top: 10px; padding: 9px 12px; border-radius: 8px; font-size: 13px; display: none; font-weight: 600; }
+    .status-msg.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #6ee7b7; }
+    .status-msg.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    .table-wrap { overflow-x: auto; margin-top: 10px; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 900px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    th { background: #f8fafc; color: var(--primary); font-weight: 700; white-space: nowrap; }
+    tr:hover td { background: #f0fdfa; }
+
+    /* Standard Footer (Same as index.html) */
+    footer { background: var(--primary); color: #cbd5e1; padding: 11px 16px; font-size: 12.5px; margin-top: auto; }
+    .footer-inner { max-width: 1160px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .footer-inner strong { color: #2dd4bf; }
+
+    @media (max-width: 900px) { .grid-4, .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 768px) {
+      .nav-links { display: none !important; }
+      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <a href="index.html" class="brand">
+      <h1>Tech &amp; Print Hub</h1>
+      <span>Graphic Studio</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="digital-eservice.html">Digital e-Service</a></li>
+      <li><a href="design-printing.html">Design &amp; Print</a></li>
+      <li><a href="tools.html">Free Tools</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div>
+      <h2>ভোটার লিস্ট ম্যানেজার (Admin Only)</h2>
+      <p>PDF আপলোড, সিঙ্গেল ভোটার এন্ট্রি এবং জেলা/থানা/ইউনিয়ন/পৌরসভা ও নাম/জন্ম তারিখ দিয়ে অ্যাডভান্সড সার্চ।</p>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button type="button" class="btn btn-outline" onclick="loadVotersFromSheet()">↻ Refresh List</button>
+      <a href="admin.html" class="btn btn-dark">← Admin Panel</a>
+    </div>
+  </section>
+
+  <!-- ১. এলাকার তথ্য + PDF আপলোড -->
+  <section class="card">
+    <h3>১. PDF থেকে অটো ভোটার লিস্ট আপলোড (সিরিয়াল অনুযায়ী)</h3>
+    <div class="grid-4">
+      <div class="field"><label>জেলা (District)</label><input id="areaDistrict" placeholder="যেমন: নরসিংদী" /></div>
+      <div class="field"><label>থানা / উপজেলা (Thana)</label><input id="areaThana" placeholder="যেমন: পলাশ" /></div>
+      <div class="field"><label>ইউনিয়ন (Union)</label><input id="areaUnion" placeholder="যেমন: চরসিন্দুর" /></div>
+      <div class="field"><label>পৌরসভা (Municipality)</label><input id="areaPourashava" placeholder="না থাকলে N/A" /></div>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:6px;">
+      <input type="file" id="pdfFileInput" accept="application/pdf" style="font-size:13px;" />
+      <button type="button" class="btn" id="readPdfBtn" onclick="handlePdfUpload()">PDF পড়ুন ও প্রিভিউ দেখান</button>
+      <button type="button" class="btn btn-dark" id="savePreviewBtn" style="display:none;" onclick="savePreviewToSheet()">Google Sheet-এ সেভ করুন</button>
+    </div>
+    <div id="pdfStatus" class="status-msg"></div>
+    <div id="previewWrap" class="table-wrap" style="display:none;">
+      <table>
+        <thead>
+          <tr><th>সিরিয়াল</th><th>ভোটার নং</th><th>নাম</th><th>পিতা/স্বামী</th><th>মাতা</th><th>পেশা</th><th>জন্ম তারিখ</th><th>ঠিকানা</th></tr>
+        </thead>
+        <tbody id="previewBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ২. সিঙ্গেল ভোটার এন্ট্রি -->
+  <section class="card">
+    <h3>২. নতুন ভোটার সিঙ্গেল এন্ট্রি (নতুন ভোটার যোগ করুন)</h3>
+    <form id="singleVoterForm">
+      <div class="grid-4">
+        <div class="field"><label>সিরিয়াল নং</label><input id="sSerial" placeholder="যেমন: ০১" /></div>
+        <div class="field"><label>ভোটার নম্বর *</label><input id="sVoterNo" required placeholder="ভোটার আইডি/ফর্ম নং" /></div>
+        <div class="field"><label>নাম *</label><input id="sName" required placeholder="ভোটারের নাম" /></div>
+        <div class="field"><label>পিতার/স্বামীর নাম</label><input id="sFather" placeholder="পিতা বা স্বামীর নাম" /></div>
+      </div>
+      <div class="grid-4">
+        <div class="field"><label>মাতার নাম</label><input id="sMother" placeholder="মাতার নাম" /></div>
+        <div class="field"><label>পেশা</label><input id="sOcc" placeholder="যেমন: ছাত্র/ব্যবসা" /></div>
+        <div class="field"><label>জন্ম তারিখ (দিন/মাস/সাল)</label><input id="sDob" placeholder="যেমন: 15/08/2004" /></div>
+        <div class="field"><label>ঠিকানা / ওয়ার্ড</label><input id="sAddr" placeholder="গ্রাম/ওয়ার্ড/হোল্ডিং" /></div>
+      </div>
+      <div class="grid-4">
+        <div class="field"><label>জেলা</label><input id="sDistrict" placeholder="নরসিংদী" /></div>
+        <div class="field"><label>থানা</label><input id="sThana" placeholder="পলাশ" /></div>
+        <div class="field"><label>ইউনিয়ন</label><input id="sUnion" placeholder="ইউনিয়নের নাম" /></div>
+        <div class="field"><label>পৌরসভা</label><input id="sPourashava" placeholder="না থাকলে N/A" /></div>
+      </div>
+      <button type="submit" class="btn" id="singleSaveBtn">সিঙ্গেল ভোটার সেভ করুন</button>
+      <div id="singleStatus" class="status-msg"></div>
+    </form>
+  </section>
+
+  <!-- ৩. অ্যাডভান্সড সার্চ ও ভোটার লিস্ট টেবিল -->
+  <section class="card">
+    <h3>৩. ভোটার লিস্ট খুঁজুন (অ্যাডভান্সড সার্চ)</h3>
+    <div class="grid-4">
+      <div class="field"><label>ভোটার নম্বর</label><input id="qVoterNo" oninput="renderVoterTable()" placeholder="ভোটার নং লিখুন..." /></div>
+      <div class="field"><label>নাম</label><input id="qName" oninput="renderVoterTable()" placeholder="নাম লিখুন..." /></div>
+      <div class="field"><label>বাবার / স্বামীর নাম</label><input id="qFather" oninput="renderVoterTable()" placeholder="বাবার নাম..." /></div>
+      <div class="field"><label>মার নাম</label><input id="qMother" oninput="renderVoterTable()" placeholder="মার নাম..." /></div>
+    </div>
+    <div class="grid-4">
+      <div class="field"><label>জন্ম তারিখ / মাস / সাল</label><input id="qDob" oninput="renderVoterTable()" placeholder="যেমন: 1998 বা 05/1998" /></div>
+      <div class="field"><label>জেলা</label><input id="qDistrict" oninput="renderVoterTable()" placeholder="জেলা লিখুন..." /></div>
+      <div class="field"><label>থানা / উপজেলা</label><input id="qThana" oninput="renderVoterTable()" placeholder="থানা লিখুন..." /></div>
+      <div class="field"><label>ইউনিয়ন / পৌরসভা</label><input id="qUnion" oninput="renderVoterTable()" placeholder="ইউনিয়ন বা পৌরসভা..." /></div>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+      <span id="voterCountLabel" style="font-size:13px; font-weight:700; color:var(--accent);">মোট ভোটার: ০ জন</span>
+      <button type="button" class="btn btn-outline" onclick="clearFilters()">Clear Search</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>সিরিয়াল</th><th>ভোটার নং</th><th>নাম</th><th>পিতা/স্বামী</th><th>মাতা</th>
+            <th>জন্ম তারিখ</th><th>পেশা</th><th>জেলা</th><th>থানা</th><th>ইউনিয়ন</th><th>পৌরসভা</th><th>ঠিকানা</th>
+          </tr>
+        </thead>
+        <tbody id="voterListBody">
+          <tr><td colspan="12" style="text-align:center; color:#64748b; padding:18px;">তথ্য লোড হচ্ছে...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>&copy; ২০২৬ Tech &amp; Print Hub (Graphic Studio)</div>
+    <div>Operated by <strong>Istiake Mahin</strong></div>
+  </div>
+</footer>
+
+<script>
+  const API_URL = window.TPH_BACKEND_URL || window.TPH_API_URL || 'https://script.google.com/macros/s/AKfycbx_1aLQGxcELfqG9gDB3FPf_QArGSlKlFnzSA30dw02hHjByXkyxVlEHjrbWG9q6YT98Q/exec';
+  window.TPH_DOTS_MENU_ITEMS = [
+    { label: "Home", href: "index.html" },
+    { label: "Digital e-Service", href: "digital-eservice.html" },
+    { label: "Design & Print", href: "design-printing.html" },
+    { label: "Free Tools", href: "tools.html" },
+    { label: "Application/Tracking", href: "apply.html" },
+    { label: "Contact", href: "contact.html" },
+    { label: "Admin Panel", href: "admin.html" }
+  ];
+
+  let allVoters = [];
+  let previewVoters = [];
+
+  function getSession() {
+    for (const k of ['tph_admin_session_v1', 'tph_admin_session']) {
+      try {
+        const s = JSON.parse(sessionStorage.getItem(k) || localStorage.getItem(k) || 'null');
+        if (s && s.token) return s;
+      } catch (_) {}
+    }
+    return null;
+  }
+
+  function showMsg(id, text, isErr = false) {
+    const el = document.getElementById(id);
+    el.textContent = text;
+    el.className = 'status-msg ' + (isErr ? 'err' : 'ok');
+  }
+
+  function esc(v) {
+    return String(v ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+
+  // PDF পড়া ও সিরিয়াল অনুযায়ী আলাদা করা
+  async function handlePdfUpload() {
+    const file = document.getElementById('pdfFileInput').files[0];
+    if (!file) return showMsg('pdfStatus', 'অনুগ্রহ করে একটি PDF ফাইল নির্বাচন করুন।', true);
+
+    const btn = document.getElementById('readPdfBtn');
+    btn.disabled = true;
+    showMsg('pdfStatus', 'PDF পড়া হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...', false);
+
+    try {
+      const arrayBuf = await file.arrayBuffer();
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const pdf = await pdfjsLib.getDocument({ data: arrayBuf }).promise;
+      let fullText = '';
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const content = await page.getTextContent();
+        fullText += content.items.map(it => it.str).join(' ') + '\n';
+      }
+
+      previewVoters = parseVoterText(fullText);
+      const tbody = document.getElementById('previewBody');
+      tbody.innerHTML = previewVoters.map((v, idx) => `
+        <tr>
+          <td>${esc(v.serial || (idx + 1))}</td>
+          <td>${esc(v.voterNo)}</td>
+          <td>${esc(v.name)}</td>
+          <td>${esc(v.fatherOrHusband)}</td>
+          <td>${esc(v.mother)}</td>
+          <td>${esc(v.occupation)}</td>
+          <td>${esc(v.dob)}</td>
+          <td>${esc(v.address)}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('previewWrap').style.display = previewVoters.length ? 'block' : 'none';
+      document.getElementById('savePreviewBtn').style.display = previewVoters.length ? 'inline-flex' : 'none';
+      showMsg('pdfStatus', `মোট ${previewVoters.length} জন ভোটার শনাক্ত হয়েছে। নিচে যাচাই করে সেভ করুন।`, !previewVoters.length);
+    } catch (err) {
+      showMsg('pdfStatus', 'PDF পড়তে সমস্যা হয়েছে। স্ক্যান করা PDF হলে সিঙ্গেল এন্ট্রি ব্যবহার করুন।', true);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function parseVoterText(text) {
+    const blocks = text.split(/(?=ভোটার নং|নাম\s*:)/g).filter(b => b.trim().length > 15);
+    const results = [];
+    let serial = 1;
+    for (const b of blocks) {
+      const voterNo = (b.match(/(?:ভোটার নং|Voter No)[:\s]*([0-9০-৯]{8,20})/) || [])[1] || '';
+      const name = (b.match(/নাম[:\s]*([^\n,]{2,40})/) || [])[1] || '';
+      const father = (b.match(/(?:পিতা|স্বামী)[:\s]*([^\n,]{2,40})/) || [])[1] || '';
+      const mother = (b.match(/মাতা[:\s]*([^\n,]{2,40})/) || [])[1] || '';
+      const occ = (b.match(/পেশা[:\s]*([^\n,]{2,30})/) || [])[1] || '';
+      const dob = (b.match(/(?:জন্ম তারিখ|তারিখ)[:\s]*([0-9০-৯]{1,2}[\/\-\.][0-9০-৯]{1,2}[\/\-\.][0-9০-৯]{2,4})/) || [])[1] || '';
+      const addr = (b.match(/ঠিকানা[:\s]*([^\n]{2,80})/) || [])[1] || '';
+      if (voterNo || name) {
+        results.push({
+          serial: String(serial++),
+          voterNo: voterNo.trim(),
+          name: name.trim(),
+          fatherOrHusband: father.trim(),
+          mother: mother.trim(),
+          occupation: occ.trim(),
+          dob: dob.trim(),
+          address: addr.trim()
+        });
+      }
+    }
+    return results;
+  }
+
+  async function savePreviewToSheet() {
+    const session = getSession();
+    if (!session || !previewVoters.length) return;
+    const btn = document.getElementById('savePreviewBtn');
+    btn.disabled = true;
+    showMsg('pdfStatus', 'Google Sheet-এ সেভ করা হচ্ছে...', false);
+
+    try {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'save_voter_list',
+          token: session.token,
+          adminUser: session.email,
+          district: document.getElementById('areaDistrict').value.trim(),
+          thana: document.getElementById('areaThana').value.trim(),
+          union: document.getElementById('areaUnion').value.trim(),
+          pourashava: document.getElementById('areaPourashava').value.trim() || 'N/A',
+          voters: previewVoters
+        })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        showMsg('pdfStatus', `সফলভাবে ${data.savedCount || previewVoters.length} জন ভোটার সেভ হয়েছে!`, false);
+        previewVoters = [];
+        document.getElementById('savePreviewBtn').style.display = 'none';
+        loadVotersFromSheet();
+      } else {
+        showMsg('pdfStatus', data.error || 'সেভ করা যায়নি।', true);
+      }
+    } catch (_) {
+      showMsg('pdfStatus', 'সার্ভারে সংযোগ করা যায়নি।', true);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  // সিঙ্গেল ভোটার সেভ
+  document.getElementById('singleVoterForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const session = getSession();
+    if (!session) return;
+    const btn = document.getElementById('singleSaveBtn');
+    btn.disabled = true;
+
+    const voter = {
+      serial: document.getElementById('sSerial').value.trim(),
+      voterNo: document.getElementById('sVoterNo').value.trim(),
+      name: document.getElementById('sName').value.trim(),
+      fatherOrHusband: document.getElementById('sFather').value.trim(),
+      mother: document.getElementById('sMother').value.trim(),
+      occupation: document.getElementById('sOcc').value.trim(),
+      dob: document.getElementById('sDob').value.trim(),
+      address: document.getElementById('sAddr').value.trim(),
+      district: document.getElementById('sDistrict').value.trim(),
+      thana: document.getElementById('sThana').value.trim(),
+      union: document.getElementById('sUnion').value.trim(),
+      pourashava: document.getElementById('sPourashava').value.trim() || 'N/A'
+    };
+
+    try {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'save_voter_list',
+          token: session.token,
+          adminUser: session.email,
+          district: voter.district,
+          thana: voter.thana,
+          union: voter.union,
+          pourashava: voter.pourashava,
+          voters: [voter]
+        })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        showMsg('singleStatus', 'নতুন ভোটার সফলভাবে Google Sheet-এ সেভ হয়েছে!', false);
+        e.target.reset();
+        loadVotersFromSheet();
+      } else {
+        showMsg('singleStatus', data.error || 'সেভ করা যায়নি।', true);
+      }
+    } catch (_) {
+      showMsg('singleStatus', 'সার্ভারে সংযোগ করা যায়নি।', true);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  // Google Sheet থেকে লিস্ট লোড করা
+  async function loadVotersFromSheet() {
+    const session = getSession();
+    if (!session) return;
+    try {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'get_voter_list', token: session.token, adminUser: session.email })
+      });
+      const data = await res.json();
+      if (data.ok && Array.isArray(data.voters)) {
+        allVoters = data.voters;
+        renderVoterTable();
+      }
+    } catch (_) {}
+  }
+
+  function renderVoterTable() {
+    const qV = document.getElementById('qVoterNo').value.trim().toLowerCase();
+    const qN = document.getElementById('qName').value.trim().toLowerCase();
+    const qF = document.getElementById('qFather').value.trim().toLowerCase();
+    const qM = document.getElementById('qMother').value.trim().toLowerCase();
+    const qD = document.getElementById('qDob').value.trim().toLowerCase();
+    const qDist = document.getElementById('qDistrict').value.trim().toLowerCase();
+    const qTh = document.getElementById('qThana').value.trim().toLowerCase();
+    const qUn = document.getElementById('qUnion').value.trim().toLowerCase();
+
+    const filtered = allVoters.filter(v => {
+      if (qV && !String(v.voterNo || '').toLowerCase().includes(qV)) return false;
+      if (qN && !String(v.name || '').toLowerCase().includes(qN)) return false;
+      if (qF && !String(v.fatherOrHusband || '').toLowerCase().includes(qF)) return false;
+      if (qM && !String(v.mother || '').toLowerCase().includes(qM)) return false;
+      if (qD && !String(v.dob || '').toLowerCase().includes(qD)) return false;
+      if (qDist && !String(v.district || '').toLowerCase().includes(qDist)) return false;
+      if (qTh && !String(v.thana || '').toLowerCase().includes(qTh)) return false;
+      if (qUn && !(String(v.union || '').toLowerCase().includes(qUn) || String(v.pourashava || '').toLowerCase().includes(qUn))) return false;
+      return true;
+    });
+
+    document.getElementById('voterCountLabel').textContent = `মোট ভোটার: ${filtered.length} জন`;
+    const body = document.getElementById('voterListBody');
+    if (!filtered.length) {
+      body.innerHTML = '<tr><td colspan="12" style="text-align:center; color:#64748b; padding:18px;">কোনো ভোটার পাওয়া যায়নি।</td></tr>';
+      return;
+    }
+
+    body.innerHTML = filtered.map((v, i) => `
+      <tr>
+        <td>${esc(v.serial || (i + 1))}</td>
+        <td><strong>${esc(v.voterNo)}</strong></td>
+        <td>${esc(v.name)}</td>
+        <td>${esc(v.fatherOrHusband)}</td>
+        <td>${esc(v.mother)}</td>
+        <td>${esc(v.dob)}</td>
+        <td>${esc(v.occupation)}</td>
+        <td>${esc(v.district || '-')}</td>
+        <td>${esc(v.thana || '-')}</td>
+        <td>${esc(v.union || '-')}</td>
+        <td>${esc(v.pourashava || '-')}</td>
+        <td>${esc(v.address || '-')}</td>
+      </tr>
+    `).join('');
+  }
+
+  function clearFilters() {
+    ['qVoterNo','qName','qFather','qMother','qDob','qDistrict','qThana','qUnion'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    renderVoterTable();
+  }
+
+  loadVotersFromSheet();
+</script>
+<script src="admin-bar.js?v=20261221r"></script>
+</body>
+</html>
