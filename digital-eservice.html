@@ -8,6 +8,7 @@
   <style>
     :root {
       --primary: #0f172a;
+      --navy: #0f172a;
       --accent: #0f766e;
       --accent-hover: #115e59;
       --bg: #f1f5f9;
@@ -17,8 +18,9 @@
       --muted: #64748b;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Hind Siliguri', sans-serif; }
-    body { background: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100vh; }
+    body { background: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100dvh; }
 
+    /* Header */
     header { background: var(--primary); color: #fff; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
     .nav-container { max-width: 1160px; margin: auto; padding: 0 16px; min-height: 58px; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: relative; }
     .brand { display: flex; flex-direction: column; text-decoration: none; color: #fff; flex-shrink: 0; }
@@ -28,41 +30,111 @@
     .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 13px; padding: 5px 10px; border-radius: 6px; white-space: nowrap; }
     .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.15); color: #fff; }
 
-    main { flex: 1; max-width: 1160px; width: 100%; margin: 20px auto 40px; padding: 0 16px; display: flex; flex-direction: column; gap: 16px; }
-    .head-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .head-card h2 { font-size: 19px; color: var(--primary); }
-    .head-card p { font-size: 13px; color: var(--muted); }
+    main { flex: 1; max-width: 1160px; width: 100%; margin: 18px auto 40px; padding: 0 16px; display: flex; flex-direction: column; gap: 16px; }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .srv-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
-    .srv-card h3 { font-size: 15px; color: var(--primary); }
-    .srv-card p { font-size: 12.5px; color: var(--muted); flex: 1; }
-    .srv-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 700; color: var(--accent); }
+    /* Role / Admin Toolbar */
+    .admin-toolbar { display: none; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; font-size: 13px; }
+    .admin-toolbar.visible { display: flex; }
+    .role-badge { background: #0f172a; color: #2dd4bf; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; text-transform: uppercase; }
 
-    .btn { background: var(--accent); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-    .btn:hover { background: var(--accent-hover); }
-    .btn-dark { background: var(--primary); }
-    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--border); }
+    .builder-panel { display: none; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px; gap: 12px; flex-direction: column; }
+    .builder-panel.visible { display: flex; }
+    .builder-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 
-    .order-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
-    .order-card h3 { font-size: 16px; color: var(--primary); margin-bottom: 12px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    /* Top Banner */
+    .top-display-banner { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: var(--primary); min-height: 220px; }
+    .top-display-banner img { width: 100%; height: 220px; object-fit: cover; display: block; opacity: 0.72; }
+    .top-display-overlay { position: absolute; inset: 0; padding: 20px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; color: #fff; background: linear-gradient(180deg, rgba(15,23,42,0.2) 0%, rgba(15,23,42,0.88) 100%); }
+    .top-display-overlay strong { display: block; font-size: 20px; }
+    .top-display-overlay span { font-size: 13px; color: #e2e8f0; }
+
+    /* SVG Icon Boxes */
+    .svg-icon { width: 20px; height: 20px; display: block; flex-shrink: 0; }
+    .logo-badge { width: 42px; height: 42px; border-radius: 11px; background: #0f172a; color: #2dd4bf; display: flex; align-items: center; justify-content: center; }
+    .sub-icon { width: 32px; height: 32px; border-radius: 8px; background: #e2e8f0; color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    /* Categories Grid */
+    .cat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .cat-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; cursor: pointer; display: flex; flex-direction: column; gap: 10px; transition: transform .15s, border-color .15s; }
+    .cat-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .cat-name { font-size: 14.5px; font-weight: 700; color: var(--primary); }
+
+    /* Sub-topics Detail View */
+    .detail-view { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .detail-view.active { display: block; }
+    .detail-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .detail-title-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .sub-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .sub-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: #f8fafc; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .sub-top { display: flex; align-items: flex-start; gap: 9px; }
+    .sub-name { font-size: 13.5px; font-weight: 700; color: var(--primary); }
+    .sub-price { font-size: 12.5px; font-weight: 700; color: var(--accent); }
+    .sub-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .admin-price-box { display: none; gap: 6px; flex-wrap: wrap; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); }
+    body.can-manage .admin-price-box { display: flex; }
+    .admin-price-box input { width: 90px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; }
+
+    /* Order Panel */
+    .order-panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .order-toggle { width: 100%; background: #fff; border: none; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; text-align: left; cursor: pointer; }
+    .order-collapse { display: none; padding: 0 18px 18px; border-top: 1px solid var(--border); }
+    .order-panel.open .order-collapse { display: block; padding-top: 14px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field.full { grid-column: 1 / -1; }
     .field label { font-size: 12px; font-weight: 700; color: #334155; }
     .field input, .field select, .field textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; background: #fff; }
 
-    .msg-ok { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; font-size: 13px; font-weight: 600; }
-    .msg-err { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; font-size: 13px; font-weight: 600; }
+    .apply-result { display: none; margin-top: 12px; padding: 12px; border-radius: 10px; background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; font-weight: 700; font-size: 13.5px; }
+    .my-apps-box { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); }
+    .my-apps-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .my-apps-list { display: grid; gap: 6px; font-size: 13px; }
+    .app-row { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; gap: 8px; }
+    .app-status { background: #ccfbf1; color: #0f766e; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+
+    /* Automatic Slideshow at Bottom */
+    .slideshow-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .slideshow-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .slideshow-head h3 { font-size: 15.5px; color: var(--primary); }
+    .slideshow-stage { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #0f172a; aspect-ratio: 16 / 7; max-height: 360px; width: 100%; }
+    .slide-item { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s ease; pointer-events: none; }
+    .slide-item.active { opacity: 1; pointer-events: auto; }
+    .slide-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .slide-caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 14px; background: linear-gradient(transparent, rgba(15,23,42,0.85)); color: #fff; font-size: 13px; font-weight: 700; }
+    .slide-controls { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; }
+    .slide-dots { display: flex; gap: 6px; align-items: center; }
+    .slide-dot { width: 9px; height: 9px; border-radius: 999px; border: none; background: #cbd5e1; cursor: pointer; }
+    .slide-dot.active { width: 22px; background: var(--accent); }
+
+    /* Buttons & Modal */
+    .btn { background: var(--accent); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+    .btn-navy { background: var(--primary); }
+    .btn-wa { background: #16a34a; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--border); }
+    .btn-warn { background: #dc2626; color: #fff; }
+
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 2000; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: #fff; border-radius: 12px; padding: 18px; width: 100%; max-width: 440px; }
+
+    .floating-wa { position: fixed; right: 16px; bottom: 16px; width: 46px; height: 46px; border-radius: 999px; background: #16a34a; color: #fff; display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 800; font-size: 13px; box-shadow: 0 6px 18px rgba(0,0,0,0.22); z-index: 999; }
 
     footer { background: var(--primary); color: #cbd5e1; padding: 11px 16px; font-size: 12.5px; margin-top: auto; }
     .footer-inner { max-width: 1160px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     .footer-inner strong { color: #2dd4bf; }
 
-    @media (max-width: 900px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 1024px) and (min-width: 769px) {
+      .cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .builder-grid { grid-template-columns: 1fr 1fr; }
+    }
     @media (max-width: 768px) {
       .nav-links { display: none !important; }
-      .grid-3, .grid-2 { grid-template-columns: 1fr; }
-      .footer-inner { flex-direction: column; text-align: center; }
+      .cat-grid, .sub-grid, .form-grid, .builder-grid { grid-template-columns: 1fr; }
+      .slideshow-stage { aspect-ratio: 4 / 3; max-height: 240px; }
+      .footer-inner { flex-direction: column; text-align: center; gap: 6px; }
     }
   </style>
 </head>
@@ -83,63 +155,185 @@
 </header>
 
 <main>
-  <section class="head-card">
-    <div>
-      <h2>Digital e-Service Portal</h2>
-      <p>সরকারি ও অনলাইন সেবার তালিকা দেখুন এবং সরাসরি আবেদন করে <strong>TPH-XXXXX</strong> টিকিট নম্বর নিন।</p>
+  <!-- Role-based Toolbar (Admin / Super Admin / Operator AI) -->
+  <div class="admin-toolbar" id="adminToolbar">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span class="role-badge" id="activeRoleBadge">ROLE</span>
+      <span id="roleStatusText">Workspace Ready</span>
     </div>
-    <a href="apply.html" class="btn btn-dark">পূর্ণাঙ্গ আবেদন ফর্ম →</a>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <button type="button" class="btn btn-sm" id="toggleBuilderBtn">+ Add Topic / Sub-topic</button>
+      <button type="button" class="btn btn-sm btn-outline" id="openSyncModal">Cloud Sync URL</button>
+      <a href="admin.html" class="btn btn-sm btn-navy">Admin Panel</a>
+    </div>
+  </div>
+
+  <!-- Add Main Topic / Sub-topic + Operator AI Draft -->
+  <section class="builder-panel" id="builderPanel">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <strong style="font-size:14px;color:var(--primary);">Topic &amp; Sub-topic Builder (Admin / Super Admin / Operator AI)</strong>
+      <button type="button" class="btn btn-sm btn-outline" id="closeBuilderBtn">Close</button>
+    </div>
+
+    <div class="builder-grid">
+      <div class="field">
+        <label for="newMainTopicName">নতুন Main Topic নাম</label>
+        <input type="text" id="newMainTopicName" placeholder="যেমন: Utility Bill Services">
+      </div>
+      <div class="field">
+        <label for="newMainTopicIcon">Main Topic SVG Icon</label>
+        <select id="newMainTopicIcon"></select>
+      </div>
+      <div class="field" style="justify-content:flex-end;">
+        <label>&nbsp;</label>
+        <button type="button" class="btn btn-sm" id="addMainTopicBtn">Add Main Topic</button>
+      </div>
+    </div>
+
+    <div class="builder-grid">
+      <div class="field">
+        <label for="targetMainTopicSelect">কোন Main Topic-এর অধীনে Sub-topic?</label>
+        <select id="targetMainTopicSelect"></select>
+      </div>
+      <div class="field">
+        <label for="newSubTopicName">নতুন Sub-topic নাম</label>
+        <input type="text" id="newSubTopicName" placeholder="যেমন: Electricity Prepaid Meter Recharge">
+      </div>
+      <div class="field">
+        <label for="newSubTopicIcon">Sub-topic SVG Icon</label>
+        <select id="newSubTopicIcon"></select>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <button type="button" class="btn btn-sm btn-navy" id="addSubTopicBtn">Add Sub-topic</button>
+      <button type="button" class="btn btn-sm btn-outline" id="operatorAiSuggestBtn">Operator AI: Suggest Sub-topics</button>
+      <span id="builderMsg" style="font-size:12.5px;color:var(--accent);font-weight:600;"></span>
+    </div>
   </section>
 
-  <section class="grid-3" id="serviceGrid"></section>
+  <div class="top-display-banner" id="topDisplayBanner">
+    <img id="topBannerImg" src="images/eservice/eservice-banner.jpg?v=20261221" alt="Digital e-Service Display" loading="eager" data-fallbacks='["images/eservice/eservice-banner.jpg","images/eservice/eservice-banner.png","images/eservice/eservice-banner.webp","images/design-printing/poster-01.jpg"]' onerror="handleBannerError(this)">
+    <div class="top-display-overlay">
+      <div>
+        <strong>Tech &amp; Print Hub — e-Service Desk</strong>
+        <span>NID, Passport, Land, Tax, Education ও Job Application সেবা</span>
+      </div>
+      <button type="button" class="btn btn-sm btn-wa" id="bannerApplyBtn">Apply Now</button>
+    </div>
+  </div>
 
-  <section class="order-card">
-    <h3>Quick e-Service Order</h3>
-    <form id="quickOrderForm">
-      <div class="grid-2">
-        <div class="field">
-          <label for="qName">আবেদনকারীর নাম *</label>
-          <input id="qName" required placeholder="পূর্ণ নাম" />
-        </div>
-        <div class="field">
-          <label for="qMobile">মোবাইল নম্বর *</label>
-          <input id="qMobile" required placeholder="01XXXXXXXXX" />
-        </div>
+  <!-- Main Topics Grid (SVG Icon + Name) -->
+  <section class="cat-grid" id="catGrid"></section>
+
+  <!-- Sub-topics Detail View (SVG Icon + Sub-topic) -->
+  <section class="detail-view" id="detailView">
+    <div class="detail-head">
+      <div class="detail-title-wrap">
+        <button type="button" class="btn btn-sm btn-outline" id="backToCatsBtn">← সব ক্যাটাগরি</button>
+        <span class="logo-badge" id="detailIconBadge"></span>
+        <h2 id="detailTitle"></h2>
       </div>
-      <div class="grid-2">
-        <div class="field">
-          <label for="qEmail">ইমেইল (ঐচ্ছিক)</label>
-          <input id="qEmail" type="email" placeholder="example@mail.com" />
-        </div>
-        <div class="field">
-          <label for="qService">সার্ভিস *</label>
-          <input id="qService" required placeholder="যেমন: Birth Certificate / NID Correction" />
-        </div>
+      <a id="detailWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-wa">WhatsApp Support</a>
+    </div>
+    <div class="sub-grid" id="subGrid"></div>
+  </section>
+
+  <!-- Order Panel -->
+  <section class="order-panel" id="orderPanel">
+    <button type="button" class="order-toggle" id="orderToggleBtn" aria-expanded="false" aria-controls="orderCollapse">
+      <div>
+        <h2 style="font-size:1.05rem;color:var(--navy);margin-bottom:1px;">Quick Order / Application</h2>
+        <p style="font-size:0.8rem;color:var(--muted);">যেকোনো সেবা নির্বাচন করে সরাসরি আবেদন জমা দিন অথবা WhatsApp-এ যোগাযোগ করুন।</p>
       </div>
-      <div class="grid-2">
+      <span class="order-toggle-icon" aria-hidden="true">▾</span>
+    </button>
+
+    <div class="order-collapse" id="orderCollapse">
+      <form class="form-grid" id="quickOrderForm">
         <div class="field">
-          <label for="qIdType">পরিচয়পত্রের ধরন</label>
-          <select id="qIdType">
-            <option value="NID">NID Number</option>
-            <option value="BIRTH">Birth Certificate No</option>
-            <option value="NA">N/A (নেই)</option>
+          <label for="ordName">আবেদনকারীর নাম</label>
+          <input type="text" id="ordName" required placeholder="নাম লিখুন">
+        </div>
+        <div class="field">
+          <label for="ordMobile">মোবাইল / WhatsApp</label>
+          <input type="text" id="ordMobile" required placeholder="01XXXXXXXXX">
+        </div>
+        <div class="field">
+          <label for="ordEmail">ইমেইল আইডি (ঐচ্ছিক)</label>
+          <input type="email" id="ordEmail" placeholder="name@example.com">
+        </div>
+        <div class="field">
+          <label for="ordService">সেবা নির্বাচন</label>
+          <select id="ordService" required></select>
+        </div>
+        <div class="field">
+          <label for="ordRef">NID / Birth / Application No. (না থাকলে N/A)</label>
+          <input type="text" id="ordRef" placeholder="রেফারেন্স নম্বর বা N/A">
+        </div>
+        <div class="field">
+          <label for="ordUrgency">জরুরি অবস্থা</label>
+          <select id="ordUrgency">
+            <option value="Normal">Normal</option>
+            <option value="Urgent">Urgent</option>
           </select>
         </div>
         <div class="field">
-          <label for="qIdValue">পরিচয়পত্র নম্বর</label>
-          <input id="qIdValue" placeholder="সংখ্যা বা N/A" />
+          <label for="ordDelivery">ডেলিভারি মাধ্যম</label>
+          <select id="ordDelivery">
+            <option value="PDF / Online">PDF / Online</option>
+            <option value="Print Copy">Print Copy</option>
+          </select>
         </div>
+        <div class="field full">
+          <label for="ordNote">বিস্তারিত তথ্য</label>
+          <textarea id="ordNote" rows="2" placeholder="সংশোধনের তথ্য, ভ্রমণের তারিখ বা প্রয়োজনীয় নোট..."></textarea>
+        </div>
+      </form>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+        <button type="button" class="btn" id="submitAppBtn">Submit Application</button>
+        <button type="button" class="btn btn-wa" id="waInquiryBtn">WhatsApp Inquiry</button>
+        <button type="button" class="btn btn-outline" id="emailInquiryBtn">Send via Email</button>
       </div>
-      <div class="field">
-        <label for="qNote">অতিরিক্ত নোট</label>
-        <textarea id="qNote" rows="2" placeholder="প্রয়োজনীয় তথ্য..."></textarea>
+
+      <div class="apply-result" id="applyResult"></div>
+
+      <div class="my-apps-box">
+        <div class="my-apps-head">
+          <strong style="font-size:0.88rem;color:var(--navy);">আমার সাম্প্রতিক আবেদন (Tracking)</strong>
+          <a href="apply.html" class="btn btn-sm btn-outline">Full Tracking Page</a>
+        </div>
+        <div class="my-apps-list" id="myAppsList"></div>
       </div>
-      <button type="submit" class="btn" id="qSubmitBtn">আবেদন জমা দিন</button>
-      <div id="qOk" class="msg-ok"></div>
-      <div id="qErr" class="msg-err"></div>
-    </form>
+    </div>
+  </section>
+
+  <!-- Automatic Photo Slideshow at Bottom -->
+  <section class="slideshow-card">
+    <div class="slideshow-head">
+      <h3>e-Service Showcase Slideshow</h3>
+      <span style="font-size:12px;color:var(--muted);" id="slideCounter">1 / 4</span>
+    </div>
+    <div class="slideshow-stage" id="slideshowStage"></div>
+    <div class="slide-controls">
+      <button type="button" class="btn btn-sm btn-outline" id="prevSlideBtn">← Prev</button>
+      <div class="slide-dots" id="slideDots"></div>
+      <button type="button" class="btn btn-sm btn-outline" id="nextSlideBtn">Next →</button>
+    </div>
   </section>
 </main>
+
+<div class="modal-backdrop" id="syncModal" aria-hidden="true">
+  <div class="modal-card">
+    <h3 style="color:var(--navy);margin-bottom:8px;">Google Apps Script Cloud Sync</h3>
+    <input type="url" id="gasApiInput" placeholder="Web App URL (https://script.google.com/macros/s/.../exec)" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:0.88rem;">
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+      <button type="button" class="btn btn-sm btn-outline" id="closeSyncModalBtn">Cancel</button>
+      <button type="button" class="btn btn-sm" id="saveSyncUrlBtn">Save &amp; Sync</button>
+    </div>
+  </div>
+</div>
 
 <footer>
   <div class="footer-inner">
@@ -148,102 +342,578 @@
   </div>
 </footer>
 
-<script>
-  const STATE_KEY = 'tph_eservice_state_v1';
-  const APP_KEY = 'tph_applications_v1';
-  const GAS_KEY = 'tph_eservice_gas_url_v1';
-  const DEFAULT_GAS_URL =
-    window.TPH_BACKEND_URL ||
-    window.TPH_API_URL ||
-    'https://script.google.com/macros/s/AKfycbzbuUO7tBoju7TOjWAI-IzoVRTnslmMvsIaucj-YJMXk5018-yJtI42oMW3K5wCMgrE/exec';
+<a href="https://wa.me/8801781230028?text=Hello%20Tech%20%26%20Print%20Hub%2C%20I%20need%20Digital%20e-Service." class="floating-wa" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
 
-  window.TPH_BACKEND_URL = DEFAULT_GAS_URL;
-  window.TPH_API_URL = DEFAULT_GAS_URL;
+<script>
+  window.TPH_BACKEND_URL = 'https://script.google.com/macros/s/AKfycbzbuUO7tBoju7TOjWAI-IzoVRTnslmMvsIaucj-YJMXk5018-yJtI42oMW3K5wCMgrE/exec';
+  window.TPH_API_URL = window.TPH_BACKEND_URL;
   window.TPH_DOTS_MENU_ITEMS = [
     { label: 'Home', href: 'index.html' },
     { label: 'Digital e-Service', href: 'digital-eservice.html' },
     { label: 'Design & Print', href: 'design-printing.html' },
     { label: 'Free Tools', href: 'tools.html' },
     { label: 'Application/Tracking', href: 'apply.html' },
+    { label: 'Payment', href: 'payment.html' },
     { label: 'Contact', href: 'contact.html' },
     { label: 'Admin Login', href: 'admin-login.html' }
   ];
 
-  const DEFAULT_SERVICES = [
-    { name: 'Birth Certificate Application', desc: 'নতুন জন্ম নিবন্ধন বা সংশোধন আবেদন', fee: '৳১০০' },
-    { name: 'NID Card Correction / Smart Card', desc: 'ভোটার আইডি সংশোধন ও ডাউনলোড সহায়তা', fee: '৳১৫০' },
-    { name: 'e-Passport & Police Clearance', desc: 'অনলাইন ফর্ম পূরণ ও অ্যাপয়েন্টমেন্ট', fee: '৳২৫০' },
-    { name: 'Tin Certificate & Tax Return', desc: 'ই-টিন রেজিস্ট্রেশন ও সনদ প্রিন্ট', fee: '৳২০০' },
-    { name: 'University / Job Application', desc: 'অনলাইন আবেদন ও ছবি/সিগনেচার রিসাইজ', fee: '৳১২০' },
-    { name: 'Land / Utility Bill Service', desc: 'খতিয়ান/পর্চা বা বিল সংক্রান্ত সহায়তা', fee: '৳১৫০' }
+  function handleBannerError(img) {
+    try {
+      const list = JSON.parse(img.dataset.fallbacks || '[]');
+      const idx = Number(img.dataset.fbIdx || 0);
+      if (idx < list.length) {
+        img.dataset.fbIdx = String(idx + 1);
+        img.src = list[idx];
+        return;
+      }
+    } catch (_) {}
+    img.style.display = 'none';
+  }
+
+  const STATE_KEY = 'tph_eservice_state_v1';
+  const CUSTOM_CATS_KEY = 'tph_eservice_custom_cats_v1';
+  const APP_KEY = 'tph_applications_v1';
+  const GAS_KEY = 'tph_eservice_gas_url_v1';
+  const DEFAULT_GAS_URL = window.TPH_BACKEND_URL;
+  let currentCatCode = null;
+
+  /* SVG Icon Library */
+  const SVG_ICONS = {
+    id: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M13 10h6M13 14h4"/></svg>',
+    birth: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>',
+    death: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 22V8a6 6 0 0 1 12 0v14"/><path d="M4 22h16M10 11h4M12 9v4"/></svg>',
+    passport: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="11" r="3"/><path d="M9 17h6"/></svg>',
+    visa: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+    car: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 16l1.5-6A2 2 0 0 1 8.4 8.5h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="15" width="18" height="4" rx="1.5"/><circle cx="7" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>',
+    cert: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-3 6 3-1.5L15 21l-3-6z"/><circle cx="12" cy="9" r="5"/></svg>',
+    shield: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg>',
+    store: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M10 20v-6h4v6"/></svg>',
+    land: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6z"/><path d="M9 3v15M15 6v15"/></svg>',
+    tax: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 16l8-8"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/></svg>',
+    edu: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11v6c0 2 3 3 6 3s6-1 6-3v-6"/></svg>',
+    job: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>',
+    cv: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3"/><path d="M6 20a6 6 0 0 1 12 0"/></svg>',
+    train: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M8 21l2-3M16 21l-2-3M8 14h.01M16 14h.01"/></svg>',
+    bus: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="14" rx="2"/><path d="M4 12h16M7 20v-2M17 20v-2"/></svg>',
+    plane: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16l-8-5V4a1 1 0 0 0-2 0v7l-8 5v2l8-2.5V20l-2 1.5V23l3-1 3 1v-1.5L13 20v-4.5l8 2.5v-2z"/></svg>',
+    globe: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>',
+    doc: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>'
+  };
+
+  function getSvg(iconKey) {
+    return SVG_ICONS[iconKey] || SVG_ICONS.cert;
+  }
+
+  const BASE_CATEGORIES = [
+    { code: '01', icon: 'id', name: 'National ID Card (NID)', subs: ['New Voter Registration','NID Information Correction','NID Online Copy','Lost NID Re-issue','Voter Area Transfer','NID Information Verification','Smart NID Card Services'] },
+    { code: '02', icon: 'birth', name: 'Birth Certificate', subs: ['New Birth Registration','Birth Certificate Correction','Online Birth Certificate Copy','Birth Certificate Reprint','Birth Registration Verification','Birth Registration Application Status'] },
+    { code: '03', icon: 'death', name: 'Death Certificate', subs: ['New Death Registration','Death Certificate Correction','Online Death Certificate Copy','Death Registration Verification'] },
+    { code: '04', icon: 'passport', name: 'Passport Services', subs: ['New E-Passport Application','Passport Re-issue','Passport Information Correction','Passport Application Form Fill-up','Passport Fee Payment Assistance','Passport Application Status','Passport Appointment Assistance'] },
+    { code: '05', icon: 'visa', name: 'Visa Services', subs: ['Indian Visa Application','Visa Application Form Fill-up','Visa Appointment Assistance','Visa Application Status','Visa Document Preparation Assistance'] },
+    { code: '06', icon: 'car', name: 'Driving Licence', subs: ['Learner Driving Licence','Smart Driving Licence Application','Driving Licence Renewal','Driving Licence Information Correction','Driving Licence Application Status','Driving Licence Verification'] },
+    { code: '07', icon: 'cert', name: 'Certificate Services (প্রত্যয়নপত্র)', subs: ['Citizenship Certificate','Character Certificate','Nationality Certificate','Unmarried Certificate','Marriage Certificate / Marital Status Certificate','Family Certificate','Warish Certificate','Income Certificate','Landless Certificate','Permanent Resident Certificate','Student Certificate','Living Certificate','Same Person Certificate','Guardianship Certificate','Disability Certificate','Re-marriage Status Certificate','Death-related Certificate','Other Special Certificates'] },
+    { code: '08', icon: 'shield', name: 'Police Services', subs: ['Police Clearance Certificate','Online General Diary (GD)','Police Verification Assistance','Police Clearance Application Status'] },
+    { code: '09', icon: 'store', name: 'Trade Licence', subs: ['New Trade Licence Application','Trade Licence Renewal','Trade Licence Information Correction','Trade Licence Fee Payment Assistance'] },
+    { code: '10', icon: 'land', name: 'Land Services', subs: ['E-Porcha / Khatian Application','Certified Khatian Copy','Mouza Map Application','E-Mutation / Namjari','Land Development Tax Payment','Land Record Verification','Dakhila Download'] },
+    { code: '11', icon: 'tax', name: 'e-TIN & Tax Services', subs: ['New e-TIN Registration','e-TIN Certificate Download','e-TIN Information Correction','Income Tax Return Submission','Tax Return Acknowledgement','Tax Certificate Assistance'] },
+    { code: '12', icon: 'tax', name: 'e-VAT Services', subs: ['New VAT Registration','BIN Certificate','VAT Return Submission','VAT Information Update','VAT Registration Verification'] },
+    { code: '13', icon: 'edu', name: 'Education Services', subs: ['School Admission Application','College Admission Application','University Admission Application','Polytechnic Admission','Madrasa Admission','SSC Examination Services','HSC Examination Services','Education Board Result','Scholarship Application','Educational Institution Application'] },
+    { code: '14', icon: 'job', name: 'Job Application', subs: ['Government Job Application','Private Job Application','BCS Application','Bank Job Application','Defence Job Application','Job Application Status','Exam Admit Card Download','Job Result Check'] },
+    { code: '15', icon: 'cv', name: 'CV & Biodata Services', subs: ['Professional CV','Europass CV','Job Resume','Personal Biodata','Marriage Biodata','Cover Letter Preparation'] },
+    { code: '16', icon: 'train', name: 'Train Ticket', subs: ['Train Ticket Booking','Train Ticket Cancellation Assistance','Train Schedule Check','Train Seat Availability'] },
+    { code: '17', icon: 'bus', name: 'Bus Ticket', subs: ['Bus Ticket Booking','Bus Schedule Check','Bus Seat Selection','Bus Ticket Cancellation Assistance'] },
+    { code: '18', icon: 'plane', name: 'Air Ticket', subs: ['Domestic Air Ticket','International Air Ticket','Flight Schedule Check','Flight Booking Assistance','Flight Ticket Cancellation Assistance'] },
+    { code: '19', icon: 'globe', name: 'Online Application', subs: ['Government Online Application','Private Institution Application','Scholarship Application Assistance','Various Recruitment Applications','Online Registration Assistance','Application Status Check'] },
+    { code: '20', icon: 'doc', name: 'Digital Documentation', subs: ['Bangla Typing','English Typing','Official Letter Preparation','Application Writing','Agreement Draft Typing','Affidavit Draft Preparation','Form Fill-up Assistance','Data Entry'] }
   ];
 
-  function renderServices() {
-    const grid = document.getElementById('serviceGrid');
-    grid.innerHTML = DEFAULT_SERVICES.map(s => `
-      <div class="srv-card">
-        <h3>${s.name}</h3>
-        <p>${s.desc}</p>
-        <div class="srv-meta">
-          <span>সেবা ফি: ${s.fee}</span>
-          <button type="button" class="btn" style="padding:5px 10px;font-size:12px;" onclick="selectService('${s.name.replace(/'/g, "\\'")}')">সিলেক্ট</button>
-        </div>
+  const SLIDES = [
+    { src: 'images/eservice/eservice-1.jpg', fallback: 'home1.jpg', title: 'NID, Birth Certificate & e-Service Desk' },
+    { src: 'images/eservice/eservice-2.jpg', fallback: 'home2.jpg', title: 'e-Passport, Visa & Police Clearance Support' },
+    { src: 'images/eservice/eservice-3.jpg', fallback: 'home3.jpg', title: 'Land e-Mutation, e-TIN & Tax Services' },
+    { src: 'images/eservice/eservice-4.jpg', fallback: 'home4.jpg', title: 'University Admission & Online Job Applications' }
+  ];
+  let slideIdx = 0;
+  let slideTimer = null;
+
+  function esc(v) {
+    return String(v ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+
+  /* Role Detection (Admin / Super Admin / Operator AI) */
+  function detectSessionRole() {
+    const keys = ['tph_admin_session', 'tph_admin_session_v1', 'tph_user_session_v1'];
+    for (const k of keys) {
+      try {
+        const raw = sessionStorage.getItem(k) || localStorage.getItem(k);
+        if (!raw) continue;
+        const s = JSON.parse(raw);
+        if (!s) continue;
+        if (s.expiresAt && Date.now() > Number(s.expiresAt)) continue;
+        if (s.token || s.loggedIn || s.email || s.user) {
+          const r = String(s.role || s.userRole || 'admin').toLowerCase().replace(/[\s-]+/g, '_');
+          if (r.includes('super')) return 'super_admin';
+          if (r.includes('operator') || r.includes('ai')) return 'operator_ai';
+          return 'admin';
+        }
+      } catch (_) {}
+    }
+    return null;
+  }
+
+  const activeRole = detectSessionRole();
+  const canManage = Boolean(activeRole);
+  if (canManage) {
+    document.body.classList.add('can-manage');
+    const toolbar = document.getElementById('adminToolbar');
+    toolbar.classList.add('visible');
+    document.getElementById('activeRoleBadge').textContent = activeRole.replace('_', ' ');
+    document.getElementById('roleStatusText').textContent =
+      activeRole === 'super_admin' ? 'Super Admin: Full Topic, Sub-topic & Cloud Control' :
+      activeRole === 'operator_ai' ? 'Operator AI: AI Draft & Topic Management Active' :
+      'Admin: Topic & Sub-topic Management Active';
+  }
+
+  function getCustomCats() {
+    try { return JSON.parse(localStorage.getItem(CUSTOM_CATS_KEY) || '[]') || []; }
+    catch (_) { return []; }
+  }
+  function saveCustomCats(list) {
+    localStorage.setItem(CUSTOM_CATS_KEY, JSON.stringify(list));
+  }
+  function getCategories() {
+    const custom = getCustomCats();
+    const map = new Map(BASE_CATEGORIES.map(c => [c.code, { ...c, subs: [...c.subs], subIcons: { ...(c.subIcons || {}) } }]));
+    custom.forEach(c => {
+      if (!c || !c.code) return;
+      if (map.has(c.code)) {
+        const base = map.get(c.code);
+        if (c.icon) base.icon = c.icon;
+        if (Array.isArray(c.subs)) {
+          c.subs.forEach(s => { if (!base.subs.includes(s)) base.subs.push(s); });
+        }
+        base.subIcons = { ...base.subIcons, ...(c.subIcons || {}) };
+      } else {
+        map.set(c.code, { code: c.code, icon: c.icon || 'globe', name: c.name, subs: [...(c.subs || [])], subIcons: { ...(c.subIcons || {}) } });
+      }
+    });
+    return Array.from(map.values());
+  }
+
+  function getStateMap() {
+    try { return JSON.parse(localStorage.getItem(STATE_KEY) || '{}') || {}; }
+    catch (_) { return {}; }
+  }
+  function getApps() {
+    try { return JSON.parse(localStorage.getItem(APP_KEY) || '[]') || []; }
+    catch (_) { return []; }
+  }
+  function getGasUrl() {
+    return (localStorage.getItem(GAS_KEY) || '').trim() || DEFAULT_GAS_URL;
+  }
+
+  function populateIconSelects() {
+    const opts = Object.keys(SVG_ICONS).map(k => `<option value="${k}">${k.toUpperCase()}</option>`).join('');
+    const mSel = document.getElementById('newMainTopicIcon');
+    const sSel = document.getElementById('newSubTopicIcon');
+    if (mSel) mSel.innerHTML = opts;
+    if (sSel) sSel.innerHTML = opts;
+  }
+
+  function populateTargetTopicSelect() {
+    const sel = document.getElementById('targetMainTopicSelect');
+    if (!sel) return;
+    sel.innerHTML = getCategories().map(c => `<option value="${esc(c.code)}">${esc(c.code)} — ${esc(c.name)}</option>`).join('');
+  }
+
+  function populateDropdown(selected = '') {
+    const sel = document.getElementById('ordService');
+    if (!sel) return;
+    const frag = document.createDocumentFragment();
+    const def = document.createElement('option');
+    def.value = '';
+    def.textContent = '-- সেবা নির্বাচন করুন --';
+    frag.appendChild(def);
+
+    getCategories().forEach(cat => {
+      const grp = document.createElement('optgroup');
+      grp.label = cat.name;
+      cat.subs.forEach(sub => {
+        const opt = document.createElement('option');
+        opt.value = `${cat.name} - ${sub}`;
+        opt.textContent = sub;
+        grp.appendChild(opt);
+      });
+      frag.appendChild(grp);
+    });
+    sel.innerHTML = '';
+    sel.appendChild(frag);
+    if (selected) sel.value = selected;
+  }
+
+  function renderCategories() {
+    document.getElementById('catGrid').innerHTML = getCategories().map(cat => `
+      <article class="cat-card" data-code="${esc(cat.code)}">
+        <div class="logo-badge">${getSvg(cat.icon)}</div>
+        <h3 class="cat-name">${esc(cat.name)}</h3>
+      </article>
+    `).join('');
+    populateTargetTopicSelect();
+    populateDropdown(document.getElementById('ordService')?.value || '');
+  }
+
+  function openCategory(code) {
+    const cat = getCategories().find(c => c.code === code);
+    if (!cat) return;
+    currentCatCode = code;
+    const stateMap = getStateMap();
+
+    document.getElementById('topDisplayBanner').style.display = 'none';
+    document.getElementById('catGrid').style.display = 'none';
+    document.getElementById('detailView').classList.add('active');
+    document.getElementById('detailIconBadge').innerHTML = getSvg(cat.icon);
+    document.getElementById('detailTitle').textContent = cat.name;
+    document.getElementById('detailWaBtn').href =
+      `https://wa.me/8801781230028?text=${encodeURIComponent('Digital e-Service: ' + cat.name)}`;
+
+    const cards = cat.subs.map(sub => {
+      const key = `${cat.code}:${sub}`;
+      const st = stateMap[key] || {};
+      const isPub = st.published !== false;
+      if (!isPub && !canManage) return '';
+      const priceVal = st.price || '';
+      const pricePub = Boolean(st.pricePublished) && Boolean(priceVal);
+      const fullName = `${cat.name} - ${sub}`;
+      const subIconKey = (cat.subIcons && cat.subIcons[sub]) || cat.icon || 'cert';
+      return `
+        <article class="sub-card">
+          <div class="sub-top">
+            <span class="sub-icon">${getSvg(subIconKey)}</span>
+            <div>
+              <div class="sub-name">${esc(sub)}</div>
+              ${pricePub ? `<div class="sub-price">৳ ${esc(priceVal)}</div>` : ''}
+            </div>
+          </div>
+          <div class="sub-actions">
+            <button type="button" class="btn btn-sm apply-sub-btn" data-service="${esc(fullName)}">Apply Now</button>
+            ${canManage ? `
+              <button type="button" class="btn btn-sm ${isPub ? 'btn-outline' : ''} state-btn" data-key="${esc(key)}" data-field="published" data-value="true">Pub</button>
+              <button type="button" class="btn btn-sm ${!isPub ? 'btn-warn' : 'btn-outline'} state-btn" data-key="${esc(key)}" data-field="published" data-value="false">Hide</button>
+            ` : ''}
+          </div>
+          ${canManage ? `
+            <div class="admin-price-box">
+              <input type="text" class="price-input" data-key="${esc(key)}" value="${esc(priceVal)}" placeholder="দাম">
+              <button type="button" class="btn btn-sm ${pricePub ? 'btn-outline' : ''} state-btn" data-key="${esc(key)}" data-field="pricePublished" data-value="true">Price Pub</button>
+              <button type="button" class="btn btn-sm ${!pricePub ? 'btn-warn' : 'btn-outline'} state-btn" data-key="${esc(key)}" data-field="pricePublished" data-value="false">Price Hide</button>
+            </div>
+          ` : ''}
+        </article>
+      `;
+    }).filter(Boolean);
+
+    document.getElementById('subGrid').innerHTML = cards.join('');
+    if (window.innerWidth <= 768) {
+      document.getElementById('detailView').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function backToCategories() {
+    currentCatCode = null;
+    document.getElementById('detailView').classList.remove('active');
+    document.getElementById('topDisplayBanner').style.display = 'block';
+    document.getElementById('catGrid').style.display = 'grid';
+  }
+
+  /* Add Main Topic & Sub-topic */
+  function addMainTopic() {
+    if (!canManage) return;
+    const name = document.getElementById('newMainTopicName').value.trim();
+    const icon = document.getElementById('newMainTopicIcon').value || 'globe';
+    if (!name) return;
+    const all = getCategories();
+    const nextNum = String(all.length + 1).padStart(2, '0');
+    const custom = getCustomCats();
+    custom.push({ code: nextNum, icon, name, subs: [], subIcons: {} });
+    saveCustomCats(custom);
+    document.getElementById('newMainTopicName').value = '';
+    document.getElementById('builderMsg').textContent = `Main Topic "${name}" যুক্ত হয়েছে।`;
+    renderCategories();
+    pushCloud(getStateMap(), custom);
+  }
+
+  function addSubTopic() {
+    if (!canManage) return;
+    const code = document.getElementById('targetMainTopicSelect').value;
+    const subName = document.getElementById('newSubTopicName').value.trim();
+    const icon = document.getElementById('newSubTopicIcon').value || 'cert';
+    if (!code || !subName) return;
+    const target = getCategories().find(c => c.code === code);
+    if (!target) return;
+    const custom = getCustomCats();
+    let entry = custom.find(c => c.code === code);
+    if (!entry) {
+      entry = { code: target.code, icon: target.icon, name: target.name, subs: [], subIcons: {} };
+      custom.push(entry);
+    }
+    if (!entry.subs.includes(subName)) entry.subs.push(subName);
+    entry.subIcons = { ...(entry.subIcons || {}), [subName]: icon };
+    saveCustomCats(custom);
+    document.getElementById('newSubTopicName').value = '';
+    document.getElementById('builderMsg').textContent = `Sub-topic "${subName}" যুক্ত হয়েছে।`;
+    renderCategories();
+    if (currentCatCode === code) openCategory(code);
+    pushCloud(getStateMap(), custom);
+  }
+
+  function operatorAiSuggestSubtopics() {
+    if (!canManage) return;
+    const code = document.getElementById('targetMainTopicSelect').value;
+    const target = getCategories().find(c => c.code === code);
+    if (!target) return;
+    const suggestions = [
+      `${target.name} — New Application`,
+      `${target.name} — Correction & Re-issue`,
+      `${target.name} — Verification & Status Check`
+    ];
+    const custom = getCustomCats();
+    let entry = custom.find(c => c.code === code);
+    if (!entry) {
+      entry = { code: target.code, icon: target.icon, name: target.name, subs: [], subIcons: {} };
+      custom.push(entry);
+    }
+    suggestions.forEach(s => { if (!entry.subs.includes(s)) entry.subs.push(s); });
+    saveCustomCats(custom);
+    document.getElementById('builderMsg').textContent = `Operator AI: ${suggestions.length} টি Sub-topic ড্রাফট যুক্ত হয়েছে।`;
+    renderCategories();
+    if (currentCatCode === code) openCategory(code);
+    pushCloud(getStateMap(), custom);
+  }
+
+  /* Slideshow */
+  function renderSlideshow() {
+    const stage = document.getElementById('slideshowStage');
+    const dots = document.getElementById('slideDots');
+    if (!stage || !dots) return;
+    stage.innerHTML = SLIDES.map((s, i) => `
+      <div class="slide-item ${i === slideIdx ? 'active' : ''}">
+        <img src="${esc(s.src)}" alt="${esc(s.title)}" data-fb="${esc(s.fallback)}" />
+        <div class="slide-caption">${esc(s.title)}</div>
+      </div>
+    `).join('');
+    stage.querySelectorAll('img').forEach(img => {
+      img.addEventListener('error', function () {
+        if (!this.dataset.fbApplied && this.dataset.fb) {
+          this.dataset.fbApplied = '1';
+          this.src = this.dataset.fb;
+        }
+      });
+    });
+    dots.innerHTML = SLIDES.map((_, i) => `
+      <button type="button" class="slide-dot ${i === slideIdx ? 'active' : ''}" aria-label="Slide ${i + 1}" data-slide="${i}"></button>
+    `).join('');
+    const counter = document.getElementById('slideCounter');
+    if (counter) counter.textContent = `${slideIdx + 1} / ${SLIDES.length}`;
+  }
+  function goSlide(i) { slideIdx = (i + SLIDES.length) % SLIDES.length; renderSlideshow(); restartSlideTimer(); }
+  function nextSlide() { goSlide(slideIdx + 1); }
+  function prevSlide() { goSlide(slideIdx - 1); }
+  function restartSlideTimer() {
+    if (slideTimer) clearInterval(slideTimer);
+    slideTimer = setInterval(() => { slideIdx = (slideIdx + 1) % SLIDES.length; renderSlideshow(); }, 3800);
+  }
+
+  /* Order Panel */
+  const orderPanel = document.getElementById('orderPanel');
+  const orderToggleBtn = document.getElementById('orderToggleBtn');
+  function setOrderOpen(open) {
+    orderPanel?.classList.toggle('open', Boolean(open));
+    orderToggleBtn?.setAttribute('aria-expanded', String(Boolean(open)));
+  }
+  orderToggleBtn?.addEventListener('click', () => setOrderOpen(!orderPanel.classList.contains('open')));
+
+  function selectService(fullName) {
+    populateDropdown(fullName);
+    setOrderOpen(true);
+    if (window.innerWidth <= 768) orderPanel?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function renderMyApps() {
+    const box = document.getElementById('myAppsList');
+    if (!box) return;
+    const apps = getApps().slice(0, 5);
+    if (!apps.length) {
+      box.innerHTML = '<div style="color:var(--muted);">এখনো কোনো আবেদন জমা দেওয়া হয়নি।</div>';
+      return;
+    }
+    box.innerHTML = apps.map(a => `
+      <div class="app-row">
+        <div><strong>${esc(a.trackingId)}</strong> — ${esc(a.service)} <span style="color:var(--muted);">(${esc(a.name)})</span></div>
+        <span class="app-status">${esc(a.status || 'Submitted')}</span>
       </div>
     `).join('');
   }
 
-  function selectService(name) {
-    document.getElementById('qService').value = name;
-    document.getElementById('quickOrderForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  async function submitApplication() {
+    const name = document.getElementById('ordName').value.trim();
+    const mobile = document.getElementById('ordMobile').value.replace(/\D/g, '');
+    const email = document.getElementById('ordEmail').value.trim();
+    const service = document.getElementById('ordService').value;
+    if (!name || !mobile || !service) {
+      alert('অনুগ্রহ করে নাম, মোবাইল নম্বর এবং সেবা নির্বাচন করুন।');
+      return;
+    }
+    const refNo = document.getElementById('ordRef').value.trim() || 'N/A';
+    const urgency = document.getElementById('ordUrgency').value;
+    const delivery = document.getElementById('ordDelivery').value;
+    const note = document.getElementById('ordNote').value.trim() || '-';
+
+    let ticketNo = 'TPH-' + Date.now().toString().slice(-8);
+    let status = 'Submitted';
+    const url = getGasUrl();
+
+    if (url) {
+      try {
+        const res = await fetch(url, {
+          method: 'POST', cache: 'no-store',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'submit_application',
+            name, mobile, email,
+            priority: urgency.toUpperCase(),
+            mainCategory: 'DIGITAL_ESERVICE',
+            service, idValue: refNo,
+            note: `Delivery: ${delivery} | ${note}`
+          })
+        });
+        const data = await res.json();
+        if (data?.ok && data.ticketNo) { ticketNo = data.ticketNo; status = data.status || status; }
+      } catch (_) {}
+    }
+
+    const apps = getApps();
+    apps.unshift({ trackingId: ticketNo, name, mobile, email, service, refNo, urgency, delivery, note, status, createdAt: new Date().toISOString() });
+    localStorage.setItem(APP_KEY, JSON.stringify(apps));
+
+    const resBox = document.getElementById('applyResult');
+    resBox.style.display = 'block';
+    resBox.innerHTML = `আবেদন জমা হয়েছে! আপনার Tracking ID: <u>${esc(ticketNo)}</u> — <a href="apply.html?ticket=${encodeURIComponent(ticketNo)}">২×৩ টিকিট দেখুন</a>`;
+    renderMyApps();
   }
 
-  document.getElementById('quickOrderForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const okEl = document.getElementById('qOk');
-    const errEl = document.getElementById('qErr');
-    const btn = document.getElementById('qSubmitBtn');
-    okEl.style.display = 'none';
-    errEl.style.display = 'none';
-    btn.disabled = true;
-
-    const idType = document.getElementById('qIdType').value;
-    const idVal = idType === 'NA' ? 'N/A' : (document.getElementById('qIdValue').value.trim() || 'N/A');
-    const payload = {
-      action: 'submit_application',
-      name: document.getElementById('qName').value.trim(),
-      mobile: document.getElementById('qMobile').value.trim(),
-      email: document.getElementById('qEmail').value.trim(),
-      service: document.getElementById('qService').value.trim(),
-      idValue: `${idType}: ${idVal}`,
-      note: document.getElementById('qNote').value.trim()
-    };
-
+  async function setField(key, field, value) {
+    const map = getStateMap();
+    map[key] = { ...(map[key] || {}), [field]: value };
+    localStorage.setItem(STATE_KEY, JSON.stringify(map));
+    if (currentCatCode) openCategory(currentCatCode);
+    await pushCloud(map, getCustomCats());
+  }
+  async function pushCloud(map, customCats) {
+    const url = getGasUrl();
+    if (!url) return;
     try {
-      const gasUrl = localStorage.getItem(GAS_KEY) || DEFAULT_GAS_URL;
-      const res = await fetch(gasUrl, {
-        method: 'POST',
+      await fetch(url, {
+        method: 'POST', mode: 'no-cors', cache: 'no-store',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({ action: 'save_eservice_state', stateMap: map, customCategories: customCats || [] })
       });
+    } catch (_) {}
+  }
+  async function pullCloud() {
+    const url = getGasUrl();
+    if (!url) return;
+    try {
+      const res = await fetch(`${url}?action=get_eservice_state`, { cache: 'no-store' });
       const data = await res.json();
-      if (!data.ok) throw new Error(data.error || 'সাবমিট ব্যর্থ হয়েছে।');
+      let changed = false;
+      if (data?.stateMap && typeof data.stateMap === 'object') {
+        localStorage.setItem(STATE_KEY, JSON.stringify(data.stateMap));
+        changed = true;
+      }
+      if (Array.isArray(data?.customCategories)) {
+        saveCustomCats(data.customCategories);
+        changed = true;
+      }
+      if (changed) {
+        renderCategories();
+        if (currentCatCode) openCategory(currentCatCode);
+      }
+    } catch (_) {}
+  }
 
-      const localApps = JSON.parse(localStorage.getItem(APP_KEY) || '[]');
-      localApps.unshift({ ticketNo: data.ticketNo, name: payload.name, service: payload.service, status: 'Submitted' });
-      localStorage.setItem(APP_KEY, JSON.stringify(localApps.slice(0, 50)));
+  function buildText() {
+    return [
+      'Tech & Print Hub — Digital e-Service Inquiry',
+      'Name: ' + (document.getElementById('ordName').value.trim() || 'N/A'),
+      'Mobile: ' + (document.getElementById('ordMobile').value.trim() || 'N/A'),
+      'Email: ' + (document.getElementById('ordEmail').value.trim() || '-'),
+      'Service: ' + (document.getElementById('ordService').value || 'N/A'),
+      'Ref No: ' + (document.getElementById('ordRef').value.trim() || 'N/A'),
+      'Urgency: ' + document.getElementById('ordUrgency').value,
+      'Delivery: ' + document.getElementById('ordDelivery').value,
+      'Note: ' + (document.getElementById('ordNote').value.trim() || '-')
+    ].join('\n');
+  }
+  function sendWhatsApp() { window.open('https://wa.me/8801781230028?text=' + encodeURIComponent(buildText()), '_blank', 'noopener'); }
+  function sendEmail() { location.href = 'mailto:techprinthub2022@gmail.com?subject=' + encodeURIComponent('Digital e-Service Inquiry') + '&body=' + encodeURIComponent(buildText()); }
 
-      okEl.innerHTML = `আবেদন সফল! আপনার Ticket No: <strong>${data.ticketNo}</strong> — <a href="apply.html?ticket=${encodeURIComponent(data.ticketNo)}">ট্র্যাকিং ও টিকিট দেখুন</a>`;
-      okEl.style.display = 'block';
-      e.target.reset();
-    } catch (err) {
-      errEl.textContent = err.message || 'সার্ভারে সংযোগ করা যায়নি।';
-      errEl.style.display = 'block';
-    } finally {
-      btn.disabled = false;
-    }
+  const syncModal = document.getElementById('syncModal');
+  function closeSyncModal() { syncModal.classList.remove('open'); }
+  async function saveSyncUrl() {
+    const url = document.getElementById('gasApiInput').value.trim();
+    if (url) localStorage.setItem(GAS_KEY, url);
+    else localStorage.removeItem(GAS_KEY);
+    closeSyncModal();
+    await pushCloud(getStateMap(), getCustomCats());
+    await pullCloud();
+  }
+
+  document.getElementById('toggleBuilderBtn')?.addEventListener('click', () => document.getElementById('builderPanel').classList.toggle('visible'));
+  document.getElementById('closeBuilderBtn')?.addEventListener('click', () => document.getElementById('builderPanel').classList.remove('visible'));
+  document.getElementById('addMainTopicBtn')?.addEventListener('click', addMainTopic);
+  document.getElementById('addSubTopicBtn')?.addEventListener('click', addSubTopic);
+  document.getElementById('operatorAiSuggestBtn')?.addEventListener('click', operatorAiSuggestSubtopics);
+
+  document.getElementById('bannerApplyBtn')?.addEventListener('click', () => selectService(''));
+  document.getElementById('backToCatsBtn')?.addEventListener('click', backToCategories);
+  document.getElementById('submitAppBtn')?.addEventListener('click', submitApplication);
+  document.getElementById('waInquiryBtn')?.addEventListener('click', sendWhatsApp);
+  document.getElementById('emailInquiryBtn')?.addEventListener('click', sendEmail);
+  document.getElementById('prevSlideBtn')?.addEventListener('click', prevSlide);
+  document.getElementById('nextSlideBtn')?.addEventListener('click', nextSlide);
+  document.getElementById('openSyncModal')?.addEventListener('click', () => {
+    document.getElementById('gasApiInput').value = localStorage.getItem(GAS_KEY) || DEFAULT_GAS_URL;
+    syncModal.classList.add('open');
+  });
+  document.getElementById('closeSyncModalBtn')?.addEventListener('click', closeSyncModal);
+  document.getElementById('saveSyncUrlBtn')?.addEventListener('click', saveSyncUrl);
+
+  document.getElementById('catGrid')?.addEventListener('click', (e) => {
+    const card = e.target.closest('.cat-card');
+    if (card?.dataset.code) openCategory(card.dataset.code);
+  });
+  document.getElementById('subGrid')?.addEventListener('click', (e) => {
+    const applyBtn = e.target.closest('.apply-sub-btn');
+    if (applyBtn) { selectService(applyBtn.dataset.service || ''); return; }
+    const stateBtn = e.target.closest('.state-btn');
+    if (stateBtn) setField(stateBtn.dataset.key, stateBtn.dataset.field, stateBtn.dataset.value === 'true');
+  });
+  document.getElementById('subGrid')?.addEventListener('change', (e) => {
+    const input = e.target.closest('.price-input');
+    if (input) setField(input.dataset.key, 'price', input.value);
+  });
+  document.getElementById('slideDots')?.addEventListener('click', (e) => {
+    const dot = e.target.closest('.slide-dot');
+    if (dot) goSlide(Number(dot.dataset.slide));
   });
 
-  renderServices();
+  populateIconSelects();
+  renderCategories();
+  renderMyApps();
+  renderSlideshow();
+  restartSlideTimer();
+  pullCloud();
 </script>
 <script src="track-bar.js?v=20261221" defer></script>
 <script src="admin-bar.js?v=20261221r"></script>
