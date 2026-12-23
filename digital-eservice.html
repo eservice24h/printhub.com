@@ -92,7 +92,7 @@
     .app-row { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; gap: 8px; }
     .app-status { background: #ccfbf1; color: #0f766e; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
 
-    /* Automatic Slideshow at Bottom */
+    /* Automatic Slideshow at Bottom (Captions hidden) */
     .slideshow-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
     .slideshow-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
     .slideshow-head h3 { font-size: 15.5px; color: var(--primary); }
@@ -100,7 +100,7 @@
     .slide-item { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s ease; pointer-events: none; }
     .slide-item.active { opacity: 1; pointer-events: auto; }
     .slide-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .slide-caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 14px; background: linear-gradient(transparent, rgba(15,23,42,0.85)); color: #fff; font-size: 13px; font-weight: 700; }
+    .slide-caption { display: none !important; }
     .slide-controls { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; }
     .slide-dots { display: flex; gap: 6px; align-items: center; }
     .slide-dot { width: 9px; height: 9px; border-radius: 999px; border: none; background: #cbd5e1; cursor: pointer; }
@@ -155,7 +155,6 @@
 </header>
 
 <main>
-  <!-- Role-based Toolbar (Admin / Super Admin / Operator AI) -->
   <div class="admin-toolbar" id="adminToolbar">
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
       <span class="role-badge" id="activeRoleBadge">ROLE</span>
@@ -168,7 +167,6 @@
     </div>
   </div>
 
-  <!-- Add Main Topic / Sub-topic + Operator AI Draft -->
   <section class="builder-panel" id="builderPanel">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
       <strong style="font-size:14px;color:var(--primary);">Topic &amp; Sub-topic Builder (Admin / Super Admin / Operator AI)</strong>
@@ -213,7 +211,7 @@
   </section>
 
   <div class="top-display-banner" id="topDisplayBanner">
-    <img id="topBannerImg" src="images/eservice/eservice-banner.jpg?v=20261221" alt="Digital e-Service Display" loading="eager" data-fallbacks='["images/eservice/eservice-banner.png","images/eservice/eservice-banner.webp","images/design-printing/poster-01.jpg","images/home/home1.jpg"]' onerror="handleBannerError(this)">
+    <img id="topBannerImg" src="eservice-banner.jpg?v=20261224" alt="Digital e-Service Display" loading="eager" data-fallbacks='["poster-01.jpg","home1.jpg"]' onerror="handleBannerError(this)">
     <div class="top-display-overlay">
       <div>
         <strong>Tech &amp; Print Hub — e-Service Desk</strong>
@@ -223,10 +221,8 @@
     </div>
   </div>
 
-  <!-- Main Topics Grid (SVG Icon + Name) -->
   <section class="cat-grid" id="catGrid"></section>
 
-  <!-- Sub-topics Detail View (SVG Icon + Sub-topic) -->
   <section class="detail-view" id="detailView">
     <div class="detail-head">
       <div class="detail-title-wrap">
@@ -239,7 +235,6 @@
     <div class="sub-grid" id="subGrid"></div>
   </section>
 
-  <!-- Order Panel -->
   <section class="order-panel" id="orderPanel">
     <button type="button" class="order-toggle" id="orderToggleBtn" aria-expanded="false" aria-controls="orderCollapse">
       <div>
@@ -309,7 +304,7 @@
     </div>
   </section>
 
-  <!-- Automatic Photo Slideshow at Bottom -->
+  <!-- Automatic Photo Slideshow at Bottom (No captions) -->
   <section class="slideshow-card" data-slideshow-name="Digital e-Service Slides">
     <div class="slideshow-head">
       <h3>e-Service Showcase Slideshow</h3>
@@ -429,10 +424,10 @@
   ];
 
   const SLIDES = [
-    { src: 'images/eservice/slid1.jpg', fallback: 'images/eservice/eservice-1.jpg', title: 'NID, Birth Certificate & e-Service Desk' },
-    { src: 'images/eservice/slid2.jpg', fallback: 'images/eservice/eservice-2.jpg', title: 'e-Passport, Visa & Police Clearance Support' },
-    { src: 'images/eservice/slid3.jpg', fallback: 'images/eservice/eservice-3.jpg', title: 'Land e-Mutation, e-TIN & Tax Services' },
-    { src: 'images/eservice/slid4.jpg', fallback: 'images/eservice/eservice-4.jpg', title: 'University Admission & Online Job Applications' }
+    { src: 'slid1.jpg', fallback: 'home1.jpg' },
+    { src: 'slid2.jpg', fallback: 'home2.jpg' },
+    { src: 'slid3.jpg', fallback: 'home3.jpg' },
+    { src: 'slid4.jpg', fallback: 'home4.jpg' }
   ];
   let slideIdx = 0;
   let slideTimer = null;
@@ -704,8 +699,7 @@
     if (!stage || !dots) return;
     stage.innerHTML = SLIDES.map((s, i) => `
       <div class="slide-item ${i === slideIdx ? 'active' : ''}">
-        <img src="${esc(s.src)}" alt="${esc(s.title)}" data-fb="${esc(s.fallback)}" />
-        <div class="slide-caption">${esc(s.title)}</div>
+        <img src="${esc(s.src)}" alt="e-Service Slide ${i + 1}" data-fb="${esc(s.fallback)}" />
       </div>
     `).join('');
     stage.querySelectorAll('img').forEach(img => {
