@@ -7,49 +7,41 @@
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #0f172a;
-      --teal: #0f766e;
-      --accent: #2563eb;
-      --bg: #eef2ff;
-      --card: #ffffff;
-      --border: #dbe3ef;
-      --text: #0f172a;
-      --muted: #64748b;
-      --ok: #065f46;
-      --warn: #92400e;
-      --err: #991b1b;
+      --primary: #0f172a; --teal: #0f766e; --accent: #2563eb;
+      --bg: #eef2ff; --card: #ffffff; --border: #dbe3ef;
+      --text: #0f172a; --muted: #64748b;
+      --ok: #065f46; --warn: #92400e; --err: #991b1b;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Hind Siliguri', sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100dvh; display: flex; flex-direction: column; }
 
-    /* Header */
     header { background: var(--primary); color: #fff; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.16); }
     .nav-container { max-width: 1240px; margin: auto; padding: 0 16px; min-height: 58px; display: flex; align-items: center; gap: 12px; }
     .brand { display: flex; flex-direction: column; text-decoration: none; color: #fff; }
     .brand h1 { font-size: 18px; font-weight: 700; line-height: 1.1; }
     .brand span { font-size: 10.5px; color: #cbd5e1; }
-    .nav-links { display: flex; gap: 6px; list-style: none; margin-left: auto; }
-    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 13px; padding: 5px 10px; border-radius: 6px; white-space: nowrap; }
-    .nav-links a.active, .nav-links a:hover { background: rgba(255,255,255,0.14); color: #fff; }
-
-    .hdr-tools { display: inline-flex; align-items: center; gap: 8px; position: relative; }
+    .hdr-tools { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; position: relative; }
     .icon-action { position: relative; width: 38px; height: 38px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.12); color: #fff; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }
-    .icon-action:hover { background: rgba(255,255,255,0.22); }
     .badge-dot { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; background: #ef4444; color: #fff; font-size: 11px; font-weight: 800; display: none; align-items: center; justify-content: center; }
     .badge-dot.show { display: inline-flex; }
 
     .notif-panel { display: none; position: absolute; top: calc(100% + 8px); right: 0; width: 320px; max-width: calc(100vw - 24px); background: #fff; color: var(--text); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 18px 40px rgba(15,23,42,0.25); z-index: 2600; overflow: hidden; }
     .notif-panel.open { display: block; }
     .notif-head { padding: 10px 14px; background: #f8fafc; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; }
-    .notif-list { max-height: 290px; overflow-y: auto; }
+    .notif-list { max-height: 280px; overflow-y: auto; }
     .notif-item { padding: 10px 14px; border-bottom: 1px solid #f1f5f9; font-size: 12.5px; }
     .notif-item.unread { background: #eff6ff; }
-    .notif-item small { color: var(--muted); display: block; margin-top: 2px; }
 
-    /* Layout Sections */
-    main { flex: 1; max-width: 1240px; width: 100%; margin: 20px auto; padding: 0 16px; display: flex; flex-direction: column; gap: 18px; }
+    main { flex: 1; max-width: 1240px; width: 100%; margin: 20px auto; padding: 0 16px; display: flex; flex-direction: column; gap: 16px; }
     .top-bar { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
     .role-pill { background: #ecfdf5; color: var(--teal); border: 1px solid #99f6e4; padding: 4px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; }
+
+    /* 4 Main Tabs */
+    .tab-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .tab-btn { background: var(--card); border: 1px solid var(--border); border-radius: 13px; padding: 12px 14px; font-size: 13.5px; font-weight: 700; color: var(--primary); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tab-panel { display: none; flex-direction: column; gap: 16px; }
+    .tab-panel.active { display: flex; }
 
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
     .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
@@ -60,17 +52,10 @@
     .card h2 { font-size: 17px; margin-bottom: 4px; color: var(--primary); }
     .card-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
 
-    /* Dropdowns */
-    .dd-main { border: 1px solid var(--border); border-radius: 16px; background: #fff; overflow: hidden; }
-    .dd-trigger { width: 100%; background: linear-gradient(90deg, #0f172a, #1e3a8a); color: #fff; border: none; padding: 14px 18px; font-size: 15px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
-    .dd-trigger.teal { background: linear-gradient(90deg, #0f172a, #0f766e); }
-    .dd-body { display: none; padding: 16px; flex-direction: column; gap: 12px; background: #f8fafc; }
+    .dd-main { border: 1px solid var(--border); border-radius: 14px; background: #fff; overflow: hidden; }
+    .dd-trigger { width: 100%; background: linear-gradient(90deg, #0f172a, #1e3a8a); color: #fff; border: none; padding: 13px 16px; font-size: 14.5px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+    .dd-body { display: none; padding: 14px; flex-direction: column; gap: 12px; background: #f8fafc; }
     .dd-main.open .dd-body { display: flex; }
-
-    .sub-dd { border: 1px solid var(--border); border-radius: 12px; background: #fff; overflow: hidden; }
-    .sub-dd-btn { width: 100%; background: #eff6ff; color: var(--primary); border: none; padding: 11px 14px; font-size: 14px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
-    .sub-dd-panel { display: none; padding: 14px; border-top: 1px solid var(--border); }
-    .sub-dd.open .sub-dd-panel { display: block; }
 
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
     .field label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 4px; }
@@ -90,7 +75,7 @@
     .btn-danger { background: #dc2626; color: #fff; }
 
     .qr-box { border: 1.5px dashed #94a3b8; border-radius: 12px; padding: 14px; text-align: center; background: #f8fafc; margin-bottom: 12px; }
-    .qr-box img { max-width: 190px; max-height: 190px; border-radius: 10px; display: none; margin: 0 auto 8px; }
+    .qr-box img { max-width: 200px; max-height: 200px; border-radius: 10px; display: none; margin: 0 auto 8px; }
     .qr-box img.show { display: block; }
     .perm-row { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; margin: 10px 0; }
     .status-tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
@@ -100,20 +85,18 @@
     .msg.ok { display: block; background: #ecfdf5; color: var(--ok); border: 1px solid #6ee7b7; }
     .msg.err { display: block; background: #fef2f2; color: var(--err); border: 1px solid #fca5a5; }
 
-    /* Messenger Drawer */
     .drawer-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 2700; justify-content: flex-end; }
     .drawer-bg.open { display: flex; }
-    .drawer { width: 100%; max-width: 390px; background: #fff; height: 100%; display: flex; flex-direction: column; box-shadow: -12px 0 36px rgba(15,23,42,0.22); }
+    .drawer { width: 100%; max-width: 390px; background: #fff; height: 100%; display: flex; flex-direction: column; }
     .drawer-head { padding: 14px 16px; background: var(--primary); color: #fff; display: flex; justify-content: space-between; align-items: center; }
     .drawer-body { flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; background: #f8fafc; }
     .bubble { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 9px 12px; font-size: 12.5px; }
-    .bubble strong { color: var(--teal); display: block; margin-bottom: 2px; }
     .drawer-foot { padding: 12px; border-top: 1px solid var(--border); display: flex; gap: 8px; background: #fff; }
     .drawer-foot input { flex: 1; padding: 9px 11px; border: 1px solid var(--border); border-radius: 9px; font-size: 13px; }
 
     footer { background: var(--primary); color: #cbd5e1; padding: 11px 16px; font-size: 12.5px; margin-top: auto; }
     .footer-inner { max-width: 1240px; margin: auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-    @media (max-width: 900px) { .nav-links { display: none !important; } }
+    @media (max-width: 820px) { .tab-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   </style>
 </head>
 <body>
@@ -124,27 +107,11 @@
       <h1>Tech &amp; Print Hub</h1>
       <span>Admin Workspace</span>
     </a>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="digital-eservice.html">Digital e-Service</a></li>
-      <li><a href="design-printing.html">Design &amp; Print</a></li>
-      <li><a href="tools.html">Free Tools</a></li>
-    </ul>
-
     <div class="hdr-tools">
-      <button type="button" class="icon-action" id="notifBtn" title="Notifications" aria-label="Notifications">
-        🔔
-        <span class="badge-dot" id="notifBadge">0</span>
-      </button>
-      <button type="button" class="icon-action" id="msgDrawerBtn" title="Messenger" aria-label="Messenger">
-        💬
-      </button>
-
+      <button type="button" class="icon-action" id="notifBtn" aria-label="Notifications">🔔<span class="badge-dot" id="notifBadge">0</span></button>
+      <button type="button" class="icon-action" id="msgDrawerBtn" aria-label="Messenger">💬</button>
       <div class="notif-panel" id="notifPanel">
-        <div class="notif-head">
-          <span>Notifications</span>
-          <button type="button" class="btn btn-outline" id="markReadBtn" style="padding:4px 8px;font-size:11.5px;">Mark all read</button>
-        </div>
+        <div class="notif-head"><span>Notifications</span><button type="button" class="btn btn-outline" id="markReadBtn" style="padding:4px 8px;font-size:11.5px;">Mark all read</button></div>
         <div class="notif-list" id="notifList"></div>
       </div>
     </div>
@@ -152,240 +119,164 @@
 </header>
 
 <main>
-  <!-- Top Session Bar -->
   <section class="top-bar">
     <div>
-      <h2 style="font-size:20px;">ড্যাশবোর্ড ও অপারেশনস</h2>
-      <p id="sessionMeta" style="font-size:12.5px;color:var(--muted);">সেশন যাচাই করা হচ্ছে...</p>
+      <h2 style="font-size:20px;">ড্যাশবোর্ড</h2>
+      <p id="sessionMeta" style="font-size:12.5px;color:var(--muted);">সেশন যাচাই হচ্ছে...</p>
     </div>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
       <span class="role-pill" id="roleBadge">Staff</span>
-      <button type="button" class="btn btn-outline" id="refreshBtn">Refresh Data</button>
+      <button type="button" class="btn btn-outline" id="refreshBtn">Refresh</button>
+      <a href="profile.html" class="btn btn-outline" style="text-decoration:none;">Profile</a>
       <a href="voter-list.html" class="btn btn-blue" id="voterLink" style="text-decoration:none;display:none;">Voter List</a>
     </div>
   </section>
 
-  <!-- Section 1: Super Admin Accounts Create & Management Dropdown -->
-  <section class="dd-main" id="accountsMgmtDropdown" style="display:none;">
-    <button type="button" class="dd-trigger" data-dd-toggle="accountsMgmtDropdown">
-      <span>👥 Accounts Create &amp; Management</span>
-      <span>▾</span>
-    </button>
+  <!-- 4 Main Sections / Tabs -->
+  <nav class="tab-bar" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="overview">📊 Overview</button>
+    <button type="button" class="tab-btn" data-tab="applications">📋 Application List &amp; Pricing</button>
+    <button type="button" class="tab-btn" data-tab="accounts" id="tabAccountsBtn">👥 Account Management</button>
+    <button type="button" class="tab-btn" data-tab="payment">📲 Payment &amp; QR</button>
+  </nav>
 
-    <div class="dd-body">
-      <div class="sub-dd open" id="accountCreateSubDd">
-        <button type="button" class="sub-dd-btn" data-sub-toggle="accountCreateSubDd">
-          <span>➕ Account Create (Super Admin Only)</span>
-          <span>▾</span>
-        </button>
-        <div class="sub-dd-panel">
-          <form id="createAccountForm">
-            <div class="form-grid">
-              <div class="field">
-                <label for="accName">Full Name</label>
-                <input type="text" id="accName" required placeholder="নাম লিখুন" />
-              </div>
-              <div class="field">
-                <label for="accUsername">Username</label>
-                <input type="text" id="accUsername" required placeholder="username" />
-              </div>
-              <div class="field">
-                <label for="accEmail">Email</label>
-                <input type="email" id="accEmail" required placeholder="user@gmail.com" />
-              </div>
-              <div class="field">
-                <label for="accRole">Account Role</label>
-                <select id="accRole" required>
-                  <option value="Operator">Operator</option>
-                  <option value="Admin">Admin</option>
-                  <option value="Designer">Designer</option>
-                  <option value="e-Specialist">e-Specialist</option>
-                  <option value="Accounts">Accounts</option>
-                  <option value="Verifier (Just Checker)">Verifier (Just Checker)</option>
-                  <option value="Premium Customer">Premium Customer</option>
-                  <option value="Super Admin">Super Admin</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="accPassword">Password</label>
-                <input type="password" id="accPassword" required placeholder="পাসওয়ার্ড দিন" />
-              </div>
-              <div class="field" style="display:flex;align-items:flex-end;">
-                <button type="submit" class="btn btn-teal" style="width:100%;padding:9px 12px;">Create Account</button>
-              </div>
-            </div>
-            <div id="accCreateMsg" class="msg"></div>
-          </form>
-        </div>
-      </div>
-
-      <div class="sub-dd open" id="resetReqSubDd">
-        <button type="button" class="sub-dd-btn" data-sub-toggle="resetReqSubDd">
-          <span>🔑 Password Reset Requests (<span id="resetReqCount">0</span>)</span>
-          <span>▾</span>
-        </button>
-        <div class="sub-dd-panel">
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>ID</th><th>Identifier</th><th>Reason</th><th>Status</th><th>Action</th>
-                </tr>
-              </thead>
-              <tbody id="resetReqBody">
-                <tr><td colspan="5">কোনো Pending রিকোয়েস্ট নেই।</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div id="resetActionMsg" class="msg"></div>
-        </div>
-      </div>
+  <!-- 1. Overview -->
+  <section class="tab-panel active" id="panel-overview">
+    <div class="stats">
+      <div class="stat-card"><span>মোট আবেদন</span><strong id="stTotal">0</strong></div>
+      <div class="stat-card"><span>চলমান / অপেক্ষমাণ</span><strong id="stPending">0</strong></div>
+      <div class="stat-card"><span>মোট জমা (Paid)</span><strong id="stPaid">৳0</strong></div>
+      <div class="stat-card"><span>বকেয়া (Due)</span><strong id="stDue">৳0</strong></div>
     </div>
-  </section>
-
-  <!-- Section 2: Payment Bangla QR Code (Approval Gate) Dropdown -->
-  <section class="dd-main" id="qrGateDropdown">
-    <button type="button" class="dd-trigger teal" data-dd-toggle="qrGateDropdown">
-      <span>📲 Payment বাংলা QR Code (Approval Gate)</span>
-      <span id="qrGateSummaryTag" class="status-tag tag-warn">Draft</span>
-    </button>
-    <div class="dd-body">
-      <div class="sub-dd open">
-        <div class="sub-dd-panel">
-          <div class="qr-box">
-            <img id="qrPreview" alt="Bangla QR Code Preview" />
-            <div id="qrPlaceholder" style="font-size:12.5px;color:var(--muted);">বাংলা QR কোড ছবি নির্বাচন করুন</div>
-          </div>
-
-          <div class="toolbar" style="margin-bottom:8px;">
-            <input type="file" id="qrFileInput" accept="image/*" />
-          </div>
-
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span style="font-size:12.5px;font-weight:700;">পাবলিক পোস্ট স্ট্যাটাস:</span>
-            <span class="status-tag tag-warn" id="qrPublishTag">Draft (Permission Required)</span>
-          </div>
-
-          <label class="perm-row">
-            <input type="checkbox" id="qrAdminPerm" />
-            Admin Permission Approved (অনুমোদন দিলে পেমেন্ট পেজে পোস্ট হবে)
-          </label>
-
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-teal" id="saveQrBtn">Save &amp; Post QR</button>
-            <button type="button" class="btn btn-outline" id="revokeQrBtn">Unpublish</button>
-          </div>
-          <div id="qrMsg" class="msg"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 3: KPI Stats -->
-  <section class="stats">
-    <div class="stat-card"><span>মোট কাস্টমার/কাজ</span><strong id="stTotal">0</strong></div>
-    <div class="stat-card"><span>চলমান / অপেক্ষমাণ</span><strong id="stPending">0</strong></div>
-    <div class="stat-card"><span>মোট জমা (Paid)</span><strong id="stPaid">৳0</strong></div>
-    <div class="stat-card"><span>মোট বাকি (Due)</span><strong id="stDue">৳0</strong></div>
-  </section>
-
-  <!-- Section 4: Customer List & Management (All Customer Works in One Place) -->
-  <section class="card" id="customerManagementSection">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
-      <div>
-        <h2>📋 Customer List &amp; Management</h2>
-        <p class="card-sub" style="margin:0;">অটো-জেনারেটেড টিকিট, মোট কাজের টাকা, কত দিল, কত বাকি এবং কোন ID থেকে অ্যাপ্রুভ হয়েছে (✓) — সব এক জায়গায়।</p>
-      </div>
-      <button type="button" class="btn btn-outline" id="exportCustomersCsvBtn">Export CSV</button>
-    </div>
-
-    <div class="toolbar">
-      <input type="text" id="searchInput" placeholder="Ticket (TPH-...) / নাম / মোবাইল / Approver খুঁজুন..." style="flex:1;min-width:220px;" />
-      <select id="statusFilter">
-        <option value="">সব স্ট্যাটাস</option>
-        <option value="Submitted">Submitted</option>
-        <option value="প্রক্রিয়াধীন">প্রক্রিয়াধীন</option>
-        <option value="সম্পূর্ণ">সম্পূর্ণ</option>
-        <option value="বাতিল">বাতিল</option>
-      </select>
-      <select id="approvalFilter">
-        <option value="">সব Approval</option>
-        <option value="approved">Approved (✓)</option>
-        <option value="pending">Pending</option>
-      </select>
-    </div>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Auto Ticket</th>
-            <th>Customer</th>
-            <th>Service</th>
-            <th>Total (৳)</th>
-            <th>Paid (৳)</th>
-            <th>Due (৳)</th>
-            <th>Approved By</th>
-            <th>Status</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody id="recordsBody">
-          <tr><td colspan="9">লোড হচ্ছে...</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div id="customerMsg" class="msg"></div>
-  </section>
-
-  <!-- Section 5: Super Admin Only Activity Logs -->
-  <section class="card" id="superAdminLogsCard" style="display:none;">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
-      <div>
-        <h2>🛡️ Super Admin Activity Logs</h2>
-        <p class="card-sub" style="margin:0;">শুধুমাত্র Super Admin এই লগগুলো দেখতে ও এক্সপোর্ট করতে পারবেন।</p>
-      </div>
+    <div class="card">
+      <h2>Quick Summary</h2>
+      <p class="card-sub">সব কাস্টমারের অটো-টিকিট, প্রাইসিং ও অ্যাপ্রুভাল দেখতে <strong>Application List &amp; Pricing</strong> ট্যাবে যান।</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="btn btn-outline" id="reloadLogsBtn">Reload Logs</button>
-        <button type="button" class="btn btn-blue" id="exportLogsCsvBtn">Export CSV</button>
+        <button type="button" class="btn btn-blue" onclick="switchTab('applications')">Open Applications &amp; Pricing</button>
+        <button type="button" class="btn btn-teal" onclick="switchTab('payment')">Manage Bangla QR</button>
       </div>
     </div>
-    <div class="toolbar">
-      <input type="text" id="logSearchInput" placeholder="নাম, ইমেইল, অ্যাকশন বা ডিভাইস খুঁজুন..." style="flex:1;min-width:200px;" />
-      <select id="logRoleFilter">
-        <option value="">সব Role</option>
-        <option value="Super Admin">Super Admin</option>
-        <option value="Admin">Admin</option>
-        <option value="Operator">Operator</option>
-        <option value="Designer">Designer</option>
-        <option value="e-Specialist">e-Specialist</option>
-        <option value="Accounts">Accounts</option>
-        <option value="Verifier (Just Checker)">Verifier (Just Checker)</option>
-        <option value="Premium Customer">Premium Customer</option>
-      </select>
+  </section>
+
+  <!-- 2. Application List & Pricing -->
+  <section class="tab-panel" id="panel-applications">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+        <div>
+          <h2>📋 Application List &amp; Pricing</h2>
+          <p class="card-sub" style="margin:0;">অটো-টিকিট, মোট টাকার কাজ, কত দিল, কত বাকি ও কোন ID থেকে অ্যাপ্রুভ হয়েছে (✓)।</p>
+        </div>
+        <button type="button" class="btn btn-outline" id="exportCsvBtn">Export CSV</button>
+      </div>
+      <div class="toolbar">
+        <input type="text" id="searchInput" placeholder="Ticket / নাম / মোবাইল / Approver..." style="flex:1;min-width:210px;" />
+        <select id="statusFilter">
+          <option value="">সব স্ট্যাটাস</option>
+          <option value="Submitted">Submitted</option>
+          <option value="প্রক্রিয়াধীন">প্রক্রিয়াধীন</option>
+          <option value="সম্পূর্ণ">সম্পূর্ণ</option>
+          <option value="বাতিল">বাতিল</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Auto Ticket</th><th>Customer</th><th>Service</th><th>Total (৳)</th><th>Paid (৳)</th><th>Due (৳)</th><th>Approved By</th><th>Status</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="recordsBody"><tr><td colspan="9">লোড হচ্ছে...</td></tr></tbody>
+        </table>
+      </div>
+      <div id="appMsg" class="msg"></div>
     </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Time</th><th>Name</th><th>Email</th><th>Role</th><th>Action</th><th>Details</th><th>Device</th>
-          </tr>
-        </thead>
-        <tbody id="logsBody">
-          <tr><td colspan="7">লগ লোড হচ্ছে...</td></tr>
-        </tbody>
-      </table>
+  </section>
+
+  <!-- 3. Account Management (Super Admin Only) -->
+  <section class="tab-panel" id="panel-accounts">
+    <div class="dd-main open" id="accCreateDd">
+      <button type="button" class="dd-trigger" onclick="this.parentElement.classList.toggle('open')">
+        <span>➕ Account Create (Super Admin Only)</span><span>▾</span>
+      </button>
+      <div class="dd-body">
+        <form id="createAccountForm">
+          <div class="form-grid">
+            <div class="field"><label>Full Name</label><input type="text" id="accName" required /></div>
+            <div class="field"><label>Username</label><input type="text" id="accUsername" required /></div>
+            <div class="field"><label>Email</label><input type="email" id="accEmail" required /></div>
+            <div class="field">
+              <label>Role</label>
+              <select id="accRole">
+                <option value="Operator">Operator</option>
+                <option value="Admin">Admin</option>
+                <option value="Designer">Designer</option>
+                <option value="e-Specialist">e-Specialist</option>
+                <option value="Accounts">Accounts</option>
+                <option value="Verifier (Just Checker)">Verifier (Just Checker)</option>
+                <option value="Premium Customer">Premium Customer</option>
+                <option value="Super Admin">Super Admin</option>
+              </select>
+            </div>
+            <div class="field"><label>Password</label><input type="password" id="accPassword" required /></div>
+            <div class="field" style="display:flex;align-items:flex-end;"><button type="submit" class="btn btn-teal" style="width:100%;padding:9px;">Create</button></div>
+          </div>
+          <div id="accMsg" class="msg"></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="dd-main open" id="resetDd">
+      <button type="button" class="dd-trigger" onclick="this.parentElement.classList.toggle('open')">
+        <span>🔑 Password Reset Requests (<span id="resetCount">0</span>)</span><span>▾</span>
+      </button>
+      <div class="dd-body">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Identifier</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="resetBody"><tr><td colspan="5">কোনো Pending রিকোয়েস্ট নেই।</td></tr></tbody>
+          </table>
+        </div>
+        <div id="resetMsg" class="msg"></div>
+      </div>
+    </div>
+
+    <div class="card" id="logsCard">
+      <h2>🛡️ Super Admin Activity Logs</h2>
+      <div class="table-wrap" style="margin-top:10px;">
+        <table>
+          <thead><tr><th>Time</th><th>Name</th><th>Email</th><th>Role</th><th>Action</th><th>Details</th></tr></thead>
+          <tbody id="logsBody"><tr><td colspan="6">লগ লোড হচ্ছে...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Payment & QR -->
+  <section class="tab-panel" id="panel-payment">
+    <div class="dd-main open" id="qrDd">
+      <button type="button" class="dd-trigger" onclick="this.parentElement.classList.toggle('open')">
+        <span>📲 Bangla QR Code Approval Gate</span><span id="qrTag" class="status-tag tag-warn">Draft</span>
+      </button>
+      <div class="dd-body">
+        <div class="qr-box">
+          <img id="qrPreview" alt="Bangla QR Code" />
+          <div id="qrPlaceholder" style="font-size:12.5px;color:var(--muted);">বাংলা QR কোড ছবি নির্বাচন করুন</div>
+        </div>
+        <input type="file" id="qrFileInput" accept="image/*" style="margin-bottom:8px;" />
+        <label class="perm-row"><input type="checkbox" id="qrPerm" /> Admin Permission Approved (অনুমোদন দিলে পেমেন্ট পেজে পোস্ট হবে)</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-teal" id="saveQrBtn">Save &amp; Post QR</button>
+          <button type="button" class="btn btn-outline" id="unpublishQrBtn">Unpublish</button>
+        </div>
+        <div id="qrMsg" class="msg"></div>
+      </div>
     </div>
   </section>
 </main>
 
-<!-- Messenger Drawer -->
-<div class="drawer-bg" id="messengerDrawer">
+<div class="drawer-bg" id="msgDrawer">
   <div class="drawer">
-    <div class="drawer-head">
-      <strong>Team Messenger</strong>
-      <button type="button" class="btn btn-outline" id="closeDrawerBtn" style="padding:4px 9px;">✕</button>
-    </div>
+    <div class="drawer-head"><strong>Team Messenger</strong><button type="button" class="btn btn-outline" id="closeDrawerBtn">✕</button></div>
     <div class="drawer-body" id="msgList"></div>
     <form class="drawer-foot" id="msgForm">
       <input type="text" id="msgInput" required placeholder="মেসেজ লিখুন..." />
@@ -396,30 +287,24 @@
 
 <footer>
   <div class="footer-inner">
-    <div>&copy; ২০২৬ Tech &amp; Print Hub (Graphic Studio)</div>
+    <div>&copy; ২০২৬ Tech &amp; Print Hub</div>
     <div>Operated by <strong>Istiake Mahin</strong></div>
   </div>
 </footer>
 
 <script>
-  const API_URL =
-    window.TPH_BACKEND_URL ||
-    window.TPH_API_URL ||
+  const API_URL = window.TPH_BACKEND_URL || window.TPH_API_URL ||
     'https://script.google.com/macros/s/AKfycbzbuUO7tBoju7TOjWAI-IzoVRTnslmMvsIaucj-YJMXk5018-yJtI42oMW3K5wCMgrE/exec';
-
   const SESSION_KEYS = ['tph_admin_session_v1', 'tph_admin_session', 'tph_user_session_v1'];
-  const QR_STORAGE_KEY = 'tph_bangla_qr_config_v1';
-  const NOTIF_KEY = 'tph_super_admin_notifications_v1';
+  const QR_KEY = 'tph_bangla_qr_config_v1';
+  const APPS_KEY = 'tph_customer_applications_v1';
   const MSG_KEY = 'tph_team_messages_v1';
-  const RESET_QUEUE_KEY = 'tph_password_reset_queue_v1';
-  const LOCAL_APPS_KEY = 'tph_customer_applications_v1';
+  const NOTIF_KEY = 'tph_super_admin_notifications_v1';
 
   function readSession() {
     for (const k of SESSION_KEYS) {
       try {
-        const raw = sessionStorage.getItem(k) || localStorage.getItem(k);
-        if (!raw) continue;
-        const s = JSON.parse(raw);
+        const s = JSON.parse(sessionStorage.getItem(k) || localStorage.getItem(k) || 'null');
         if (s && (!s.expiresAt || Date.now() < Number(s.expiresAt)) && (s.token || s.email || s.loggedIn)) return s;
       } catch (_) {}
     }
@@ -436,500 +321,188 @@
 
   document.getElementById('roleBadge').textContent = role;
   document.getElementById('sessionMeta').textContent = `${session?.name || session?.email || 'User'} • ${session?.email || ''}`;
-
-  if (isSuperAdmin) {
-    document.getElementById('voterLink').style.display = 'inline-flex';
-    const accDd = document.getElementById('accountsMgmtDropdown');
-    accDd.style.display = 'block';
-    accDd.classList.add('open');
-    document.getElementById('superAdminLogsCard').style.display = 'block';
+  if (isSuperAdmin) document.getElementById('voterLink').style.display = 'inline-flex';
+  if (!isSuperAdmin) {
+    document.getElementById('tabAccountsBtn').style.display = 'none';
+    document.getElementById('panel-accounts').remove();
   }
   if (!canApproveQr) {
-    document.getElementById('qrAdminPerm').disabled = true;
+    document.getElementById('qrPerm').disabled = true;
     document.getElementById('saveQrBtn').disabled = true;
   }
 
-  function esc(v) {
-    return String(v ?? '').replace(/[&<>"']/g, (m) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-  }
-  function setMsg(id, text, isErr = false) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.textContent = text;
-    el.className = 'msg ' + (isErr ? 'err' : 'ok');
-  }
-  function ensureTicketNo(rec) {
-    if (rec && String(rec.ticketNo || '').trim()) return String(rec.ticketNo).trim();
-    return `TPH-${Math.floor(100000 + Math.random() * 900000)}`;
-  }
-  function normalizeMoney(rec) {
-    const total = Math.max(0, Number(rec.total ?? rec.amountTotal ?? 0) || 0);
-    const paid = Math.max(0, Number(rec.paid ?? rec.amountPaid ?? 0) || 0);
-    const due = Math.max(0, total - paid);
-    return { total, paid, due };
+  function esc(v) { return String(v ?? '').replace(/[&<>"']/g, (m) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+  function setMsg(id, t, err = false) { const el = document.getElementById(id); el.textContent = t; el.className = 'msg ' + (err ? 'err' : 'ok'); }
+  function ensureTicket(r) { return (r && String(r.ticketNo || '').trim()) || `TPH-${Math.floor(100000 + Math.random() * 900000)}`; }
+  function money(r) {
+    const total = Math.max(0, Number(r.total ?? r.amountTotal ?? 0) || 0);
+    const paid = Math.max(0, Number(r.paid ?? r.amountPaid ?? 0) || 0);
+    return { total, paid, due: Math.max(0, total - paid) };
   }
 
-  /* Dropdown Toggles */
-  document.querySelectorAll('[data-dd-toggle]').forEach((btn) => {
-    btn.addEventListener('click', () => document.getElementById(btn.dataset.ddToggle)?.classList.toggle('open'));
-  });
-  document.querySelectorAll('[data-sub-toggle]').forEach((btn) => {
-    btn.addEventListener('click', () => document.getElementById(btn.dataset.subToggle)?.classList.toggle('open'));
-  });
-
-  /* Super Admin: Account Create */
-  document.getElementById('createAccountForm')?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!isSuperAdmin) return setMsg('accCreateMsg', 'শুধুমাত্র Super Admin অ্যাকাউন্ট তৈরি করতে পারেন।', true);
-    try {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'approve_and_save_account',
-          token: session?.token || '',
-          name: document.getElementById('accName').value.trim(),
-          username: document.getElementById('accUsername').value.trim(),
-          email: document.getElementById('accEmail').value.trim(),
-          category: document.getElementById('accRole').value,
-          password: document.getElementById('accPassword').value,
-          sendEmail: true
-        })
-      });
-      const data = await res.json();
-      if (!data?.ok) return setMsg('accCreateMsg', data?.error || 'অ্যাকাউন্ট তৈরি করা যায়নি।', true);
-      setMsg('accCreateMsg', 'নতুন অ্যাকাউন্ট তৈরি ও Active করা হয়েছে।', false);
-      e.target.reset();
-    } catch (_) {
-      setMsg('accCreateMsg', 'সার্ভারে সংযোগ করা যাচ্ছে না।', true);
-    }
-  });
-
-  /* Super Admin: Password Reset Requests */
-  let resetRequests = [];
-  function renderResetRequests() {
-    const tbody = document.getElementById('resetReqBody');
-    const countEl = document.getElementById('resetReqCount');
-    if (countEl) countEl.textContent = String(resetRequests.length);
-    if (!tbody) return;
-    if (!resetRequests.length) return (tbody.innerHTML = '<tr><td colspan="5">কোনো Pending রিকোয়েস্ট নেই।</td></tr>');
-    tbody.innerHTML = resetRequests.map((r, idx) => `
-      <tr>
-        <td><strong>${esc(r.id || ('R-' + (idx + 1)))}</strong></td>
-        <td>${esc(r.identifier || '-')}</td>
-        <td>${esc(r.reason || r.note || '-')}</td>
-        <td><span class="status-tag tag-warn">${esc(r.status || 'Pending')}</span></td>
-        <td style="display:flex;gap:6px;">
-          <button type="button" class="btn btn-teal" onclick="acceptResetReq(${idx})">Accept &amp; Set</button>
-          <button type="button" class="btn btn-danger" onclick="cancelResetReq(${idx})">Cancel</button>
-        </td>
-      </tr>
-    `).join('');
-  }
-  window.acceptResetReq = async function (idx) {
-    if (!isSuperAdmin) return;
-    const req = resetRequests[idx];
-    if (!req) return;
-    const newPassword = prompt(`${req.identifier}-এর জন্য নতুন পাসওয়ার্ড দিন:`);
-    if (!newPassword) return;
-    try {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'set_user_password', token: session?.token || '', identifier: req.identifier, newPassword, requestRowIndex: req.rowIndex || '' })
-      });
-      const data = await res.json();
-      if (!data?.ok) return setMsg('resetActionMsg', data?.error || 'পাসওয়ার্ড আপডেট হয়নি।', true);
-      resetRequests.splice(idx, 1);
-      renderResetRequests();
-      setMsg('resetActionMsg', `${req.identifier}-এর পাসওয়ার্ড আপডেট করা হয়েছে।`, false);
-    } catch (_) {
-      setMsg('resetActionMsg', 'সার্ভারে সংযোগ করা যাচ্ছে না।', true);
-    }
+  window.switchTab = function (name) {
+    document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
+    document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === 'panel-' + name));
   };
-  window.cancelResetReq = async function (idx) {
-    if (!isSuperAdmin) return;
-    const req = resetRequests[idx];
-    if (!req) return;
-    try {
-      if (req.rowIndex) {
-        await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'cancel_reset_request', token: session?.token || '', requestRowIndex: req.rowIndex })
-        });
-      }
-      resetRequests.splice(idx, 1);
-      renderResetRequests();
-      setMsg('resetActionMsg', 'রিকোয়েস্ট বাতিল করা হয়েছে।', false);
-    } catch (_) {
-      setMsg('resetActionMsg', 'সার্ভারে সংযোগ করা যাচ্ছে না।', true);
-    }
-  };
+  document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
 
-  /* Notifications */
+  /* Notifications & Messenger */
   function loadNotifs() {
-    let items = [];
-    try { items = JSON.parse(localStorage.getItem(NOTIF_KEY) || '[]') || []; } catch (_) {}
+    let items = []; try { items = JSON.parse(localStorage.getItem(NOTIF_KEY) || '[]') || []; } catch (_) {}
     const unread = items.filter((i) => !i.read).length;
     const badge = document.getElementById('notifBadge');
-    badge.textContent = String(unread);
-    badge.className = 'badge-dot' + (unread > 0 ? ' show' : '');
+    badge.textContent = String(unread); badge.className = 'badge-dot' + (unread ? ' show' : '');
     document.getElementById('notifList').innerHTML = items.length
-      ? items.map((i) => `<div class="notif-item ${i.read ? '' : 'unread'}"><strong>${esc(i.title || 'Notice')}</strong><div>${esc(i.body || '')}</div><small>${new Date(i.createdAt || Date.now()).toLocaleString('bn-BD')}</small></div>`).join('')
+      ? items.map((i) => `<div class="notif-item ${i.read ? '' : 'unread'}"><strong>${esc(i.title || 'Notice')}</strong><div>${esc(i.body || '')}</div></div>`).join('')
       : '<div class="notif-item">কোনো নোটিফিকেশন নেই।</div>';
   }
   document.getElementById('notifBtn').addEventListener('click', (e) => { e.stopPropagation(); document.getElementById('notifPanel').classList.toggle('open'); });
-  document.addEventListener('click', (e) => {
-    const p = document.getElementById('notifPanel');
-    if (p.classList.contains('open') && !p.contains(e.target) && e.target.id !== 'notifBtn') p.classList.remove('open');
-  });
+  document.addEventListener('click', (e) => { const p = document.getElementById('notifPanel'); if (!p.contains(e.target) && e.target.id !== 'notifBtn') p.classList.remove('open'); });
   document.getElementById('markReadBtn').addEventListener('click', () => {
-    try {
-      const items = (JSON.parse(localStorage.getItem(NOTIF_KEY) || '[]') || []).map((i) => ({ ...i, read: true }));
-      localStorage.setItem(NOTIF_KEY, JSON.stringify(items));
-    } catch (_) {}
+    try { localStorage.setItem(NOTIF_KEY, JSON.stringify((JSON.parse(localStorage.getItem(NOTIF_KEY) || '[]') || []).map((i) => ({ ...i, read: true })))); } catch (_) {}
     loadNotifs();
   });
 
-  /* Messenger */
-  const drawer = document.getElementById('messengerDrawer');
-  document.getElementById('msgDrawerBtn').addEventListener('click', () => { renderMessages(); drawer.classList.add('open'); });
+  const drawer = document.getElementById('msgDrawer');
+  document.getElementById('msgDrawerBtn').addEventListener('click', () => { renderMsgs(); drawer.classList.add('open'); });
   document.getElementById('closeDrawerBtn').addEventListener('click', () => drawer.classList.remove('open'));
-  function renderMessages() {
-    let msgs = [];
-    try { msgs = JSON.parse(localStorage.getItem(MSG_KEY) || '[]') || []; } catch (_) {}
-    document.getElementById('msgList').innerHTML = msgs.length
-      ? msgs.map((m) => `<div class="bubble"><strong>${esc(m.sender)}</strong>${esc(m.text)}</div>`).join('')
-      : '<div style="font-size:12.5px;color:var(--muted);">এখনো কোনো মেসেজ নেই।</div>';
+  function renderMsgs() {
+    let msgs = []; try { msgs = JSON.parse(localStorage.getItem(MSG_KEY) || '[]') || []; } catch (_) {}
+    document.getElementById('msgList').innerHTML = msgs.length ? msgs.map((m) => `<div class="bubble"><strong>${esc(m.sender)}</strong><div>${esc(m.text)}</div></div>`).join('') : '<div style="color:var(--muted);font-size:12.5px;">কোনো মেসেজ নেই।</div>';
   }
-  document.getElementById('msgForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const inp = document.getElementById('msgInput');
-    const text = inp.value.trim();
-    if (!text) return;
-    const entry = { sender: session?.name || role, text, time: new Date().toISOString() };
-    try {
-      const msgs = JSON.parse(localStorage.getItem(MSG_KEY) || '[]') || [];
-      msgs.push(entry);
-      localStorage.setItem(MSG_KEY, JSON.stringify(msgs));
-    } catch (_) {}
-    inp.value = '';
-    renderMessages();
-    try {
-      await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'send_message', token: session?.token || '', targetEmail: 'ALL', title: entry.sender, message: text })
-      });
-    } catch (_) {}
+  document.getElementById('msgForm').addEventListener('submit', (e) => {
+    e.preventDefault(); const inp = document.getElementById('msgInput'); const text = inp.value.trim(); if (!text) return;
+    let msgs = []; try { msgs = JSON.parse(localStorage.getItem(MSG_KEY) || '[]') || []; } catch (_) {}
+    msgs.push({ sender: session?.name || role, text });
+    localStorage.setItem(MSG_KEY, JSON.stringify(msgs)); inp.value = ''; renderMsgs();
   });
 
-  /* Bangla QR Code Approval Gate */
-  let currentQrDataUrl = '';
-  function loadQrState() {
+  /* Payment & QR Gate */
+  let qrData = '';
+  function loadQr() {
     try {
-      const cfg = JSON.parse(localStorage.getItem(QR_STORAGE_KEY) || 'null');
-      const approved = Boolean(cfg?.approved && cfg?.published && cfg?.qrImage);
-      currentQrDataUrl = cfg?.qrImage || '';
-      const img = document.getElementById('qrPreview');
-      if (currentQrDataUrl) {
-        img.src = currentQrDataUrl;
-        img.classList.add('show');
-        document.getElementById('qrPlaceholder').style.display = 'none';
-      }
-      document.getElementById('qrAdminPerm').checked = Boolean(cfg?.approved);
-      const tag = document.getElementById('qrPublishTag');
-      const sumTag = document.getElementById('qrGateSummaryTag');
-      tag.textContent = approved ? 'Published on Payment' : 'Draft (Permission Required)';
-      tag.className = 'status-tag ' + (approved ? 'tag-ok' : 'tag-warn');
-      sumTag.textContent = approved ? 'Approved' : 'Draft';
-      sumTag.className = 'status-tag ' + (approved ? 'tag-ok' : 'tag-warn');
+      const cfg = JSON.parse(localStorage.getItem(QR_KEY) || 'null');
+      const ok = Boolean(cfg?.approved && cfg?.published && cfg?.qrImage);
+      qrData = cfg?.qrImage || '';
+      if (qrData) { const img = document.getElementById('qrPreview'); img.src = qrData; img.classList.add('show'); document.getElementById('qrPlaceholder').style.display = 'none'; }
+      document.getElementById('qrPerm').checked = Boolean(cfg?.approved);
+      const tag = document.getElementById('qrTag');
+      tag.textContent = ok ? 'Published' : 'Draft';
+      tag.className = 'status-tag ' + (ok ? 'tag-ok' : 'tag-warn');
     } catch (_) {}
   }
   document.getElementById('qrFileInput').addEventListener('change', (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      currentQrDataUrl = String(reader.result || '');
-      const img = document.getElementById('qrPreview');
-      img.src = currentQrDataUrl;
-      img.classList.add('show');
-      document.getElementById('qrPlaceholder').style.display = 'none';
-    };
-    reader.readAsDataURL(file);
+    const f = e.target.files?.[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => { qrData = String(r.result || ''); const img = document.getElementById('qrPreview'); img.src = qrData; img.classList.add('show'); document.getElementById('qrPlaceholder').style.display = 'none'; };
+    r.readAsDataURL(f);
   });
   document.getElementById('saveQrBtn').addEventListener('click', async () => {
-    if (!canApproveQr) return setMsg('qrMsg', 'শুধুমাত্র Super Admin / Admin / Accounts QR পোস্ট করতে পারেন।', true);
-    if (!currentQrDataUrl) return setMsg('qrMsg', 'আগে বাংলা QR কোড ছবি আপলোড করুন।', true);
-    if (!document.getElementById('qrAdminPerm').checked) return setMsg('qrMsg', 'Admin Permission Approved টিক না দিলে QR পোস্ট হবে না।', true);
-    const cfg = { qrImage: currentQrDataUrl, approved: true, published: true, approvedBy: session?.email || role, updatedAt: new Date().toISOString() };
-    localStorage.setItem(QR_STORAGE_KEY, JSON.stringify(cfg));
-    loadQrState();
-    setMsg('qrMsg', 'অনুমোদনসহ বাংলা QR কোড পোস্ট করা হয়েছে।', false);
-    try {
-      await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'save_payment_config', token: session?.token || '', paymentConfig: { enabled: true, banglaQrUrl: currentQrDataUrl, approved: true } })
-      });
-    } catch (_) {}
+    if (!canApproveQr) return setMsg('qrMsg', 'Permission নেই।', true);
+    if (!qrData) return setMsg('qrMsg', 'QR ছবি দিন।', true);
+    if (!document.getElementById('qrPerm').checked) return setMsg('qrMsg', 'Admin Permission Approved টিক দিন।', true);
+    localStorage.setItem(QR_KEY, JSON.stringify({ qrImage: qrData, approved: true, published: true, approvedBy: session?.email || role }));
+    loadQr(); setMsg('qrMsg', 'QR পোস্ট করা হয়েছে।', false);
+    try { await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'save_payment_config', token: session?.token || '', paymentConfig: { enabled: true, banglaQrUrl: qrData, approved: true } }) }); } catch (_) {}
   });
-  document.getElementById('revokeQrBtn').addEventListener('click', () => {
-    if (!canApproveQr) return;
-    localStorage.setItem(QR_STORAGE_KEY, JSON.stringify({ qrImage: currentQrDataUrl, approved: false, published: false }));
-    loadQrState();
-    setMsg('qrMsg', 'QR কোড আনপাবলিশ করা হয়েছে।', false);
+  document.getElementById('unpublishQrBtn').addEventListener('click', () => {
+    localStorage.setItem(QR_KEY, JSON.stringify({ qrImage: qrData, approved: false, published: false }));
+    loadQr(); setMsg('qrMsg', 'Unpublished।', false);
   });
 
-  /* Customer List & Management */
-  let allRecords = [];
-  let allLogs = [];
-
-  function renderApprovedBadge(rec) {
-    const by = String(rec.approvedBy || rec.approved_by || '').trim();
-    if (!rec.approved && !by) return '<span class="status-tag tag-warn">Pending</span>';
-    return `<span class="status-tag tag-ok" title="Approved by ${esc(by)}">✓ ${esc(by || 'Approved')}</span>`;
-  }
-
+  /* Applications & Pricing */
+  let records = [];
   function renderRecords() {
     const q = document.getElementById('searchInput').value.trim().toLowerCase();
     const st = document.getElementById('statusFilter').value;
-    const af = document.getElementById('approvalFilter').value;
-
-    const rows = allRecords.filter((r) => {
-      const matchQ = !q || [r.ticketNo, r.name, r.mobile, r.service, r.approvedBy]
-        .some((v) => String(v || '').toLowerCase().includes(q));
-      const matchS = !st || String(r.status || '') === st;
-      const isApp = Boolean(r.approved || r.approvedBy);
-      const matchA = !af || (af === 'approved' ? isApp : !isApp);
-      return matchQ && matchS && matchA;
-    });
-
+    const rows = records.filter((r) => (!q || [r.ticketNo, r.name, r.mobile, r.service, r.approvedBy].some((v) => String(v || '').toLowerCase().includes(q))) && (!st || String(r.status || '') === st));
     const tbody = document.getElementById('recordsBody');
-    if (!rows.length) return (tbody.innerHTML = '<tr><td colspan="9">কোনো কাস্টমার/কাজ পাওয়া যায়নি।</td></tr>');
-
+    if (!rows.length) return (tbody.innerHTML = '<tr><td colspan="9">কোনো রেকর্ড নেই।</td></tr>');
     tbody.innerHTML = rows.map((r, i) => {
-      const ticket = ensureTicketNo(r);
-      const { total, paid, due } = normalizeMoney(r);
-      return `
-        <tr>
-          <td><strong>${esc(ticket)}</strong></td>
-          <td>
-            <div><strong>${esc(r.name || '-')}</strong></div>
-            <small style="color:var(--muted);">${esc(r.mobile || '-')}</small>
-          </td>
-          <td>${esc(r.service || '-')}</td>
-          <td>৳${total}</td>
-          <td>৳${paid}</td>
-          <td><strong>৳${due}</strong></td>
-          <td>${renderApprovedBadge(r)}</td>
-          <td>
-            <select onchange="updateCustomerStatus(${i}, this.value)" style="padding:4px 6px;border-radius:6px;border:1px solid #cbd5e1;">
-              ${['Submitted','প্রক্রিয়াধীন','সম্পূর্ণ','বাতিল'].map((s) =>
-                `<option value="${s}" ${(r.status || 'Submitted') === s ? 'selected' : ''}>${s}</option>`
-              ).join('')}
-            </select>
-          </td>
-          <td style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-teal" onclick="approveAndBillCustomer(${i})">✓ Approve / Bill</button>
-            <a href="apply.html?ticket=${encodeURIComponent(ticket)}" class="btn btn-outline" style="text-decoration:none;">Track</a>
-          </td>
-        </tr>
-      `;
+      const t = ensureTicket(r); const m = money(r); const by = String(r.approvedBy || '').trim();
+      return `<tr>
+        <td><strong>${esc(t)}</strong></td>
+        <td><div><strong>${esc(r.name || '-')}</strong></div><small style="color:var(--muted);">${esc(r.mobile || '-')}</small></td>
+        <td>${esc(r.service || '-')}</td>
+        <td>৳${m.total}</td><td>৳${m.paid}</td><td><strong>৳${m.due}</strong></td>
+        <td>${by ? `<span class="status-tag tag-ok">✓ ${esc(by)}</span>` : '<span class="status-tag tag-warn">Pending</span>'}</td>
+        <td>${esc(r.status || 'Submitted')}</td>
+        <td><button type="button" class="btn btn-teal" onclick="billApprove(${i})">✓ Approve / Bill</button></td>
+      </tr>`;
     }).join('');
   }
-
-  window.updateCustomerStatus = async function (idx, status) {
-    const rec = allRecords[idx];
-    if (!rec) return;
-    rec.ticketNo = ensureTicketNo(rec);
-    rec.status = status;
-    try { localStorage.setItem(LOCAL_APPS_KEY, JSON.stringify(allRecords)); } catch (_) {}
-    setMsg('customerMsg', `${rec.ticketNo} স্ট্যাটাস "${status}" আপডেট হয়েছে।`, false);
-    try {
-      await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'update_application', token: session?.token || '', ticketNo: rec.ticketNo, status })
-      });
-    } catch (_) {}
+  window.billApprove = async function (i) {
+    const r = records[i]; if (!r) return;
+    const m = money(r);
+    const totalIn = prompt(`${r.ticketNo} — মোট টাকা (৳):`, String(m.total)); if (totalIn === null) return;
+    const paidIn = prompt(`${r.ticketNo} — জমা টাকা (৳):`, String(m.paid)); if (paidIn === null) return;
+    const total = Math.max(0, Number(totalIn) || 0), paid = Math.max(0, Number(paidIn) || 0), due = Math.max(0, total - paid);
+    const approver = session?.email || session?.name || role;
+    r.ticketNo = ensureTicket(r); r.amountTotal = total; r.amountPaid = paid; r.amountDue = due; r.approved = true; r.approvedBy = approver;
+    try { localStorage.setItem(APPS_KEY, JSON.stringify(records)); } catch (_) {}
+    renderRecords(); setMsg('appMsg', `${r.ticketNo} — ✓ ${approver} | Total ৳${total}, Paid ৳${paid}, Due ৳${due}`, false);
+    try { await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'update_application', token: session?.token || '', ticketNo: r.ticketNo, amountTotal: total, amountPaid: paid, amountDue: due, approved: true, approvedBy: approver }) }); } catch (_) {}
   };
 
-  window.approveAndBillCustomer = async function (idx) {
-    const rec = allRecords[idx];
-    if (!rec) return;
-    const cur = normalizeMoney(rec);
-    const totalIn = prompt(`${rec.ticketNo} — মোট কাজের টাকা (৳):`, String(cur.total));
-    if (totalIn === null) return;
-    const paidIn = prompt(`${rec.ticketNo} — কত টাকা দিল (৳):`, String(cur.paid));
-    if (paidIn === null) return;
-
-    const total = Math.max(0, Number(totalIn) || 0);
-    const paid = Math.max(0, Number(paidIn) || 0);
-    const due = Math.max(0, total - paid);
-    const approverId = session?.email || session?.username || session?.name || role;
-
-    rec.ticketNo = ensureTicketNo(rec);
-    rec.amountTotal = total;
-    rec.amountPaid = paid;
-    rec.amountDue = due;
-    rec.approved = true;
-    rec.approvedBy = approverId;
-    if (!rec.status || rec.status === 'Submitted') rec.status = 'প্রক্রিয়াধীন';
-
-    try { localStorage.setItem(LOCAL_APPS_KEY, JSON.stringify(allRecords)); } catch (_) {}
-    renderRecords();
-    setMsg('customerMsg', `${rec.ticketNo} — ✓ ${approverId} | Total ৳${total}, Paid ৳${paid}, Due ৳${due}`, false);
-
+  async function fetchAll() {
     try {
-      await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'update_application',
-          token: session?.token || '',
-          ticketNo: rec.ticketNo,
-          status: rec.status,
-          amountTotal: total,
-          amountPaid: paid,
-          amountDue: due,
-          approved: true,
-          approvedBy: approverId
-        })
-      });
-    } catch (_) {}
-  };
-
-  function renderLogs() {
-    if (!isSuperAdmin) return;
-    const q = (document.getElementById('logSearchInput')?.value || '').trim().toLowerCase();
-    const rf = (document.getElementById('logRoleFilter')?.value || '').trim().toLowerCase();
-    const rows = allLogs.filter((l) => {
-      const okR = !rf || String(l.role || '').toLowerCase() === rf;
-      const okQ = !q || [l.name, l.email, l.role, l.action, l.details, l.device].some((v) => String(v || '').toLowerCase().includes(q));
-      return okR && okQ;
-    });
-    const tbody = document.getElementById('logsBody');
-    if (!tbody) return;
-    if (!rows.length) return (tbody.innerHTML = '<tr><td colspan="7">কোনো Activity Log পাওয়া যায়নি।</td></tr>');
-    tbody.innerHTML = rows.map((l) => `
-      <tr>
-        <td>${esc(l.timestamp ? new Date(l.timestamp).toLocaleString('bn-BD') : '-')}</td>
-        <td>${esc(l.name || '-')}</td>
-        <td>${esc(l.email || '-')}</td>
-        <td><strong>${esc(l.role || '-')}</strong></td>
-        <td>${esc(l.action || '-')}</td>
-        <td>${esc(l.details || '-')}</td>
-        <td>${esc(l.device || '-')}</td>
-      </tr>
-    `).join('');
-  }
-
-  async function fetchDashboard() {
-    try {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'get_dashboard_data', token: session?.token || '' })
-      });
+      const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'get_dashboard_data', token: session?.token || '' }) });
       const data = await res.json();
-      const rawList = Array.isArray(data?.applications) ? data.applications : (Array.isArray(data?.records) ? data.records : []);
-      allRecords = rawList.map((r) => ({ ...r, ticketNo: ensureTicketNo(r) }));
+      records = (Array.isArray(data?.applications) ? data.applications : []).map((r) => ({ ...r, ticketNo: ensureTicket(r) }));
     } catch (_) {
-      try {
-        const local = JSON.parse(localStorage.getItem(LOCAL_APPS_KEY) || '[]') || [];
-        allRecords = local.map((r) => ({ ...r, ticketNo: ensureTicketNo(r) }));
-      } catch (_) {
-        allRecords = [];
-      }
+      try { records = (JSON.parse(localStorage.getItem(APPS_KEY) || '[]') || []).map((r) => ({ ...r, ticketNo: ensureTicket(r) })); } catch (_) { records = []; }
     }
-
-    let totalPaid = 0, totalDue = 0, pending = 0;
-    allRecords.forEach((r) => {
-      const m = normalizeMoney(r);
-      totalPaid += m.paid;
-      totalDue += m.due;
-      if (!['সম্পূর্ণ', 'Completed'].includes(String(r.status || ''))) pending++;
-    });
-
-    document.getElementById('stTotal').textContent = String(allRecords.length);
+    let paidSum = 0, dueSum = 0, pending = 0;
+    records.forEach((r) => { const m = money(r); paidSum += m.paid; dueSum += m.due; if (!['সম্পূর্ণ', 'Completed'].includes(String(r.status || ''))) pending++; });
+    document.getElementById('stTotal').textContent = String(records.length);
     document.getElementById('stPending').textContent = String(pending);
-    document.getElementById('stPaid').textContent = `৳${totalPaid}`;
-    document.getElementById('stDue').textContent = `৳${totalDue}`;
+    document.getElementById('stPaid').textContent = `৳${paidSum}`;
+    document.getElementById('stDue').textContent = `৳${dueSum}`;
     renderRecords();
 
     if (isSuperAdmin) {
       try {
-        const uRes = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'get_users_and_requests', token: session?.token || '' })
-        });
+        const uRes = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'get_users_and_requests', token: session?.token || '' }) });
         const uData = await uRes.json();
-        resetRequests = Array.isArray(uData?.requests) ? uData.requests : [];
-      } catch (_) {
-        try { resetRequests = JSON.parse(localStorage.getItem(RESET_QUEUE_KEY) || '[]') || []; } catch (_) { resetRequests = []; }
-      }
-      renderResetRequests();
-      fetchSuperAdminLogs();
+        const reqs = Array.isArray(uData?.requests) ? uData.requests : [];
+        document.getElementById('resetCount').textContent = String(reqs.length);
+        document.getElementById('resetBody').innerHTML = reqs.length ? reqs.map((q) => `<tr><td>${esc(q.id || '-')}</td><td>${esc(q.identifier || '-')}</td><td>${esc(q.reason || '-')}</td><td>${esc(q.status || 'Pending')}</td><td>-</td></tr>`).join('') : '<tr><td colspan="5">কোনো Pending রিকোয়েস্ট নেই।</td></tr>';
+      } catch (_) {}
+      try {
+        const lRes = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'get_logs', token: session?.token || '' }) });
+        const lData = await lRes.json();
+        const logs = lData?.ok && Array.isArray(lData.logs) ? lData.logs : [];
+        document.getElementById('logsBody').innerHTML = logs.length ? logs.map((l) => `<tr><td>${esc(l.timestamp || '-')}</td><td>${esc(l.name || '-')}</td><td>${esc(l.email || '-')}</td><td>${esc(l.role || '-')}</td><td>${esc(l.action || '-')}</td><td>${esc(l.details || '-')}</td></tr>`).join('') : '<tr><td colspan="6">কোনো লগ নেই।</td></tr>';
+      } catch (_) {}
     }
   }
 
-  async function fetchSuperAdminLogs() {
-    if (!isSuperAdmin) return;
+  document.getElementById('createAccountForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
     try {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'get_logs', token: session?.token || '' })
-      });
+      const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({
+        action: 'approve_and_save_account', token: session?.token || '',
+        name: document.getElementById('accName').value.trim(), username: document.getElementById('accUsername').value.trim(),
+        email: document.getElementById('accEmail').value.trim(), category: document.getElementById('accRole').value,
+        password: document.getElementById('accPassword').value, sendEmail: true
+      }) });
       const data = await res.json();
-      allLogs = data?.ok && Array.isArray(data.logs) ? data.logs : [];
-      renderLogs();
-    } catch (_) {}
-  }
+      setMsg('accMsg', data?.ok ? 'অ্যাকাউন্ট তৈরি হয়েছে।' : (data?.error || 'ব্যর্থ হয়েছে।'), !data?.ok);
+      if (data?.ok) e.target.reset();
+    } catch (_) { setMsg('accMsg', 'সার্ভার ত্রুটি।', true); }
+  });
 
   document.getElementById('searchInput').addEventListener('input', renderRecords);
   document.getElementById('statusFilter').addEventListener('change', renderRecords);
-  document.getElementById('approvalFilter').addEventListener('change', renderRecords);
-  document.getElementById('refreshBtn').addEventListener('click', fetchDashboard);
-  document.getElementById('exportCustomersCsvBtn').addEventListener('click', () => {
-    if (!allRecords.length) return;
-    const headers = ['ticketNo', 'name', 'mobile', 'service', 'amountTotal', 'amountPaid', 'amountDue', 'approvedBy', 'status'];
-    const lines = [headers.join(','), ...allRecords.map((r) => {
-      const m = normalizeMoney(r);
-      const row = { ...r, amountTotal: m.total, amountPaid: m.paid, amountDue: m.due };
-      return headers.map((h) => `"${String(row[h] ?? '').replace(/"/g, '""')}"`).join(',');
-    })];
-    const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `tph-customers-${new Date().toISOString().slice(0, 10)}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
-  });
-  document.getElementById('reloadLogsBtn')?.addEventListener('click', fetchSuperAdminLogs);
-  document.getElementById('logSearchInput')?.addEventListener('input', renderLogs);
-  document.getElementById('logRoleFilter')?.addEventListener('change', renderLogs);
-  document.getElementById('exportLogsCsvBtn')?.addEventListener('click', () => {
-    if (!allLogs.length) return;
-    const headers = ['Timestamp', 'Name', 'Email', 'Role', 'Action', 'Details', 'Device'];
-    const lines = [headers.join(','), ...allLogs.map((l) => headers.map((h) => `"${String(l[h.toLowerCase()] ?? '').replace(/"/g, '""')}"`).join(','))];
-    const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `tph-logs-${new Date().toISOString().slice(0, 10)}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
+  document.getElementById('refreshBtn').addEventListener('click', fetchAll);
+  document.getElementById('exportCsvBtn').addEventListener('click', () => {
+    if (!records.length) return;
+    const h = ['ticketNo','name','mobile','service','amountTotal','amountPaid','amountDue','approvedBy','status'];
+    const csv = [h.join(','), ...records.map((r) => { const m = money(r); const row = { ...r, amountTotal: m.total, amountPaid: m.paid, amountDue: m.due }; return h.map((k) => `"${String(row[k] ?? '').replace(/"/g,'""')}"`).join(','); })].join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = 'tph-applications.csv'; a.click();
   });
 
-  loadNotifs();
-  loadQrState();
-  fetchDashboard();
+  loadNotifs(); loadQr(); fetchAll();
 </script>
 <script src="admin-bar.js?v=20261223"></script>
 </body>
