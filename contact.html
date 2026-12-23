@@ -1,1150 +1,696 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Contact Us | Tech & Print Hub (Graphic Studio)</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            --navy: #0f172a;
-            --navy-light: #1e293b;
-            --accent: #0f766e;
-            --accent-hover: #0d9488;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --text-main: #0f172a;
-            --text-muted: #475569;
-            --border: #e2e8f0;
-            --whatsapp: #25d366;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: 'Inter', 'Hind Siliguri', sans-serif;
-            background-color: var(--bg);
-            color: var(--text-main);
-            line-height: 1.5;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-            min-height: 100dvh;
-        }
-
-        header {
-            background-color: var(--navy);
-            color: #ffffff;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-            height: 72px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            position: relative;
-        }
-
-        .brand {
-            text-decoration: none;
-            color: #ffffff;
-            display: flex;
-            flex-direction: column;
-            flex-shrink: 0;
-        }
-
-        .brand-title { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.3px; line-height: 1.2; }
-        .brand-sub { font-size: 0.78rem; color: #94a3b8; font-weight: 500; }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            list-style: none;
-            margin-left: auto;
-        }
-
-        .nav-links a {
-            color: #cbd5e1;
-            text-decoration: none;
-            font-size: 0.92rem;
-            font-weight: 500;
-            padding: 8px 14px;
-            border-radius: 6px;
-            transition: all 0.2s ease;
-            white-space: nowrap;
-        }
-
-        .nav-links a:hover { color: #ffffff; background-color: var(--navy-light); }
-        .nav-links a.active { color: #ffffff; background-color: var(--accent); }
-
-        .page-hero {
-            background: linear-gradient(135deg, var(--navy) 0%, #1e293b 100%);
-            color: #ffffff;
-            padding: 44px 20px;
-            text-align: center;
-        }
-
-        .page-hero h1 { font-size: 2rem; font-weight: 700; margin-bottom: 8px; }
-        .page-hero p { color: #cbd5e1; max-width: 700px; margin: 0 auto; font-size: 0.98rem; }
-
-        main {
-            flex: 1;
-            max-width: 1200px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 32px 20px 56px;
-        }
-
-        .admin-toolbar {
-            display: none;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            background: #ecfdf5;
-            border: 1px solid #a7f3d0;
-            color: #065f46;
-            padding: 12px 18px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            font-size: 0.92rem;
-            font-weight: 600;
-        }
-
-        .admin-toolbar.visible { display: flex; }
-
-        .admin-btn {
-            background: var(--accent);
-            color: #ffffff;
-            border: none;
-            padding: 8px 14px;
-            border-radius: 7px;
-            font-family: inherit;
-            font-size: 0.88rem;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-        }
-
-        .admin-btn:hover { background: var(--accent-hover); }
-        .admin-btn.secondary { background: var(--navy); }
-
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 18px;
-            margin-bottom: 24px;
-        }
-
-        .info-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 22px 18px;
-            text-align: center;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .info-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08); }
-
-        .icon-box {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background-color: rgba(15, 118, 110, 0.1);
-            color: var(--accent);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 12px;
-        }
-
-        .info-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 5px; color: var(--navy); }
-
-        .badge-24 {
-            display: inline-block;
-            background-color: rgba(15, 118, 110, 0.12);
-            color: var(--accent);
-            font-size: 0.74rem;
-            font-weight: 600;
-            padding: 2px 9px;
-            border-radius: 20px;
-            margin-bottom: 6px;
-        }
-
-        .info-card a, .info-card p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            text-decoration: none;
-            word-break: break-word;
-            margin-bottom: 2px;
-        }
-
-        .info-card a:hover { color: var(--accent); text-decoration: underline; }
-
-        .hub-notice {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-left: 5px solid var(--accent);
-            border-radius: 12px;
-            padding: 20px 24px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 14px;
-        }
-
-        .hub-notice-text { flex: 1; min-width: 240px; }
-        .hub-notice-text h3 { font-size: 1.08rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
-        .hub-notice-text p { color: var(--text-muted); font-size: 0.92rem; }
-
-        .hub-email-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background-color: var(--accent);
-            color: #ffffff;
-            text-decoration: none;
-            padding: 10px 16px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            transition: background-color 0.2s ease;
-        }
-
-        .hub-email-btn:hover { background-color: var(--accent-hover); }
-
-        .dropdown-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 18px 26px;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-            margin-bottom: 14px;
-        }
-
-        .dropdown-toggle {
-            width: 100%;
-            background: none;
-            border: none;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            text-align: left;
-            cursor: pointer;
-            padding: 2px 0;
-        }
-
-        .panel-title { font-size: 1.2rem; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
-        .panel-subtitle { color: var(--text-muted); font-size: 0.88rem; }
-
-        .dropdown-arrow { transition: transform 0.25s ease; color: var(--accent); flex-shrink: 0; }
-        .dropdown-card.open .dropdown-arrow { transform: rotate(180deg); }
-
-        .dropdown-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
-        .dropdown-card.open .dropdown-body { max-height: 2400px; padding-top: 14px; }
-
-        .payment-intro {
-            border-top: 1px solid var(--border);
-            padding-top: 12px;
-            margin-bottom: 14px;
-            color: var(--text-muted);
-            font-size: 0.92rem;
-        }
-
-        .payment-intro strong { color: var(--navy); display: block; margin-bottom: 4px; font-size: 0.98rem; }
-
-        .payment-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
-            margin-bottom: 14px;
-        }
-
-        .payment-box {
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 14px;
-            background: #f8fafc;
-        }
-
-        .payment-box h3 {
-            font-size: 0.96rem;
-            font-weight: 700;
-            color: var(--navy);
-            margin-bottom: 8px;
-            padding-bottom: 6px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .payment-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-            font-size: 0.9rem;
-            color: var(--text-main);
-        }
-
-        .payment-list li::before {
-            content: "• ";
-            color: var(--accent);
-            font-weight: 700;
-        }
-
-        .payment-footer-note {
-            border-top: 1px solid var(--border);
-            padding-top: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-
-        .payment-footer-note a { color: var(--accent); font-weight: 600; text-decoration: none; }
-        .payment-footer-note a:hover { text-decoration: underline; }
-
-        .faq-item { border-top: 1px solid var(--border); }
-        .faq-question {
-            width: 100%;
-            background: none;
-            border: none;
-            text-align: left;
-            padding: 12px 0;
-            font-family: inherit;
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--navy);
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .faq-question:hover { color: var(--accent); }
-        .faq-icon { transition: transform 0.25s ease; flex-shrink: 0; color: var(--accent); }
-        .faq-item.open .faq-icon { transform: rotate(180deg); }
-        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; color: var(--text-muted); font-size: 0.9rem; }
-        .faq-answer p { padding-bottom: 12px; }
-
-        .policy-block { border-top: 1px solid var(--border); padding: 11px 0; }
-        .policy-block h3 { font-size: 0.96rem; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
-        .policy-block p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
-        .policy-block a { color: var(--accent); font-weight: 600; text-decoration: none; }
-        .policy-block a:hover { text-decoration: underline; }
-
-        .dev-profile-inner {
-            border-top: 1px solid var(--border);
-            padding-top: 16px;
-            display: flex;
-            align-items: center;
-            gap: 22px;
-            flex-wrap: wrap;
-        }
-
-        .dev-avatar-wrap {
-            width: 96px;
-            height: 96px;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 3px solid var(--accent);
-            background: var(--navy);
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-            font-weight: 700;
-            flex-shrink: 0;
-        }
-
-        .dev-avatar-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .dev-info { flex: 1; min-width: 240px; }
-
-        .dev-info h3 { font-size: 1.25rem; color: var(--navy); margin-bottom: 4px; }
-        .dev-role { font-size: 0.9rem; font-weight: 600; color: var(--accent); margin-bottom: 8px; line-height: 1.4; }
-        .dev-info p { color: var(--text-muted); font-size: 0.92rem; }
-        .dev-mission { margin-top: 8px; color: var(--navy) !important; font-weight: 500; }
-
-        .editor-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.65);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            z-index: 2000;
-        }
-
-        .editor-backdrop.open { display: flex; }
-
-        .editor-modal {
-            background: #ffffff;
-            width: 100%;
-            max-width: 780px;
-            max-height: 90vh;
-            overflow-y: auto;
-            border-radius: 14px;
-            padding: 20px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
-        }
-
-        .editor-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0; }
-        .editor-field { display: flex; flex-direction: column; gap: 4px; }
-        .editor-field.full { grid-column: 1 / -1; }
-        .editor-field label { font-size: 0.84rem; font-weight: 600; color: var(--navy); }
-        .editor-field input, .editor-field textarea {
-            width: 100%;
-            padding: 8px 10px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-family: inherit;
-            font-size: 0.88rem;
-        }
-
-        .editor-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; margin-top: 12px; }
-
-        footer { background-color: var(--navy); color: #cbd5e1; padding: 20px 18px; margin-top: auto; }
-        .footer-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 0.86rem; }
-        .footer-right { color: #94a3b8; font-weight: 500; }
-        .footer-right strong { color: #ffffff; }
-
-        .floating-wa {
-            position: fixed;
-            bottom: 22px;
-            right: 22px;
-            width: 54px;
-            height: 54px;
-            background-color: var(--whatsapp);
-            color: #ffffff;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 14px rgba(37, 211, 102, 0.45);
-            z-index: 999;
-            text-decoration: none;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .floating-wa:hover { transform: scale(1.08); box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6); }
-
-        @media (max-width: 992px) {
-            .info-grid { grid-template-columns: repeat(2, 1fr); }
-            .payment-grid { grid-template-columns: 1fr; }
-        }
-
-        @media (max-width: 768px) {
-            .nav-links { display: none !important; }
-            .nav-container { height: 50px; padding: 0 12px; }
-            .brand-title { font-size: 1rem; }
-            .brand-sub { font-size: 0.68rem; }
-
-            .page-hero { padding: 12px 12px; }
-            .page-hero h1 { font-size: 1.18rem; margin-bottom: 2px; }
-            .page-hero p { font-size: 0.74rem; line-height: 1.3; }
-
-            main { padding: 10px 10px 16px; }
-
-            .admin-toolbar { padding: 8px 10px; margin-bottom: 8px; font-size: 0.76rem; gap: 6px; }
-            .admin-btn { padding: 5px 10px; font-size: 0.75rem; }
-
-            .info-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 8px;
-                margin-bottom: 8px;
-            }
-            .info-card {
-                padding: 10px 8px;
-                border-radius: 10px;
-            }
-            .icon-box {
-                width: 30px;
-                height: 30px;
-                margin-bottom: 5px;
-            }
-            .icon-box svg { width: 15px; height: 15px; }
-            .info-card h3 { font-size: 0.78rem; margin-bottom: 2px; }
-            .badge-24 { font-size: 0.62rem; padding: 1px 6px; margin-bottom: 2px; }
-            .info-card a, .info-card p { font-size: 0.7rem; line-height: 1.25; }
-
-            .hub-notice {
-                padding: 10px 12px;
-                margin-bottom: 8px;
-                border-radius: 10px;
-                border-left-width: 4px;
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 6px;
-            }
-            .hub-notice-text { min-width: 0; }
-            .hub-notice-text h3 { font-size: 0.82rem; margin-bottom: 2px; }
-            .hub-notice-text p { font-size: 0.72rem; line-height: 1.3; }
-            .hub-email-btn {
-                padding: 6px 10px;
-                font-size: 0.74rem;
-                width: 100%;
-                justify-content: center;
-            }
-
-            .dropdown-card {
-                padding: 9px 12px;
-                margin-bottom: 6px;
-                border-radius: 10px;
-            }
-            .dropdown-toggle { gap: 8px; }
-            .panel-title { font-size: 0.88rem; margin-bottom: 0; line-height: 1.25; }
-            .panel-subtitle { font-size: 0.7rem; line-height: 1.2; }
-            .dropdown-arrow { width: 18px; height: 18px; }
-
-            .dev-profile-inner { flex-direction: column; text-align: center; gap: 10px; padding-top: 12px; }
-            .dev-avatar-wrap { width: 76px; height: 76px; }
-            .dev-info { min-width: 0; }
-            .dev-info h3 { font-size: 1.05rem; }
-            .dev-role { font-size: 0.8rem; }
-            .dev-info p { font-size: 0.8rem; line-height: 1.45; }
-
-            .editor-grid { grid-template-columns: 1fr; }
-
-            footer { padding: 8px 10px; }
-            .footer-container { flex-direction: column; text-align: center; gap: 1px; font-size: 0.7rem; }
-
-            .floating-wa {
-                width: 44px;
-                height: 44px;
-                bottom: 12px;
-                right: 12px;
-            }
-            .floating-wa svg { width: 24px; height: 24px; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Contact Us | Tech &amp; Print Hub (Graphic Studio)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #0f172a;
+      --navy-light: #1e293b;
+      --accent: #0f766e;
+      --accent-hover: #0d9488;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --whatsapp: #25d366;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Hind Siliguri', sans-serif; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    /* Standard Header */
+    header {
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.16);
+    }
+    .nav-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 16px;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+    }
+    .brand { text-decoration: none; color: #fff; display: flex; flex-direction: column; flex-shrink: 0; }
+    .brand-title { font-size: 19px; font-weight: 700; line-height: 1.1; }
+    .brand-sub { font-size: 10.5px; color: #cbd5e1; margin-top: 1px; }
+
+    .nav-links { display: flex; align-items: center; gap: 6px; list-style: none; margin-left: auto; }
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: #fff; background: rgba(255,255,255,0.16); }
+
+    /* Hero */
+    .page-hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 36px 16px;
+      text-align: center;
+      border-bottom: 3px solid var(--accent);
+    }
+    .page-hero h1 { font-size: 1.85rem; font-weight: 700; margin-bottom: 6px; }
+    .page-hero p { color: #cbd5e1; max-width: 680px; margin: 0 auto; font-size: 0.95rem; }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1160px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 26px 16px 48px;
+    }
+
+    /* Admin Toolbar */
+    .admin-toolbar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+      padding: 11px 16px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .admin-toolbar.visible { display: flex; }
+
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-navy { background: var(--navy); }
+
+    /* 4 Contact Info Cards */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(15,23,42,0.04);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .info-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(15,118,110,0.12);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .info-card h3 { font-size: 0.98rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .badge-24 {
+      background: rgba(15,118,110,0.12);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .info-card a, .info-card p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-decoration: none;
+      word-break: break-word;
+    }
+    .info-card a:hover { color: var(--accent); text-decoration: underline; }
+
+    /* Highlight Banner (Document Provider) */
+    .hub-banner {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(15,23,42,0.04);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .hub-banner-copy { flex: 1; min-width: 240px; }
+    .hub-banner-copy h2 { font-size: 1.06rem; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+    .hub-banner-copy p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Dropdown Accordions */
+    .dropdown-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 22px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+    }
+    .dropdown-toggle {
+      width: 100%;
+      background: none;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .panel-title { font-size: 1.08rem; font-weight: 700; color: var(--navy); }
+    .panel-subtitle { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
+    .dropdown-arrow { color: var(--accent); flex-shrink: 0; transition: transform 0.25s; }
+    .dropdown-card.open .dropdown-arrow { transform: rotate(180deg); }
+    .dropdown-body { display: none; border-top: 1px solid var(--border); margin-top: 12px; padding-top: 12px; }
+    .dropdown-card.open .dropdown-body { display: block; }
+
+    /* FAQ & Policy Items */
+    .faq-item { border-bottom: 1px solid #e2e8f0; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 10px 0;
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .faq-question:hover { color: var(--accent); }
+    .faq-answer { display: none; color: var(--muted); font-size: 0.88rem; padding-bottom: 10px; }
+    .faq-item.open .faq-answer { display: block; }
+
+    .policy-block { padding: 9px 0; border-bottom: 1px solid #e2e8f0; }
+    .policy-block:last-child { border-bottom: none; }
+    .policy-block h3 { font-size: 0.94rem; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+    .policy-block p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Founder Profile */
+    .dev-profile { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .dev-avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--accent);
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .dev-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .dev-info { flex: 1; min-width: 240px; }
+    .dev-info h3 { font-size: 1.15rem; color: var(--navy); margin-bottom: 2px; }
+    .dev-role { font-size: 0.86rem; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
+    .dev-info p { font-size: 0.89rem; color: var(--muted); }
+
+    /* Admin Editor Modal */
+    .editor-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 2000;
+    }
+    .editor-backdrop.open { display: flex; }
+    .editor-modal {
+      background: #fff;
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+    .editor-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0; }
+    .editor-field { display: flex; flex-direction: column; gap: 4px; }
+    .editor-field.full { grid-column: 1 / -1; }
+    .editor-field label { font-size: 0.82rem; font-weight: 600; color: var(--navy); }
+    .editor-field input, .editor-field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+    .editor-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; margin-top: 12px; }
+
+    /* Standard Footer */
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 11px 16px;
+      font-size: 12.5px;
+      margin-top: auto;
+    }
+    .footer-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .footer-right strong { color: #2dd4bf; }
+
+    /* Floating WhatsApp */
+    .floating-wa {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 52px;
+      height: 52px;
+      background: var(--whatsapp);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(37,211,102,0.45);
+      z-index: 999;
+      text-decoration: none;
+    }
+
+    @media (max-width: 960px) { .info-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 768px) {
+      .nav-links { display: none !important; }
+      .page-hero { padding: 22px 14px; }
+      .page-hero h1 { font-size: 1.38rem; }
+      .info-grid { gap: 10px; }
+      .info-card { padding: 14px 10px; }
+      .hub-banner { flex-direction: column; align-items: flex-start; }
+      .hub-banner .btn { width: 100%; justify-content: center; }
+      .editor-grid { grid-template-columns: 1fr; }
+      .footer-container { flex-direction: column; text-align: center; gap: 4px; }
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <div class="nav-container">
-            <a href="index.html" class="brand">
-                <span class="brand-title">Tech &amp; Print Hub</span>
-                <span class="brand-sub">Graphic Studio</span>
-            </a>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-title">Tech &amp; Print Hub</span>
+        <span class="brand-sub">Graphic Studio</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="digital-eservice.html">Digital e-Service</a></li>
+        <li><a href="design-printing.html">Design &amp; Print</a></li>
+        <li><a href="tools.html">Free Tools</a></li>
+        <li><a href="apply.html">Application/Tracking</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </div>
+  </header>
 
-            <ul class="nav-links" id="navLinks">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="digital-eservice.html">Digital e-Service</a></li>
-                <li><a href="design-printing.html">Design &amp; Printing</a></li>
-                <li><a href="tools.html">Free Tools</a></li>
-                <li><a href="apply.html" id="navApplyLink">Application/Tracking</a></li>
-                <li><a href="contact.html" class="active">Contact</a></li>
-            </ul>
-        </div>
-    </header>
+  <section class="page-hero">
+    <h1>যোগাযোগ করুন</h1>
+    <p>Tech &amp; Print Hub — প্রয়োজনীয় সকল প্রকার ডকুমেন্ট প্রস্তুত ও সরবরাহকারী। যেকোনো সেবা বা তথ্যের জন্য সরাসরি যোগাযোগ করুন।</p>
+  </section>
 
-    <section class="page-hero">
-        <h1>যোগাযোগ করুন (Contact Us)</h1>
-        <p>আমরা অত্যন্ত যত্নসহকারে আপনার কাজটি সম্পন্ন করার জন্য কাজ করে থাকি। যেকোনো জিজ্ঞাসা বা সেবার জন্য আমাদের সাথে যোগাযোগ করুন।</p>
-    </section>
-
-    <main>
-        <div class="admin-toolbar" id="adminToolbar">
-            <span>Admin Control Active — এই পেজের সব তথ্য এডিট করতে পারবেন।</span>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button type="button" class="admin-btn" id="openEditorBtn">Edit Page</button>
-                <a href="admin.html" class="admin-btn secondary">Admin Panel</a>
-            </div>
-        </div>
-
-        <section class="info-grid">
-            <div class="info-card">
-                <div class="icon-box">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                    </svg>
-                </div>
-                <h3>হেল্পলাইন</h3>
-                <span class="badge-24" id="helplineBadge">24/7H Service</span>
-                <a id="helplineLink" href="tel:+8809638457046">+8809638457046</a>
-            </div>
-
-            <div class="info-card">
-                <div class="icon-box">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-                    </svg>
-                </div>
-                <h3>WhatsApp</h3>
-                <a id="whatsappLink" href="https://wa.me/8801781230028" target="_blank" rel="noopener">+880 1781-230028</a>
-            </div>
-
-            <div class="info-card">
-                <div class="icon-box">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                        <polyline points="22,6 12,13 2,6"></polyline>
-                    </svg>
-                </div>
-                <h3>ইমেইল</h3>
-                <a id="emailLink" href="mailto:graphicstudio2026@gmail.com">graphicstudio2026@gmail.com</a>
-            </div>
-
-            <div class="info-card">
-                <div class="icon-box">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                        <circle cx="12" cy="10" r="3"></circle>
-                    </svg>
-                </div>
-                <h3>ঠিকানা</h3>
-                <p id="addressText">পলাশ বিআইডিসি মোড়ের দক্ষিণ পাশে, পলাশ ভাগ্যেরপাড়া, পলাশ-১৬১০, নরসিংদী।</p>
-            </div>
-        </section>
-
-        <section class="hub-notice">
-            <div class="hub-notice-text">
-                <h3>Tech &amp; Print Hub — দ্রুত ডকুমেন্ট প্রস্তুত ও ডেলিভারি</h3>
-                <p>Graphic Studio-এর একটি অংশ হিসেবে Tech &amp; Print Hub সকল প্রয়োজনীয় কাগজপত্র বা ডকুমেন্টস প্রস্তুত ও সরবরাহ করে। দ্রুত ডেলিভারির জন্য Tech &amp; Print Hub-এর ইমেইলে যোগাযোগ করতে পারেন।</p>
-            </div>
-            <a id="hubEmailBtn" href="mailto:techprinthub2022@gmail.com" class="hub-email-btn">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                    <polyline points="22,6 12,13 2,6"></polyline>
-                </svg>
-                <span id="hubEmailText">techprinthub2022@gmail.com</span>
-            </a>
-        </section>
-
-        <!-- 1. Payment Methods Dropdown -->
-        <section class="dropdown-card" id="paymentSection">
-            <button type="button" class="dropdown-toggle" data-target="paymentSection" aria-expanded="false">
-                <div>
-                    <h2 class="panel-title">Payment Methods</h2>
-                    <p class="panel-subtitle">সহজ, নিরাপদ ও সুবিধাজনক পেমেন্ট ব্যবস্থা • ক্লিক করে দেখুন</p>
-                </div>
-                <svg class="dropdown-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="dropdown-body">
-                <div class="payment-intro">
-                    <strong>সহজ, নিরাপদ ও সুবিধাজনক পেমেন্ট ব্যবস্থা</strong>
-                    Tech &amp; Print Hub-এ গ্রাহকদের সুবিধার্থে বিভিন্ন মোবাইল ব্যাংকিং, ব্যাংক ট্রান্সফার ও QR পেমেন্টের মাধ্যমে অর্থ পরিশোধের ব্যবস্থা রয়েছে।
-                </div>
-                <div class="payment-grid">
-                    <div class="payment-box">
-                        <h3>Mobile Banking</h3>
-                        <ul class="payment-list" id="mobileBankingList"></ul>
-                    </div>
-                    <div class="payment-box">
-                        <h3>Bank Transfer</h3>
-                        <ul class="payment-list" id="bankTransferList"></ul>
-                    </div>
-                    <div class="payment-box">
-                        <h3>QR Payment</h3>
-                        <ul class="payment-list" id="qrPaymentList"></ul>
-                    </div>
-                </div>
-                <div class="payment-footer-note">
-                    <span>আপনার পছন্দের পেমেন্ট মাধ্যম ব্যবহার করে সহজেই পেমেন্ট সম্পন্ন করতে পারবেন।</span>
-                    <span>Payment Support: <a id="paymentSupportLink" href="mailto:techprinthub2022@gmail.com">techprinthub2022@gmail.com</a></span>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2. FAQ Dropdown -->
-        <section class="dropdown-card" id="faqSection">
-            <button type="button" class="dropdown-toggle" data-target="faqSection" aria-expanded="false">
-                <div>
-                    <h2 class="panel-title">সাধারণ জিজ্ঞাসা (FAQ)</h2>
-                    <p class="panel-subtitle">ক্লিক করে প্রশ্ন ও উত্তর দেখুন</p>
-                </div>
-                <svg class="dropdown-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="dropdown-body" id="faqList"></div>
-        </section>
-
-        <!-- 3. Privacy Policy Dropdown -->
-        <section class="dropdown-card" id="privacySection">
-            <button type="button" class="dropdown-toggle" data-target="privacySection" aria-expanded="false">
-                <div>
-                    <h2 class="panel-title">Important Information — Privacy Policy</h2>
-                    <p class="panel-subtitle">Tech &amp; Print Hub (Graphic Studio) • ক্লিক করে বিস্তারিত দেখুন</p>
-                </div>
-                <svg class="dropdown-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="dropdown-body" id="privacyList"></div>
-        </section>
-
-        <!-- 4. Refund Policy Dropdown -->
-        <section class="dropdown-card" id="refundSection">
-            <button type="button" class="dropdown-toggle" data-target="refundSection" aria-expanded="false">
-                <div>
-                    <h2 class="panel-title">Refund Policy</h2>
-                    <p class="panel-subtitle">Tech &amp; Print Hub (Graphic Studio) • ক্লিক করে বিস্তারিত দেখুন</p>
-                </div>
-                <svg class="dropdown-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="dropdown-body" id="refundList"></div>
-        </section>
-
-        <!-- 5. About the Founder Dropdown -->
-        <section class="dropdown-card" id="founderSection">
-            <button type="button" class="dropdown-toggle" data-target="founderSection" aria-expanded="false">
-                <div>
-                    <h2 class="panel-title">About the Founder</h2>
-                    <p class="panel-subtitle">Istiake Jahan Mahin Bhuyan (ai) • ক্লিক করে বিস্তারিত দেখুন</p>
-                </div>
-                <svg class="dropdown-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="dropdown-body">
-                <div class="dev-profile-inner">
-                    <div class="dev-avatar-wrap">
-                        <img id="founderPhoto" src="developer-photo.jpg" alt="Istiake Jahan Mahin Bhuyan (ai)" onerror="this.style.display='none'; this.parentElement.textContent='IM';">
-                    </div>
-                    <div class="dev-info">
-                        <h3 id="founderName">Istiake Jahan Mahin Bhuyan (ai)</h3>
-                        <div class="dev-role" id="founderRole">Founder &amp; Graphic Designer | Digital Service Specialist</div>
-                        <p id="founderBio">নিজ উদ্যোগে Tech &amp; Print Hub (Graphic Studio) এবং কাস্টম গিফট ব্র্যান্ড MemoryFrame BD পরিচালনা করছেন; পাশাপাশি ২০১৯ সাল থেকে পারিবারিক Bhuiyan Offset Printing Press-এর ডিজাইন, প্রিন্টিং ও ওয়েবভিত্তিক টুলস তৈরি ও উন্নয়নে কাজ করছেন। সংযুক্ত আরব আমিরাতে (দুবাই) IT ডিপ্লোমার অভিজ্ঞতা, কম্পিউটার সায়েন্সে পড়াশোনা এবং IT Support, Cloud ও Software Engineering-এ দক্ষতা নিয়ে সকল অনলাইন ই-সেবা, গ্রাফিক্স ডিজাইন, কাস্টম ফটো ফ্রেম, কোলাজ ও ডকুমেন্টস সেবা দিচ্ছেন।</p>
-                        <p class="dev-mission" id="founderMission"><strong>আমাদের লক্ষ্য:</strong> সকল অনলাইন ই-সেবা, গ্রাফিক্স ডিজাইন, ডকুমেন্ট প্রস্তুতি এবং ডিজিটাল ও অফসেট প্রিন্টিং সেবাকে একটি সহজ, দ্রুত ও নির্ভরযোগ্য প্ল্যাটফর্মে একত্রিত করা—এবং তথ্যপ্রযুক্তির এই উদ্যোগকে ভবিষ্যতে আরও এগিয়ে নিয়ে একটি স্মার্ট বাংলাদেশ গঠনে কার্যকর ভূমিকা রাখা।</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Admin Editor Modal -->
-    <div class="editor-backdrop" id="editorBackdrop" aria-hidden="true">
-        <div class="editor-modal">
-            <h3 style="color:var(--navy); font-size:1.15rem;">Contact Page Admin Editor</h3>
-            <div class="editor-grid">
-                <div class="editor-field">
-                    <label for="edHelpline">হেল্পলাইন নম্বর</label>
-                    <input id="edHelpline" type="text">
-                </div>
-                <div class="editor-field">
-                    <label for="edBadge">হেল্পলাইন ব্যাজ</label>
-                    <input id="edBadge" type="text">
-                </div>
-                <div class="editor-field">
-                    <label for="edWhatsapp">WhatsApp নম্বর</label>
-                    <input id="edWhatsapp" type="text">
-                </div>
-                <div class="editor-field">
-                    <label for="edEmail">প্রধান ইমেইল</label>
-                    <input id="edEmail" type="email">
-                </div>
-                <div class="editor-field">
-                    <label for="edHubEmail">Tech &amp; Print Hub ইমেইল</label>
-                    <input id="edHubEmail" type="email">
-                </div>
-                <div class="editor-field">
-                    <label for="edPaymentSupport">Payment Support ইমেইল</label>
-                    <input id="edPaymentSupport" type="email">
-                </div>
-                <div class="editor-field">
-                    <label for="edMobileBanking">Mobile Banking (কমা দিয়ে)</label>
-                    <input id="edMobileBanking" type="text">
-                </div>
-                <div class="editor-field">
-                    <label for="edBankTransfer">Bank Transfer (কমা দিয়ে)</label>
-                    <input id="edBankTransfer" type="text">
-                </div>
-                <div class="editor-field">
-                    <label for="edQrPayment">QR Payment (কমা দিয়ে)</label>
-                    <input id="edQrPayment" type="text">
-                </div>
-                <div class="editor-field">
-                    <label for="edPhoto">ফাউন্ডার ছবির URL/ফাইল</label>
-                    <input id="edPhoto" type="text">
-                </div>
-                <div class="editor-field full">
-                    <label for="edAddress">ঠিকানা</label>
-                    <input id="edAddress" type="text">
-                </div>
-                <div class="editor-field full">
-                    <label for="edFounderName">নাম</label>
-                    <input id="edFounderName" type="text">
-                </div>
-                <div class="editor-field full">
-                    <label for="edFounderRole">পদবি (নতুন লাইনের জন্য | ব্যবহার করুন)</label>
-                    <input id="edFounderRole" type="text">
-                </div>
-                <div class="editor-field full">
-                    <label for="edFounderBio">বিবরণী</label>
-                    <textarea id="edFounderBio" rows="4"></textarea>
-                </div>
-                <div class="editor-field full">
-                    <label for="edFounderMission">আমাদের লক্ষ্য</label>
-                    <textarea id="edFounderMission" rows="3"></textarea>
-                </div>
-                <div class="editor-field full">
-                    <label for="edFaqJson">FAQ (JSON: [{"q":"...","a":"..."}])</label>
-                    <textarea id="edFaqJson" rows="4"></textarea>
-                </div>
-                <div class="editor-field full">
-                    <label for="edPrivacyJson">Privacy Policy (JSON: [{"title":"...","body":"..."}])</label>
-                    <textarea id="edPrivacyJson" rows="4"></textarea>
-                </div>
-                <div class="editor-field full">
-                    <label for="edRefundJson">Refund Policy (JSON: [{"title":"...","body":"..."}])</label>
-                    <textarea id="edRefundJson" rows="4"></textarea>
-                </div>
-            </div>
-            <div class="editor-actions">
-                <button type="button" class="admin-btn secondary" id="resetDefaultBtn">Reset Default</button>
-                <button type="button" class="admin-btn secondary" id="closeEditorBtn">Cancel</button>
-                <button type="button" class="admin-btn" id="saveEditorBtn">Save Changes</button>
-            </div>
-        </div>
+  <main>
+    <div class="admin-toolbar" id="adminToolbar">
+      <span>Admin Control Active — এই পেজের তথ্য এডিট ও সিঙ্ক করতে পারবেন।</span>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn" id="openEditorBtn">Edit Page</button>
+        <a href="admin.html" class="btn btn-navy">Admin Panel</a>
+      </div>
     </div>
 
-    <footer>
-        <div class="footer-container">
-            <div>&copy; 2026 Tech &amp; Print Hub (Graphic Studio). All rights reserved.</div>
-            <div class="footer-right">Operated by <strong>Istiake Mahin</strong></div>
+    <section class="info-grid">
+      <div class="info-card">
+        <div class="icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         </div>
-    </footer>
+        <h3>হেল্পলাইন</h3>
+        <span class="badge-24" id="helplineBadge">24/7H Service</span>
+        <a id="helplineLink" href="tel:+8809638457046">+8809638457046</a>
+      </div>
 
-    <a id="floatingWa" href="https://wa.me/8801781230028?text=Hello%20Tech%20%26%20Print%20Hub%2C%20I%20would%20like%20to%20inquire%20about%20a%20service." 
-       class="floating-wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.96 1.38-.51.08-1.15.11-1.85-.11-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.59-1.2-3.04s.76-2.16 1.03-2.45c.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.38 1.47.29.15.46.12.63-.07.17-.2.74-.86.93-1.15.2-.29.39-.24.66-.15.27.1 1.71.81 2 .96.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
-        </svg>
-    </a>
+      <div class="info-card">
+        <div class="icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </div>
+        <h3>WhatsApp</h3>
+        <a id="whatsappLink" href="https://wa.me/8801781230028" target="_blank" rel="noopener">+880 1781-230028</a>
+      </div>
 
-    <script>
-        const STORAGE_KEY = 'tph_contact_config_v1';
-        const BACKEND_URL =
-            window.TPH_BACKEND_URL ||
-            window.TPH_API_URL ||
-            'https://script.google.com/macros/s/AKfycbyC51-iRw6Q1z8PVOKZxe3tqSpROBhe4GKNVwWHSxEiVZX_b2pwzWEuBtW7ggQLUlo/exec';
+      <div class="info-card">
+        <div class="icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <h3>ইমেইল</h3>
+        <a id="emailLink" href="mailto:graphicstudio2026@gmail.com">graphicstudio2026@gmail.com</a>
+      </div>
 
-        const DEFAULT_CONFIG = {
-            helpline: '+8809638457046',
-            badge: '24/7H Service',
-            whatsappDisplay: '+880 1781-230028',
-            whatsappNumber: '8801781230028',
-            email: 'graphicstudio2026@gmail.com',
-            hubEmail: 'techprinthub2022@gmail.com',
-            paymentSupport: 'techprinthub2022@gmail.com',
-            mobileBanking: ['bKash', 'Nagad', 'Rocket', 'Upay'],
-            bankTransfer: ['City Bank PLC', 'Islami Bank Bangladesh PLC', 'Eastern Bank PLC (EBL)'],
-            qrPayment: ['Bangla QR'],
-            address: 'পলাশ বিআইডিসি মোড়ের দক্ষিণ পাশে, পলাশ ভাগ্যেরপাড়া, পলাশ-১৬১০, নরসিংদী।',
-            founderPhoto: 'developer-photo.jpg',
-            founderName: 'Istiake Jahan Mahin Bhuyan (ai)',
-            founderRole: 'Founder & Graphic Designer | Digital Service Specialist',
-            founderBio: 'নিজ উদ্যোগে Tech & Print Hub (Graphic Studio) এবং কাস্টম গিফট ব্র্যান্ড MemoryFrame BD পরিচালনা করছেন; পাশাপাশি ২০১৯ সাল থেকে পারিবারিক Bhuiyan Offset Printing Press-এর ডিজাইন, প্রিন্টিং ও ওয়েবভিত্তিক টুলস তৈরি ও উন্নয়নে কাজ করছেন। সংযুক্ত আরব আমিরাতে (দুবাই) IT ডিপ্লোমার অভিজ্ঞতা, কম্পিউটার সায়েন্সে পড়াশোনা এবং IT Support, Cloud ও Software Engineering-এ দক্ষতা নিয়ে সকল অনলাইন ই-সেবা, গ্রাফিক্স ডিজাইন, কাস্টম ফটো ফ্রেম, কোলাজ ও ডকুমেন্টস সেবা দিচ্ছেন।',
-            founderMission: 'সকল অনলাইন ই-সেবা, গ্রাফিক্স ডিজাইন, ডকুমেন্ট প্রস্তুতি এবং ডিজিটাল ও অফসেট প্রিন্টিং সেবাকে একটি সহজ, দ্রুত ও নির্ভরযোগ্য প্ল্যাটফর্মে একত্রিত করা—এবং তথ্যপ্রযুক্তির এই উদ্যোগকে ভবিষ্যতে আরও এগিয়ে নিয়ে একটি স্মার্ট বাংলাদেশ গঠনে কার্যকর ভূমিকা রাখা।',
-            faqs: [
-                {
-                    q: 'অনলাইনে কীভাবে অর্ডার বা আবেদন করবো?',
-                    a: 'সরাসরি আমাদের WhatsApp (+880 1781-230028) নম্বরে আপনার প্রয়োজনীয় তথ্য ও ডকুমেন্ট পাঠিয়ে খুব সহজেই অর্ডার বা অনলাইন আবেদন সম্পন্ন করতে পারেন। দ্রুত ডকুমেন্ট ডেলিভারির জন্য techprinthub2022@gmail.com ইমেইলেও যোগাযোগ করতে পারেন।'
-                },
-                {
-                    q: 'গ্রাফিক ডিজাইন ও প্রিন্টিংয়ের জন্য কত সময় লাগে?',
-                    a: 'সাধারণ ভিজিটিং কার্ড, ব্যানার, ফটো প্রিন্ট বা ডকুমেন্টের কাজ সাধারণত ১–২ ঘণ্টার মধ্যে ডেলিভারি দেওয়া হয়। বড় অফসেট প্রিন্টিং বা কাস্টম ফ্রেমের ক্ষেত্রে কাজের ধরন অনুযায়ী ১–৩ দিন সময় লাগতে পারে।'
-                },
-                {
-                    q: 'পেমেন্ট কীভাবে করা যাবে?',
-                    a: 'আপনি সরাসরি আমাদের অফিসে এসে ক্যাশ পেমেন্ট করতে পারবেন অথবা অনলাইনে bKash, Nagad, Rocket, Upay, ব্যাংক ট্রান্সফার এবং Bangla QR-এর মাধ্যমে পেমেন্ট সম্পন্ন করতে পারবেন।'
-                },
-                {
-                    q: 'আপনাদের ওয়েবসাইটের Free Tools ব্যবহার করতে কি কোনো চার্জ লাগে?',
-                    a: 'না, আমাদের ওয়েবসাইটের Free Tools সেকশনের সকল টুলস (যেমন: ছবি/সিগনেচার রিসাইজার, ক্যালকুলেটর, QR/বারকোড জেনারেটর) সম্পূর্ণ বিনামূল্যে ব্যবহার করা যাবে।'
-                }
-            ],
-            privacy: [
-                { title: 'Tech & Print Hub (Graphic Studio)', body: 'আমরা গ্রাহকদের ব্যক্তিগত তথ্য ও গোপনীয়তাকে গুরুত্ব দিয়ে থাকি।' },
-                { title: 'তথ্য সংগ্রহ', body: 'আমাদের সেবা প্রদানের প্রয়োজনে গ্রাহকের নাম, মোবাইল নম্বর, ইমেইল, ছবি এবং প্রয়োজনীয় ডকুমেন্ট সংগ্রহ করা হতে পারে।' },
-                { title: 'তথ্যের ব্যবহার', body: 'সংগৃহীত তথ্য শুধুমাত্র গ্রাহকের অনুরোধ অনুযায়ী ডিজিটাল সেবা, অনলাইন আবেদন, গ্রাফিক ডিজাইন, প্রিন্টিং এবং সংশ্লিষ্ট কাজ সম্পন্ন করার জন্য ব্যবহার করা হবে।' },
-                { title: 'তথ্যের নিরাপত্তা', body: 'গ্রাহকের ব্যক্তিগত তথ্য অননুমোদিত ব্যবহার, প্রকাশ বা অপব্যবহার থেকে সুরক্ষিত রাখার জন্য যথাসাধ্য ব্যবস্থা গ্রহণ করা হবে।' },
-                { title: 'তথ্য শেয়ার', body: 'আইনগত বাধ্যবাধকতা অথবা প্রয়োজনীয় সেবা সম্পন্ন করার ক্ষেত্রে সংশ্লিষ্ট কর্তৃপক্ষ বা অনুমোদিত সেবা প্রদানকারীর সঙ্গে প্রয়োজনীয় তথ্য শেয়ার করা হতে পারে।' }
-            ],
-            refund: [
-                { title: 'Tech & Print Hub (Graphic Studio)', body: 'গ্রাহক সন্তুষ্টি নিশ্চিত করতে আমরা স্বচ্ছ ও ন্যায্য অর্থ ফেরত নীতি অনুসরণ করি।' },
-                { title: 'কখন অর্থ ফেরত পাওয়া যাবে?', body: 'কোনো কাজের জন্য অর্থ গ্রহণের পর আমাদের পক্ষ থেকে কাজ শুরু করা সম্ভব না হলে অর্থ ফেরতের বিষয়টি বিবেচনা করা হবে। আমাদের নিজস্ব কারণে অর্ডার বাতিল হলে প্রযোজ্য ক্ষেত্রে গ্রাহক অর্থ ফেরত পাবেন। অতিরিক্ত অর্থ গ্রহণ করা হলে অতিরিক্ত অংশ ফেরত দেওয়া হবে।' },
-                { title: 'কখন অর্থ ফেরত প্রযোজ্য হবে না?', body: 'গ্রাহকের ভুল তথ্য বা ভুল ডকুমেন্টের কারণে কাজ সম্পন্ন না হলে। গ্রাহকের অনুমোদনের পর কাস্টম ডিজাইন বা প্রিন্টিংয়ের কাজ সম্পন্ন হয়ে গেলে। সংশ্লিষ্ট সরকারি কর্তৃপক্ষ আবেদন প্রত্যাখ্যান করলে বা অনুমোদন না দিলে। তৃতীয় পক্ষের সরকারি ফি বা অন্যান্য চার্জ ইতোমধ্যে পরিশোধিত হয়ে গেলে, সংশ্লিষ্ট প্রতিষ্ঠানের ফেরত নীতির অধীন ছাড়া।' },
-                { title: 'সংশোধন ও অভিযোগ', body: 'আমাদের ভুলের কারণে ডিজাইন বা প্রিন্টিংয়ে সমস্যা হলে বিষয়টি যাচাই করে প্রয়োজনীয় সংশোধন বা সমাধানের ব্যবস্থা নেওয়া হবে।' },
-                { title: 'Refund Request', body: 'অর্থ ফেরত বা অভিযোগের জন্য অর্ডারের তথ্যসহ যোগাযোগ করুন: techprinthub2022@gmail.com। প্রতিটি আবেদন যাচাই করে পরিস্থিতি অনুযায়ী সিদ্ধান্ত জানানো হবে।' }
-            ]
-        };
+      <div class="info-card">
+        <div class="icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3>ঠিকানা</h3>
+        <p id="addressText">পলাশ বিআইডিসি মোড়ের দক্ষিণ পাশে, পলাশ ভাগ্যেরপাড়া, পলাশ-১৬১০, নরসিংদী।</p>
+      </div>
+    </section>
 
-        function esc(v) {
-            return String(v ?? '').replace(/[&<>"']/g, m => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            }[m]));
-        }
+    <section class="hub-banner">
+      <div class="hub-banner-copy">
+        <h2>ডকুমেন্ট প্রস্তুত ও সরবরাহ ডেস্ক</h2>
+        <p id="hubNoticeDesc">দ্রুত ডকুমেন্ট প্রস্তুত, ফাইল পাঠানো ও ডেলিভারির জন্য আমাদের ডেডিকেটেড ইমেইলে যোগাযোগ করুন।</p>
+      </div>
+      <a id="hubEmailBtn" href="mailto:techprinthub2022@gmail.com" class="btn">
+        <span id="hubEmailText">techprinthub2022@gmail.com</span>
+      </a>
+    </section>
 
-        function safeEmailHref(v, fallback = 'techprinthub2022@gmail.com') {
-            const clean = String(v || '').trim();
-            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean) ? 'mailto:' + clean : 'mailto:' + fallback;
-        }
+    <section class="dropdown-card" id="faqSection">
+      <button type="button" class="dropdown-toggle" data-target="faqSection" aria-expanded="false">
+        <div>
+          <h2 class="panel-title">সাধারণ জিজ্ঞাসা (FAQ)</h2>
+          <p class="panel-subtitle">প্রয়োজনীয় প্রশ্ন ও উত্তর দেখতে ক্লিক করুন</p>
+        </div>
+        <svg class="dropdown-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="dropdown-body" id="faqList"></div>
+    </section>
 
-        function loadConfig() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return structuredClone(DEFAULT_CONFIG);
-                const parsed = JSON.parse(raw);
-                return {
-                    ...structuredClone(DEFAULT_CONFIG),
-                    ...parsed,
-                    mobileBanking: Array.isArray(parsed.mobileBanking) && parsed.mobileBanking.length ? parsed.mobileBanking : DEFAULT_CONFIG.mobileBanking,
-                    bankTransfer: Array.isArray(parsed.bankTransfer) && parsed.bankTransfer.length ? parsed.bankTransfer : DEFAULT_CONFIG.bankTransfer,
-                    qrPayment: Array.isArray(parsed.qrPayment) && parsed.qrPayment.length ? parsed.qrPayment : DEFAULT_CONFIG.qrPayment,
-                    faqs: Array.isArray(parsed.faqs) && parsed.faqs.length ? parsed.faqs : DEFAULT_CONFIG.faqs,
-                    privacy: Array.isArray(parsed.privacy) && parsed.privacy.length ? parsed.privacy : DEFAULT_CONFIG.privacy,
-                    refund: Array.isArray(parsed.refund) && parsed.refund.length ? parsed.refund : DEFAULT_CONFIG.refund
-                };
-            } catch (_) {
-                return structuredClone(DEFAULT_CONFIG);
-            }
-        }
+    <section class="dropdown-card" id="privacySection">
+      <button type="button" class="dropdown-toggle" data-target="privacySection" aria-expanded="false">
+        <div>
+          <h2 class="panel-title">Privacy Policy</h2>
+          <p class="panel-subtitle">তথ্য সংগ্রহ, ব্যবহার ও গোপনীয়তা নীতি</p>
+        </div>
+        <svg class="dropdown-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="dropdown-body" id="privacyList"></div>
+    </section>
 
-        function renderSimpleList(elId, arr) {
-            const ul = document.getElementById(elId);
-            ul.innerHTML = '';
-            (arr || []).forEach(v => {
-                const li = document.createElement('li');
-                li.textContent = v;
-                ul.appendChild(li);
-            });
-        }
+    <section class="dropdown-card" id="founderSection">
+      <button type="button" class="dropdown-toggle" data-target="founderSection" aria-expanded="false">
+        <div>
+          <h2 class="panel-title">About the Founder</h2>
+          <p class="panel-subtitle">Istiake Jahan Mahin Bhuyan</p>
+        </div>
+        <svg class="dropdown-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="dropdown-body">
+        <div class="dev-profile">
+          <div class="dev-avatar">
+            <img id="founderPhoto" src="developer-photo.jpg" alt="Istiake Jahan Mahin Bhuyan" onerror="this.style.display='none'; this.parentElement.textContent='IM';">
+          </div>
+          <div class="dev-info">
+            <h3 id="founderName">Istiake Jahan Mahin Bhuyan</h3>
+            <div class="dev-role" id="founderRole">Founder &amp; Graphic Designer | Digital Service Specialist</div>
+            <p id="founderBio">নিজ উদ্যোগে Tech &amp; Print Hub (Graphic Studio) পরিচালনা করছেন এবং পারিবারিক Bhuiyan Offset Printing Press-এর ডিজাইন, প্রিন্টিং ও ওয়েবভিত্তিক টুলস উন্নয়নে কাজ করছেন।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-        function renderPolicyList(elId, items) {
-            const box = document.getElementById(elId);
-            box.innerHTML = '';
-            (items || []).forEach(p => {
-                const block = document.createElement('div');
-                block.className = 'policy-block';
-                const h3 = document.createElement('h3');
-                h3.textContent = p.title || '';
-                const para = document.createElement('p');
-                const rawBody = String(p.body || '');
-                const emailRegex = /([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g;
-                let lastIdx = 0;
-                let match;
-                while ((match = emailRegex.exec(rawBody)) !== null) {
-                    if (match.index > lastIdx) {
-                        para.appendChild(document.createTextNode(rawBody.slice(lastIdx, match.index)));
-                    }
-                    const a = document.createElement('a');
-                    a.href = 'mailto:' + match[1];
-                    a.textContent = match[1];
-                    para.appendChild(a);
-                    lastIdx = match.index + match[0].length;
-                }
-                if (lastIdx < rawBody.length) {
-                    para.appendChild(document.createTextNode(rawBody.slice(lastIdx)));
-                }
-                block.appendChild(h3);
-                block.appendChild(para);
-                box.appendChild(block);
-            });
-        }
+  <!-- Admin Editor Modal -->
+  <div class="editor-backdrop" id="editorBackdrop" aria-hidden="true">
+    <div class="editor-modal">
+      <h3 style="color:var(--navy); font-size:1.12rem;">Contact Page Admin Editor</h3>
+      <div class="editor-grid">
+        <div class="editor-field"><label for="edHelpline">হেল্পলাইন</label><input id="edHelpline" type="text"></div>
+        <div class="editor-field"><label for="edBadge">ব্যাজ</label><input id="edBadge" type="text"></div>
+        <div class="editor-field"><label for="edWhatsapp">WhatsApp</label><input id="edWhatsapp" type="text"></div>
+        <div class="editor-field"><label for="edEmail">প্রধান ইমেইল</label><input id="edEmail" type="email"></div>
+        <div class="editor-field"><label for="edHubEmail">ডকুমেন্ট ডেস্ক ইমেইল</label><input id="edHubEmail" type="email"></div>
+        <div class="editor-field"><label for="edPhoto">ফাউন্ডার ছবি</label><input id="edPhoto" type="text"></div>
+        <div class="editor-field full"><label for="edAddress">ঠিকানা</label><input id="edAddress" type="text"></div>
+        <div class="editor-field full"><label for="edNoticeDesc">ডকুমেন্ট ডেস্ক বিবরণ</label><textarea id="edNoticeDesc" rows="2"></textarea></div>
+        <div class="editor-field full"><label for="edFounderName">ফাউন্ডারের নাম</label><input id="edFounderName" type="text"></div>
+        <div class="editor-field full"><label for="edFounderRole">পদবি (| দিয়ে ভাগ)</label><input id="edFounderRole" type="text"></div>
+        <div class="editor-field full"><label for="edFounderBio">সংক্ষিপ্ত পরিচিতি</label><textarea id="edFounderBio" rows="3"></textarea></div>
+        <div class="editor-field full"><label for="edFaqJson">FAQ (JSON)</label><textarea id="edFaqJson" rows="4"></textarea></div>
+        <div class="editor-field full"><label for="edPrivacyJson">Privacy Policy (JSON)</label><textarea id="edPrivacyJson" rows="3"></textarea></div>
+      </div>
+      <div class="editor-actions">
+        <button type="button" class="btn btn-navy" id="resetDefaultBtn">Reset</button>
+        <button type="button" class="btn btn-navy" id="closeEditorBtn">Cancel</button>
+        <button type="button" class="btn" id="saveEditorBtn">Save Changes</button>
+      </div>
+    </div>
+  </div>
 
-        function renderContactPage(cfg) {
-            const cleanPhone = (cfg.helpline || '').replace(/[^\d+]/g, '');
-            const waDigits = (cfg.whatsappNumber || cfg.whatsappDisplay || '').replace(/\D/g, '');
+  <footer>
+    <div class="footer-container">
+      <div>&copy; 2026 Tech &amp; Print Hub (Graphic Studio). All rights reserved.</div>
+      <div class="footer-right">Operated by <strong>Istiake Mahin</strong></div>
+    </div>
+  </footer>
 
-            document.getElementById('helplineBadge').textContent = cfg.badge || '24/7H Service';
-            const helplineLink = document.getElementById('helplineLink');
-            helplineLink.textContent = cfg.helpline;
-            helplineLink.href = 'tel:' + cleanPhone;
+  <a id="floatingWa" href="https://wa.me/8801781230028?text=Hello%20Tech%20%26%20Print%20Hub" class="floating-wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.96 1.38-.51.08-1.15.11-1.85-.11-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.59-1.2-3.04s.76-2.16 1.03-2.45c.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.38 1.47.29.15.46.12.63-.07.17-.2.74-.86.93-1.15.2-.29.39-.24.66-.15.27.1 1.71.81 2 .96.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+  </a>
 
-            const waLink = document.getElementById('whatsappLink');
-            waLink.textContent = cfg.whatsappDisplay || ('+' + waDigits);
-            waLink.href = 'https://wa.me/' + waDigits;
+  <script>
+    const STORAGE_KEY = 'tph_contact_config_v3';
+    const BACKEND_URL =
+      window.TPH_BACKEND_URL ||
+      window.TPH_API_URL ||
+      'https://script.google.com/macros/s/AKfycbzbuUO7tBoju7TOjWAI-IzoVRTnslmMvsIaucj-YJMXk5018-yJtI42oMW3K5wCMgrE/exec';
 
-            document.getElementById('floatingWa').href =
-                'https://wa.me/' + waDigits + '?text=Hello%20Tech%20%26%20Print%20Hub%2C%20I%20would%20like%20to%20inquire%20about%20a%20service.';
+    const DEFAULT_CONFIG = {
+      helpline: '+8809638457046',
+      badge: '24/7H Service',
+      whatsappDisplay: '+880 1781-230028',
+      whatsappNumber: '8801781230028',
+      email: 'graphicstudio2026@gmail.com',
+      hubEmail: 'techprinthub2022@gmail.com',
+      hubNoticeDesc: 'দ্রুত ডকুমেন্ট প্রস্তুত, ফাইল পাঠানো ও ডেলিভারির জন্য আমাদের ডেডিকেটেড ইমেইলে যোগাযোগ করুন।',
+      address: 'পলাশ বিআইডিসি মোড়ের দক্ষিণ পাশে, পলাশ ভাগ্যেরপাড়া, পলাশ-১৬১০, নরসিংদী।',
+      founderPhoto: 'developer-photo.jpg',
+      founderName: 'Istiake Jahan Mahin Bhuyan',
+      founderRole: 'Founder & Graphic Designer | Digital Service Specialist',
+      founderBio: 'নিজ উদ্যোগে Tech & Print Hub (Graphic Studio) পরিচালনা করছেন এবং পারিবারিক Bhuiyan Offset Printing Press-এর ডিজাইন, প্রিন্টিং ও ওয়েবভিত্তিক টুলস উন্নয়নে কাজ করছেন।',
+      faqs: [
+        { q: 'কীভাবে অনলাইনে আবেদন বা অর্ডার করবো?', a: 'Apply/Tracking পেজ থেকে আবেদন করুন অথবা WhatsApp-এ প্রয়োজনীয় তথ্য পাঠান।' },
+        { q: 'ডকুমেন্ট প্রস্তুত ও প্রিন্টিংয়ে কত সময় লাগে?', a: 'সাধারণ কাজ ১–২ ঘণ্টার মধ্যে এবং বড় অফসেট বা কাস্টম কাজের ক্ষেত্রে ১–৩ দিন সময় লাগতে পারে।' },
+        { q: 'Free Tools ব্যবহার করতে কি চার্জ লাগে?', a: 'না, Free Tools সেকশনের টুলসগুলো সম্পূর্ণ বিনামূল্যে ব্যবহার করা যাবে।' }
+      ],
+      privacy: [
+        { title: 'তথ্য সংগ্রহ ও ব্যবহার', body: 'নাম, মোবাইল নম্বর, ইমেইল ও ডকুমেন্ট শুধুমাত্র গ্রাহকের অনুরোধকৃত সেবা সম্পন্ন করার জন্য ব্যবহৃত হয়।' },
+        { title: 'তথ্যের নিরাপত্তা', body: 'ব্যক্তিগত তথ্য অননুমোদিত ব্যবহার বা প্রকাশ থেকে সুরক্ষিত রাখার ব্যবস্থা গ্রহণ করা হয়।' }
+      ]
+    };
 
-            const emailLink = document.getElementById('emailLink');
-            emailLink.textContent = cfg.email;
-            emailLink.href = safeEmailHref(cfg.email, 'graphicstudio2026@gmail.com');
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    const safeEmailHref = (v, fb = 'techprinthub2022@gmail.com') =>
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v || '').trim()) ? 'mailto:' + String(v).trim() : 'mailto:' + fb;
 
-            document.getElementById('addressText').textContent = cfg.address;
+    function loadConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...structuredClone(DEFAULT_CONFIG), ...JSON.parse(raw) } : structuredClone(DEFAULT_CONFIG);
+      } catch (_) {
+        return structuredClone(DEFAULT_CONFIG);
+      }
+    }
 
-            const hubBtn = document.getElementById('hubEmailBtn');
-            hubBtn.href = safeEmailHref(cfg.hubEmail);
-            document.getElementById('hubEmailText').textContent = cfg.hubEmail;
+    function render(cfg) {
+      const waDigits = String(cfg.whatsappNumber || cfg.whatsappDisplay || '').replace(/\D/g, '');
+      document.getElementById('helplineBadge').textContent = cfg.badge;
+      const hl = document.getElementById('helplineLink');
+      hl.textContent = cfg.helpline;
+      hl.href = 'tel:' + String(cfg.helpline).replace(/[^\d+]/g, '');
 
-            renderSimpleList('mobileBankingList', cfg.mobileBanking);
-            renderSimpleList('bankTransferList', cfg.bankTransfer);
-            renderSimpleList('qrPaymentList', cfg.qrPayment);
-            const paySupport = document.getElementById('paymentSupportLink');
-            paySupport.textContent = cfg.paymentSupport || cfg.hubEmail;
-            paySupport.href = safeEmailHref(cfg.paymentSupport || cfg.hubEmail);
+      const wa = document.getElementById('whatsappLink');
+      wa.textContent = cfg.whatsappDisplay || ('+' + waDigits);
+      wa.href = 'https://wa.me/' + waDigits;
+      document.getElementById('floatingWa').href = 'https://wa.me/' + waDigits;
 
-            const photo = document.getElementById('founderPhoto');
-            photo.style.display = 'block';
-            photo.src = cfg.founderPhoto || 'developer-photo.jpg';
-            photo.alt = cfg.founderName;
+      const em = document.getElementById('emailLink');
+      em.textContent = cfg.email;
+      em.href = safeEmailHref(cfg.email, 'graphicstudio2026@gmail.com');
 
-            document.getElementById('founderName').textContent = cfg.founderName;
-            const roleLines = (cfg.founderRole || '').split('|').map(s => s.trim()).filter(Boolean);
-            const roleEl = document.getElementById('founderRole');
-            roleEl.innerHTML = roleLines.map(s => esc(s)).join('<br>');
-            document.getElementById('founderBio').textContent = cfg.founderBio;
+      document.getElementById('addressText').textContent = cfg.address;
+      document.getElementById('hubNoticeDesc').textContent = cfg.hubNoticeDesc;
+      document.getElementById('hubEmailBtn').href = safeEmailHref(cfg.hubEmail);
+      document.getElementById('hubEmailText').textContent = cfg.hubEmail;
 
-            const missionEl = document.getElementById('founderMission');
-            missionEl.innerHTML = '<strong>আমাদের লক্ষ্য:</strong> ' + esc(cfg.founderMission);
+      const photo = document.getElementById('founderPhoto');
+      photo.style.display = 'block';
+      photo.src = cfg.founderPhoto || 'developer-photo.jpg';
+      document.getElementById('founderName').textContent = cfg.founderName;
+      document.getElementById('founderRole').innerHTML = String(cfg.founderRole || '').split('|').map(s => esc(s.trim())).filter(Boolean).join('<br>');
+      document.getElementById('founderBio').textContent = cfg.founderBio;
 
-            const faqList = document.getElementById('faqList');
-            faqList.innerHTML = '';
-            (cfg.faqs || []).forEach(item => {
-                const div = document.createElement('div');
-                div.className = 'faq-item';
-                div.innerHTML = `
-                    <button class="faq-question" type="button">
-                        <span>${esc(item.q)}</span>
-                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                    </button>
-                    <div class="faq-answer"><p>${esc(item.a)}</p></div>
-                `;
-                const btn = div.querySelector('.faq-question');
-                const ans = div.querySelector('.faq-answer');
-                btn.addEventListener('click', () => {
-                    const isOpen = div.classList.contains('open');
-                    faqList.querySelectorAll('.faq-item').forEach(other => {
-                        other.classList.remove('open');
-                        other.querySelector('.faq-answer').style.maxHeight = null;
-                    });
-                    if (!isOpen) {
-                        div.classList.add('open');
-                        ans.style.maxHeight = ans.scrollHeight + 'px';
-                    }
-                });
-                faqList.appendChild(div);
-            });
+      const faqList = document.getElementById('faqList');
+      faqList.innerHTML = '';
+      (cfg.faqs || []).forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'faq-item';
+        div.innerHTML = `<button class="faq-question" type="button"><span>${esc(item.q)}</span><span>▾</span></button><div class="faq-answer">${esc(item.a)}</div>`;
+        div.querySelector('.faq-question').addEventListener('click', () => div.classList.toggle('open'));
+        faqList.appendChild(div);
+      });
 
-            renderPolicyList('privacyList', cfg.privacy);
-            renderPolicyList('refundList', cfg.refund);
-        }
+      const privacyList = document.getElementById('privacyList');
+      privacyList.innerHTML = (cfg.privacy || []).map(p =>
+        `<div class="policy-block"><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p></div>`
+      ).join('');
+    }
 
-        document.querySelectorAll('.dropdown-toggle').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const target = document.getElementById(btn.getAttribute('data-target'));
-                if (!target) return;
-                const isOpen = target.classList.toggle('open');
-                btn.setAttribute('aria-expanded', isOpen);
-            });
-        });
+    document.querySelectorAll('.dropdown-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.getAttribute('data-target'));
+        if (!target) return;
+        btn.setAttribute('aria-expanded', String(target.classList.toggle('open')));
+      });
+    });
 
-        function isAdminLoggedIn() {
-            const keys = ['tph_admin_session', 'tph_admin_session_v1', 'tph_user_session_v1'];
-            return keys.some(k => {
-                try {
-                    const raw = sessionStorage.getItem(k) || localStorage.getItem(k);
-                    if (!raw) return false;
-                    const s = JSON.parse(raw);
-                    if (!s) return false;
-                    if (s.expiresAt && Date.now() > Number(s.expiresAt)) return false;
-                    return Boolean(s.token || s.loggedIn || s.email || s.user);
-                } catch (_) {
-                    return false;
-                }
-            });
-        }
+    function getSession() {
+      for (const k of ['tph_admin_session_v1', 'tph_admin_session', 'tph_user_session_v1']) {
+        try {
+          const s = JSON.parse(sessionStorage.getItem(k) || localStorage.getItem(k) || 'null');
+          if (s && (!s.expiresAt || Date.now() <= Number(s.expiresAt)) && (s.token || s.loggedIn || s.email || s.user)) return s;
+        } catch (_) {}
+      }
+      return null;
+    }
 
-        if (isAdminLoggedIn()) {
-            document.getElementById('adminToolbar').classList.add('visible');
-        }
+    const session = getSession();
+    if (session) document.getElementById('adminToolbar').classList.add('visible');
 
-        const backdrop = document.getElementById('editorBackdrop');
-        document.getElementById('openEditorBtn')?.addEventListener('click', () => {
-            const cfg = loadConfig();
-            document.getElementById('edHelpline').value = cfg.helpline;
-            document.getElementById('edBadge').value = cfg.badge;
-            document.getElementById('edWhatsapp').value = cfg.whatsappDisplay;
-            document.getElementById('edEmail').value = cfg.email;
-            document.getElementById('edHubEmail').value = cfg.hubEmail;
-            document.getElementById('edPaymentSupport').value = cfg.paymentSupport || cfg.hubEmail;
-            document.getElementById('edMobileBanking').value = (cfg.mobileBanking || []).join(', ');
-            document.getElementById('edBankTransfer').value = (cfg.bankTransfer || []).join(', ');
-            document.getElementById('edQrPayment').value = (cfg.qrPayment || []).join(', ');
-            document.getElementById('edPhoto').value = cfg.founderPhoto;
-            document.getElementById('edAddress').value = cfg.address;
-            document.getElementById('edFounderName').value = cfg.founderName;
-            document.getElementById('edFounderRole').value = cfg.founderRole;
-            document.getElementById('edFounderBio').value = cfg.founderBio;
-            document.getElementById('edFounderMission').value = cfg.founderMission;
-            document.getElementById('edFaqJson').value = JSON.stringify(cfg.faqs, null, 2);
-            document.getElementById('edPrivacyJson').value = JSON.stringify(cfg.privacy, null, 2);
-            document.getElementById('edRefundJson').value = JSON.stringify(cfg.refund, null, 2);
-            backdrop.classList.add('open');
-        });
+    const backdrop = document.getElementById('editorBackdrop');
+    document.getElementById('openEditorBtn')?.addEventListener('click', () => {
+      const cfg = loadConfig();
+      document.getElementById('edHelpline').value = cfg.helpline;
+      document.getElementById('edBadge').value = cfg.badge;
+      document.getElementById('edWhatsapp').value = cfg.whatsappDisplay;
+      document.getElementById('edEmail').value = cfg.email;
+      document.getElementById('edHubEmail').value = cfg.hubEmail;
+      document.getElementById('edPhoto').value = cfg.founderPhoto;
+      document.getElementById('edAddress').value = cfg.address;
+      document.getElementById('edNoticeDesc').value = cfg.hubNoticeDesc;
+      document.getElementById('edFounderName').value = cfg.founderName;
+      document.getElementById('edFounderRole').value = cfg.founderRole;
+      document.getElementById('edFounderBio').value = cfg.founderBio;
+      document.getElementById('edFaqJson').value = JSON.stringify(cfg.faqs, null, 2);
+      document.getElementById('edPrivacyJson').value = JSON.stringify(cfg.privacy, null, 2);
+      backdrop.classList.add('open');
+    });
 
-        document.getElementById('closeEditorBtn').addEventListener('click', () => backdrop.classList.remove('open'));
+    document.getElementById('closeEditorBtn').addEventListener('click', () => backdrop.classList.remove('open'));
+    document.getElementById('resetDefaultBtn').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      render(loadConfig());
+      backdrop.classList.remove('open');
+    });
 
-        document.getElementById('resetDefaultBtn').addEventListener('click', () => {
-            localStorage.removeItem(STORAGE_KEY);
-            renderContactPage(loadConfig());
-            backdrop.classList.remove('open');
-        });
+    document.getElementById('saveEditorBtn').addEventListener('click', async () => {
+      const parseArr = (id, fb) => { try { const v = JSON.parse(document.getElementById(id).value); return Array.isArray(v) ? v : fb; } catch (_) { return fb; } };
+      const prev = loadConfig();
+      const waRaw = document.getElementById('edWhatsapp').value.trim();
+      const updated = {
+        helpline: document.getElementById('edHelpline').value.trim(),
+        badge: document.getElementById('edBadge').value.trim(),
+        whatsappDisplay: waRaw,
+        whatsappNumber: waRaw.replace(/\D/g, ''),
+        email: document.getElementById('edEmail').value.trim(),
+        hubEmail: document.getElementById('edHubEmail').value.trim(),
+        hubNoticeDesc: document.getElementById('edNoticeDesc').value.trim(),
+        founderPhoto: document.getElementById('edPhoto').value.trim() || 'developer-photo.jpg',
+        address: document.getElementById('edAddress').value.trim(),
+        founderName: document.getElementById('edFounderName').value.trim(),
+        founderRole: document.getElementById('edFounderRole').value.trim(),
+        founderBio: document.getElementById('edFounderBio').value.trim(),
+        faqs: parseArr('edFaqJson', prev.faqs),
+        privacy: parseArr('edPrivacyJson', prev.privacy)
+      };
 
-        document.getElementById('saveEditorBtn').addEventListener('click', () => {
-            const safeParse = (id, fallback) => {
-                try {
-                    const v = JSON.parse(document.getElementById(id).value);
-                    return Array.isArray(v) ? v : fallback;
-                } catch (_) {
-                    return fallback;
-                }
-            };
-            const splitComma = id => document.getElementById(id).value.split(',').map(s => s.trim()).filter(Boolean);
-            const prev = loadConfig();
-            const waRaw = document.getElementById('edWhatsapp').value.trim();
-            const updated = {
-                helpline: document.getElementById('edHelpline').value.trim(),
-                badge: document.getElementById('edBadge').value.trim(),
-                whatsappDisplay: waRaw,
-                whatsappNumber: waRaw.replace(/\D/g, ''),
-                email: document.getElementById('edEmail').value.trim(),
-                hubEmail: document.getElementById('edHubEmail').value.trim(),
-                paymentSupport: document.getElementById('edPaymentSupport').value.trim(),
-                mobileBanking: splitComma('edMobileBanking'),
-                bankTransfer: splitComma('edBankTransfer'),
-                qrPayment: splitComma('edQrPayment'),
-                founderPhoto: document.getElementById('edPhoto').value.trim() || 'developer-photo.jpg',
-                address: document.getElementById('edAddress').value.trim(),
-                founderName: document.getElementById('edFounderName').value.trim(),
-                founderRole: document.getElementById('edFounderRole').value.trim(),
-                founderBio: document.getElementById('edFounderBio').value.trim(),
-                founderMission: document.getElementById('edFounderMission').value.trim(),
-                faqs: safeParse('edFaqJson', prev.faqs),
-                privacy: safeParse('edPrivacyJson', prev.privacy),
-                refund: safeParse('edRefundJson', prev.refund)
-            };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      render(updated);
+      backdrop.classList.remove('open');
 
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-            renderContactPage(updated);
-            backdrop.classList.remove('open');
-        });
+      if (session && session.token) {
+        try {
+          await fetch(BACKEND_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'save_contact_config', token: session.token, config: updated })
+          });
+        } catch (_) {}
+      }
+    });
 
-        renderContactPage(loadConfig());
-    </script>
-    <script src="admin-bar.js?v=20261221r"></script>
+    render(loadConfig());
+  </script>
+  <script src="admin-bar.js?v=20261224"></script>
 </body>
 </html>
