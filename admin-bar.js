@@ -13,7 +13,6 @@
   const PROFILE_URL = 'profile.html';
   const PAYMENT_FLAG_KEY = 'tph_payment_menu_enabled_v1';
 
-  // Prioritized session keys (matches admin-login, admin, voter-list, contact, apply)
   const SESSION_KEYS = ['tph_admin_session_v1', 'tph_admin_session', 'tph_user_session_v1'];
 
   function readSession() {
@@ -61,7 +60,6 @@
   window.TPH_SESSION = session;
   window.TPH_IS_SUPER_ADMIN = isSuperAdmin;
 
-  // Clean up duplicate/legacy header controls before mounting
   const nav = document.querySelector('#mainNav, .nav-links');
   const headerContainer =
     document.querySelector('header .nav-container') ||
@@ -71,23 +69,6 @@
   if (!headerContainer) return;
 
   headerContainer.querySelectorAll('[data-tph-dots-wrap], .mobile-menu-btn').forEach((el) => el.remove());
-
-  if (nav) {
-    nav
-      .querySelectorAll('a[href="contact.html"], a[href="admin-login.html"], a[href="profile.html"], .nav-logout-btn')
-      .forEach((el) => el.remove());
-
-    const labelMap = {
-      'index.html': 'Home',
-      'digital-eservice.html': 'Digital e-Service',
-      'design-printing.html': 'Design & Print',
-      'tools.html': 'Free Tools'
-    };
-    nav.querySelectorAll('a').forEach((a) => {
-      const file = (a.getAttribute('href') || '').split('?')[0].split('/').pop();
-      if (labelMap[file]) a.textContent = labelMap[file];
-    });
-  }
 
   if (!document.getElementById('tphDotsStyle')) {
     const st = document.createElement('style');
