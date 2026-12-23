@@ -5,7 +5,7 @@
   const API_URL =
     window.TPH_BACKEND_URL ||
     window.TPH_API_URL ||
-    'https://script.google.com/macros/s/AKfycbx_1aLQGxcELfqG9gDB3FPf_QArGSlKlFnzSA30dw02hHjByXkyxVlEHjrbWG9q6YT98Q/exec';
+    'https://script.google.com/macros/s/AKfycbzbuUO7tBoju7TOjWAI-IzoVRTnslmMvsIaucj-YJMXk5018-yJtI42oMW3K5wCMgrE/exec';
 
   const LOGIN_URL =
     document.querySelector('a[href*="admin-login"]')?.getAttribute('href') || 'admin-login.html';
@@ -13,7 +13,7 @@
   const PROFILE_URL = 'profile.html';
   const PAYMENT_FLAG_KEY = 'tph_payment_menu_enabled_v1';
 
-  // Prioritized session keys (matches voter-list, admin, contact, apply)
+  // Prioritized session keys (matches admin-login, admin, voter-list, contact, apply)
   const SESSION_KEYS = ['tph_admin_session_v1', 'tph_admin_session', 'tph_user_session_v1'];
 
   function readSession() {
@@ -56,6 +56,7 @@
     .toLowerCase()
     .replace(/[_-]+/g, ' ');
   const isSuperAdmin = roleNormalized === 'super admin';
+  const isAccounts = roleNormalized === 'accounts';
 
   window.TPH_SESSION = session;
   window.TPH_IS_SUPER_ADMIN = isSuperAdmin;
@@ -98,7 +99,7 @@
       .tph-dots-menu { display:none; position:absolute; top:calc(100% + 8px); right:0; min-width:225px; max-width:calc(100vw - 24px); background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px; box-shadow:0 12px 28px rgba(0,0,0,0.35); z-index:2500; flex-direction:column; gap:2px; }
       .tph-dots-menu.open { display:flex; }
       .tph-dots-menu a, .tph-dots-menu button { width:100%; text-align:left; background:transparent; border:none; color:#e2e8f0; text-decoration:none; padding:10px 12px; border-radius:7px; font-size:14px; cursor:pointer; }
-      .tph-dots-menu a:hover { background:rgba(255,255,255,0.12); color:#fff; }
+      .tph-dots-menu a:hover, .tph-dots-menu button:hover { background:rgba(255,255,255,0.12); color:#fff; }
       .tph-dots-menu .tph-mob-only { display:none; }
       .tph-dots-menu .tph-divider { height:1px; background:rgba(255,255,255,0.12); margin:4px 6px; }
       .tph-dots-menu button.logout-item { color:#fca5a5; font-weight:700; }
@@ -117,7 +118,8 @@
   wrap.setAttribute('data-tph-dots-wrap', '1');
 
   if (session) {
-    const label = String(session.email || session.user || 'A').trim().charAt(0).toUpperCase() || 'A';
+    const srcLabel = session.name || session.email || session.user || 'A';
+    const label = String(srcLabel).trim().charAt(0).toUpperCase() || 'A';
     const avatar = document.createElement('a');
     avatar.href = PROFILE_URL;
     avatar.className = 'tph-avatar-btn';
@@ -142,7 +144,7 @@
 
     const addLink = (href, text, mobOnly) => {
       const file = String(href).split('?')[0].split('/').pop();
-      if (file === 'payment.html' && !paymentOn && !isSuperAdmin) return;
+      if (file === 'payment.html' && !paymentOn && !isSuperAdmin && !isAccounts) return;
       const a = document.createElement('a');
       a.href = href;
       a.textContent = text;
@@ -202,9 +204,13 @@
     try {
       const res = await fetch(`${API_URL}?action=form_config`, { cache: 'no-store' });
       const data = await res.json();
-      if (data && data.paymentConfig && typeof data.paymentConfig.enabled === 'boolean') {
-        localStorage.setItem(PAYMENT_FLAG_KEY, String(data.paymentConfig.enabled));
-        renderDotsMenu();
+      if (data && data.paymentConfig) {
+        window.TPH_PAYMENT_CONFIG = data.paymentConfig;
+        if (typeof data.paymentConfig.enabled === 'boolean') {
+          localStorage.setItem(PAYMENT_FLAG_KEY, String(data.paymentConfig.enabled));
+          renderDotsMenu();
+        }
+        window.dispatchEvent(new CustomEvent('tph:config-updated', { detail: data }));
       }
     } catch (_) {}
   }
