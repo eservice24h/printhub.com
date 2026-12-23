@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo Slideshow | Tech & Print Hub</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 24px; }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .stage { position: relative; background: #1e293b; border-radius: 14px; overflow: hidden; height: 420px; display: flex; align-items: center; justify-content: center; border: 1px solid #334155; }
+    .stage img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    button { background: #0f766e; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    button:hover { background: #115e59; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h2>ফটো আপলোড করে স্লাইডশো</h2>
+    <div class="controls">
+      <input type="file" id="photoInput" accept="image/*" multiple />
+      <button type="button" onclick="prevSlide()">← আগের ছবি</button>
+      <button type="button" onclick="nextSlide()">পরের ছবি →</button>
+      <button type="button" onclick="toggleAuto()" id="autoBtn">Auto Play: OFF</button>
+    </div>
+    <div class="stage">
+      <img id="slideImg" alt="Slideshow preview" />
+    </div>
+    <p id="counter" style="margin-top:10px; color:#94a3b8;">কোনো ছবি সিলেক্ট করা হয়নি।</p>
+  </div>
+
+  <script>
+    let photos = [];
+    let idx = 0;
+    let timer = null;
+
+    document.getElementById('photoInput').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      photos = files.map(f => URL.createObjectURL(f));
+      idx = 0;
+      render();
+    });
+
+    function render() {
+      const img = document.getElementById('slideImg');
+      const counter = document.getElementById('counter');
+      if (!photos.length) {
+        img.removeAttribute('src');
+        counter.textContent = 'কোনো ছবি সিলেক্ট করা হয়নি।';
+        return;
+      }
+      img.src = photos[idx];
+      counter.textContent = `ছবি ${idx + 1} / ${photos.length}`;
+    }
+
+    function nextSlide() {
+      if (!photos.length) return;
+      idx = (idx + 1) % photos.length;
+      render();
+    }
+
+    function prevSlide() {
+      if (!photos.length) return;
+      idx = (idx - 1 + photos.length) % photos.length;
+      render();
+    }
+
+    function toggleAuto() {
+      const btn = document.getElementById('autoBtn');
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+        btn.textContent = 'Auto Play: OFF';
+      } else {
+        timer = setInterval(nextSlide, 2500);
+        btn.textContent = 'Auto Play: ON';
+      }
+    }
+  </script>
+</body>
+</html>
