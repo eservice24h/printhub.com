@@ -3,173 +3,276 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>Admin Profile | Tech &amp; Print Hub</title>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>My Profile | Tech &amp; Print Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root { --primary:#0f172a; --accent:#0f766e; --bg:#f8fafc; --card:#fff; --text:#1e293b; --muted:#64748b; --border:#e2e8f0; }
-    * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter','Hind Siliguri',sans-serif; }
-    body { background:var(--bg); color:var(--text); line-height:1.6; }
-    header, footer { background:var(--primary); color:#e2e8f0; }
-    header { position:sticky; top:0; z-index:1000; box-shadow:0 2px 10px rgba(0,0,0,0.15); }
-    .nav-container { max-width:1120px; margin:auto; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:12px; position:relative; }
-    .brand { display:flex; flex-direction:column; text-decoration:none; color:#fff; flex-shrink:0; }
-    .brand h1 { font-size:20px; font-weight:700; line-height:1.1; }
-    .brand span { font-size:11px; color:#cbd5e1; margin-top:2px; }
-    .nav-links { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-left:auto; }
-    .nav-links a { color:#e2e8f0; text-decoration:none; font-size:14px; padding:6px 11px; border-radius:6px; white-space:nowrap; }
-    .nav-links a:hover, .nav-links a.active { background:rgba(255,255,255,0.15); color:#fff; }
-    .container { max-width:860px; margin:auto; padding:24px 16px 46px; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; box-shadow:0 4px 14px rgba(15,23,42,0.04); margin-bottom:18px; }
-    .profile-head { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
-    .avatar-lg { width:66px; height:66px; border-radius:999px; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:700; border:3px solid #99f6e4; }
-    .info-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
-    .info-box { background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:14px; }
-    .info-box span { display:block; font-size:12px; color:var(--muted); }
-    .info-box strong { font-size:15px; color:var(--primary); }
-    .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; text-decoration:none; background:var(--accent); color:#fff; border:none; padding:10px 18px; border-radius:10px; font-size:14.5px; font-weight:700; cursor:pointer; }
-    .btn-dark { background:var(--primary); }
-    .btn-danger { background:#dc2626; }
-    .form-group { margin-top:12px; }
-    .form-group label { display:block; font-size:13.5px; font-weight:600; color:#334155; margin-bottom:5px; }
-    .form-group input, .form-group textarea { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:9px; font-size:14px; }
-    .msg-ok { display:none; margin-top:10px; color:#065f46; background:#ecfdf5; border:1px solid #6ee7b7; padding:10px 12px; border-radius:9px; font-size:13.5px; font-weight:600; }
-    footer { padding:16px; font-size:13px; margin-top:30px; }
-    .footer-inner { max-width:1120px; margin:auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
-    .footer-inner strong { color:#2dd4bf; }
-    @media (max-width:860px) { .nav-links { overflow-x:auto; flex-wrap:nowrap; max-width:100%; scrollbar-width:none; } .nav-links::-webkit-scrollbar { display:none; } }
-    @media (max-width:640px) { .info-grid { grid-template-columns:1fr; } .footer-inner { flex-direction:column; text-align:center; } }
+    :root {
+      --primary: #0f172a;
+      --teal: #0f766e;
+      --accent: #2563eb;
+      --bg: #eef2ff;
+      --card: #ffffff;
+      --border: #dbe3ef;
+      --text: #0f172a;
+      --muted: #64748b;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Hind Siliguri', sans-serif; }
+    body {
+      background: linear-gradient(160deg, #eef2ff 0%, #f8fafc 55%, #ecfdf5 100%);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 0 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.14);
+    }
+    .nav {
+      max-width: 960px;
+      margin: auto;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { color: #fff; text-decoration: none; font-weight: 700; font-size: 17px; }
+    .back-btn {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.08);
+    }
+    .back-btn:hover { background: rgba(255,255,255,0.18); color: #fff; }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+
+    .profile-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+    }
+
+    .cover {
+      background: linear-gradient(125deg, #0f172a 0%, #1e3a8a 58%, #0f766e 100%);
+      padding: 26px 24px 52px;
+      text-align: center;
+      color: #fff;
+      position: relative;
+    }
+    .cover p {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    .svg-wrap {
+      width: 112px;
+      height: 112px;
+      margin: -56px auto 12px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 5px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+      position: relative;
+      z-index: 2;
+    }
+
+    .identity {
+      text-align: center;
+      padding: 0 24px 18px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .identity h2 { font-size: 21px; font-weight: 800; color: var(--primary); }
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 4px 13px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: var(--teal);
+      border: 1px solid #99f6e4;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .details {
+      padding: 18px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 13.5px;
+    }
+    .row span { color: var(--muted); font-weight: 600; }
+    .row strong { color: var(--primary); text-align: right; word-break: break-word; }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      margin-right: 6px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 12px 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="nav-container">
-      <a href="index.html" class="brand"><h1>Tech &amp; Print Hub</h1><span>Graphic Studio</span></a>
-      <nav class="nav-links" id="mainNav">
-        <a href="index.html">Home</a>
-        <a href="digital-eservice.html">Digital e-Service</a>
-        <a href="design-printing.html">Design &amp; Printing</a>
-        <a href="tools.html">Free Tools</a>
-        <a href="apply.html" id="navApplyLink">Application/Tracking</a>
-      </nav>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="brand">Tech &amp; Print Hub</a>
+    <a href="admin.html" class="back-btn">← Dashboard</a>
+  </div>
+</header>
+
+<main>
+  <section class="profile-card">
+    <div class="cover">
+      <strong style="font-size:15px;">Account Profile</strong>
+      <p>Tech &amp; Print Hub — Personal Identity</p>
     </div>
-  </header>
 
-  <main class="container">
-    <section class="card">
-      <div class="profile-head">
-        <div class="avatar-lg" id="avatarLg">A</div>
-        <div><h2 id="profileName">Admin Account</h2><span id="profileRole" style="font-size:13px;color:var(--accent);font-weight:700;">Staff</span></div>
+    <!-- Custom SVG Profile Avatar -->
+    <div class="svg-wrap" aria-hidden="true">
+      <svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#dbeafe"/>
+            <stop offset="100%" stop-color="#ccfbf1"/>
+          </linearGradient>
+          <linearGradient id="shirtGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0f172a"/>
+            <stop offset="100%" stop-color="#0f766e"/>
+          </linearGradient>
+        </defs>
+        <circle cx="60" cy="60" r="60" fill="url(#bgGrad)"/>
+        <!-- Subtle decorative ring -->
+        <circle cx="60" cy="60" r="51" fill="none" stroke="#99f6e4" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <!-- Shoulders -->
+        <path d="M22 108c4-22 20-32 38-32s34 10 38 32" fill="url(#shirtGrad)"/>
+        <!-- Collar -->
+        <path d="M48 78l12 12 12-12" fill="none" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Head -->
+        <circle cx="60" cy="48" r="19" fill="#fde6d2"/>
+        <!-- Hair -->
+        <path d="M41 46c0-13 9-21 19-21s19 8 19 21c-4-7-11-10-19-10s-15 3-19 10z" fill="#1e293b"/>
+        <!-- Subtle Smile & Eyes -->
+        <circle cx="53.5" cy="48.5" r="2" fill="#0f172a"/>
+        <circle cx="66.5" cy="48.5" r="2" fill="#0f172a"/>
+        <path d="M54 56c3.5 3.5 8.5 3.5 12 0" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="identity">
+      <h2 id="pfName">User</h2>
+      <div class="role-badge" id="pfRole">Staff</div>
+    </div>
+
+    <div class="details">
+      <div class="row">
+        <span>Full Name</span>
+        <strong id="pfFullName">-</strong>
       </div>
-      <div class="info-grid">
-        <div class="info-box"><span>Username / Email</span><strong id="profileUser">-</strong></div>
-        <div class="info-box"><span>Assigned Sectors</span><strong id="profileSectors">-</strong></div>
-        <div class="info-box"><span>Workspace</span><strong>Tech &amp; Print Hub (Palash, Narsingdi)</strong></div>
-        <div class="info-box"><span>Session Expiry</span><strong id="profileExpiry">Active</strong></div>
+      <div class="row">
+        <span>Username</span>
+        <strong id="pfUsername">-</strong>
       </div>
-      <div class="actions">
-        <a href="admin.html" class="btn">Admin Dashboard খুলুন →</a>
-        <a href="apply.html" class="btn btn-dark">Application/Tracking</a>
-        <button type="button" class="btn btn-danger" onclick="logoutProfile()">Logout</button>
+      <div class="row">
+        <span>Email</span>
+        <strong id="pfEmail">-</strong>
       </div>
-    </section>
+      <div class="row">
+        <span>Role</span>
+        <strong id="pfRoleText">-</strong>
+      </div>
+      <div class="row">
+        <span>Account Status</span>
+        <strong><span class="status-dot"></span>Active</strong>
+      </div>
+      <div class="row">
+        <span>Login Time</span>
+        <strong id="pfLoginTime">-</strong>
+      </div>
+    </div>
+  </section>
+</main>
 
-    <section class="card">
-      <h3>Display Name &amp; Quick Note</h3>
-      <form onsubmit="saveProfilePrefs(event)">
-        <div class="form-group"><label for="prefDisplayName">Display Name</label><input type="text" id="prefDisplayName" /></div>
-        <div class="form-group"><label for="prefNote">Personal Work Note</label><textarea id="prefNote" rows="3"></textarea></div>
-        <button type="submit" class="btn" style="margin-top:12px;">Save Profile Note</button>
-        <div class="msg-ok" id="saveMsg">✅ প্রোফাইল তথ্য সেভ হয়েছে।</div>
-      </form>
-    </section>
-  </main>
+<footer>
+  &copy; ২০২৬ Tech &amp; Print Hub
+</footer>
 
-  <footer><div class="footer-inner"><div>&copy; ২০২৬ Tech &amp; Print Hub (Graphic Studio)</div><div>Operated by <strong>Istiake Mahin</strong></div></div></footer>
+<script>
+  const SESSION_KEYS = ['tph_admin_session_v1', 'tph_admin_session', 'tph_user_session_v1'];
 
-  <script>
-    const SESSION_KEYS = ["tph_admin_session", "tph_admin_session_v1", "tph_user_session_v1"];
-    const PREF_KEY = "tph_admin_profile_pref_v1";
-    const GAS_KEY = "tph_eservice_gas_url_v1";
-    const DEFAULT_GAS_URL =
-      window.TPH_BACKEND_URL ||
-      window.TPH_API_URL ||
-      "https://script.google.com/macros/s/AKfycbyC51-iRw6Q1z8PVOKZxe3tqSpROBhe4GKNVwWHSxEiVZX_b2pwzWEuBtW7ggQLUlo/exec";
-
-    function getSession() {
-      for (const k of SESSION_KEYS) {
-        try {
-          const s = JSON.parse(sessionStorage.getItem(k) || localStorage.getItem(k) || "null");
-          if (s && (!s.expiresAt || Date.now() <= Number(s.expiresAt)) && (s.token || s.loggedIn || s.email || s.user)) return s;
-        } catch (_) {}
-      }
-      return null;
+  function readSession() {
+    for (const k of SESSION_KEYS) {
+      try {
+        const raw = sessionStorage.getItem(k) || localStorage.getItem(k);
+        if (!raw) continue;
+        const s = JSON.parse(raw);
+        if (s && (!s.expiresAt || Date.now() < Number(s.expiresAt)) && (s.token || s.email || s.loggedIn)) {
+          return s;
+        }
+      } catch (_) {}
     }
+    return null;
+  }
 
-    function logoutProfile() {
-      SESSION_KEYS.forEach((k) => { sessionStorage.removeItem(k); localStorage.removeItem(k); });
-      location.replace("admin-login.html");
-    }
+  const session = readSession();
+  if (!session) {
+    location.replace('admin-login.html?next=profile.html');
+  } else {
+    const name = session.name || session.username || session.email || 'User';
+    const username = session.username || (session.email ? session.email.split('@')[0] : '-');
+    const email = session.email || '-';
+    const role = session.category || session.role || 'Staff';
+    const loginTime = session.loginAt || session.createdAt || Date.now();
 
-    const session = getSession();
-    if (!session) {
-      location.replace("admin-login.html?next=profile.html");
-    } else {
-      const rawUser = session.email || session.user || "Admin";
-      let prefs = {};
-      try { prefs = JSON.parse(localStorage.getItem(PREF_KEY) || "{}"); } catch (_) {}
-      const displayName = (prefs.displayName && prefs.displayName.trim()) || session.name || rawUser;
-      const roleLabel = session.category || session.role || "Staff";
-      const sectorsText = Array.isArray(session.sectors) && session.sectors.length
-        ? session.sectors.join(", ")
-        : (session.allowed_sectors || "All Services");
-
-      document.getElementById("profileName").textContent = displayName;
-      document.getElementById("avatarLg").textContent = String(displayName).trim().charAt(0).toUpperCase() || "A";
-      document.getElementById("profileUser").textContent = rawUser;
-      document.getElementById("profileRole").textContent = roleLabel;
-      document.getElementById("profileSectors").textContent = sectorsText;
-      if (session.expiresAt) document.getElementById("profileExpiry").textContent = new Date(Number(session.expiresAt)).toLocaleString("bn-BD");
-      document.getElementById("prefDisplayName").value = prefs.displayName || "";
-      document.getElementById("prefNote").value = prefs.note || "";
-    }
-
-    async function saveProfilePrefs(e) {
-      e.preventDefault();
-      const prefs = {
-        displayName: document.getElementById("prefDisplayName").value.trim(),
-        note: document.getElementById("prefNote").value.trim()
-      };
-      localStorage.setItem(PREF_KEY, JSON.stringify(prefs));
-      if (prefs.displayName) {
-        document.getElementById("profileName").textContent = prefs.displayName;
-        document.getElementById("avatarLg").textContent = prefs.displayName.charAt(0).toUpperCase();
-      }
-
-      const url = (localStorage.getItem(GAS_KEY) || "").trim() || DEFAULT_GAS_URL;
-      if (url && session) {
-        try {
-          await fetch(url, {
-            method: "POST",
-            mode: "no-cors",
-            cache: "no-store",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({
-              action: "save_profile_pref",
-              user: session.email || session.user || "",
-              token: session.token || "",
-              prefs
-            })
-          });
-        } catch (_) {}
-      }
-
-      const msg = document.getElementById("saveMsg");
-      msg.style.display = "block";
-      setTimeout(() => { msg.style.display = "none"; }, 2500);
-    }
-  </script>
-  <script src="admin-bar.js?v=20261221r"></script>
+    document.getElementById('pfName').textContent = name;
+    document.getElementById('pfFullName').textContent = name;
+    document.getElementById('pfUsername').textContent = username;
+    document.getElementById('pfEmail').textContent = email;
+    document.getElementById('pfRole').textContent = role;
+    document.getElementById('pfRoleText').textContent = role;
+    document.getElementById('pfLoginTime').textContent = new Date(loginTime).toLocaleString('bn-BD');
+  }
+</script>
 </body>
 </html>
