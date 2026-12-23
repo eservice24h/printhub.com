@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment & Slip | Tech & Print Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #64748b;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Hind Siliguri', sans-serif; }
+    body { background: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100vh; }
+
+    /* Standard Header (Same as index.html) */
+    header { background: var(--primary); color: #fff; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+    .nav-container { max-width: 1160px; margin: auto; padding: 0 16px; min-height: 58px; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: relative; }
+    .brand { display: flex; flex-direction: column; text-decoration: none; color: #fff; flex-shrink: 0; }
+    .brand h1 { font-size: 19px; font-weight: 700; line-height: 1.1; }
+    .brand span { font-size: 10.5px; color: #cbd5e1; margin-top: 1px; }
+    .nav-links { display: flex; gap: 6px; align-items: center; list-style: none; flex-wrap: nowrap; margin-left: auto; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 13px; padding: 5px 10px; border-radius: 6px; white-space: nowrap; }
+    .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.15); color: #fff; }
+
+    main { flex: 1; max-width: 1040px; width: 100%; margin: 20px auto 44px; padding: 0 16px; display: flex; flex-direction: column; gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.05); }
+    .card h2 { font-size: 18px; color: var(--primary); margin-bottom: 6px; }
+    .muted { font-size: 13px; color: var(--muted); }
+
+    .disabled-banner { display: none; background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; padding: 16px; border-radius: 12px; font-weight: 700; text-align: center; }
+
+    .lookup-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .lookup-row input { flex: 1; min-width: 220px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px; font-size: 14px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .method-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .method-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: #f8fafc; cursor: pointer; transition: .15s; }
+    .method-card.selected, .method-card:hover { border-color: var(--accent); background: #f0fdfa; }
+    .method-badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; color: #fff; margin-bottom: 6px; }
+    .bkash { background: #e2136e; }
+    .nagad { background: #f36f21; }
+    .rocket { background: #8c3494; }
+    .upay { background: #005eb8; }
+    .method-num { font-size: 14px; font-weight: 700; color: var(--primary); word-break: break-all; }
+
+    .qr-box { margin-top: 14px; border: 1px dashed #0f766e; border-radius: 12px; padding: 14px; background: #f0fdfa; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .qr-box img { width: 132px; height: 132px; object-fit: contain; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 6px; }
+    .bangla-qr-tag { display: inline-flex; align-items: center; gap: 6px; background: #0f172a; color: #2dd4bf; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 6px; }
+
+    .info-box { display: none; margin-top: 14px; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .info-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; font-size: 13px; }
+    .info-grid div strong { display: block; color: var(--muted); font-size: 11.5px; margin-bottom: 2px; }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+    .field input, .field select { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; font-size: 13.5px; background: #fff; }
+
+    .btn { background: var(--accent); color: #fff; border: none; padding: 10px 16px; border-radius: 9px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-dark { background: var(--primary); }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--border); }
+
+    .msg { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; }
+    .msg.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #6ee7b7; }
+    .msg.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    /* Payment Slip */
+    .slip-wrap { display: none; margin-top: 16px; }
+    .slip-card { max-width: 540px; margin: auto; border: 2px solid var(--primary); border-radius: 12px; background: #fff; overflow: hidden; }
+    .slip-head { background: var(--primary); color: #fff; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+    .slip-status { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+    .slip-status.pending { background: #fef3c7; color: #92400e; }
+    .slip-status.paid { background: #d1fae5; color: #065f46; }
+    .slip-body { padding: 16px 18px; font-size: 13.5px; }
+    .slip-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    .slip-table td { padding: 7px 4px; border-bottom: 1px dashed #cbd5e1; }
+    .slip-foot { background: #f8fafc; padding: 10px 18px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; border-top: 1px solid var(--border); }
+
+    /* Standard Footer (Same as index.html) */
+    footer { background: var(--primary); color: #cbd5e1; padding: 11px 16px; font-size: 12.5px; margin-top: auto; }
+    .footer-inner { max-width: 1160px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .footer-inner strong { color: #2dd4bf; }
+
+    @media (max-width: 820px) { .method-grid { grid-template-columns: repeat(2, 1fr); } .grid-2, .info-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) { .nav-links { display: none !important; } .footer-inner { flex-direction: column; text-align: center; } }
+    @media print {
+      header, footer, .no-print { display: none !important; }
+      body { background: #fff; }
+      main { margin: 0; padding: 0; max-width: 100%; }
+      .slip-wrap { display: block !important; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <a href="index.html" class="brand">
+      <h1>Tech &amp; Print Hub</h1>
+      <span>Graphic Studio</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="digital-eservice.html">Digital e-Service</a></li>
+      <li><a href="design-printing.html">Design &amp; Print</a></li>
+      <li><a href="tools.html">Free Tools</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <div class="disabled-banner" id="paymentDisabledBanner">
+    ⚠️ বর্তমানে অনলাইন পেমেন্ট অপশনটি সাময়িকভাবে বন্ধ আছে। হেল্পলাইন: +8809638457046
+  </div>
+
+  <div id="paymentContent">
+    <!-- ১. পেমেন্ট মাধ্যম ও Bangla QR -->
+    <section class="card no-print">
+      <h2>পেমেন্ট মাধ্যম ও Bangla QR</h2>
+      <p class="muted">নিচের যেকোনো মাধ্যমে ফি পরিশোধ করে Transaction ID জমা দিন।</p>
+
+      <div class="method-grid" id="methodGrid">
+        <div class="method-card selected" data-method="bKash" onclick="selectMethod('bKash')">
+          <span class="method-badge bkash">bKash</span>
+          <div class="method-num" id="accBkash">লোড হচ্ছে...</div>
+        </div>
+        <div class="method-card" data-method="Nagad" onclick="selectMethod('Nagad')">
+          <span class="method-badge nagad">Nagad</span>
+          <div class="method-num" id="accNagad">লোড হচ্ছে...</div>
+        </div>
+        <div class="method-card" data-method="Rocket" onclick="selectMethod('Rocket')">
+          <span class="method-badge rocket">Rocket</span>
+          <div class="method-num" id="accRocket">লোড হচ্ছে...</div>
+        </div>
+        <div class="method-card" data-method="Upay" onclick="selectMethod('Upay')">
+          <span class="method-badge upay">Upay</span>
+          <div class="method-num" id="accUpay">লোড হচ্ছে...</div>
+        </div>
+      </div>
+
+      <div class="qr-box" id="banglaQrBox" style="display:none;">
+        <img id="banglaQrImg" src="" alt="Bangla QR Code" />
+        <div>
+          <div class="bangla-qr-tag">Bangla QR • bKash • Nagad • Rocket • Upay</div>
+          <div style="font-size:14px; font-weight:700; color:var(--primary);">স্ক্যান করে পেমেন্ট করুন</div>
+          <p class="muted" id="banglaQrNote">অ্যাপ থেকে Bangla QR স্ক্যান করে পেমেন্ট সম্পন্ন হলে TrxID নিচে দিন।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ২. Ticket No দিয়ে তথ্য লোড ও Transaction জমা -->
+    <section class="card no-print">
+      <h2>টিকিট নম্বর দিয়ে পেমেন্ট কনফার্ম করুন</h2>
+      <p class="muted">আপনার <strong>TPH-XXXXX</strong> টিকিট নম্বর দিলে নাম, মোবাইল ও ইমেইল অটো চলে আসবে।</p>
+
+      <div class="lookup-row">
+        <input type="text" id="ticketLookupInput" placeholder="যেমন: TPH-12345" />
+        <button type="button" class="btn btn-dark" onclick="lookupTicket()">তথ্য খুঁজুন</button>
+      </div>
+
+      <div class="info-box" id="applicantInfoBox">
+        <div class="info-grid">
+          <div><strong>Ticket No</strong><span id="infoTicket">-</span></div>
+          <div><strong>নাম</strong><span id="infoName">-</span></div>
+          <div><strong>মোবাইল নম্বর</strong><span id="infoMobile">-</span></div>
+          <div><strong>ইমেইল</strong><span id="infoEmail">-</span></div>
+          <div><strong>সার্ভিস</strong><span id="infoService">-</span></div>
+          <div><strong>মোট / বাকি ফি</strong><span id="infoFee">-</span></div>
+        </div>
+      </div>
+
+      <form id="paymentSubmitForm" style="margin-top:14px;">
+        <div class="grid-2">
+          <div class="field">
+            <label for="payMethod">মাধ্যম</label>
+            <select id="payMethod">
+              <option value="bKash">bKash</option>
+              <option value="Nagad">Nagad</option>
+              <option value="Rocket">Rocket</option>
+              <option value="Upay">Upay</option>
+              <option value="Bangla QR">Bangla QR</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="payAmount">পরিশোধিত টাকা (BDT) *</label>
+            <input type="number" id="payAmount" required min="1" placeholder="যেমন: 500" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="payTrxId">Transaction ID / Ref No *</label>
+          <input type="text" id="payTrxId" required placeholder="যেমন: 9ABC12XY34" />
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="submit" class="btn" id="paySubmitBtn">Transaction Submit (Pending)</button>
+          <button type="button" class="btn btn-outline" onclick="renderSlip()">Payment Slip দেখুন</button>
+        </div>
+        <div class="msg" id="payMsg"></div>
+      </form>
+    </section>
+
+    <!-- ৩. Payment Slip (Pending / Confirmed) -->
+    <section class="slip-wrap" id="slipWrap">
+      <div class="slip-card">
+        <div class="slip-head">
+          <div>
+            <div style="font-size:16px; font-weight:700;">Tech &amp; Print Hub</div>
+            <div style="font-size:11.5px; color:#cbd5e1;">Payment Slip / Receipt</div>
+          </div>
+          <span class="slip-status pending" id="slipStatusBadge">Pending</span>
+        </div>
+        <div class="slip-body">
+          <table class="slip-table">
+            <tr><td><strong>Ticket No</strong></td><td id="slipTicket">-</td></tr>
+            <tr><td><strong>নাম</strong></td><td id="slipName">-</td></tr>
+            <tr><td><strong>মোবাইল</strong></td><td id="slipMobile">-</td></tr>
+            <tr><td><strong>ইমেইল</strong></td><td id="slipEmail">-</td></tr>
+            <tr><td><strong>সার্ভিস</strong></td><td id="slipService">-</td></tr>
+            <tr><td><strong>মাধ্যম</strong></td><td id="slipMethod">-</td></tr>
+            <tr><td><strong>Transaction ID</strong></td><td id="slipTrx">-</td></tr>
+            <tr><td><strong>টাকা</strong></td><td id="slipAmount">-</td></tr>
+          </table>
+        </div>
+        <div class="slip-foot">
+          <span>Helpline: +8809638457046</span>
+          <button type="button" class="btn btn-dark no-print" style="padding:5px 12px; font-size:12px;" onclick="window.print()">Print Slip</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>&copy; ২০২৬ Tech &amp; Print Hub (Graphic Studio)</div>
+    <div>Operated by <strong>Istiake Mahin</strong></div>
+  </div>
+</footer>
+
+<script>
+  const API_URL = window.TPH_BACKEND_URL || window.TPH_API_URL || 'https://script.google.com/macros/s/AKfycbx_1aLQGxcELfqG9gDB3FPf_QArGSlKlFnzSA30dw02hHjByXkyxVlEHjrbWG9q6YT98Q/exec';
+  window.TPH_DOTS_MENU_ITEMS = [
+    { label: "Home", href: "index.html" },
+    { label: "Digital e-Service", href: "digital-eservice.html" },
+    { label: "Design & Print", href: "design-printing.html" },
+    { label: "Free Tools", href: "tools.html" },
+    { label: "Application/Tracking", href: "apply.html" },
+    { label: "Payment", href: "payment.html" },
+    { label: "Contact", href: "contact.html" },
+    { label: "Admin Login", href: "admin-login.html" }
+  ];
+
+  let currentRecord = null;
+  let lastPayment = null;
+
+  function selectMethod(name) {
+    document.querySelectorAll('.method-card').forEach(c => c.classList.toggle('selected', c.dataset.method === name));
+    document.getElementById('payMethod').value = name;
+  }
+
+  function showPayMsg(text, isErr = false) {
+    const el = document.getElementById('payMsg');
+    el.textContent = text;
+    el.className = 'msg ' + (isErr ? 'err' : 'ok');
+  }
+
+  async function loadPaymentConfig() {
+    try {
+      const res = await fetch(`${API_URL}?action=form_config`, { cache: 'no-store' });
+      const data = await res.json();
+      const cfg = data && data.paymentConfig ? data.paymentConfig : {};
+
+      if (cfg.enabled === false) {
+        document.getElementById('paymentDisabledBanner').style.display = 'block';
+        document.getElementById('paymentContent').style.display = 'none';
+        return;
+      }
+
+      document.getElementById('accBkash').textContent = cfg.bkash || 'সেট করা হয়নি';
+      document.getElementById('accNagad').textContent = cfg.nagad || 'সেট করা হয়নি';
+      document.getElementById('accRocket').textContent = cfg.rocket || 'সেট করা হয়নি';
+      document.getElementById('accUpay').textContent = cfg.upay || 'সেট করা হয়নি';
+
+      if (cfg.banglaQrUrl) {
+        document.getElementById('banglaQrImg').src = cfg.banglaQrUrl;
+        document.getElementById('banglaQrBox').style.display = 'flex';
+      }
+      if (cfg.note) document.getElementById('banglaQrNote').textContent = cfg.note;
+    } catch (_) {}
+  }
+
+  async function lookupTicket() {
+    const q = document.getElementById('ticketLookupInput').value.trim();
+    if (!q) return showPayMsg('অনুগ্রহ করে Ticket No (যেমন: TPH-12345) দিন।', true);
+    showPayMsg('তথ্য খোঁজা হচ্ছে...', false);
+
+    try {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'track_ticket', query: q })
+      });
+      const data = await res.json();
+      if (!data || !data.ok || !data.record) {
+        return showPayMsg('এই টিকিট নম্বরে কোনো আবেদন পাওয়া যায়নি।', true);
+      }
+      currentRecord = data.record;
+      document.getElementById('infoTicket').textContent = currentRecord.ticketNo || '-';
+      document.getElementById('infoName').textContent = currentRecord.name || '-';
+      document.getElementById('infoMobile').textContent = currentRecord.mobile || '-';
+      document.getElementById('infoEmail').textContent = currentRecord.email || 'দেওয়া হয়নি';
+      document.getElementById('infoService').textContent = currentRecord.service || '-';
+      const total = Number(currentRecord.amountTotal || 0);
+      const due = Number(currentRecord.amountDue || 0);
+      document.getElementById('infoFee').textContent = `Total: ৳${total} | Due: ৳${due}`;
+      document.getElementById('applicantInfoBox').style.display = 'block';
+      if (due > 0) document.getElementById('payAmount').value = due;
+      showPayMsg('আবেদনকারীর তথ্য পাওয়া গেছে।', false);
+    } catch (_) {
+      showPayMsg('সার্ভারে সংযোগ করা যায়নি।', true);
+    }
+  }
+
+  document.getElementById('paymentSubmitForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const ticketNo = (currentRecord && currentRecord.ticketNo) || document.getElementById('ticketLookupInput').value.trim();
+    if (!ticketNo) return showPayMsg('আগে Ticket No দিয়ে তথ্য খুঁজুন।', true);
+
+    const method = document.getElementById('payMethod').value;
+    const amount = Number(document.getElementById('payAmount').value || 0);
+    const trxId = document.getElementById('payTrxId').value.trim();
+    if (!trxId || amount <= 0) return showPayMsg('সঠিক Transaction ID ও টাকার পরিমাণ দিন।', true);
+
+    const btn = document.getElementById('paySubmitBtn');
+    btn.disabled = true;
+
+    try {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'submit_payment',
+          ticketNo,
+          name: (currentRecord && currentRecord.name) || '',
+          mobile: (currentRecord && currentRecord.mobile) || '',
+          email: (currentRecord && currentRecord.email) || '',
+          method,
+          amount,
+          trxId
+        })
+      });
+      const data = await res.json();
+      if (data && data.ok) {
+        lastPayment = {
+          ticketNo,
+          name: (currentRecord && currentRecord.name) || '-',
+          mobile: (currentRecord && currentRecord.mobile) || '-',
+          email: (currentRecord && currentRecord.email) || '-',
+          service: (currentRecord && currentRecord.service) || '-',
+          method,
+          trxId,
+          amount,
+          status: data.status || 'Pending'
+        };
+        showPayMsg('Transaction জমা হয়েছে! Super Admin যাচাই না করা পর্যন্ত এটি Pending থাকবে।', false);
+        renderSlip();
+      } else {
+        showPayMsg((data && data.error) || 'পেমেন্ট জমা দেওয়া যায়নি।', true);
+      }
+    } catch (_) {
+      showPayMsg('সার্ভারে সংযোগ করা যায়নি।', true);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  function renderSlip() {
+    if (!lastPayment && !currentRecord) return showPayMsg('আগে Ticket No খুঁজুন বা Transaction জমা দিন।', true);
+    const s = lastPayment || {
+      ticketNo: currentRecord.ticketNo,
+      name: currentRecord.name,
+      mobile: currentRecord.mobile,
+      email: currentRecord.email || '-',
+      service: currentRecord.service,
+      method: document.getElementById('payMethod').value,
+      trxId: document.getElementById('payTrxId').value || '-',
+      amount: document.getElementById('payAmount').value || 0,
+      status: currentRecord.paymentStatus || 'Pending'
+    };
+    document.getElementById('slipTicket').textContent = s.ticketNo;
+    document.getElementById('slipName').textContent = s.name;
+    document.getElementById('slipMobile').textContent = s.mobile;
+    document.getElementById('slipEmail').textContent = s.email;
+    document.getElementById('slipService').textContent = s.service;
+    document.getElementById('slipMethod').textContent = s.method;
+    document.getElementById('slipTrx').textContent = s.trxId;
+    document.getElementById('slipAmount').textContent = `৳${s.amount}`;
+
+    const badge = document.getElementById('slipStatusBadge');
+    const isConfirmed = String(s.status || '').toLowerCase().includes('confirm') || String(s.status || '').toLowerCase().includes('paid');
+    badge.textContent = isConfirmed ? 'Confirmed' : 'Pending';
+    badge.className = 'slip-status ' + (isConfirmed ? 'paid' : 'pending');
+    document.getElementById('slipWrap').style.display = 'block';
+  }
+
+  loadPaymentConfig();
+</script>
+<script src="admin-bar.js?v=20261221r"></script>
+</body>
+</html>
