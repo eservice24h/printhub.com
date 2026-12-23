@@ -1,573 +1,650 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="robots" content="noindex, nofollow">
-    <title>Admin Login | Tech & Print Hub (Graphic Studio)</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --navy: #0f172a;
-            --navy-light: #1e293b;
-            --accent: #0f766e;
-            --accent-hover: #0d9488;
-            --bg: #f8fafc;
-            --card: #ffffff;
-            --text: #0f172a;
-            --muted: #475569;
-            --border: #e2e8f0;
-            --danger-bg: #fef2f2;
-            --danger-text: #b91c1c;
-            --ok-bg: #ecfdf5;
-            --ok-text: #065f46;
-            --wa: #25d366;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login | Tech &amp; Print Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-outer: #c7d7fe;
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --teal: #0f766e;
+      --card: #ffffff;
+      --border: #dbe3ef;
+      --text: #0f172a;
+      --muted: #64748b;
+      --danger: #dc2626;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Hind Siliguri', sans-serif; }
+    body {
+      background: linear-gradient(135deg, #dce6ff 0%, #eef2ff 50%, #dbeafe 100%);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+    /* Header */
+    header { background: var(--primary); color: #fff; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+    .nav-container { max-width: 1160px; margin: auto; padding: 0 16px; min-height: 58px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .brand { display: flex; flex-direction: column; text-decoration: none; color: #fff; flex-shrink: 0; }
+    .brand h1 { font-size: 19px; font-weight: 700; line-height: 1.1; }
+    .brand span { font-size: 10.5px; color: #cbd5e1; margin-top: 1px; }
+    .nav-links { display: flex; gap: 6px; align-items: center; list-style: none; margin-left: auto; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 13px; padding: 5px 10px; border-radius: 6px; white-space: nowrap; }
+    .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.15); color: #fff; }
 
-        body {
-            font-family: 'Inter', 'Hind Siliguri', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-            min-height: 100dvh;
-            display: flex;
-            flex-direction: column;
-            line-height: 1.6;
-        }
+    /* Main Split Auth Card */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+    .auth-shell {
+      width: 100%;
+      max-width: 920px;
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 22px 55px rgba(15, 23, 42, 0.14);
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.8);
+    }
 
-        header {
-            background: var(--navy);
-            color: #ffffff;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
-        }
+    /* Left Visual Panel (Matches reference card aesthetic) */
+    .visual-pane {
+      background: linear-gradient(165deg, #dbe6ff 0%, #c7d6fe 100%);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      text-align: center;
+    }
+    .lock-stage {
+      width: 100%;
+      max-width: 300px;
+      background: rgba(255,255,255,0.55);
+      border: 1px solid rgba(255,255,255,0.85);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+    }
+    .hacker-alert {
+      width: 100%;
+      max-width: 320px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(239,68,68,0.45);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      text-align: left;
+    }
+    .hacker-alert strong {
+      display: block;
+      color: #f87171;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .hacker-alert code {
+      color: #38bdf8;
+      font-weight: 700;
+    }
 
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-            height: 72px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            position: relative;
-        }
+    /* Right Form Panel */
+    .form-pane {
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .form-head { margin-bottom: 16px; }
+    .form-head h2 { font-size: 24px; font-weight: 800; color: var(--primary); }
+    .form-head p { font-size: 13px; color: var(--muted); margin-top: 2px; }
 
-        .brand { text-decoration: none; color: #ffffff; display: flex; flex-direction: column; flex-shrink: 0; }
-        .brand-title { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.3px; line-height: 1.2; }
-        .brand-sub { font-size: 0.78rem; color: #94a3b8; font-weight: 500; }
+    .field { margin-bottom: 11px; }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 4px;
+    }
+    .req { color: var(--danger); margin-right: 2px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13.5px;
+      background: #fff;
+      color: var(--text);
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+    }
 
-        .nav-links { display: flex; align-items: center; gap: 8px; list-style: none; margin-left: auto; }
-        .nav-links a {
-            color: #cbd5e1;
-            text-decoration: none;
-            font-size: 0.92rem;
-            font-weight: 500;
-            padding: 8px 14px;
-            border-radius: 6px;
-            transition: all 0.2s ease;
-            white-space: nowrap;
-        }
-        .nav-links a:hover { color: #ffffff; background: var(--navy-light); }
-        .nav-links a.active { color: #ffffff; background: var(--accent); }
+    .pass-wrap { position: relative; display: flex; align-items: center; }
+    .pass-wrap input { padding-right: 54px; }
+    .pass-btn {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
 
-        main {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 36px 20px 64px;
-        }
+    /* 4-Digit Auto Captcha */
+    .captcha-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .captcha-code {
+      min-width: 86px;
+      height: 39px;
+      border-radius: 10px;
+      background: #0f172a;
+      color: #2dd4bf;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      border: 1px solid #1e293b;
+    }
+    .captcha-refresh {
+      height: 39px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 700;
+    }
 
-        .login-wrap {
-            width: 100%;
-            max-width: 960px;
-            display: grid;
-            grid-template-columns: minmax(300px, 1fr) minmax(360px, 1.15fr);
-            gap: 24px;
-            align-items: start;
-        }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 6px 0 14px;
+      font-size: 12.5px;
+    }
+    .remember-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: #334155;
+      font-weight: 600;
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+      font-size: 12.5px;
+    }
 
-        .left-col {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
 
-        .portal-banner {
-            background: linear-gradient(135deg, var(--navy) 0%, var(--accent) 100%);
-            color: #ffffff;
-            border-radius: 16px;
-            padding: 24px;
-            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
-        }
+    .msg {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .msg.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #6ee7b7; }
+    .msg.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
 
-        .portal-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    /* Reset Modal */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 45px rgba(15,23,42,0.28);
+    }
+    .modal-card h3 { font-size: 17px; color: var(--primary); margin-bottom: 4px; }
+    .modal-card p { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+    .btn-sm { padding: 8px 14px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer; border: none; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--border); }
+    .btn-teal { background: var(--teal); color: #fff; }
 
-        .lock-badge {
-            width: 44px;
-            height: 44px;
-            border-radius: 11px;
-            background: rgba(255, 255, 255, 0.14);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
+    /* Footer */
+    footer { background: var(--primary); color: #cbd5e1; padding: 11px 16px; font-size: 12.5px; margin-top: auto; }
+    .footer-inner { max-width: 1160px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .footer-inner strong { color: #2dd4bf; }
 
-        .portal-warning {
-            background: rgba(15, 23, 42, 0.42);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 10px;
-            padding: 12px 14px;
-            font-size: 0.9rem;
-            line-height: 1.55;
-        }
-
-        .admin-account-note {
-            padding: 18px 20px;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-left: 4px solid var(--accent);
-            border-radius: 14px;
-            font-size: 0.9rem;
-            color: var(--muted);
-            line-height: 1.6;
-            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-        }
-
-        .admin-account-note strong { color: var(--navy); display: block; font-size: 1rem; margin-bottom: 6px; }
-        .admin-account-note a { color: var(--accent); font-weight: 600; text-decoration: none; }
-        .admin-account-note a:hover { text-decoration: underline; }
-
-        .login-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 28px;
-            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-        }
-
-        .login-card h1 { font-size: 1.4rem; color: var(--navy); margin-bottom: 4px; }
-        .login-subtitle { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
-
-        .field { margin-bottom: 14px; }
-        .field label { display: block; font-size: 0.88rem; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
-        .field input, .field select {
-            width: 100%;
-            padding: 11px 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            background: #f8fafc;
-            font-family: inherit;
-            font-size: 0.95rem;
-            color: var(--text);
-        }
-
-        .field input:focus, .field select:focus {
-            outline: none;
-            border-color: var(--accent);
-            background: #ffffff;
-        }
-
-        .captcha-row { display: flex; gap: 10px; align-items: center; margin-bottom: 16px; }
-        .captcha-code {
-            padding: 10px 14px;
-            background: var(--navy);
-            color: #ffffff;
-            font-weight: 700;
-            letter-spacing: 4px;
-            border-radius: 8px;
-            user-select: none;
-            white-space: nowrap;
-        }
-
-        .icon-btn {
-            padding: 10px 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            background: #f8fafc;
-            cursor: pointer;
-            font-size: 1rem;
-            color: var(--navy);
-        }
-
-        .btn-primary {
-            width: 100%;
-            padding: 12px 16px;
-            background: var(--accent);
-            color: #ffffff;
-            border: none;
-            border-radius: 8px;
-            font-family: inherit;
-            font-size: 0.98rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.2s ease;
-        }
-
-        .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
-        .btn-primary:disabled { opacity: 0.7; cursor: not-allowed; }
-
-        .msg-box {
-            display: none;
-            margin-top: 12px;
-            padding: 10px 12px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-        .msg-box.err { display: block; background: var(--danger-bg); color: var(--danger-text); }
-        .msg-box.ok { display: block; background: var(--ok-bg); color: var(--ok-text); }
-
-        footer { background: var(--navy); color: #cbd5e1; padding: 24px 20px; margin-top: auto; }
-        .footer-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            font-size: 0.88rem;
-        }
-        .footer-right { color: #94a3b8; font-weight: 500; }
-        .footer-right strong { color: #ffffff; }
-
-        .floating-wa {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            width: 58px;
-            height: 58px;
-            background-color: var(--wa);
-            color: #ffffff;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 14px rgba(37, 211, 102, 0.45);
-            z-index: 999;
-            text-decoration: none;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        .floating-wa:hover { transform: scale(1.08); box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6); }
-
-        @media (max-width: 860px) {
-            .login-wrap { grid-template-columns: 1fr; max-width: 460px; gap: 14px; }
-        }
-
-        /* Mobile Single-Screen Optimized Layout */
-        @media (max-width: 768px) {
-            .nav-links { display: none !important; }
-            .nav-container { height: 54px; padding: 0 14px; }
-            .brand-title { font-size: 1.05rem; }
-            .brand-sub { font-size: 0.7rem; }
-
-            main {
-                padding: 10px 12px;
-                align-items: center;
-            }
-            .login-wrap {
-                max-width: 420px;
-                gap: 8px;
-            }
-            .left-col {
-                gap: 6px;
-            }
-            .portal-banner {
-                padding: 11px 14px;
-                border-radius: 12px;
-            }
-            .portal-top {
-                margin-bottom: 6px;
-                gap: 9px;
-            }
-            .lock-badge {
-                width: 34px;
-                height: 34px;
-                border-radius: 9px;
-            }
-            .lock-badge svg {
-                width: 17px;
-                height: 17px;
-            }
-            .portal-warning {
-                padding: 6px 9px;
-                font-size: 0.78rem;
-                line-height: 1.35;
-                border-radius: 8px;
-            }
-            .admin-account-note {
-                display: none;
-            }
-            .login-card {
-                padding: 14px 14px 12px;
-                border-radius: 14px;
-            }
-            .login-card h1 {
-                font-size: 1.15rem;
-                margin-bottom: 2px;
-            }
-            .login-subtitle {
-                font-size: 0.78rem;
-                margin-bottom: 10px;
-            }
-            .field {
-                margin-bottom: 9px;
-            }
-            .field label {
-                font-size: 0.78rem;
-                margin-bottom: 3px;
-            }
-            .field input, .field select {
-                padding: 8px 10px;
-                font-size: 0.88rem;
-                border-radius: 8px;
-            }
-            .captcha-row {
-                gap: 7px;
-                margin-bottom: 10px;
-            }
-            .captcha-code {
-                padding: 8px 11px;
-                font-size: 0.9rem;
-                letter-spacing: 3px;
-            }
-            .icon-btn {
-                padding: 8px 10px;
-                font-size: 0.9rem;
-            }
-            #captchaInput {
-                padding: 8px 10px !important;
-                font-size: 0.88rem;
-            }
-            .btn-primary {
-                padding: 10px 14px;
-                font-size: 0.92rem;
-            }
-            .msg-box {
-                margin-top: 8px;
-                padding: 7px 10px;
-                font-size: 0.8rem;
-            }
-
-            footer {
-                padding: 10px 12px;
-            }
-            .footer-container {
-                flex-direction: column;
-                text-align: center;
-                gap: 2px;
-                font-size: 0.74rem;
-            }
-            .floating-wa {
-                display: none;
-            }
-        }
-    </style>
+    /* Phone Responsive */
+    @media (max-width: 820px) {
+      .nav-links { display: none !important; }
+      .auth-shell {
+        grid-template-columns: 1fr;
+        max-width: 440px;
+        border-radius: 16px;
+      }
+      .visual-pane {
+        padding: 18px 16px 14px;
+      }
+      .lock-stage {
+        max-width: 210px;
+        padding: 12px;
+      }
+      .form-pane {
+        padding: 20px 18px 22px;
+      }
+      .form-head h2 { font-size: 21px; }
+      .footer-inner { flex-direction: column; text-align: center; gap: 6px; }
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <div class="nav-container">
-            <a href="index.html" class="brand">
-                <span class="brand-title">Tech &amp; Print Hub</span>
-                <span class="brand-sub">Graphic Studio</span>
-            </a>
-
-            <ul class="nav-links" id="navLinks">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="digital-eservice.html">Digital e-Service</a></li>
-                <li><a href="design-printing.html">Design &amp; Printing</a></li>
-                <li><a href="tools.html">Free Tools</a></li>
-                <li><a href="apply.html" id="navApplyLink">Application/Tracking</a></li>
-                <li><a href="contact.html">Contact</a></li>
-                <li><a href="admin-login.html" class="active">Admin Login</a></li>
-            </ul>
-        </div>
-    </header>
-
-    <main>
-        <section class="login-wrap" id="loginGate">
-            <div class="left-col">
-                <div class="portal-banner">
-                    <div class="portal-top">
-                        <div class="lock-badge" aria-hidden="true">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                            </svg>
-                        </div>
-                        <div>
-                            <div style="font-size:1.1rem; font-weight:700; line-height:1.2;">প্রশাসনিক পোর্টাল</div>
-                            <div style="font-size:0.78rem; color:#cbd5e1;">Tech &amp; Print Hub (Graphic Studio)</div>
-                        </div>
-                    </div>
-                    <div class="portal-warning">
-                        ⚠️ সতর্কতা: এই পোর্টালটি শুধুমাত্র অনুমোদিত প্রশাসনিক ব্যবহারের জন্য।
-                    </div>
-                </div>
-
-                <div class="admin-account-note">
-                    <strong>Administrative Account</strong>
-                    প্রশাসনিক অ্যাকাউন্ট সংক্রান্ত যেকোনো প্রয়োজনে নিচে উল্লেখিত ইমেইল ঠিকানায় সরাসরি যোগাযোগ করুন।<br>
-                    Email: <a href="mailto:techprinthub2022@gmail.com?subject=Administrative%20Account%20Request">techprinthub2022@gmail.com</a><br>
-                    Subject: <span style="color:var(--navy); font-weight:600;">Administrative Account Request</span>
-                </div>
-            </div>
-
-            <div class="login-card">
-                <h1>প্রশাসনিক লগইন</h1>
-                <p class="login-subtitle">প্রশাসনিক লগইনের জন্য আগে অ্যাকাউন্টের ধরণ নির্বাচন করুন।</p>
-
-                <form id="adminLoginForm" autocomplete="off">
-                    <div class="field">
-                        <label for="loginCategory">Account Type (অ্যাকাউন্টের ধরণ)</label>
-                        <select id="loginCategory" required>
-                            <option value="" selected disabled>-- ধরণ নির্বাচন করুন --</option>
-                            <option value="Super Admin">Super Admin (শুধুমাত্র ১ জন)</option>
-                            <option value="Operator">Operator</option>
-                            <option value="Designer">Designer</option>
-                            <option value="Accounts">Accounts</option>
-                            <option value="Verifier">Verifier</option>
-                        </select>
-                    </div>
-
-                    <div class="field">
-                        <label for="loginIdentifier">Username / Email</label>
-                        <input id="loginIdentifier" name="tph_admin_user" type="text" value="" required
-                               placeholder="ইউজারনেম বা ইমেইল লিখুন"
-                               autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-                    </div>
-
-                    <div class="field">
-                        <label for="loginPassword">Password</label>
-                        <input id="loginPassword" name="tph_admin_pass" type="password" value="" required
-                               placeholder="পাসওয়ার্ড লিখুন" autocomplete="new-password">
-                    </div>
-
-                    <div class="captcha-row">
-                        <div class="captcha-code" id="captchaCode">----</div>
-                        <button type="button" class="icon-btn" id="refreshCaptchaBtn" title="নতুন ক্যাপচা">↻</button>
-                        <input id="captchaInput" type="text" maxlength="4" required placeholder="Captcha" autocomplete="off"
-                               style="flex:1; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-family:inherit;">
-                    </div>
-
-                    <button type="submit" class="btn-primary" id="loginSubmitBtn">Sign In</button>
-                    <div class="msg-box" id="loginMsg"></div>
-                </form>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="footer-container">
-            <div>&copy; 2026 Tech &amp; Print Hub (Graphic Studio). All rights reserved.</div>
-            <div class="footer-right">Operated by <strong>Istiake Mahin</strong></div>
-        </div>
-    </footer>
-
-    <a href="https://wa.me/8801781230028?text=Hello%20Tech%20%26%20Print%20Hub%2C%20I%20would%20like%20to%20inquire%20about%20a%20service."
-       class="floating-wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.96 1.38-.51.08-1.15.11-1.85-.11-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.59-1.2-3.04s.76-2.16 1.03-2.45c.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.38 1.47.29.15.46.12.63-.07.17-.2.74-.86.93-1.15.2-.29.39-.24.66-.15.27.1 1.71.81 2 .96.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
-        </svg>
+<header>
+  <div class="nav-container">
+    <a href="index.html" class="brand">
+      <h1>Tech &amp; Print Hub</h1>
+      <span>Graphic Studio</span>
     </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="digital-eservice.html">Digital e-Service</a></li>
+      <li><a href="design-printing.html">Design &amp; Print</a></li>
+      <li><a href="tools.html">Free Tools</a></li>
+    </ul>
+  </div>
+</header>
 
-    <script>
-        const PERMANENT_BACKEND_URL = 'https://script.google.com/macros/s/AKfycbx_1aLQGxcELfqG9gDB3FPf_QArGSlKlFnzSA30dw02hHjByXkyxVlEHjrbWG9q6YT98Q/exec';
-        const API_URL = PERMANENT_BACKEND_URL;
-        const SESSION_KEY = 'tph_admin_session_v1';
-        const ALLOWED_REDIRECTS = ['admin.html', 'contact.html', 'tools.html', 'index.html', 'apply.html'];
+<main>
+  <section class="auth-shell">
+    <!-- Left Lock SVG + Anti-Hacker Warning -->
+    <div class="visual-pane">
+      <div class="lock-stage" aria-hidden="true">
+        <svg viewBox="0 0 220 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="lockBody" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#3b82f6"/>
+              <stop offset="100%" stop-color="#1d4ed8"/>
+            </linearGradient>
+            <linearGradient id="shackleGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f8fafc"/>
+              <stop offset="100%" stop-color="#94a3b8"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="110" cy="182" rx="66" ry="12" fill="#93c5fd" opacity="0.65"/>
+          <path d="M72 92 V64 A38 38 0 0 1 148 64 V92" fill="none" stroke="url(#shackleGrad)" stroke-width="18" stroke-linecap="round"/>
+          <rect x="48" y="88" width="124" height="86" rx="22" fill="url(#lockBody)"/>
+          <rect x="60" y="98" width="100" height="16" rx="8" fill="#ffffff" opacity="0.22"/>
+          <circle cx="110" cy="126" r="11" fill="#0f172a"/>
+          <path d="M105 133 L115 133 L118 154 L102 154 Z" fill="#0f172a"/>
+        </svg>
+      </div>
 
-        let captchaValue = '';
+      <div class="hacker-alert" role="status">
+        <strong>SECURITY FIREWALL</strong>
+        <code>F*CK OFF, HACKER!</code> Brute-force &amp; unauthorized probes are logged to Super Admin.
+      </div>
+    </div>
 
-        function getRedirectTarget() {
-            const params = new URLSearchParams(window.location.search);
-            const next = (params.get('next') || '').trim();
-            return ALLOWED_REDIRECTS.includes(next) ? next : 'admin.html';
-        }
+    <!-- Right Sign In Form -->
+    <div class="form-pane">
+      <div class="form-head">
+        <h2>Sign In</h2>
+        <p>Unlock your workspace.</p>
+      </div>
 
-        function generateCaptcha() {
-            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-            captchaValue = Array.from({ length: 4 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
-            document.getElementById('captchaCode').textContent = captchaValue;
-        }
+      <form id="loginForm">
+        <div class="field">
+          <label for="accountRole"><span class="req">*</span>Account Type</label>
+          <select id="accountRole" required>
+            <option value="Super Admin">Super Admin</option>
+            <option value="Admin">Admin</option>
+            <option value="Operator">Operator</option>
+            <option value="Designer">Designer</option>
+            <option value="e-Specialist">e-Specialist</option>
+            <option value="Accounts">Accounts</option>
+            <option value="Verifier (Just Checker)">Verifier (Just Checker)</option>
+            <option value="Premium Customer">Premium Customer</option>
+          </select>
+        </div>
 
-        function resetLoginForm() {
-            document.getElementById('loginCategory').value = '';
-            document.getElementById('loginIdentifier').value = '';
-            document.getElementById('loginPassword').value = '';
-            document.getElementById('captchaInput').value = '';
-            generateCaptcha();
-        }
+        <div class="field">
+          <label for="identifier"><span class="req">*</span>Email / Username</label>
+          <input type="text" id="identifier" required autocomplete="username" placeholder="Enter your email or username" />
+        </div>
 
-        function setMsg(text, isError = true) {
-            const el = document.getElementById('loginMsg');
-            el.textContent = text;
-            el.className = 'msg-box ' + (isError ? 'err' : 'ok');
-        }
+        <div class="field">
+          <label for="password"><span class="req">*</span>Password</label>
+          <div class="pass-wrap">
+            <input type="password" id="password" required autocomplete="current-password" placeholder="Enter your password" />
+            <button type="button" class="pass-btn" id="togglePassBtn">Show</button>
+          </div>
+        </div>
 
-        document.getElementById('refreshCaptchaBtn').addEventListener('click', generateCaptcha);
+        <div class="field">
+          <label for="captchaInput"><span class="req">*</span>4-Digit Captcha</label>
+          <div class="captcha-box">
+            <div class="captcha-code" id="captchaCode">0000</div>
+            <input type="text" id="captchaInput" inputmode="numeric" maxlength="4" required placeholder="4 digits" />
+            <button type="button" class="captcha-refresh" id="refreshCaptchaBtn" title="New Captcha">↻</button>
+          </div>
+        </div>
 
-        document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const category = document.getElementById('loginCategory').value;
-            const identifier = document.getElementById('loginIdentifier').value.trim();
-            const password = document.getElementById('loginPassword').value;
-            const capInput = document.getElementById('captchaInput').value.trim().toUpperCase();
-            const submitBtn = document.getElementById('loginSubmitBtn');
+        <div class="meta-row">
+          <label class="remember-label">
+            <input type="checkbox" id="rememberMe" />
+            Remember me
+          </label>
+          <button type="button" class="link-btn" id="openResetBtn">Forgot password?</button>
+        </div>
 
-            if (!category) return setMsg('আগে অ্যাকাউন্টের ধরণ নির্বাচন করুন।', true);
-            if (capInput !== captchaValue) {
-                generateCaptcha();
-                document.getElementById('captchaInput').value = '';
-                return setMsg('Captcha কোড মিলেনি, আবার চেষ্টা করুন।', true);
-            }
+        <button type="submit" class="btn-primary" id="loginBtn">Sign In</button>
+        <div id="loginMsg" class="msg"></div>
+      </form>
+    </div>
+  </section>
+</main>
 
-            submitBtn.disabled = true;
-            setMsg('Google Sheet স্ক্যান করে যাচাই করা হচ্ছে...', false);
+<!-- Password Reset Request Modal (Sends to Super Admin Reset Queue + Notification) -->
+<div class="modal-bg" id="resetModal" aria-hidden="true">
+  <div class="modal-card">
+    <h3>Password Reset Request</h3>
+    <p>ফর্ম পূরণ করে পাঠালে Super Admin-এর Reset Queue-এ জমা হবে এবং নোটিফিকেশন যাবে।</p>
+    <form id="resetForm">
+      <div class="field">
+        <label for="resetRole"><span class="req">*</span>Account Type</label>
+        <select id="resetRole" required>
+          <option value="Admin">Admin</option>
+          <option value="Operator">Operator</option>
+          <option value="Designer">Designer</option>
+          <option value="e-Specialist">e-Specialist</option>
+          <option value="Accounts">Accounts</option>
+          <option value="Verifier (Just Checker)">Verifier (Just Checker)</option>
+          <option value="Premium Customer">Premium Customer</option>
+          <option value="Super Admin">Super Admin</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="resetIdentifier"><span class="req">*</span>Email / Username</label>
+        <input type="text" id="resetIdentifier" required placeholder="staff@gmail.com or username" />
+      </div>
+      <div class="field">
+        <label for="resetNote"><span class="req">*</span>কারণ / Note</label>
+        <textarea id="resetNote" rows="2" required placeholder="পাসওয়ার্ড রিসেটের প্রয়োজনীয়তা লিখুন"></textarea>
+      </div>
+      <div id="resetMsg" class="msg"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn-sm btn-outline" id="closeResetBtn">Cancel</button>
+        <button type="submit" class="btn-sm btn-teal">Send to Super Admin</button>
+      </div>
+    </form>
+  </div>
+</div>
 
-            try {
-                const res = await fetch(API_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ action: 'login', category, identifier, password })
-                });
-                const data = await res.json();
-                if (!data.ok) {
-                    generateCaptcha();
-                    submitBtn.disabled = false;
-                    return setMsg(data.error || 'Account not found', true);
-                }
+<footer>
+  <div class="footer-inner">
+    <div>&copy; ২০২৬ Tech &amp; Print Hub (Graphic Studio)</div>
+    <div>Operated by <strong>Istiake Mahin</strong></div>
+  </div>
+</footer>
 
-                const payload = JSON.stringify({
-                    token: data.token,
-                    category: data.category || category,
-                    email: data.email || identifier,
-                    name: data.name || identifier
-                });
-                sessionStorage.setItem(SESSION_KEY, payload);
-                sessionStorage.setItem('tph_admin_session', payload);
+<script>
+  const API_URL =
+    window.TPH_BACKEND_URL ||
+    window.TPH_API_URL ||
+    'https://script.google.com/macros/s/AKfycbx_1aLQGxcELfqG9gDB3FPf_QArGSlKlFnzSA30dw02hHjByXkyxVlEHjrbWG9q6YT98Q/exec';
 
-                setMsg('লগইন সফল হয়েছে, ড্যাশবোর্ডে নেওয়া হচ্ছে...', false);
-                window.location.href = getRedirectTarget();
-            } catch (_) {
-                submitBtn.disabled = false;
-                setMsg('Google Sheet / Apps Script সার্ভারে সংযোগ করা যাচ্ছে না।', true);
-            }
-        });
+  const SESSION_KEYS = ['tph_admin_session_v1', 'tph_admin_session'];
+  const REMEMBER_KEY = 'tph_login_remember_v1';
+  const RESET_QUEUE_KEY = 'tph_password_reset_queue_v1';
+  const NOTIF_QUEUE_KEY = 'tph_super_admin_notifications_v1';
 
-        window.addEventListener('DOMContentLoaded', resetLoginForm);
-    </script>
-    <script src="admin-bar.js?v=20261220f"></script>
+  window.TPH_DOTS_MENU_ITEMS = [
+    { label: 'Home', href: 'index.html' },
+    { label: 'Digital e-Service', href: 'digital-eservice.html' },
+    { label: 'Design & Print', href: 'design-printing.html' },
+    { label: 'Free Tools', href: 'tools.html' },
+    { label: 'Application/Tracking', href: 'apply.html' },
+    { label: 'Payment', href: 'payment.html' },
+    { label: 'Contact', href: 'contact.html' },
+    { label: 'Admin Login', href: 'admin-login.html' }
+  ];
+
+  let currentCaptcha = '';
+
+  function generateCaptcha() {
+    currentCaptcha = String(Math.floor(1000 + Math.random() * 9000));
+    document.getElementById('captchaCode').textContent = currentCaptcha;
+    document.getElementById('captchaInput').value = '';
+  }
+
+  function setMsg(id, text, isErr = false) {
+    const el = document.getElementById(id);
+    el.textContent = text;
+    el.className = 'msg ' + (isErr ? 'err' : 'ok');
+  }
+
+  function getDeviceSummary() {
+    const ua = navigator.userAgent || '';
+    const platform = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) ? 'Mobile' : 'Desktop';
+    const browser = /Edg/i.test(ua) ? 'Edge' : /Chrome/i.test(ua) ? 'Chrome' : /Firefox/i.test(ua) ? 'Firefox' : /Safari/i.test(ua) ? 'Safari' : 'Browser';
+    return `${platform} (${browser})`;
+  }
+
+  function loadRemembered() {
+    try {
+      const raw = localStorage.getItem(REMEMBER_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (saved?.role) document.getElementById('accountRole').value = saved.role;
+      if (saved?.identifier) document.getElementById('identifier').value = saved.identifier;
+      document.getElementById('rememberMe').checked = Boolean(saved?.identifier);
+    } catch (_) {}
+  }
+
+  function saveSession(payload, remember) {
+    const session = {
+      token: payload.token,
+      email: payload.email,
+      username: payload.username || '',
+      name: payload.name || payload.email,
+      category: payload.category,
+      loggedIn: true,
+      expiresAt: Date.now() + (remember ? 7 * 24 : 12) * 60 * 60 * 1000
+    };
+    SESSION_KEYS.forEach((k) => {
+      try {
+        sessionStorage.setItem(k, JSON.stringify(session));
+        localStorage.setItem(k, JSON.stringify(session));
+      } catch (_) {}
+    });
+  }
+
+  function getNextUrl() {
+    const next = (new URLSearchParams(window.location.search).get('next') || '').trim();
+    if (!next || /^https?:\/\//i.test(next) || next.startsWith('//')) return 'admin.html';
+    return next;
+  }
+
+  function pushLocalResetAndNotification(entry) {
+    try {
+      const queue = JSON.parse(localStorage.getItem(RESET_QUEUE_KEY) || '[]') || [];
+      queue.unshift(entry);
+      localStorage.setItem(RESET_QUEUE_KEY, JSON.stringify(queue));
+
+      const notifs = JSON.parse(localStorage.getItem(NOTIF_QUEUE_KEY) || '[]') || [];
+      notifs.unshift({
+        id: entry.id,
+        type: 'PASSWORD_RESET',
+        title: `Password Reset: ${entry.role}`,
+        body: `${entry.identifier} — ${entry.note}`,
+        createdAt: entry.createdAt,
+        read: false
+      });
+      localStorage.setItem(NOTIF_QUEUE_KEY, JSON.stringify(notifs));
+    } catch (_) {}
+
+    if ('Notification' in window && Notification.permission === 'granted') {
+      new Notification('Super Admin Alert — Password Reset', {
+        body: `${entry.role}: ${entry.identifier}`
+      });
+    }
+  }
+
+  document.getElementById('togglePassBtn').addEventListener('click', () => {
+    const inp = document.getElementById('password');
+    const btn = document.getElementById('togglePassBtn');
+    const show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    btn.textContent = show ? 'Hide' : 'Show';
+  });
+
+  document.getElementById('refreshCaptchaBtn').addEventListener('click', generateCaptcha);
+
+  document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const category = document.getElementById('accountRole').value;
+    const identifier = document.getElementById('identifier').value.trim();
+    const password = document.getElementById('password').value;
+    const captchaVal = document.getElementById('captchaInput').value.trim();
+    const remember = document.getElementById('rememberMe').checked;
+    const btn = document.getElementById('loginBtn');
+
+    if (captchaVal !== currentCaptcha) {
+      generateCaptcha();
+      return setMsg('loginMsg', '৪ ডিজিটের ক্যাপচা সঠিক নয়। নতুন ক্যাপচা দেওয়া হয়েছে।', true);
+    }
+
+    if (remember) {
+      localStorage.setItem(REMEMBER_KEY, JSON.stringify({ role: category, identifier }));
+    } else {
+      localStorage.removeItem(REMEMBER_KEY);
+    }
+
+    btn.disabled = true;
+    setMsg('loginMsg', 'যাচাই করা হচ্ছে...', false);
+
+    try {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'login',
+          category,
+          identifier,
+          password,
+          device: getDeviceSummary()
+        })
+      });
+      const data = await res.json();
+      if (!data.ok || !data.token) {
+        generateCaptcha();
+        btn.disabled = false;
+        return setMsg('loginMsg', data.error || 'লগইন ব্যর্থ হয়েছে।', true);
+      }
+      saveSession(data, remember);
+      setMsg('loginMsg', 'লগইন সফল! ড্যাশবোর্ডে যাওয়া হচ্ছে...', false);
+      window.location.replace(getNextUrl());
+    } catch (_) {
+      generateCaptcha();
+      btn.disabled = false;
+      setMsg('loginMsg', 'সার্ভারে সংযোগ করা যাচ্ছে না।', true);
+    }
+  });
+
+  const resetModal = document.getElementById('resetModal');
+  document.getElementById('openResetBtn').addEventListener('click', () => {
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission().catch(() => {});
+    }
+    document.getElementById('resetRole').value = document.getElementById('accountRole').value;
+    document.getElementById('resetIdentifier').value = document.getElementById('identifier').value.trim();
+    resetModal.classList.add('open');
+  });
+  document.getElementById('closeResetBtn').addEventListener('click', () => resetModal.classList.remove('open'));
+
+  document.getElementById('resetForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const entry = {
+      id: 'RST-' + Date.now().toString().slice(-7),
+      role: document.getElementById('resetRole').value,
+      identifier: document.getElementById('resetIdentifier').value.trim(),
+      note: document.getElementById('resetNote').value.trim(),
+      device: getDeviceSummary(),
+      status: 'Pending Super Admin',
+      createdAt: new Date().toISOString()
+    };
+
+    pushLocalResetAndNotification(entry);
+
+    try {
+      await fetch(API_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'request_password_reset', ...entry })
+      });
+    } catch (_) {}
+
+    setMsg('resetMsg', `রিকোয়েস্ট জমা হয়েছে (${entry.id})। Super Admin-এর Reset Queue ও Notification-এ পাঠানো হয়েছে।`, false);
+    e.target.reset();
+  });
+
+  loadRemembered();
+  generateCaptcha();
+</script>
+<script src="admin-bar.js?v=20261221r"></script>
 </body>
 </html>
