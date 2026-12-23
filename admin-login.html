@@ -651,14 +651,17 @@
     resetModal.classList.add('open');
   });
   document.getElementById('closeResetBtn').addEventListener('click', () => resetModal.classList.remove('open'));
+  resetModal.addEventListener('click', (e) => { if (e.target === resetModal) resetModal.classList.remove('open'); });
 
   document.getElementById('resetForm').addEventListener('submit', async (e) => {
     e.preventDefault();
+    const noteText = document.getElementById('resetNote').value.trim();
     const entry = {
       id: 'RST-' + Date.now().toString().slice(-7),
       role: document.getElementById('resetRole').value,
       identifier: document.getElementById('resetIdentifier').value.trim(),
-      note: document.getElementById('resetNote').value.trim(),
+      note: noteText,
+      reason: noteText,
       device: getDeviceSummary(),
       status: 'Pending Super Admin',
       createdAt: new Date().toISOString()
@@ -667,11 +670,15 @@
     pushLocalResetAndNotification(entry);
 
     try {
-      await fetch(API_URL, {
+      const res = await fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ action: 'request_password_reset', ...entry })
       });
+      const data = await res.json().catch(() => ({}));
+      if (data && data.ok === false) {
+        return setMsg('resetMsg', `লোকাল কিউতে সেভ হয়েছে (${entry.id}), কিন্তু সার্ভার সিঙ্ক হয়নি।`, true);
+      }
     } catch (_) {}
 
     setMsg('resetMsg', `রিকোয়েস্ট জমা হয়েছে (${entry.id})। Super Admin-এর Reset Queue ও Notification-এ পাঠানো হয়েছে।`, false);
@@ -681,16 +688,23 @@
   const premiumModal = document.getElementById('premiumModal');
   document.getElementById('openPremiumBtn').addEventListener('click', () => premiumModal.classList.add('open'));
   document.getElementById('closePremiumBtn').addEventListener('click', () => premiumModal.classList.remove('open'));
+  premiumModal.addEventListener('click', (e) => { if (e.target === premiumModal) premiumModal.classList.remove('open'); });
 
   document.getElementById('premiumForm').addEventListener('submit', async (e) => {
     e.preventDefault();
+    const plan = document.getElementById('prmPlan').value;
+    const method = document.getElementById('prmMethod').value;
+    const trxId = document.getElementById('prmTrxId').value.trim();
     const payload = {
       action: 'request_account',
       category: 'Premium Customer',
       name: document.getElementById('prmName').value.trim(),
       mobile: document.getElementById('prmMobile').value.trim(),
       email: document.getElementById('prmEmail').value.trim(),
-      note: `Plan: ${document.getElementById('prmPlan').value} | Method: ${document.getElementById('prmMethod').value} | TrxID: ${document.getElementById('prmTrxId').value.trim()}`
+      plan,
+      method,
+      trxId,
+      note: `Plan: ${plan} | Method: ${method} | TrxID: ${trxId}`
     };
     try {
       const res = await fetch(API_URL, {
