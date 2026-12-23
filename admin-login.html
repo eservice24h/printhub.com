@@ -57,7 +57,7 @@
       border: 1px solid rgba(255,255,255,0.8);
     }
 
-    /* Left Visual Panel (Matches reference card aesthetic) */
+    /* Left Visual Panel */
     .visual-pane {
       background: linear-gradient(165deg, #dbe6ff 0%, #c7d6fe 100%);
       padding: 24px;
@@ -97,10 +97,7 @@
       text-transform: uppercase;
       margin-bottom: 2px;
     }
-    .hacker-alert code {
-      color: #38bdf8;
-      font-weight: 700;
-    }
+    .hacker-alert code { color: #38bdf8; font-weight: 700; }
 
     /* Right Form Panel */
     .form-pane {
@@ -152,11 +149,7 @@
     }
 
     /* 4-Digit Auto Captcha */
-    .captcha-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .captcha-box { display: flex; align-items: center; gap: 8px; }
     .captcha-code {
       min-width: 86px;
       height: 39px;
@@ -191,6 +184,7 @@
       gap: 8px;
       margin: 6px 0 14px;
       font-size: 12.5px;
+      flex-wrap: wrap;
     }
     .remember-label {
       display: inline-flex;
@@ -223,6 +217,14 @@
     }
     .btn-primary:hover { background: var(--accent-hover); }
 
+    .sub-note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+
     .msg {
       display: none;
       margin-top: 10px;
@@ -234,7 +236,7 @@
     .msg.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #6ee7b7; }
     .msg.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
 
-    /* Reset Modal */
+    /* Modal */
     .modal-bg {
       display: none;
       position: fixed;
@@ -248,12 +250,14 @@
     .modal-bg.open { display: flex; }
     .modal-card {
       width: 100%;
-      max-width: 420px;
+      max-width: 430px;
       background: #fff;
       border-radius: 16px;
       padding: 20px;
       border: 1px solid var(--border);
       box-shadow: 0 20px 45px rgba(15,23,42,0.28);
+      max-height: 92dvh;
+      overflow-y: auto;
     }
     .modal-card h3 { font-size: 17px; color: var(--primary); margin-bottom: 4px; }
     .modal-card p { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
@@ -267,24 +271,12 @@
     .footer-inner { max-width: 1160px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     .footer-inner strong { color: #2dd4bf; }
 
-    /* Phone Responsive */
     @media (max-width: 820px) {
       .nav-links { display: none !important; }
-      .auth-shell {
-        grid-template-columns: 1fr;
-        max-width: 440px;
-        border-radius: 16px;
-      }
-      .visual-pane {
-        padding: 18px 16px 14px;
-      }
-      .lock-stage {
-        max-width: 210px;
-        padding: 12px;
-      }
-      .form-pane {
-        padding: 20px 18px 22px;
-      }
+      .auth-shell { grid-template-columns: 1fr; max-width: 440px; border-radius: 16px; }
+      .visual-pane { padding: 18px 16px 14px; }
+      .lock-stage { max-width: 210px; padding: 12px; }
+      .form-pane { padding: 20px 18px 22px; }
       .form-head h2 { font-size: 21px; }
       .footer-inner { flex-direction: column; text-align: center; gap: 6px; }
     }
@@ -309,7 +301,6 @@
 
 <main>
   <section class="auth-shell">
-    <!-- Left Lock SVG + Anti-Hacker Warning -->
     <div class="visual-pane">
       <div class="lock-stage" aria-hidden="true">
         <svg viewBox="0 0 220 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
@@ -338,7 +329,6 @@
       </div>
     </div>
 
-    <!-- Right Sign In Form -->
     <div class="form-pane">
       <div class="form-head">
         <h2>Sign In</h2>
@@ -387,17 +377,24 @@
             <input type="checkbox" id="rememberMe" />
             Remember me
           </label>
-          <button type="button" class="link-btn" id="openResetBtn">Forgot password?</button>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <button type="button" class="link-btn" id="openPremiumBtn">Premium Customer</button>
+            <button type="button" class="link-btn" id="openResetBtn">Forgot password?</button>
+          </div>
         </div>
 
         <button type="submit" class="btn-primary" id="loginBtn">Sign In</button>
         <div id="loginMsg" class="msg"></div>
       </form>
+
+      <div class="sub-note">
+        সাধারণ আবেদন করতে অ্যাকাউন্ট লাগে না — <a href="apply.html" style="color:var(--teal);font-weight:700;">Apply / Track</a> থেকে সরাসরি করুন।
+      </div>
     </div>
   </section>
 </main>
 
-<!-- Password Reset Request Modal (Sends to Super Admin Reset Queue + Notification) -->
+<!-- Password Reset Request Modal -->
 <div class="modal-bg" id="resetModal" aria-hidden="true">
   <div class="modal-card">
     <h3>Password Reset Request</h3>
@@ -422,12 +419,60 @@
       </div>
       <div class="field">
         <label for="resetNote"><span class="req">*</span>কারণ / Note</label>
-        <textarea id="resetNote" rows="2" required placeholder="পাসওয়ার্ড রিসেটের প্রয়োজনীয়তা লিখুন"></textarea>
+        <textarea id="resetNote" rows="2" required placeholder="পাসওয়ার্ড রিসেটের প্রয়োজনীয়তা লিখুন"></textarea>
       </div>
       <div id="resetMsg" class="msg"></div>
       <div class="modal-foot">
         <button type="button" class="btn-sm btn-outline" id="closeResetBtn">Cancel</button>
         <button type="submit" class="btn-sm btn-teal">Send to Super Admin</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Premium Customer Request Modal (Account-based membership only) -->
+<div class="modal-bg" id="premiumModal" aria-hidden="true">
+  <div class="modal-card">
+    <h3>Premium Customer Request</h3>
+    <p>শুধুমাত্র যারা অ্যাকাউন্ট/মেম্বারশিপ নিতে চান তাদের জন্য। পেমেন্টের পর Transaction ID দিন।</p>
+    <form id="premiumForm">
+      <div class="field">
+        <label for="prmName"><span class="req">*</span>পূর্ণ নাম</label>
+        <input type="text" id="prmName" required placeholder="আপনার নাম" />
+      </div>
+      <div class="field">
+        <label for="prmMobile"><span class="req">*</span>মোবাইল নম্বর</label>
+        <input type="text" id="prmMobile" required placeholder="01XXXXXXXXX" />
+      </div>
+      <div class="field">
+        <label for="prmEmail"><span class="req">*</span>ইমেইল</label>
+        <input type="email" id="prmEmail" required placeholder="name@example.com" />
+      </div>
+      <div class="field">
+        <label for="prmPlan"><span class="req">*</span>প্যাকেজ নির্বাচন করুন</label>
+        <select id="prmPlan" required>
+          <option value="6_MONTH">500 TK — 6 Months</option>
+          <option value="3_YEAR">1200 TK — 3 Years</option>
+          <option value="LIFETIME">2500 TK — Lifetime</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="prmMethod"><span class="req">*</span>পেমেন্ট মাধ্যম</label>
+        <select id="prmMethod" required>
+          <option value="bKash">bKash</option>
+          <option value="Nagad">Nagad</option>
+          <option value="Rocket">Rocket</option>
+          <option value="Upay">Upay</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="prmTrxId"><span class="req">*</span>Transaction ID</label>
+        <input type="text" id="prmTrxId" required placeholder="যেমন: 9X7A2B4C" />
+      </div>
+      <div id="prmMsg" class="msg"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn-sm btn-outline" id="closePremiumBtn">Cancel</button>
+        <button type="submit" class="btn-sm btn-teal">Submit Request</button>
       </div>
     </form>
   </div>
@@ -444,12 +489,13 @@
   const API_URL =
     window.TPH_BACKEND_URL ||
     window.TPH_API_URL ||
-    'https://script.google.com/macros/s/AKfycbx_1aLQGxcELfqG9gDB3FPf_QArGSlKlFnzSA30dw02hHjByXkyxVlEHjrbWG9q6YT98Q/exec';
+    'https://script.google.com/macros/s/AKfycbzbuUO7tBoju7TOjWAI-IzoVRTnslmMvsIaucj-YJMXk5018-yJtI42oMW3K5wCMgrE/exec';
 
-  const SESSION_KEYS = ['tph_admin_session_v1', 'tph_admin_session'];
+  const SESSION_KEYS = ['tph_admin_session_v1', 'tph_admin_session', 'tph_user_session_v1'];
   const REMEMBER_KEY = 'tph_login_remember_v1';
   const RESET_QUEUE_KEY = 'tph_password_reset_queue_v1';
   const NOTIF_QUEUE_KEY = 'tph_super_admin_notifications_v1';
+  const ALLOWED_REDIRECTS = new Set(['admin.html', 'profile.html', 'voter-list.html', 'index.html']);
 
   window.TPH_DOTS_MENU_ITEMS = [
     { label: 'Home', href: 'index.html' },
@@ -513,8 +559,8 @@
   }
 
   function getNextUrl() {
-    const next = (new URLSearchParams(window.location.search).get('next') || '').trim();
-    if (!next || /^https?:\/\//i.test(next) || next.startsWith('//')) return 'admin.html';
+    const next = (new URLSearchParams(window.location.search).get('next') || '').trim().split('#')[0];
+    if (!next || !ALLOWED_REDIRECTS.has(next)) return 'admin.html';
     return next;
   }
 
@@ -535,12 +581,6 @@
       });
       localStorage.setItem(NOTIF_QUEUE_KEY, JSON.stringify(notifs));
     } catch (_) {}
-
-    if ('Notification' in window && Notification.permission === 'granted') {
-      new Notification('Super Admin Alert — Password Reset', {
-        body: `${entry.role}: ${entry.identifier}`
-      });
-    }
   }
 
   document.getElementById('togglePassBtn').addEventListener('click', () => {
@@ -564,7 +604,7 @@
 
     if (captchaVal !== currentCaptcha) {
       generateCaptcha();
-      return setMsg('loginMsg', '৪ ডিজিটের ক্যাপচা সঠিক নয়। নতুন ক্যাপচা দেওয়া হয়েছে।', true);
+      return setMsg('loginMsg', '৪ ডিজিটের ক্যাপচা সঠিক নয়। নতুন ক্যাপচা দেওয়া হয়েছে।', true);
     }
 
     if (remember) {
@@ -592,10 +632,10 @@
       if (!data.ok || !data.token) {
         generateCaptcha();
         btn.disabled = false;
-        return setMsg('loginMsg', data.error || 'লগইন ব্যর্থ হয়েছে।', true);
+        return setMsg('loginMsg', data.error || 'লগইন ব্যর্থ হয়েছে।', true);
       }
       saveSession(data, remember);
-      setMsg('loginMsg', 'লগইন সফল! ড্যাশবোর্ডে যাওয়া হচ্ছে...', false);
+      setMsg('loginMsg', 'লগইন সফল! ড্যাশবোর্ডে যাওয়া হচ্ছে...', false);
       window.location.replace(getNextUrl());
     } catch (_) {
       generateCaptcha();
@@ -606,9 +646,6 @@
 
   const resetModal = document.getElementById('resetModal');
   document.getElementById('openResetBtn').addEventListener('click', () => {
-    if ('Notification' in window && Notification.permission === 'default') {
-      Notification.requestPermission().catch(() => {});
-    }
     document.getElementById('resetRole').value = document.getElementById('accountRole').value;
     document.getElementById('resetIdentifier').value = document.getElementById('identifier').value.trim();
     resetModal.classList.add('open');
@@ -632,19 +669,50 @@
     try {
       await fetch(API_URL, {
         method: 'POST',
-        mode: 'no-cors',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ action: 'request_password_reset', ...entry })
       });
     } catch (_) {}
 
-    setMsg('resetMsg', `রিকোয়েস্ট জমা হয়েছে (${entry.id})। Super Admin-এর Reset Queue ও Notification-এ পাঠানো হয়েছে।`, false);
+    setMsg('resetMsg', `রিকোয়েস্ট জমা হয়েছে (${entry.id})। Super Admin-এর Reset Queue ও Notification-এ পাঠানো হয়েছে।`, false);
     e.target.reset();
+  });
+
+  const premiumModal = document.getElementById('premiumModal');
+  document.getElementById('openPremiumBtn').addEventListener('click', () => premiumModal.classList.add('open'));
+  document.getElementById('closePremiumBtn').addEventListener('click', () => premiumModal.classList.remove('open'));
+
+  document.getElementById('premiumForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const payload = {
+      action: 'request_account',
+      category: 'Premium Customer',
+      name: document.getElementById('prmName').value.trim(),
+      mobile: document.getElementById('prmMobile').value.trim(),
+      email: document.getElementById('prmEmail').value.trim(),
+      note: `Plan: ${document.getElementById('prmPlan').value} | Method: ${document.getElementById('prmMethod').value} | TrxID: ${document.getElementById('prmTrxId').value.trim()}`
+    };
+    try {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data && data.ok) {
+        setMsg('prmMsg', `রিকোয়েস্ট জমা হয়েছে (${data.requestId || 'OK'})। Super Admin যাচাই করে অনুমোদন দেবেন।`, false);
+        e.target.reset();
+      } else {
+        setMsg('prmMsg', data.error || 'রিকোয়েস্ট পাঠানো যায়নি।', true);
+      }
+    } catch (_) {
+      setMsg('prmMsg', 'সার্ভারে সংযোগ করা যাচ্ছে না।', true);
+    }
   });
 
   loadRemembered();
   generateCaptcha();
 </script>
-<script src="admin-bar.js?v=20261221r"></script>
+<script src="admin-bar.js?v=20261223"></script>
 </body>
 </html>
