@@ -8,9 +8,9 @@
   <!-- PDF.js Library for Reading PDF in Browser -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script>
-    // লগইন ছাড়া কেউ ঢুকতে পারবে না
+    // লগইন ছাড়া কেউ ঢুকতে পারবে না (Admin & Staff Only)
     (function () {
-      const keys = ['tph_admin_session_v1', 'tph_admin_session'];
+      const keys = ['tph_admin_session_v1', 'tph_admin_session', 'tph_user_session_v1'];
       let valid = false;
       for (const k of keys) {
         try {
@@ -42,16 +42,21 @@
 
     /* Standard Header (Same as index.html) */
     header { background: var(--primary); color: #fff; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
-    .nav-container { max-width: 1160px; margin: auto; padding: 0 16px; min-height: 58px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .nav-container { max-width: 1160px; margin: auto; padding: 0 16px; min-height: 58px; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: relative; }
     .brand { display: flex; flex-direction: column; text-decoration: none; color: #fff; flex-shrink: 0; }
     .brand h1 { font-size: 19px; font-weight: 700; line-height: 1.1; }
     .brand span { font-size: 10.5px; color: #cbd5e1; margin-top: 1px; }
-    .nav-links { display: flex; gap: 6px; align-items: center; list-style: none; margin-left: auto; }
+    .nav-links { display: flex; gap: 6px; align-items: center; list-style: none; flex-wrap: nowrap; margin-left: auto; }
     .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 13px; padding: 5px 10px; border-radius: 6px; white-space: nowrap; }
     .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.15); color: #fff; }
 
+    .tph-dots-wrap { display: inline-flex !important; flex-direction: row !important; align-items: center !important; gap: 8px !important; margin-left: 8px !important; flex-shrink: 0; position: relative; z-index: 1200; }
+    .tph-avatar-btn { order: 1 !important; display: inline-flex !important; }
+    .tph-dots-btn { order: 2 !important; display: inline-flex !important; }
+    .tph-dots-menu { z-index: 2500 !important; }
+
     main { flex: 1; max-width: 1160px; width: 100%; margin: 18px auto 40px; padding: 0 16px; display: flex; flex-direction: column; gap: 16px; }
-    .page-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; }
+    .page-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }
     .page-head h2 { font-size: 18px; color: var(--primary); }
     .page-head p { font-size: 12.5px; color: var(--muted); }
 
@@ -59,8 +64,6 @@
     .card h3 { font-size: 15px; color: var(--primary); margin-bottom: 12px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
 
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
     .field label { font-size: 12px; font-weight: 700; color: #334155; }
     .field input, .field select, .field textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; background: #fff; }
@@ -71,14 +74,19 @@
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-dark { background: var(--primary); }
     .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--border); }
-    .btn-danger { background: #dc2626; }
 
     .status-msg { margin-top: 10px; padding: 9px 12px; border-radius: 8px; font-size: 13px; display: none; font-weight: 600; }
     .status-msg.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #6ee7b7; }
     .status-msg.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
 
+    .upload-drop { font-size: 13px; padding: 10px; border: 1px dashed #0f766e; border-radius: 8px; width: 100%; background: #f0fdfa; cursor: pointer; }
+    .prog-wrap { display: none; margin-top: 12px; }
+    .prog-head { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .prog-track { width: 100%; height: 14px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .prog-bar { width: 0%; height: 100%; background: linear-gradient(90deg, #0f766e, #2dd4bf); transition: width 0.25s ease; }
+
     .table-wrap { overflow-x: auto; margin-top: 10px; border: 1px solid var(--border); border-radius: 10px; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 900px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 960px; }
     th, td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; }
     th { background: #f8fafc; color: var(--primary); font-weight: 700; white-space: nowrap; }
     tr:hover td { background: #f0fdfa; }
@@ -88,10 +96,15 @@
     .footer-inner { max-width: 1160px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     .footer-inner strong { color: #2dd4bf; }
 
-    @media (max-width: 900px) { .grid-4, .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 1024px) {
+      .nav-container { padding: 0 12px; gap: 8px; min-height: 62px; }
+      .brand h1 { font-size: 17px; }
+      .nav-links a { font-size: 12.5px; padding: 5px 8px; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 768px) {
       .nav-links { display: none !important; }
-      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: 1fr; }
       .footer-inner { flex-direction: column; text-align: center; }
     }
   </style>
@@ -117,7 +130,7 @@
   <section class="page-head">
     <div>
       <h2>ভোটার লিস্ট ম্যানেজার (Admin Only)</h2>
-      <p>PDF আপলোড, সিঙ্গেল ভোটার এন্ট্রি এবং জেলা/থানা/ইউনিয়ন/পৌরসভা ও নাম/জন্ম তারিখ দিয়ে অ্যাডভান্সড সার্চ।</p>
+      <p>০% → ১০০% অটো PDF আপলোড, ৫ GB পর্যন্ত বড় ফাইল ব্যাচ আপলোড, সিঙ্গেল এন্ট্রি এবং অ্যাডভান্সড সার্চ।</p>
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap;">
       <button type="button" class="btn btn-outline" onclick="loadVotersFromSheet()">↻ Refresh List</button>
@@ -125,29 +138,57 @@
     </div>
   </section>
 
-  <!-- ১. এলাকার তথ্য + PDF আপলোড -->
+  <!-- ১. এলাকার তথ্য + সাধারণ PDF অটো আপলোড (0% -> 100%) -->
   <section class="card">
-    <h3>১. PDF থেকে অটো ভোটার লিস্ট আপলোড (সিরিয়াল অনুযায়ী)</h3>
+    <h3>১. PDF থেকে অটো ভোটার লিস্ট আপলোড (০% → ১০০% অটো সেভ)</h3>
     <div class="grid-4">
       <div class="field"><label>জেলা (District)</label><input id="areaDistrict" placeholder="যেমন: নরসিংদী" /></div>
       <div class="field"><label>থানা / উপজেলা (Thana)</label><input id="areaThana" placeholder="যেমন: পলাশ" /></div>
       <div class="field"><label>ইউনিয়ন (Union)</label><input id="areaUnion" placeholder="যেমন: চরসিন্দুর" /></div>
       <div class="field"><label>পৌরসভা (Municipality)</label><input id="areaPourashava" placeholder="না থাকলে N/A" /></div>
     </div>
-    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:6px;">
-      <input type="file" id="pdfFileInput" accept="application/pdf" style="font-size:13px;" />
-      <button type="button" class="btn" id="readPdfBtn" onclick="handlePdfUpload()">PDF পড়ুন ও প্রিভিউ দেখান</button>
-      <button type="button" class="btn btn-dark" id="savePreviewBtn" style="display:none;" onclick="savePreviewToSheet()">Google Sheet-এ সেভ করুন</button>
+
+    <div style="margin-top:8px;">
+      <label style="display:block; font-size:12.5px; font-weight:700; color:#334155; margin-bottom:6px;">
+        সাধারণ PDF ফাইল সিলেক্ট করুন (সিলেক্ট করলেই অটোমেটিক ০% → ১০০% লোডিং হয়ে সিরিয়াল অনুযায়ী Google Sheet-এ সেভ হবে):
+      </label>
+      <input type="file" id="pdfFileInput" class="upload-drop" accept="application/pdf" onchange="handleAutoPdfUpload()" />
     </div>
+
+    <div id="pdfProgressWrap" class="prog-wrap">
+      <div class="prog-head">
+        <span id="pdfProgressText">লোড হচ্ছে...</span>
+        <span id="pdfProgressPct" style="color:#0f766e;">0%</span>
+      </div>
+      <div class="prog-track">
+        <div id="pdfProgressBar" class="prog-bar"></div>
+      </div>
+    </div>
+
     <div id="pdfStatus" class="status-msg"></div>
-    <div id="previewWrap" class="table-wrap" style="display:none;">
-      <table>
-        <thead>
-          <tr><th>সিরিয়াল</th><th>ভোটার নং</th><th>নাম</th><th>পিতা/স্বামী</th><th>মাতা</th><th>পেশা</th><th>জন্ম তারিখ</th><th>ঠিকানা</th></tr>
-        </thead>
-        <tbody id="previewBody"></tbody>
-      </table>
+  </section>
+
+  <!-- ১(ক). এক্সট্রা বড় PDF আপলোড (5 GB পর্যন্ত, একাধিক ফাইল ব্যাচ প্রসেসিং) -->
+  <section class="card" style="border: 2px dashed #0f766e; background: #f8fafc;">
+    <h3>১(ক). এক্সট্রা বড় PDF আপলোড (একসাথে একাধিক / সর্বোচ্চ 5 GB)</h3>
+    <p style="font-size:12.5px; color:#475569; margin-bottom:10px;">
+      বড় সাইজের (সর্বোচ্চ <strong>5 GB</strong>) বা একাধিক ভোটার লিস্ট PDF একসাথে সিলেক্ট করুন। উপরের এলাকার তথ্য (জেলা/থানা/ইউনিয়ন/পৌরসভা) ব্যবহার করে পাতা-বাই-পাতা পড়ে এবং ২০০ জন করে ব্যাচ আকারে <strong>০% → ১০০%</strong> অটোমেটিক Google Sheet-এ সেভ করবে।
+    </p>
+
+    <input type="file" id="largePdfInput" class="upload-drop" accept="application/pdf" multiple onchange="handleLargePdfBatchUpload()" />
+
+    <div id="largePdfProgressWrap" class="prog-wrap">
+      <div class="prog-head">
+        <span id="largePdfProgressText">প্রস্তুত হচ্ছে...</span>
+        <span id="largePdfProgressPct" style="color:#0f766e;">0%</span>
+      </div>
+      <div class="prog-track">
+        <div id="largePdfProgressBar" class="prog-bar" style="background:linear-gradient(90deg, #0f172a, #0f766e, #2dd4bf);"></div>
+      </div>
+      <div id="largePdfSubStatus" style="font-size:11.5px; color:#64748b; margin-top:4px;"></div>
     </div>
+
+    <div id="largePdfStatus" class="status-msg"></div>
   </section>
 
   <!-- ২. সিঙ্গেল ভোটার এন্ট্রি -->
@@ -222,6 +263,8 @@
 
 <script>
   const API_URL = window.TPH_BACKEND_URL || window.TPH_API_URL || 'https://script.google.com/macros/s/AKfycbx_1aLQGxcELfqG9gDB3FPf_QArGSlKlFnzSA30dw02hHjByXkyxVlEHjrbWG9q6YT98Q/exec';
+
+  // Standard 7-item 3-Dot Menu (Same as index.html)
   window.TPH_DOTS_MENU_ITEMS = [
     { label: "Home", href: "index.html" },
     { label: "Digital e-Service", href: "digital-eservice.html" },
@@ -229,14 +272,15 @@
     { label: "Free Tools", href: "tools.html" },
     { label: "Application/Tracking", href: "apply.html" },
     { label: "Contact", href: "contact.html" },
-    { label: "Admin Panel", href: "admin.html" }
+    { label: "Admin Login", href: "admin-login.html" }
   ];
 
+  const MAX_LARGE_SIZE = 5 * 1024 * 1024 * 1024; // 5 GB
+  const CHUNK_SIZE = 200; // প্রতি ব্যাচে ২০০ জন ভোটার Google Sheet-এ যাবে
   let allVoters = [];
-  let previewVoters = [];
 
   function getSession() {
-    for (const k of ['tph_admin_session_v1', 'tph_admin_session']) {
+    for (const k of ['tph_admin_session_v1', 'tph_admin_session', 'tph_user_session_v1']) {
       try {
         const s = JSON.parse(sessionStorage.getItem(k) || localStorage.getItem(k) || 'null');
         if (s && s.token) return s;
@@ -255,49 +299,21 @@
     return String(v ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
   }
 
-  // PDF পড়া ও সিরিয়াল অনুযায়ী আলাদা করা
-  async function handlePdfUpload() {
-    const file = document.getElementById('pdfFileInput').files[0];
-    if (!file) return showMsg('pdfStatus', 'অনুগ্রহ করে একটি PDF ফাইল নির্বাচন করুন।', true);
+  function setPdfProgress(pct, text) {
+    document.getElementById('pdfProgressWrap').style.display = 'block';
+    const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+    document.getElementById('pdfProgressBar').style.width = clamped + '%';
+    document.getElementById('pdfProgressPct').textContent = clamped + '%';
+    if (text) document.getElementById('pdfProgressText').textContent = text;
+  }
 
-    const btn = document.getElementById('readPdfBtn');
-    btn.disabled = true;
-    showMsg('pdfStatus', 'PDF পড়া হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...', false);
-
-    try {
-      const arrayBuf = await file.arrayBuffer();
-      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-      const pdf = await pdfjsLib.getDocument({ data: arrayBuf }).promise;
-      let fullText = '';
-      for (let i = 1; i <= pdf.numPages; i++) {
-        const page = await pdf.getPage(i);
-        const content = await page.getTextContent();
-        fullText += content.items.map(it => it.str).join(' ') + '\n';
-      }
-
-      previewVoters = parseVoterText(fullText);
-      const tbody = document.getElementById('previewBody');
-      tbody.innerHTML = previewVoters.map((v, idx) => `
-        <tr>
-          <td>${esc(v.serial || (idx + 1))}</td>
-          <td>${esc(v.voterNo)}</td>
-          <td>${esc(v.name)}</td>
-          <td>${esc(v.fatherOrHusband)}</td>
-          <td>${esc(v.mother)}</td>
-          <td>${esc(v.occupation)}</td>
-          <td>${esc(v.dob)}</td>
-          <td>${esc(v.address)}</td>
-        </tr>
-      `).join('');
-
-      document.getElementById('previewWrap').style.display = previewVoters.length ? 'block' : 'none';
-      document.getElementById('savePreviewBtn').style.display = previewVoters.length ? 'inline-flex' : 'none';
-      showMsg('pdfStatus', `মোট ${previewVoters.length} জন ভোটার শনাক্ত হয়েছে। নিচে যাচাই করে সেভ করুন।`, !previewVoters.length);
-    } catch (err) {
-      showMsg('pdfStatus', 'PDF পড়তে সমস্যা হয়েছে। স্ক্যান করা PDF হলে সিঙ্গেল এন্ট্রি ব্যবহার করুন।', true);
-    } finally {
-      btn.disabled = false;
-    }
+  function setLargeProgress(pct, text, subText = '') {
+    document.getElementById('largePdfProgressWrap').style.display = 'block';
+    const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+    document.getElementById('largePdfProgressBar').style.width = clamped + '%';
+    document.getElementById('largePdfProgressPct').textContent = clamped + '%';
+    if (text) document.getElementById('largePdfProgressText').textContent = text;
+    if (subText) document.getElementById('largePdfSubStatus').textContent = subText;
   }
 
   function parseVoterText(text) {
@@ -328,45 +344,156 @@
     return results;
   }
 
-  async function savePreviewToSheet() {
+  async function sendVoterChunk(session, voters, district, thana, union, pourashava) {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'save_voter_list',
+        token: session.token,
+        adminUser: session.email,
+        district, thana, union, pourashava,
+        voters
+      })
+    });
+    const data = await res.json();
+    return (data && data.ok) ? (data.savedCount || voters.length) : 0;
+  }
+
+  // ১. সাধারণ PDF সিলেক্ট করলেই ০% -> ১০০% অটো সেভ
+  async function handleAutoPdfUpload() {
+    const input = document.getElementById('pdfFileInput');
+    const file = input.files[0];
+    if (!file) return;
+
     const session = getSession();
-    if (!session || !previewVoters.length) return;
-    const btn = document.getElementById('savePreviewBtn');
-    btn.disabled = true;
-    showMsg('pdfStatus', 'Google Sheet-এ সেভ করা হচ্ছে...', false);
+    if (!session) return showMsg('pdfStatus', 'সেশন পাওয়া যায়নি। আবার লগইন করুন।', true);
+
+    input.disabled = true;
+    document.getElementById('pdfStatus').className = 'status-msg';
+    setPdfProgress(5, 'PDF ফাইল খোলা হচ্ছে...');
 
     try {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'save_voter_list',
-          token: session.token,
-          adminUser: session.email,
-          district: document.getElementById('areaDistrict').value.trim(),
-          thana: document.getElementById('areaThana').value.trim(),
-          union: document.getElementById('areaUnion').value.trim(),
-          pourashava: document.getElementById('areaPourashava').value.trim() || 'N/A',
-          voters: previewVoters
-        })
-      });
-      const data = await res.json();
-      if (data.ok) {
-        showMsg('pdfStatus', `সফলভাবে ${data.savedCount || previewVoters.length} জন ভোটার সেভ হয়েছে!`, false);
-        previewVoters = [];
-        document.getElementById('savePreviewBtn').style.display = 'none';
+      const arrayBuf = await file.arrayBuffer();
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const pdf = await pdfjsLib.getDocument({ data: arrayBuf }).promise;
+      const totalPages = pdf.numPages || 1;
+      let fullText = '';
+
+      for (let i = 1; i <= totalPages; i++) {
+        const page = await pdf.getPage(i);
+        const content = await page.getTextContent();
+        fullText += content.items.map(it => it.str).join(' ') + '\n';
+        const readPct = 10 + Math.round((i / totalPages) * 60);
+        setPdfProgress(readPct, `পাতা পড়া হচ্ছে (${i}/${totalPages})...`);
+      }
+
+      setPdfProgress(75, 'ভোটার তথ্য সিরিয়াল অনুযায়ী সাজানো হচ্ছে...');
+      const voters = parseVoterText(fullText);
+
+      if (!voters.length) {
+        setPdfProgress(100, 'সম্পন্ন হয়নি');
+        showMsg('pdfStatus', 'এই PDF থেকে কোনো ভোটার টেক্সট পাওয়া যায়নি। স্ক্যান করা PDF হলে সিঙ্গেল এন্ট্রি ব্যবহার করুন।', true);
+        return;
+      }
+
+      setPdfProgress(85, `${voters.length} জন ভোটার Google Sheet-এ অটো আপলোড হচ্ছে...`);
+      const saved = await sendVoterChunk(
+        session, voters,
+        document.getElementById('areaDistrict').value.trim(),
+        document.getElementById('areaThana').value.trim(),
+        document.getElementById('areaUnion').value.trim(),
+        document.getElementById('areaPourashava').value.trim() || 'N/A'
+      );
+
+      if (saved > 0) {
+        setPdfProgress(100, 'আপলোড সম্পন্ন!');
+        showMsg('pdfStatus', `সফলভাবে ${saved} জন ভোটার অটোমেটিক Google Sheet-এ আপলোড হয়েছে!`, false);
         loadVotersFromSheet();
       } else {
-        showMsg('pdfStatus', data.error || 'সেভ করা যায়নি।', true);
+        setPdfProgress(100, 'আপলোড ব্যর্থ হয়েছে');
+        showMsg('pdfStatus', 'Google Sheet-এ সেভ করা যায়নি।', true);
       }
-    } catch (_) {
-      showMsg('pdfStatus', 'সার্ভারে সংযোগ করা যায়নি।', true);
+    } catch (err) {
+      setPdfProgress(100, 'ত্রুটি ঘটেছে');
+      showMsg('pdfStatus', 'PDF পড়া বা আপলোডে সমস্যা হয়েছে। আবার চেষ্টা করুন।', true);
     } finally {
-      btn.disabled = false;
+      input.disabled = false;
+      input.value = '';
     }
   }
 
-  // সিঙ্গেল ভোটার সেভ
+  // ১(ক). এক্সট্রা বড় PDF আপলোড (5 GB পর্যন্ত ও একাধিক ফাইল ব্যাচ প্রসেসিং)
+  async function handleLargePdfBatchUpload() {
+    const input = document.getElementById('largePdfInput');
+    const files = Array.from(input.files || []);
+    if (!files.length) return;
+
+    const session = getSession();
+    if (!session) return showMsg('largePdfStatus', 'সেশন পাওয়া যায়নি। আবার লগইন করুন।', true);
+
+    const totalBytes = files.reduce((sum, f) => sum + f.size, 0);
+    if (totalBytes > MAX_LARGE_SIZE) {
+      showMsg('largePdfStatus', 'মোট ফাইলের সাইজ 5 GB-এর বেশি হতে পারবে না।', true);
+      input.value = '';
+      return;
+    }
+
+    input.disabled = true;
+    document.getElementById('largePdfStatus').className = 'status-msg';
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    const district = document.getElementById('areaDistrict').value.trim();
+    const thana = document.getElementById('areaThana').value.trim();
+    const union = document.getElementById('areaUnion').value.trim();
+    const pourashava = document.getElementById('areaPourashava').value.trim() || 'N/A';
+    let totalSaved = 0;
+
+    try {
+      for (let fIdx = 0; fIdx < files.length; fIdx++) {
+        const file = files[fIdx];
+        const fileUrl = URL.createObjectURL(file);
+        const pdf = await pdfjsLib.getDocument({ url: fileUrl }).promise;
+        const numPages = pdf.numPages || 1;
+        let bufferVoters = [];
+
+        for (let p = 1; p <= numPages; p++) {
+          const page = await pdf.getPage(p);
+          const content = await page.getTextContent();
+          const pageText = content.items.map(it => it.str).join(' ');
+          bufferVoters.push(...parseVoterText(pageText));
+
+          if (bufferVoters.length >= CHUNK_SIZE || p === numPages) {
+            if (bufferVoters.length) {
+              const saved = await sendVoterChunk(session, bufferVoters, district, thana, union, pourashava);
+              totalSaved += saved;
+              bufferVoters = [];
+            }
+          }
+
+          const overallPct = ((fIdx + p / numPages) / files.length) * 100;
+          setLargeProgress(
+            overallPct,
+            `ফাইল ${fIdx + 1}/${files.length} প্রসেস হচ্ছে...`,
+            `${file.name} — পাতা ${p}/${numPages} | এখন পর্যন্ত সেভ হয়েছে: ${totalSaved} জন`
+          );
+        }
+        URL.revokeObjectURL(fileUrl);
+      }
+
+      setLargeProgress(100, 'সব ফাইল আপলোড সম্পন্ন!', `মোট ${totalSaved} জন ভোটার সেভ হয়েছে।`);
+      showMsg('largePdfStatus', `সফলভাবে মোট ${totalSaved} জন ভোটার Google Sheet-এ আপলোড হয়েছে!`, false);
+      loadVotersFromSheet();
+    } catch (err) {
+      setLargeProgress(100, 'ত্রুটি ঘটেছে');
+      showMsg('largePdfStatus', 'বড় PDF প্রসেস করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।', true);
+    } finally {
+      input.disabled = false;
+      input.value = '';
+    }
+  }
+
+  // ২. সিঙ্গেল ভোটার সেভ
   document.getElementById('singleVoterForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const session = getSession();
@@ -382,35 +509,23 @@
       mother: document.getElementById('sMother').value.trim(),
       occupation: document.getElementById('sOcc').value.trim(),
       dob: document.getElementById('sDob').value.trim(),
-      address: document.getElementById('sAddr').value.trim(),
-      district: document.getElementById('sDistrict').value.trim(),
-      thana: document.getElementById('sThana').value.trim(),
-      union: document.getElementById('sUnion').value.trim(),
-      pourashava: document.getElementById('sPourashava').value.trim() || 'N/A'
+      address: document.getElementById('sAddr').value.trim()
     };
 
     try {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'save_voter_list',
-          token: session.token,
-          adminUser: session.email,
-          district: voter.district,
-          thana: voter.thana,
-          union: voter.union,
-          pourashava: voter.pourashava,
-          voters: [voter]
-        })
-      });
-      const data = await res.json();
-      if (data.ok) {
+      const saved = await sendVoterChunk(
+        session, [voter],
+        document.getElementById('sDistrict').value.trim(),
+        document.getElementById('sThana').value.trim(),
+        document.getElementById('sUnion').value.trim(),
+        document.getElementById('sPourashava').value.trim() || 'N/A'
+      );
+      if (saved > 0) {
         showMsg('singleStatus', 'নতুন ভোটার সফলভাবে Google Sheet-এ সেভ হয়েছে!', false);
         e.target.reset();
         loadVotersFromSheet();
       } else {
-        showMsg('singleStatus', data.error || 'সেভ করা যায়নি।', true);
+        showMsg('singleStatus', 'সেভ করা যায়নি।', true);
       }
     } catch (_) {
       showMsg('singleStatus', 'সার্ভারে সংযোগ করা যায়নি।', true);
@@ -419,7 +534,7 @@
     }
   });
 
-  // Google Sheet থেকে লিস্ট লোড করা
+  // ৩. Google Sheet থেকে ভোটার লিস্ট লোড ও সার্চ
   async function loadVotersFromSheet() {
     const session = getSession();
     if (!session) return;
