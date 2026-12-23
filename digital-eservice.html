@@ -213,7 +213,7 @@
   </section>
 
   <div class="top-display-banner" id="topDisplayBanner">
-    <img id="topBannerImg" src="images/eservice/eservice-banner.jpg?v=20261221" alt="Digital e-Service Display" loading="eager" data-fallbacks='["images/eservice/eservice-banner.jpg","images/eservice/eservice-banner.png","images/eservice/eservice-banner.webp","images/design-printing/poster-01.jpg"]' onerror="handleBannerError(this)">
+    <img id="topBannerImg" src="images/eservice/eservice-banner.jpg?v=20261221" alt="Digital e-Service Display" loading="eager" data-fallbacks='["images/eservice/eservice-banner.png","images/eservice/eservice-banner.webp","images/design-printing/poster-01.jpg","images/home/home1.jpg"]' onerror="handleBannerError(this)">
     <div class="top-display-overlay">
       <div>
         <strong>Tech &amp; Print Hub — e-Service Desk</strong>
@@ -310,7 +310,7 @@
   </section>
 
   <!-- Automatic Photo Slideshow at Bottom -->
-  <section class="slideshow-card">
+  <section class="slideshow-card" data-slideshow-name="Digital e-Service Slides">
     <div class="slideshow-head">
       <h3>e-Service Showcase Slideshow</h3>
       <span style="font-size:12px;color:var(--muted);" id="slideCounter">1 / 4</span>
@@ -368,17 +368,17 @@
         return;
       }
     } catch (_) {}
-    img.style.display = 'none';
+    img.style.opacity = '0.15';
   }
 
   const STATE_KEY = 'tph_eservice_state_v1';
   const CUSTOM_CATS_KEY = 'tph_eservice_custom_cats_v1';
-  const APP_KEY = 'tph_applications_v1';
+  const APP_KEY = 'tph_customer_applications_v1';
+  const LEGACY_APP_KEY = 'tph_applications_v1';
   const GAS_KEY = 'tph_eservice_gas_url_v1';
   const DEFAULT_GAS_URL = window.TPH_BACKEND_URL;
   let currentCatCode = null;
 
-  /* SVG Icon Library */
   const SVG_ICONS = {
     id: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M13 10h6M13 14h4"/></svg>',
     birth: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>',
@@ -429,10 +429,10 @@
   ];
 
   const SLIDES = [
-    { src: 'images/eservice/eservice-1.jpg', fallback: 'home1.jpg', title: 'NID, Birth Certificate & e-Service Desk' },
-    { src: 'images/eservice/eservice-2.jpg', fallback: 'home2.jpg', title: 'e-Passport, Visa & Police Clearance Support' },
-    { src: 'images/eservice/eservice-3.jpg', fallback: 'home3.jpg', title: 'Land e-Mutation, e-TIN & Tax Services' },
-    { src: 'images/eservice/eservice-4.jpg', fallback: 'home4.jpg', title: 'University Admission & Online Job Applications' }
+    { src: 'images/eservice/slid1.jpg', fallback: 'images/eservice/eservice-1.jpg', title: 'NID, Birth Certificate & e-Service Desk' },
+    { src: 'images/eservice/slid2.jpg', fallback: 'images/eservice/eservice-2.jpg', title: 'e-Passport, Visa & Police Clearance Support' },
+    { src: 'images/eservice/slid3.jpg', fallback: 'images/eservice/eservice-3.jpg', title: 'Land e-Mutation, e-TIN & Tax Services' },
+    { src: 'images/eservice/slid4.jpg', fallback: 'images/eservice/eservice-4.jpg', title: 'University Admission & Online Job Applications' }
   ];
   let slideIdx = 0;
   let slideTimer = null;
@@ -441,9 +441,8 @@
     return String(v ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
   }
 
-  /* Role Detection (Admin / Super Admin / Operator AI) */
-  function detectSessionRole() {
-    const keys = ['tph_admin_session', 'tph_admin_session_v1', 'tph_user_session_v1'];
+  function readSession() {
+    const keys = ['tph_admin_session_v1', 'tph_admin_session', 'tph_user_session_v1'];
     for (const k of keys) {
       try {
         const raw = sessionStorage.getItem(k) || localStorage.getItem(k);
@@ -451,17 +450,22 @@
         const s = JSON.parse(raw);
         if (!s) continue;
         if (s.expiresAt && Date.now() > Number(s.expiresAt)) continue;
-        if (s.token || s.loggedIn || s.email || s.user) {
-          const r = String(s.role || s.userRole || 'admin').toLowerCase().replace(/[\s-]+/g, '_');
-          if (r.includes('super')) return 'super_admin';
-          if (r.includes('operator') || r.includes('ai')) return 'operator_ai';
-          return 'admin';
-        }
+        if (s.token || s.loggedIn || s.email || s.user || s.category || s.role) return s;
       } catch (_) {}
     }
     return null;
   }
 
+  function detectSessionRole() {
+    const s = readSession();
+    if (!s) return null;
+    const r = String(s.category || s.role || s.userRole || 'admin').toLowerCase().replace(/[\s-]+/g, '_');
+    if (r.includes('super')) return 'super_admin';
+    if (r.includes('operator') || r.includes('ai')) return 'operator_ai';
+    return 'admin';
+  }
+
+  const sessionData = readSession();
   const activeRole = detectSessionRole();
   const canManage = Boolean(activeRole);
   if (canManage) {
@@ -506,8 +510,12 @@
     catch (_) { return {}; }
   }
   function getApps() {
-    try { return JSON.parse(localStorage.getItem(APP_KEY) || '[]') || []; }
-    catch (_) { return []; }
+    try {
+      const primary = JSON.parse(localStorage.getItem(APP_KEY) || '[]');
+      if (Array.isArray(primary) && primary.length) return primary;
+      const legacy = JSON.parse(localStorage.getItem(LEGACY_APP_KEY) || '[]');
+      return Array.isArray(legacy) ? legacy : [];
+    } catch (_) { return []; }
   }
   function getGasUrl() {
     return (localStorage.getItem(GAS_KEY) || '').trim() || DEFAULT_GAS_URL;
@@ -626,7 +634,6 @@
     document.getElementById('catGrid').style.display = 'grid';
   }
 
-  /* Add Main Topic & Sub-topic */
   function addMainTopic() {
     if (!canManage) return;
     const name = document.getElementById('newMainTopicName').value.trim();
@@ -691,7 +698,6 @@
     pushCloud(getStateMap(), custom);
   }
 
-  /* Slideshow */
   function renderSlideshow() {
     const stage = document.getElementById('slideshowStage');
     const dots = document.getElementById('slideDots');
@@ -724,7 +730,6 @@
     slideTimer = setInterval(() => { slideIdx = (slideIdx + 1) % SLIDES.length; renderSlideshow(); }, 3800);
   }
 
-  /* Order Panel */
   const orderPanel = document.getElementById('orderPanel');
   const orderToggleBtn = document.getElementById('orderToggleBtn');
   function setOrderOpen(open) {
@@ -809,17 +814,29 @@
     if (currentCatCode) openCategory(currentCatCode);
     await pushCloud(map, getCustomCats());
   }
+
   async function pushCloud(map, customCats) {
     const url = getGasUrl();
-    if (!url) return;
+    if (!url || !sessionData?.token) return;
     try {
-      await fetch(url, {
-        method: 'POST', mode: 'no-cors', cache: 'no-store',
+      const res = await fetch(url, {
+        method: 'POST', cache: 'no-store',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'save_eservice_state', stateMap: map, customCategories: customCats || [] })
+        body: JSON.stringify({
+          action: 'save_eservice_state',
+          token: sessionData.token,
+          stateMap: map,
+          customCategories: customCats || []
+        })
       });
+      const data = await res.json().catch(() => null);
+      if (data && data.ok === false && data.error) {
+        const msg = document.getElementById('builderMsg');
+        if (msg) msg.textContent = `Cloud Sync Note: ${data.error}`;
+      }
     } catch (_) {}
   }
+
   async function pullCloud() {
     const url = getGasUrl();
     if (!url) return;
@@ -916,6 +933,6 @@
   pullCloud();
 </script>
 <script src="track-bar.js?v=20261221" defer></script>
-<script src="admin-bar.js?v=20261221r"></script>
+<script src="admin-bar.js?v=20261224"></script>
 </body>
 </html>
