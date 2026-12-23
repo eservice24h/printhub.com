@@ -59,6 +59,12 @@
     /* Main */
     main { flex: 1; max-width: 1200px; width: 100%; margin: 18px auto 60px; padding: 0 16px; display: flex; flex-direction: column; gap: 16px; }
 
+    /* Status Banner */
+    .sync-banner { display: none; padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; border: 1px solid transparent; }
+    .sync-banner.show { display: block; }
+    .sync-banner.warn { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+    .sync-banner.err { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+
     /* FIRST INTERFACE LIVE SEARCH */
     .live-search-card { background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%); color: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 8px 22px rgba(15,23,42,0.12); }
     .live-search-card h2 { font-size: 17px; margin-bottom: 4px; }
@@ -196,6 +202,8 @@
 </div>
 
 <main>
+  <div id="syncBanner" class="sync-banner"></div>
+
   <!-- 1. FIRST INTERFACE LIVE SEARCH BAR -->
   <section class="live-search-card">
     <h2>Live Ticket / Customer Search</h2>
@@ -394,7 +402,7 @@
               <option>Designer</option>
               <option>e-Specialist</option>
               <option>Accounts</option>
-              <option>Verifier</option>
+              <option>Verifier (Just Checker)</option>
               <option>Premium Customer</option>
               <option>Super Admin</option>
             </select>
@@ -495,6 +503,7 @@
   const SESSION_KEYS = ['tph_admin_session_v1', 'tph_admin_session', 'tph_user_session_v1'];
   const PAYMENT_FLAG_KEY = 'tph_payment_menu_enabled_v1';
   const NOTIF_READ_KEY = 'tph_notif_last_read_count_v1';
+  const LOCAL_APPS_KEY = 'tph_customer_applications_v1';
 
   function readSession() {
     for (const k of SESSION_KEYS) {
@@ -528,6 +537,18 @@
   function deviceLabel() {
     const mob = /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'Mobile' : 'Desktop';
     return `${mob} (${navigator.platform || 'Web'})`;
+  }
+
+  function setBanner(text, type) {
+    const el = document.getElementById('syncBanner');
+    if (!el) return;
+    if (!text) {
+      el.className = 'sync-banner';
+      el.textContent = '';
+      return;
+    }
+    el.className = 'sync-banner show ' + (type || 'warn');
+    el.textContent = text;
   }
 
   async function apiPost(payload) {
@@ -568,7 +589,6 @@
   setInterval(updateClock, 1000);
   updateClock();
 
-  /* Workspace Open / Close */
   function openTopic(tabKey, title) {
     const grid = document.getElementById('mainTopicsGrid');
     const shell = document.getElementById('subInterfaceShell');
@@ -601,7 +621,6 @@
     grid.style.display = 'grid';
   }
 
-  /* 1. First Interface Live Search */
   async function globalTicketSearch(e) {
     e.preventDefault();
     const q = document.getElementById('globalTicketInput').value.trim();
@@ -644,55 +663,106 @@
     box.textContent = '';
   }
 
-  /* Load Dashboard */
-  async function loadDashboard() {
+  function readLocalFallbackApps() {
     try {
-      const data = await apiPost({ action: 'get_dashboard_data' });
-      if (!data.ok) return;
-      allApps = Array.isArray(data.applications) ? data.applications : [];
-      allPayments = Array.isArray(data.payments) ? data.payments : [];
-
-      let paidSum = 0, dueSum = 0, pendingCount = 0;
-      allApps.forEach(a => {
-        paidSum += Number(a.paid) || 0;
-        dueSum += Number(a.due) || 0;
-        if (!['Completed', 'Cancelled'].includes(a.status)) pendingCount++;
+      const raw = JSON.parse(localStorage.getItem(LOCAL_APPS_KEY) || '[]');
+      if (!Array.isArray(raw)) return [];
+      return raw.map((r, idx) => {
+        const total = Number(r.total ?? r.amountTotal ?? 0) || 0;
+        const paid = Number(r.paid ?? r.amountPaid ?? 0) || 0;
+        return {
+          rowIndex: r.rowIndex || (idx + 2),
+          ticketNo: r.ticketNo || 'TPH-LOCAL',
+          name: r.name || '-',
+          mobile: r.mobile || '-',
+          service: r.service || '-',
+          status: r.status || 'Submitted',
+          total,
+          paid,
+          due: Math.max(0, total - paid),
+          connected: Boolean(r.connectedBy),
+          connectedBy: r.connectedBy || '',
+          _localOnly: true
+        };
       });
-
-      document.getElementById('kpiTotal').textContent = allApps.length;
-      document.getElementById('kpiPending').textContent = pendingCount;
-      document.getElementById('kpiPaid').textContent = '৳' + paidSum;
-      document.getElementById('kpiDue').textContent = '৳' + dueSum;
-
-      renderApplicationsTable();
-      renderPaymentsTable();
-
-      if (Array.isArray(data.notices)) {
-        document.getElementById('noticesTextarea').value = data.notices.map(n => typeof n === 'string' ? n : (n.text || '')).join('\n');
-      }
-
-      if (data.paymentConfig) {
-        const p = data.paymentConfig;
-        document.getElementById('payBkash').value = p.bkash || '';
-        document.getElementById('payNagad').value = p.nagad || '';
-        document.getElementById('payRocket').value = p.rocket || '';
-        document.getElementById('payUpay').value = p.upay || '';
-        document.getElementById('payQrUrl').value = p.banglaQrUrl || '';
-        document.getElementById('payNote').value = p.note || '';
-        document.getElementById('payEnabledChk').checked = p.enabled !== false;
-        document.getElementById('qrApprovedChk').checked = Boolean(p.qrApproved);
-        if (p.banglaQrUrl) {
-          const img = document.getElementById('qrPreviewImg');
-          img.src = p.banglaQrUrl;
-          img.classList.add('show');
-        }
-        localStorage.setItem(PAYMENT_FLAG_KEY, String(p.enabled !== false));
-      }
-      loadNotifications();
-    } catch (_) {}
+    } catch (_) {
+      return [];
+    }
   }
 
-  /* 2. Customer Management Live Filter & Update */
+  async function loadDashboard() {
+    setBanner('', '');
+    try {
+      const data = await apiPost({ action: 'get_dashboard_data' });
+      if (!data.ok) {
+        const localApps = readLocalFallbackApps();
+        allApps = localApps;
+        allPayments = [];
+        setBanner(
+          `Sheet থেকে ডেটা আসেনি (${data.error || 'Unauthorized'})। ব্রাউজারে থাকা লোকাল আবেদন: ${localApps.length}টি।`,
+          'err'
+        );
+      } else {
+        const sheetApps = Array.isArray(data.applications) ? data.applications : [];
+        allPayments = Array.isArray(data.payments) ? data.payments : [];
+        if (sheetApps.length) {
+          allApps = sheetApps;
+        } else {
+          const localApps = readLocalFallbackApps();
+          allApps = localApps;
+          if (localApps.length) {
+            setBanner(
+              `Google Sheet-এর Applications ট্যাবে ০টি রো আছে, কিন্তু ব্রাউজারে ${localApps.length}টি লোকাল আবেদন পাওয়া গেছে।`,
+              'warn'
+            );
+          }
+        }
+
+        if (Array.isArray(data.notices)) {
+          document.getElementById('noticesTextarea').value = data.notices.map(n => typeof n === 'string' ? n : (n.text || '')).join('\n');
+        }
+
+        if (data.paymentConfig) {
+          const p = data.paymentConfig;
+          document.getElementById('payBkash').value = p.bkash || '';
+          document.getElementById('payNagad').value = p.nagad || '';
+          document.getElementById('payRocket').value = p.rocket || '';
+          document.getElementById('payUpay').value = p.upay || '';
+          document.getElementById('payQrUrl').value = p.banglaQrUrl || '';
+          document.getElementById('payNote').value = p.note || '';
+          document.getElementById('payEnabledChk').checked = p.enabled !== false;
+          document.getElementById('qrApprovedChk').checked = Boolean(p.qrApproved);
+          if (p.banglaQrUrl) {
+            const img = document.getElementById('qrPreviewImg');
+            img.src = p.banglaQrUrl;
+            img.classList.add('show');
+          }
+          localStorage.setItem(PAYMENT_FLAG_KEY, String(p.enabled !== false));
+        }
+        loadNotifications();
+      }
+    } catch (_) {
+      allApps = readLocalFallbackApps();
+      allPayments = [];
+      setBanner('Apps Script সার্ভারের সাথে সংযোগ করা যায়নি। লগইন সেশন বা Web App URL চেক করুন।', 'err');
+    }
+
+    let paidSum = 0, dueSum = 0, pendingCount = 0;
+    allApps.forEach(a => {
+      paidSum += Number(a.paid) || 0;
+      dueSum += Number(a.due) || 0;
+      if (!['Completed', 'Cancelled'].includes(a.status)) pendingCount++;
+    });
+
+    document.getElementById('kpiTotal').textContent = allApps.length;
+    document.getElementById('kpiPending').textContent = pendingCount;
+    document.getElementById('kpiPaid').textContent = '৳' + paidSum;
+    document.getElementById('kpiDue').textContent = '৳' + dueSum;
+
+    renderApplicationsTable();
+    renderPaymentsTable();
+  }
+
   function renderApplicationsTable() {
     const q = (document.getElementById('custSearchInput').value || '').trim().toLowerCase();
     const stFilter = document.getElementById('custStatusFilter').value;
@@ -713,7 +783,7 @@
       const cls = a.status === 'Completed' ? 'pill-ok' : a.status === 'Cancelled' ? 'pill-bad' : 'pill-warn';
       return `
         <tr>
-          <td><strong>${esc(a.ticketNo)}</strong></td>
+          <td><strong>${esc(a.ticketNo)}</strong>${a._localOnly ? '<br><small style="color:var(--warn)">Local</small>' : ''}</td>
           <td>${esc(a.name)}<br><small style="color:var(--muted)">${esc(a.mobile)}</small></td>
           <td>${esc(a.service)}</td>
           <td><span class="pill ${cls}">${esc(a.status)}</span></td>
@@ -721,7 +791,7 @@
           <td>৳${Number(a.paid) || 0}</td>
           <td><strong>৳${Number(a.due) || 0}</strong></td>
           <td>${a.connected ? '✓' : '—'}${isSuperAdmin && a.connectedBy ? `<br><small>${esc(a.connectedBy)}</small>` : ''}</td>
-          <td><button type="button" class="btn btn-sm" onclick="editApplication(${a.rowIndex})">Update</button></td>
+          <td>${a._localOnly ? '—' : `<button type="button" class="btn btn-sm" onclick="editApplication(${a.rowIndex})">Update</button>`}</td>
         </tr>
       `;
     }).join('');
@@ -765,7 +835,6 @@
     a.click();
   }
 
-  /* Payments & Bangla QR */
   function renderPaymentsTable() {
     const tbody = document.getElementById('paymentsTableBody');
     if (!allPayments.length) {
@@ -841,7 +910,6 @@
     }
   }
 
-  /* Users & Password Reset */
   async function loadUsersAndRequests() {
     const data = await apiPost({ action: 'get_users_and_requests' });
     if (!data.ok) return;
@@ -877,12 +945,13 @@
   async function createNewUser(e) {
     e.preventDefault();
     const data = await apiPost({
-      action: 'create_user',
+      action: 'approve_and_save_account',
       name: document.getElementById('uName').value.trim(),
       username: document.getElementById('uUser').value.trim(),
       email: document.getElementById('uEmail').value.trim(),
-      role: document.getElementById('uRole').value,
-      password: document.getElementById('uPass').value
+      category: document.getElementById('uRole').value,
+      password: document.getElementById('uPass').value,
+      sendEmail: true
     });
     if (data.ok) {
       setMsg('userCreateMsg', 'নতুন অ্যাকাউন্ট তৈরি হয়েছে!', 'ok');
@@ -905,7 +974,6 @@
     loadUsersAndRequests();
   }
 
-  /* Notices */
   async function saveNotices() {
     const list = document.getElementById('noticesTextarea').value
       .split('\n').map(s => s.trim()).filter(Boolean).slice(0, 6);
@@ -913,7 +981,6 @@
     setMsg('noticeMsg', data.ok ? 'নোটিশ বোর্ড আপডেট হয়েছে!' : (data.error || 'ব্যর্থ'), data.ok ? 'ok' : 'err');
   }
 
-  /* Calculator */
   function runCalc() {
     const q = Number(document.getElementById('calcQty').value) || 0;
     const r = Number(document.getElementById('calcRate').value) || 0;
@@ -922,7 +989,6 @@
     document.getElementById('calcResult').textContent = Math.max(0, (q * r) + e - d);
   }
 
-  /* Logs */
   async function loadLogs() {
     const data = await apiPost({ action: 'get_logs' });
     const rows = data.logs || [];
@@ -941,7 +1007,6 @@
       : '<tr><td colspan="7">কোনো লগ নেই।</td></tr>';
   }
 
-  /* Notifications & Messenger */
   async function loadNotifications() {
     const data = await apiPost({ action: 'get_notifications' });
     const list = data.notifications || [];
