@@ -3,1410 +3,1007 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tech &amp; Print Hub — Admin Dashboard</title>
+  <title>Admin Dashboard — Tech &amp; Print Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy: #0f172a;
-      --slate: #1e293b;
-      --teal: #0f766e;
-      --teal-dark: #0d5e58;
-      --blue: #1d4ed8;
+      --primary: #0f172a;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
       --bg: #f1f5f9;
       --card: #ffffff;
       --border: #cbd5e1;
       --text: #0f172a;
       --muted: #64748b;
-      --ok-bg: #dcfce7;
-      --ok-txt: #166534;
-      --warn-bg: #fef3c7;
-      --warn-txt: #92400e;
-      --bad-bg: #fee2e2;
-      --bad-txt: #991b1b;
+      --danger: #dc2626;
+      --warn: #d97706;
+      --ok: #16a34a;
     }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Hind Siliguri', sans-serif; }
+    body { background: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100dvh; }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: "Segoe UI", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-    }
+    /* Header */
+    header { background: var(--primary); color: #fff; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.18); }
+    .nav-container { max-width: 1200px; margin: auto; padding: 0 16px; min-height: 58px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .brand { display: flex; flex-direction: column; text-decoration: none; color: #fff; flex-shrink: 0; }
+    .brand h1 { font-size: 18px; font-weight: 700; line-height: 1.1; }
+    .brand span { font-size: 10.5px; color: #cbd5e1; }
+    .nav-links { display: flex; gap: 6px; align-items: center; list-style: none; margin-left: auto; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 13px; padding: 5px 10px; border-radius: 6px; white-space: nowrap; }
+    .nav-links a:hover { background: rgba(255,255,255,0.15); color: #fff; }
 
-    /* Sticky Dark Top Bar */
-    .admin-topbar {
-      position: sticky;
-      top: 0;
-      z-index: 90;
-      background: var(--navy);
-      color: #fff;
-      padding: 10px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
-    }
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: #fff;
-    }
-    .brand-wrap h1 { font-size: 1.05rem; font-weight: 700; }
-    .brand-wrap small { display: block; font-size: 0.72rem; color: #94a3b8; }
+    /* Top Admin Control Strip */
+    .admin-topbar { background: #1e293b; color: #e2e8f0; border-bottom: 1px solid #334155; padding: 8px 16px; }
+    .topbar-inner { max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .session-info { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+    .role-badge { background: var(--accent); color: #fff; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .clock-pill { background: #0f172a; border: 1px solid #334155; color: #2dd4bf; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
 
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .role-badge {
-      background: var(--teal);
-      color: #fff;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-    .clock-pill {
-      background: rgba(255, 255, 255, 0.1);
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-variant-numeric: tabular-nums;
-    }
-    .icon-btn {
-      position: relative;
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 8px;
-      padding: 6px 10px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .icon-btn:hover { background: rgba(255, 255, 255, 0.22); }
-    .badge-dot {
-      position: absolute;
-      top: -5px;
-      right: -5px;
-      background: #ef4444;
-      color: #fff;
-      font-size: 0.65rem;
-      min-width: 17px;
-      height: 17px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 4px;
-    }
+    /* Icon Button & Bell Dropdown */
+    .icon-btn { position: relative; background: #0f172a; border: 1px solid #334155; color: #fff; width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; }
+    .icon-btn:hover { background: #334155; }
+    .badge-count { position: absolute; top: -5px; right: -5px; background: var(--danger); color: #fff; font-size: 10px; font-weight: 700; min-width: 17px; height: 17px; border-radius: 999px; display: none; align-items: center; justify-content: center; padding: 0 4px; }
+    .badge-count.show { display: flex; }
 
-    /* Main Container */
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 18px 14px 90px;
-    }
+    .notif-wrap { position: relative; }
+    .notif-dropdown { display: none; position: absolute; right: 0; top: calc(100% + 8px); width: 310px; max-width: calc(100vw - 24px); background: #fff; color: var(--text); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 14px 30px rgba(15,23,42,0.22); z-index: 2000; overflow: hidden; }
+    .notif-dropdown.open { display: block; }
+    .notif-head { background: var(--primary); color: #fff; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; }
+    .notif-head button { background: transparent; border: none; color: #2dd4bf; font-size: 11.5px; cursor: pointer; font-weight: 700; }
+    .notif-list { max-height: 290px; overflow-y: auto; }
+    .notif-item { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; font-size: 12.5px; }
+    .notif-item strong { display: block; color: var(--primary); margin-bottom: 2px; }
+    .notif-item small { color: var(--muted); }
 
-    /* 12-Menu Grid (3 columns on desktop) */
-    .admin-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-    @media (max-width: 900px) {
-      .admin-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 560px) {
-      .admin-tabs { grid-template-columns: 1fr; }
-    }
+    /* Main */
+    main { flex: 1; max-width: 1200px; width: 100%; margin: 18px auto 60px; padding: 0 16px; display: flex; flex-direction: column; gap: 16px; }
 
-    .tab-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      text-align: left;
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    .tab-btn:hover {
-      border-color: var(--teal);
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
-      transform: translateY(-1px);
-    }
-    .tab-btn.active {
-      border-color: var(--teal);
-      background: #f0fdfa;
-    }
-    .tab-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .tab-icon-wrap {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: #e2e8f0;
-      color: var(--navy);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .tab-btn.active .tab-icon-wrap {
-      background: var(--teal);
-      color: #fff;
-    }
-    .tab-svg { width: 22px; height: 22px; }
-    .tab-title { font-size: 0.96rem; font-weight: 700; color: var(--navy); display: block; }
-    .tab-sub { font-size: 0.76rem; color: var(--muted); display: block; margin-top: 2px; }
+    /* FIRST INTERFACE LIVE SEARCH */
+    .live-search-card { background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%); color: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 8px 22px rgba(15,23,42,0.12); }
+    .live-search-card h2 { font-size: 17px; margin-bottom: 4px; }
+    .live-search-card p { font-size: 12.5px; color: #cbd5e1; margin-bottom: 12px; }
+    .search-form-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .search-form-row input { flex: 1; min-width: 220px; padding: 10px 12px; border-radius: 9px; border: 1px solid #334155; background: #fff; color: var(--text); font-size: 13.5px; outline: none; }
+    .live-search-result { margin-top: 12px; background: rgba(255,255,255,0.1); border: 1px solid rgba(45,212,191,0.45); border-radius: 10px; padding: 12px; font-size: 13px; display: none; }
+    .live-search-result.show { display: block; }
+    .live-search-result.err { border-color: #fca5a5; color: #fecaca; }
 
-    /* Workspace Panel */
-    .workspace-view { display: none; }
-    .workspace-view.open { display: block; }
-    .workspace-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-    .card h2 { font-size: 1.08rem; color: var(--navy); margin-bottom: 10px; }
+    /* KPI Strip */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .kpi-card span { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .kpi-card strong { display: block; font-size: 22px; color: var(--primary); margin-top: 4px; }
 
-    /* KPI Grid */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .kpi-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
-    .kpi-card small { color: var(--muted); font-size: 0.78rem; display: block; }
-    .kpi-card strong { font-size: 1.25rem; color: var(--navy); margin-top: 4px; display: block; }
-    .kpi-card.teal strong { color: var(--teal); }
-    .kpi-card.warn strong { color: #b45309; }
-    .kpi-card.bad strong { color: #b91c1c; }
+    /* 2-Column Main Topics Grid */
+    .topics-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .topic-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; align-items: center; gap: 12px; cursor: pointer; text-align: left; transition: transform .12s, border-color .12s, box-shadow .12s; }
+    .topic-card:hover { border-color: var(--accent); box-shadow: 0 6px 16px rgba(15,118,110,0.12); transform: translateY(-1px); }
+    .topic-icon { width: 42px; height: 42px; border-radius: 10px; background: #f0fdfa; color: var(--accent); border: 1px solid #99f6e4; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 19px; }
+    .topic-card h3 { font-size: 15px; color: var(--primary); margin-bottom: 2px; }
+    .topic-card p { font-size: 12px; color: var(--muted); }
+
+    /* Full-Screen Workspace Shell */
+    .workspace-shell { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 6px 20px rgba(15,23,42,0.06); }
+    .workspace-head { background: #f8fafc; border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .workspace-head h2 { font-size: 16px; color: var(--primary); }
+    .workspace-body { padding: 16px; }
+    .admin-tab-panel { display: none; }
 
     /* Buttons & Inputs */
-    .btn {
-      padding: 8px 13px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-    }
-    .btn-teal { background: var(--teal); color: #fff; }
-    .btn-teal:hover { background: var(--teal-dark); }
-    .btn-navy { background: var(--navy); color: #fff; }
-    .btn-outline { background: #fff; border-color: var(--border); color: var(--navy); }
-    .btn-outline:hover { background: #f8fafc; }
-    .btn-danger { background: #dc2626; color: #fff; }
-    .btn-sm { padding: 5px 9px; font-size: 0.78rem; }
+    .btn { background: var(--accent); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    .btn-dark { background: var(--primary); }
+    .btn-danger { background: var(--danger); }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--border); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-    .input, .select, .textarea {
-      padding: 8px 11px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.86rem;
-      outline: none;
-      background: #fff;
-    }
-    .input:focus, .select:focus, .textarea:focus { border-color: var(--teal); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .field label { font-size: 12px; font-weight: 700; color: #334155; }
+    .field input, .field select, .field textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; background: #fff; }
 
-    /* Table */
-    .table-wrap { overflow-x: auto; width: 100%; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th, td {
-      padding: 10px 8px;
-      border-bottom: 1px solid #e2e8f0;
-      text-align: left;
-      vertical-align: middle;
-    }
-    th {
-      background: var(--navy);
-      color: #fff;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    tr:hover td { background: #f8fafc; }
-    .status-tag {
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      display: inline-block;
-      white-space: nowrap;
-    }
-    .tag-ok { background: var(--ok-bg); color: var(--ok-txt); }
-    .tag-warn { background: var(--warn-bg); color: var(--warn-txt); }
-    .tag-bad { background: var(--bad-bg); color: var(--bad-txt); }
+    /* Tables */
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    .toolbar input, .toolbar select { padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; background: #fff; }
+    .toolbar input { flex: 1; min-width: 220px; }
+    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: 12.5px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: middle; }
+    th { background: #f8fafc; color: #334155; font-weight: 700; white-space: nowrap; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .pill-ok { background: #dcfce7; color: #166534; }
+    .pill-warn { background: #fef3c7; color: #92400e; }
+    .pill-bad { background: #fee2e2; color: #991b1b; }
 
-    /* Collapsible Dropdowns */
-    .dd-main {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 12px;
-      overflow: hidden;
-      background: #fff;
-    }
-    .dd-trigger {
-      width: 100%;
-      background: #f8fafc;
-      border: none;
-      padding: 12px 14px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--navy);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-    }
-    .dd-body { display: none; padding: 14px; border-top: 1px solid #e2e8f0; }
-    .dd-main.open .dd-body { display: block; }
+    .msg { display: none; margin-top: 8px; padding: 8px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 600; }
+    .msg.ok { display: block; background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; }
+    .msg.err { display: block; background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-    }
-    .field label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
-    .field .input, .field .select, .field .textarea { width: 100%; }
+    .qr-preview { max-width: 200px; max-height: 200px; border: 1px dashed var(--border); border-radius: 10px; padding: 6px; background: #fff; display: none; margin-top: 8px; }
+    .qr-preview.show { display: block; }
 
-    .msg { margin-top: 8px; font-size: 0.84rem; font-weight: 600; }
-    .msg.ok { color: var(--ok-txt); }
-    .msg.err { color: var(--bad-txt); }
+    /* Floating Messenger */
+    .fab-msg { position: fixed; right: 18px; bottom: 18px; background: var(--accent); color: #fff; border: none; border-radius: 999px; padding: 11px 16px; font-size: 13.5px; font-weight: 700; box-shadow: 0 10px 24px rgba(15,23,42,0.28); cursor: pointer; z-index: 1500; display: inline-flex; align-items: center; gap: 6px; }
+    .msg-drawer { position: fixed; right: 18px; bottom: 72px; width: 330px; max-width: calc(100vw - 24px); background: #fff; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 16px 36px rgba(15,23,42,0.25); z-index: 1600; display: none; flex-direction: column; overflow: hidden; }
+    .msg-drawer.open { display: flex; }
+    .msg-drawer-head { background: var(--primary); color: #fff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 700; }
+    .msg-drawer-body { padding: 12px; max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; background: #f8fafc; }
+    .chat-bubble { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 10px; font-size: 12.5px; }
+    .chat-bubble small { display: block; color: var(--muted); font-size: 10.5px; margin-top: 3px; }
+    .msg-drawer-foot { padding: 10px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
+    .msg-drawer-foot input, .msg-drawer-foot textarea { width: 100%; padding: 7px 9px; border: 1px solid var(--border); border-radius: 7px; font-size: 12.5px; }
 
-    /* Popover & Floating Messenger */
-    .popover {
-      display: none;
-      position: fixed;
-      top: 58px;
-      right: 16px;
-      width: 320px;
-      max-width: calc(100vw - 32px);
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
-      z-index: 120;
-      padding: 12px;
-      max-height: 70vh;
-      overflow-y: auto;
-    }
-    .popover.open { display: block; }
+    footer { background: var(--primary); color: #cbd5e1; padding: 11px 16px; font-size: 12.5px; margin-top: auto; }
+    .footer-inner { max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .footer-inner strong { color: #2dd4bf; }
 
-    .floating-msg-btn {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--teal);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 12px 16px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.4);
-      cursor: pointer;
-      z-index: 95;
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
     }
-    .drawer {
-      display: none;
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: 360px;
-      max-width: 100vw;
-      height: 100vh;
-      background: #fff;
-      border-left: 1px solid var(--border);
-      box-shadow: -8px 0 24px rgba(0, 0, 0, 0.16);
-      z-index: 130;
-      flex-direction: column;
+    @media (max-width: 768px) {
+      .nav-links { display: none !important; }
+      .topics-grid, .grid-2 { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; text-align: center; }
     }
-    .drawer.open { display: flex; }
-    .drawer-head {
-      background: var(--navy);
-      color: #fff;
-      padding: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .drawer-body { flex: 1; padding: 12px; overflow-y: auto; }
-    .drawer-foot { padding: 12px; border-top: 1px solid var(--border); }
-
-    /* Simple Calculator */
-    .calc-box { max-width: 300px; }
-    .calc-display {
-      width: 100%;
-      font-size: 1.4rem;
-      text-align: right;
-      padding: 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      margin-bottom: 10px;
-      background: #f8fafc;
-    }
-    .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .calc-grid button {
-      padding: 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 1rem;
-    }
-    .calc-grid button:hover { background: #e2e8f0; }
-
-    .site-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 10px;
-    }
-    .site-card {
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 10px 12px;
-      background: #f8fafc;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      text-decoration: none;
-      color: var(--navy);
-      font-weight: 600;
-      font-size: 0.85rem;
-    }
-    .site-card:hover { border-color: var(--teal); background: #f0fdfa; }
   </style>
 </head>
 <body>
 
-  <!-- Top Bar -->
-  <header class="admin-topbar">
-    <a href="index.html" class="brand-wrap">
-      <div>
-        <h1>Tech &amp; Print Hub — Admin</h1>
-        <small id="sessionUserText">লোড হচ্ছে...</small>
-      </div>
+<header>
+  <div class="nav-container">
+    <a href="index.html" class="brand">
+      <h1>Tech &amp; Print Hub</h1>
+      <span>Admin Workspace</span>
     </a>
-    <div class="topbar-right">
-      <span class="role-badge" id="roleBadge">Staff</span>
-      <span class="clock-pill" id="liveClock">--:--:--</span>
-      <button type="button" class="icon-btn" onclick="syncAllData()" title="Sync">↻ Sync</button>
-      <button type="button" class="icon-btn" onclick="toggleNotifPopover()" title="Notifications">
-        🔔 <span class="badge-dot" id="notifCount">0</span>
-      </button>
-      <a href="profile.html" class="icon-btn" style="text-decoration:none;">Profile</a>
-      <button type="button" class="icon-btn" onclick="logoutAdmin()">Logout</button>
-    </div>
-  </header>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="digital-eservice.html">Digital e-Service</a></li>
+      <li><a href="design-printing.html">Design &amp; Print</a></li>
+      <li><a href="tools.html">Free Tools</a></li>
+    </ul>
+  </div>
+</header>
 
-  <!-- Notification Popover -->
-  <div class="popover" id="notifPopover">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <strong>Notifications</strong>
-      <button type="button" class="btn btn-sm btn-outline" onclick="toggleNotifPopover()">Close</button>
+<div class="admin-topbar">
+  <div class="topbar-inner">
+    <div class="session-info">
+      <strong id="sessionName">লোড হচ্ছে...</strong>
+      <span class="role-badge" id="sessionRole">Admin</span>
     </div>
-    <div id="notifList" style="font-size:0.84rem;color:var(--muted);">কোনো নতুন নোটিফিকেশন নেই।</div>
+    <div class="topbar-actions">
+      <span class="clock-pill" id="liveClock">--:--:--</span>
+      <button type="button" class="btn btn-sm btn-outline" onclick="loadDashboard(true)">↻ Sync</button>
+      <a href="profile.html" class="btn btn-sm btn-dark">Profile</a>
+      <a href="voter-list.html" class="btn btn-sm" id="voterTopLink" style="display:none;">Voter List</a>
+      <div class="notif-wrap">
+        <button type="button" class="icon-btn" id="notifBellBtn" title="Notifications" aria-label="Notifications">
+          🔔 <span class="badge-count" id="notifBadge">0</span>
+        </button>
+        <div class="notif-dropdown" id="notifDropdown">
+          <div class="notif-head">
+            <span>Notifications</span>
+            <button type="button" onclick="markAllNotifsRead()">Mark all read</button>
+          </div>
+          <div class="notif-list" id="notifList">
+            <div class="notif-item">কোনো নতুন নোটিফিকেশন নেই।</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <!-- 1. FIRST INTERFACE LIVE SEARCH BAR -->
+  <section class="live-search-card">
+    <h2>Live Ticket / Customer Search</h2>
+    <p>লগইনের পর এখান থেকেই সরাসরি Ticket No (TPH-XXXXX) বা মোবাইল নম্বর দিয়ে তাৎক্ষণিক তথ্য খুঁজুন।</p>
+    <form class="search-form-row" onsubmit="globalTicketSearch(event)">
+      <input type="text" id="globalTicketInput" placeholder="যেমন: TPH-12345 বা 01XXXXXXXXX" autocomplete="off" />
+      <button type="submit" class="btn" id="globalSearchBtn">সার্চ করুন</button>
+      <button type="button" class="btn btn-outline" onclick="clearGlobalSearch()">ক্লিয়ার</button>
+    </form>
+    <div id="globalTrackResult" class="live-search-result"></div>
+  </section>
+
+  <!-- KPI Summary -->
+  <section class="kpi-grid">
+    <div class="kpi-card"><span>মোট আবেদন</span><strong id="kpiTotal">0</strong></div>
+    <div class="kpi-card"><span>চলমান / অপেক্ষমাণ</span><strong id="kpiPending">0</strong></div>
+    <div class="kpi-card"><span>মোট জমা (Paid)</span><strong id="kpiPaid">৳0</strong></div>
+    <div class="kpi-card"><span>মোট বকেয়া (Due)</span><strong id="kpiDue">৳0</strong></div>
+  </section>
+
+  <!-- 2-COLUMN MAIN TOPICS GRID -->
+  <section class="topics-grid" id="mainTopicsGrid">
+    <button type="button" class="topic-card" onclick="openTopic('tickets', 'Customer Management &amp; Live Search')">
+      <div class="topic-icon">📋</div>
+      <div>
+        <h3>Customer List</h3>
+        <p>আবেদন, লাইভ সার্চ, স্ট্যাটাস ও Total/Paid/Due হিসাব</p>
+      </div>
+    </button>
+
+    <button type="button" class="topic-card" onclick="openTopic('payments', 'Payments &amp; Bangla QR Approval Gate')">
+      <div class="topic-icon">💳</div>
+      <div>
+        <h3>Payments &amp; Bangla QR</h3>
+        <p>Pending TrxID কনফার্মেশন ও QR পারমিশন কন্ট্রোল</p>
+      </div>
+    </button>
+
+    <button type="button" class="topic-card" id="staffTopicBtn" onclick="openTopic('staff', 'Account &amp; Password Reset Requests')">
+      <div class="topic-icon">👥</div>
+      <div>
+        <h3>Account &amp; Roles</h3>
+        <p>নতুন স্টাফ অ্যাকাউন্ট, Active/Inactive ও Reset রিকোয়েস্ট</p>
+      </div>
+    </button>
+
+    <button type="button" class="topic-card" onclick="openTopic('home', 'Home Desk &amp; Notice Board')">
+      <div class="topic-icon">📢</div>
+      <div>
+        <h3>Home Desk / Notices</h3>
+        <p>হোম পেজের নোটিশ বোর্ড আপডেট ও সিঙ্ক</p>
+      </div>
+    </button>
+
+    <button type="button" class="topic-card" onclick="openTopic('calculator', 'Quick Calculator')">
+      <div class="topic-icon">🧮</div>
+      <div>
+        <h3>Calculator</h3>
+        <p>তাৎক্ষণিক বিল ও প্রিন্টিং হিসাব (সেভ ছাড়া)</p>
+      </div>
+    </button>
+
+    <button type="button" class="topic-card" onclick="openTopic('logs', 'Activity &amp; Device Logs')">
+      <div class="topic-icon">🛡️</div>
+      <div>
+        <h3>Activity Logs</h3>
+        <p>লগইন, অর্ডার আপডেট ও ডিভাইস অডিট লগ</p>
+      </div>
+    </button>
+  </section>
+
+  <!-- FULL-SCREEN WORKSPACE SHELL -->
+  <section class="workspace-shell" id="subInterfaceShell">
+    <div class="workspace-head">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm btn-outline" onclick="closeTopic()">← Back to Menu</button>
+        <h2 id="subInterfaceTitle">Workspace</h2>
+      </div>
+      <button type="button" class="btn btn-sm" onclick="loadDashboard(true)">↻ Refresh Data</button>
+    </div>
+    <div class="workspace-body" id="subInterfaceBody"></div>
+  </section>
+
+  <!-- TAB 1: CUSTOMER MANAGEMENT -->
+  <div id="tab-tickets" class="admin-tab-panel">
+    <div class="toolbar">
+      <input type="text" id="custSearchInput" placeholder="Customer Management লাইভ সার্চ: Ticket No, নাম, মোবাইল বা সার্ভিস..." oninput="renderApplicationsTable()" />
+      <select id="custStatusFilter" onchange="renderApplicationsTable()">
+        <option value="">সব স্ট্যাটাস</option>
+        <option value="Submitted">Submitted</option>
+        <option value="Processing">Processing</option>
+        <option value="Completed">Completed</option>
+        <option value="Cancelled">Cancelled</option>
+      </select>
+      <button type="button" class="btn btn-sm btn-dark" onclick="exportAppsCsv()">Export CSV</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Ticket No</th>
+            <th>Customer</th>
+            <th>Service</th>
+            <th>Status</th>
+            <th>Total</th>
+            <th>Paid</th>
+            <th>Due</th>
+            <th>Connected</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="appsTableBody">
+          <tr><td colspan="9">তথ্য লোড হচ্ছে...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div id="appsMsg" class="msg"></div>
   </div>
 
-  <main class="container">
-
-    <!-- 12-Menu Grid -->
-    <section id="menuHub">
-      <div class="admin-tabs" id="adminTabs" role="navigation" aria-label="Admin Sections">
-        <!-- 1. Customer Management -->
-        <button type="button" class="tab-btn active" data-tab="customerMgmt" onclick="switchAdminTab('customerMgmt')">
-          <span class="tab-left">
-            <span class="tab-icon-wrap">
-              <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
-                <rect x="9" y="3" width="6" height="4" rx="1"/>
-                <path d="M9 12h6M9 16h4"/>
-              </svg>
-            </span>
-            <span>
-              <span class="tab-title">Customer Management</span>
-              <span class="tab-sub">টিকিট, টোটাল কাজ, জমা, বাকি ও অ্যাপ্রুভাল</span>
-            </span>
-          </span>
-        </button>
-
-        <!-- 2. Account & Staff -->
-        <button type="button" class="tab-btn" data-tab="staff" onclick="switchAdminTab('staff')">
-          <span class="tab-left">
-            <span class="tab-icon-wrap">
-              <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-                <circle cx="9" cy="7" r="4"/>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
-              </svg>
-            </span>
-            <span>
-              <span class="tab-title">Account &amp; Staff</span>
-              <span class="tab-sub">অ্যাকাউন্ট তৈরি ও পাসওয়ার্ড রিসেট</span>
-            </span>
-          </span>
-        </button>
-
-        <!-- 3. Form Builder -->
-        <button type="button" class="tab-btn" data-tab="formBuilder" onclick="switchAdminTab('formBuilder')">
-          <span class="tab-left">
-            <span class="tab-icon-wrap">
-              <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 20h9"/>
-                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
-              </svg>
-            </span>
-            <span>
-              <span class="tab-title">Form Builder</span>
-              <span class="tab-sub">apply.html ডাইনামিক ফর্ম সেটিংস</span>
-            </span>
-          </span>
-        </button>
-
-        <!-- 4. Home Desk -->
-        <button type="button" class="tab-btn" data-tab="home" onclick="switchAdminTab('home')">
-          <span class="tab-left">
-            <span class="tab-icon-wrap">
-              <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/>
-              </svg>
-            </span>
-            <span>
-              <span class="tab-title">Home Desk</span>
-              <span class="tab-sub">অফিস নোট ও কুইক লিংক</span>
-            </span>
-          </span>
-        </button>
-
-        <!-- 5. Overview & Notices -->
-        <button type="button" class="tab-btn" data-tab="overview" onclick="switchAdminTab('overview')">
-          <span class="tab-left">
-            <span class="tab-icon-wrap">
-              <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M3 3v18h18"/>
-                <path d="M7 14v4M12 9v9M17 6v12"/>
-              </svg>
-            </span>
-            <span>
-              <span class="tab-title">Overview &amp; Notices</span>
-              <span class="tab-sub">KPI হিসাব ও ৬টি নোটিশ ম্যানেজ</span>
-            </span>
-          </span>
-        </button>
-
-        <!-- 6. Digital Services -->
-        <button type="button" class="tab-btn" data-tab="services" onclick="switchAdminTab('services')">
-          <span class="tab-left">
-            <span class="tab-icon-wrap">
-              <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="2" y="5" width="20" height="14" rx="2"/>
-                <path d="M2 10h20M6 15h4"/>
-              </svg>
-            </span>
-            <span>
-              <span class="tab-title">Digital Services</span>
-              <span class="tab-sub">NID, জন্ম নিবন্ধন, পাসপোর্ট লিংক</span>
-            </span>
-          </span>
-        </button>
-
-        <!-- 7. Print & Orders -->
-        <button type="button" class="tab-btn" data-tab="orders" onclick="switchAdminTab('orders')">
-          <span class="tab-left">
-            <span class="tab-icon-wrap">
-              <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M6 9V2h12v7"/>
-                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
-                <rect x="6" y="14" width="12" height="8" rx="1"/>
-              </svg>
-            </span>
-            <span>
-              <span class="tab-title">Print &amp; Orders</span>
-              <span class="tab-sub">ডিজাইন ও প্রিন্টিং সেকশন</span>
-            </span>
-          </span>
-        </button>
-
-        <!-- 8. Govt Sites -->
-        <button type="button" class="tab-btn" data-tab="govt" onclick="switchAdminTab('govt')">
-          <span class="tab-left">
-            <span class="tab-icon-wrap">
-              <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M3 21h18M5 21V9h14v12M2 9l10-6 10 6M9 13v4M12 13v4M15 13v4"/>
-              </svg>
-            </span>
-            <span>
-              <span class="tab-title">Govt Sites</span>
-              <span class="tab-sub">সরকারি পোর্টাল ও কাস্টম সাইট অ্যাড</span>
-            </span>
-          </span>
-        </button>
-
-        <!-- 9. Voter List -->
-        <button type="button" class="tab-btn" data-tab="voterList" onclick="switchAdminTab('voterList')">
-          <span class="tab-left">
-            <span class="tab-icon-wrap">
-              <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M9 12l2 2 4-4"/>
-                <path d="M5 7h14l2 5v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-8l2-5Z"/>
-              </svg>
-            </span>
-            <span>
-              <span class="tab-title">Voter List</span>
-              <span class="tab-sub">ভোটার লিস্ট সার্চ ও আপলোড</span>
-            </span>
-          </span>
-        </button>
-
-        <!-- 10. Payments & QR -->
-        <button type="button" class="tab-btn" data-tab="payments" onclick="switchAdminTab('payments')">
-          <span class="tab-left">
-            <span class="tab-icon-wrap">
-              <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="2" y="4" width="20" height="16" rx="2"/>
-                <path d="M2 10h20M16 15h2"/>
-              </svg>
-            </span>
-            <span>
-              <span class="tab-title">Payments &amp; QR</span>
-              <span class="tab-sub">Bangla QR Gate ও পেমেন্ট কনফার্ম</span>
-            </span>
-          </span>
-        </button>
-
-        <!-- 11. Calculator -->
-        <button type="button" class="tab-btn" data-tab="calculator" onclick="switchAdminTab('calculator')">
-          <span class="tab-left">
-            <span class="tab-icon-wrap">
-              <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="4" y="2" width="16" height="20" rx="2"/>
-                <path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/>
-              </svg>
-            </span>
-            <span>
-              <span class="tab-title">Calculator</span>
-              <span class="tab-sub">সাধারণ হিসাব ক্যালকুলেটর</span>
-            </span>
-          </span>
-        </button>
-
-        <!-- 12. Logs -->
-        <button type="button" class="tab-btn" data-tab="logs" onclick="switchAdminTab('logs')">
-          <span class="tab-left">
-            <span class="tab-icon-wrap">
-              <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="9"/>
-                <path d="M12 7v5l3 3"/>
-              </svg>
-            </span>
-            <span>
-              <span class="tab-title">Logs</span>
-              <span class="tab-sub">ডিভাইস ও অ্যাক্টিভিটি লগ</span>
-            </span>
-          </span>
-        </button>
-      </div>
-    </section>
-
-    <!-- Full-Screen Workspace Container -->
-    <section id="workspaceView" class="workspace-view">
-      <div class="workspace-head">
-        <button type="button" class="btn btn-outline" onclick="backToMenu()">← সব মেনুতে ফিরুন</button>
-        <h2 id="workspaceTitle" style="font-size:1.15rem;color:var(--navy);">Customer Management</h2>
-      </div>
-
-      <!-- PANEL 1: CUSTOMER MANAGEMENT -->
-      <div id="panel-customerMgmt" class="tab-panel">
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <small>মোট কাস্টমার / কাজ</small>
-            <strong id="cmTotalJobs">0</strong>
-          </div>
-          <div class="kpi-card">
-            <small>টোটাল কাজের টাকা (Total)</small>
-            <strong id="cmTotalAmount">৳0</strong>
-          </div>
-          <div class="kpi-card teal">
-            <small>মোট জমা (Paid)</small>
-            <strong id="cmTotalPaid">৳0</strong>
-          </div>
-          <div class="kpi-card bad">
-            <small>মোট বাকি (Due)</small>
-            <strong id="cmTotalDue">৳0</strong>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="toolbar">
-            <div style="display:flex;gap:8px;flex-wrap:wrap;flex:1;">
-              <input type="text" id="cmSearchInput" class="input" style="min-width:250px;flex:1;"
-                     oninput="renderCustomerManagement()"
-                     placeholder="Ticket No (TPH-...), নাম, মোবাইল বা সার্ভিস দিয়ে খুঁজুন..." />
-              <select id="cmStatusFilter" class="select" onchange="renderCustomerManagement()">
-                <option value="">সব স্ট্যাটাস (All)</option>
-                <option value="Submitted">Submitted</option>
-                <option value="প্রক্রিয়াধীন">প্রক্রিয়াধীন</option>
-                <option value="সম্পূর্ণ">সম্পূর্ণ</option>
-                <option value="বাতিল">বাতিল</option>
-              </select>
-              <button type="button" class="btn btn-outline" onclick="resetCmSearch()">Reset</button>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-teal" onclick="addManualCustomerJob()">+ নতুন কাজ</button>
-              <button type="button" class="btn btn-navy" onclick="exportCustomerCsv()">CSV Export</button>
-            </div>
-          </div>
-
-          <!-- Mobile-based Customer Summary Banner when searching -->
-          <div id="customerGroupSummary" style="display:none;background:#f0fdfa;border:1px solid #99f6e4;padding:10px 14px;border-radius:8px;margin-bottom:12px;font-size:0.86rem;"></div>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Ticket No</th>
-                  <th>Customer (মোবাইল)</th>
-                  <th>Service</th>
-                  <th>Total (৳)</th>
-                  <th>Paid (৳)</th>
-                  <th>Due (৳)</th>
-                  <th>Approved By</th>
-                  <th>Status</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody id="cmTableBody">
-                <tr><td colspan="9">লোড হচ্ছে...</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div id="cmMsg" class="msg"></div>
-        </div>
-      </div>
-
-      <!-- PANEL 2: ACCOUNT & STAFF -->
-      <div id="panel-staff" class="tab-panel" style="display:none;">
-        <div class="dd-main open">
-          <button type="button" class="dd-trigger" onclick="this.parentElement.classList.toggle('open')">
-            <span>+ নতুন অ্যাকাউন্ট তৈরি করুন (Super Admin)</span><span>▾</span>
-          </button>
-          <div class="dd-body">
-            <div class="form-grid">
-              <div class="field"><label>নাম</label><input id="newUserName" class="input" placeholder="Full Name" /></div>
-              <div class="field"><label>ইউজারনেম</label><input id="newUserUsername" class="input" placeholder="username" /></div>
-              <div class="field"><label>ইমেইল</label><input id="newUserEmail" class="input" type="email" placeholder="name@example.com" /></div>
-              <div class="field"><label>পাসওয়ার্ড</label><input id="newUserPass" class="input" type="password" placeholder="••••••" /></div>
-              <div class="field">
-                <label>Role / Category</label>
-                <select id="newUserRole" class="select">
-                  <option>Operator</option>
-                  <option>Admin</option>
-                  <option>Designer</option>
-                  <option>e-Specialist</option>
-                  <option>Accounts</option>
-                  <option>Verifier</option>
-                  <option>Premium Customer</option>
-                  <option>Super Admin</option>
-                </select>
-              </div>
-            </div>
-            <button type="button" class="btn btn-teal" style="margin-top:10px;" onclick="createStaffAccount()">Create Account</button>
-            <div id="staffMsg" class="msg"></div>
-          </div>
-        </div>
-
-        <div class="dd-main open">
-          <button type="button" class="dd-trigger" onclick="this.parentElement.classList.toggle('open')">
-            <span>Password Reset Requests (<span id="resetCount">0</span>)</span><span>▾</span>
-          </button>
-          <div class="dd-body">
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>ID</th><th>Identifier</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead>
-                <tbody id="resetBody"><tr><td colspan="5">কোনো Pending রিকোয়েস্ট নেই।</td></tr></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- PANEL 3: FORM BUILDER -->
-      <div id="panel-formBuilder" class="tab-panel" style="display:none;">
-        <div class="card">
-          <h2>Dynamic Application Form Builder</h2>
-          <p style="font-size:0.85rem;color:var(--muted);margin-bottom:10px;">
-            apply.html-এর ফর্ম শিরোনাম ও নির্দেশনা আপডেট করুন। (Google Sheet-এ মূল ফিল্ড: নাম, মোবাইল, ইমেইল, সার্ভিস, NID/জন্ম সনদ)
-          </p>
-          <div class="form-grid">
-            <div class="field"><label>ফর্মের শিরোনাম</label><input id="fbTitle" class="input" value="ডিজিটাল সকল সার্ভিসের জন্য সরাসরি আবেদন করুন" /></div>
-            <div class="field">
-              <label>ফর্ম স্ট্যাটাস</label>
-              <select id="fbStatus" class="select"><option value="true">Published (লাইভ)</option><option value="false">Draft (বন্ধ)</option></select>
-            </div>
-          </div>
-          <button type="button" class="btn btn-teal" style="margin-top:10px;" onclick="saveFormMeta()">Save Form Settings</button>
-          <div id="fbMsg" class="msg"></div>
-        </div>
-      </div>
-
-      <!-- PANEL 4: HOME DESK -->
-      <div id="panel-home" class="tab-panel" style="display:none;">
-        <div class="card">
-          <h2>Home Desk — Quick Links &amp; Notes</h2>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-            <a href="apply.html" class="btn btn-teal">Open Application Form</a>
-            <a href="digital-eservice.html" class="btn btn-navy">Digital e-Service</a>
-            <a href="design-printing.html" class="btn btn-outline">Design &amp; Printing</a>
-            <a href="payment.html" class="btn btn-outline">Payment Page</a>
-          </div>
-          <textarea id="homeDeskNote" class="textarea" rows="5" style="width:100%;" placeholder="আজকের জরুরি কাজের নোট লিখে রাখুন..."></textarea>
-          <button type="button" class="btn btn-teal" style="margin-top:8px;" onclick="saveDeskNote()">Save Note</button>
-        </div>
-      </div>
-
-      <!-- PANEL 5: OVERVIEW & NOTICES -->
-      <div id="panel-overview" class="tab-panel" style="display:none;">
-        <div class="kpi-grid">
-          <div class="kpi-card"><small>পেন্ডিং কাজ</small><strong id="ovPending">0</strong></div>
-          <div class="kpi-card teal"><small>কমপ্লিট কাজ</small><strong id="ovDone">0</strong></div>
-          <div class="kpi-card"><small>টোটাল কাজের টাকা</small><strong id="ovTotal">৳0</strong></div>
-          <div class="kpi-card teal"><small>মোট জমা (Paid)</small><strong id="ovPaid">৳0</strong></div>
-          <div class="kpi-card bad"><small>মোট বাকি (Due)</small><strong id="ovDue">৳0</strong></div>
-          <div class="kpi-card"><small>পেইড রেট (Paid Rate)</small><strong id="ovRate">0%</strong></div>
-        </div>
-
-        <div class="card">
-          <h2>Notice Management (সর্বোচ্চ ৬টি নোটিশ)</h2>
-          <div class="form-grid" style="margin-bottom:10px;">
-            <div class="field"><label>নোটিশ শিরোনাম</label><input id="ntTitle" class="input" placeholder="যেমন: শুক্রবার বন্ধ থাকবে" /></div>
-            <div class="field"><label>বিবরণ</label><input id="ntBody" class="input" placeholder="সংক্ষিপ্ত নোটিশ..." /></div>
-            <div class="field">
-              <label>ধরন</label>
-              <select id="ntType" class="select"><option value="Info">Info</option><option value="Offer">Offer</option><option value="Alert">Alert</option></select>
-            </div>
-          </div>
-          <button type="button" class="btn btn-teal" onclick="addNotice()">+ Add Notice</button>
-          <div class="table-wrap" style="margin-top:12px;">
-            <table>
-              <thead><tr><th>Title</th><th>Type</th><th>Status</th><th>Action</th></tr></thead>
-              <tbody id="noticesBody"><tr><td colspan="4">কোনো নোটিশ নেই।</td></tr></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- PANEL 6: DIGITAL SERVICES -->
-      <div id="panel-services" class="tab-panel" style="display:none;">
-        <div class="card">
-          <h2>Digital e-Service Shortcuts</h2>
-          <div class="site-grid">
-            <a class="site-card" href="digital-eservice.html" target="_blank">NID Card Services ↗</a>
-            <a class="site-card" href="digital-eservice.html" target="_blank">Birth Registration ↗</a>
-            <a class="site-card" href="digital-eservice.html" target="_blank">e-Passport Apply ↗</a>
-            <a class="site-card" href="digital-eservice.html" target="_blank">Trade License ↗</a>
-            <a class="site-card" href="digital-eservice.html" target="_blank">Land Tax / Porcha ↗</a>
-            <a class="site-card" href="digital-eservice.html" target="_blank">Police Clearance ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- PANEL 7: PRINT & ORDERS -->
-      <div id="panel-orders" class="tab-panel" style="display:none;">
-        <div class="card">
-          <h2>Design &amp; Printing Orders</h2>
-          <p style="font-size:0.86rem;color:var(--muted);margin-bottom:10px;">
-            গ্রাহকের প্রিন্টিং ও ডিজাইন অর্ডারের সব হিসাব সরাসরি <strong>Customer Management</strong> সেকশনে সেভ থাকবে।
-          </p>
-          <a href="design-printing.html" class="btn btn-teal" target="_blank">Open Design &amp; Printing Gallery ↗</a>
-        </div>
-      </div>
-
-      <!-- PANEL 8: GOVT SITES -->
-      <div id="panel-govt" class="tab-panel" style="display:none;">
-        <div class="card">
-          <h2>Govt Sites Launcher</h2>
-          <div class="site-grid" id="govtSitesGrid"></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-            <input id="customSiteName" class="input" placeholder="সাইটের নাম" />
-            <input id="customSiteUrl" class="input" placeholder="https://..." style="flex:1;min-width:200px;" />
-            <button type="button" class="btn btn-teal" onclick="addCustomGovtSite()">+ Add Site</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- PANEL 9: VOTER LIST -->
-      <div id="panel-voterList" class="tab-panel" style="display:none;">
-        <div class="card">
-          <h2>Voter List Management</h2>
-          <p style="font-size:0.86rem;color:var(--muted);margin-bottom:10px;">
-            PDF থেকে ভোটার লিস্ট আপলোড ও সার্চ করার জন্য ডেডিকেটেড পেজটি ব্যবহার করুন।
-          </p>
-          <a href="voter-list.html" class="btn btn-teal">Open Voter List Uploader ↗</a>
-        </div>
-      </div>
-
-      <!-- PANEL 10: PAYMENTS & BANGLA QR GATE -->
-      <div id="panel-payments" class="tab-panel" style="display:none;">
-        <div class="dd-main open">
-          <button type="button" class="dd-trigger" onclick="this.parentElement.classList.toggle('open')">
-            <span>Payment বাংলা QR Code (Approval Gate)</span><span>▾</span>
-          </button>
-          <div class="dd-body">
-            <div class="form-grid">
-              <div class="field">
-                <label>Public Payment Menu (3-Dot)</label>
-                <select id="payEnabled" class="select">
-                  <option value="true">ON (পাবলিক দেখাবে)</option>
-                  <option value="false">OFF (লুকানো থাকবে)</option>
-                </select>
-              </div>
-              <div class="field"><label>bKash Number</label><input id="payBkash" class="input" placeholder="01XXXXXXXXX" /></div>
-              <div class="field"><label>Nagad Number</label><input id="payNagad" class="input" placeholder="01XXXXXXXXX" /></div>
-              <div class="field"><label>Rocket Number</label><input id="payRocket" class="input" placeholder="01XXXXXXXXX" /></div>
-              <div class="field"><label>Upay Number</label><input id="payUpay" class="input" placeholder="01XXXXXXXXX" /></div>
-              <div class="field"><label>Bangla QR Image URL</label><input id="payQrUrl" class="input" placeholder="https://.../bangla-qr.png" /></div>
-            </div>
-            <label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:0.85rem;font-weight:600;">
-              <input type="checkbox" id="qrApprovedCheck" />
-              Admin Permission Approved (পাবলিক পেমেন্ট পেজে পোস্ট করার অনুমতি)
-            </label>
-            <div style="display:flex;gap:8px;margin-top:10px;">
-              <button type="button" class="btn btn-teal" onclick="savePaymentSettings()">Save &amp; Post QR</button>
-              <button type="button" class="btn btn-danger" onclick="unpublishQr()">Unpublish</button>
-            </div>
-            <div id="payMsg" class="msg"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- PANEL 11: CALCULATOR -->
-      <div id="panel-calculator" class="tab-panel" style="display:none;">
-        <div class="card">
-          <h2>সাধারণ ক্যালকুলেটর</h2>
-          <div class="calc-box">
-            <input type="text" id="calcDisplay" class="calc-display" readonly value="0" />
-            <div class="calc-grid">
-              <button onclick="calcInput('7')">7</button><button onclick="calcInput('8')">8</button><button onclick="calcInput('9')">9</button><button onclick="calcInput('/')">÷</button>
-              <button onclick="calcInput('4')">4</button><button onclick="calcInput('5')">5</button><button onclick="calcInput('6')">6</button><button onclick="calcInput('*')">×</button>
-              <button onclick="calcInput('1')">1</button><button onclick="calcInput('2')">2</button><button onclick="calcInput('3')">3</button><button onclick="calcInput('-')">−</button>
-              <button onclick="calcClear()">C</button><button onclick="calcInput('0')">0</button><button onclick="calcEval()">=</button><button onclick="calcInput('+')">+</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- PANEL 12: LOGS -->
-      <div id="panel-logs" class="tab-panel" style="display:none;">
-        <div class="card">
-          <h2>Activity Logs</h2>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Time</th><th>Name</th><th>Email</th><th>Role</th><th>Action</th><th>Details</th></tr></thead>
-              <tbody id="logsBody"><tr><td colspan="6">কোনো লগ পাওয়া যায়নি।</td></tr></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Floating Messages Button & Drawer -->
-  <button type="button" class="floating-msg-btn" onclick="toggleMsgDrawer()">💬 Messages</button>
-  <aside class="drawer" id="msgDrawer">
-    <div class="drawer-head">
-      <strong>Team Messenger</strong>
-      <button type="button" class="icon-btn" onclick="toggleMsgDrawer()">✕</button>
-    </div>
-    <div class="drawer-body" id="msgThread"></div>
-    <div class="drawer-foot">
-      <div style="display:flex;gap:6px;">
-        <input id="msgInput" class="input" style="flex:1;" placeholder="মেসেজ লিখুন..." />
-        <button type="button" class="btn btn-teal" onclick="sendTeamMsg()">Send</button>
-      </div>
-    </div>
-  </aside>
-
-  <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbzbuUO7tBoju7TOjWAI-IzoVRTnslmMvsIaucj-YJMXk5018-yJtI42oMW3K5wCMgrE/exec';
-    const SESSION_KEY = 'tph_admin_session_v1';
-    const LOCAL_APPS_KEY = 'tph_customer_records_v1';
-    const LOCAL_NOTICES_KEY = 'tph_public_notices_v1';
-    const LOCAL_SITES_KEY = 'tph_custom_govt_sites_v1';
-    const LOCAL_MSGS_KEY = 'tph_team_msgs_v1';
-
-    let session = null;
-    try {
-      session = JSON.parse(sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY) || 'null');
-    } catch (_) {}
-
-    const role = (session && (session.category || session.role)) || 'Staff';
-    const isSuperAdmin = String(role).toLowerCase() === 'super admin';
-    document.getElementById('roleBadge').textContent = role;
-    document.getElementById('sessionUserText').textContent =
-      (session && (session.name || session.email || session.username)) || 'Admin Workspace';
-
-    let allRecords = [];
-    let notices = [];
-    let teamMsgs = [];
-
-    function esc(v) {
-      return String(v ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    }
-
-    function setMsg(id, text, isErr) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.textContent = text;
-      el.className = 'msg ' + (isErr ? 'err' : 'ok');
-    }
-
-    // Live Clock
-    setInterval(() => {
-      document.getElementById('liveClock').textContent = new Date().toLocaleTimeString('bn-BD');
-    }, 1000);
-
-    // Navigation
-    const TAB_TITLES = {
-      customerMgmt: 'Customer Management',
-      staff: 'Account & Staff',
-      formBuilder: 'Form Builder',
-      home: 'Home Desk',
-      overview: 'Overview & Notices',
-      services: 'Digital Services',
-      orders: 'Print & Orders',
-      govt: 'Govt Sites',
-      voterList: 'Voter List',
-      payments: 'Payments & Bangla QR',
-      calculator: 'Calculator',
-      logs: 'Activity Logs'
-    };
-
-    window.switchAdminTab = function (tab) {
-      document.getElementById('menuHub').style.display = 'none';
-      document.getElementById('workspaceView').classList.add('open');
-      document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      const panel = document.getElementById('panel-' + tab);
-      if (panel) panel.style.display = 'block';
-      document.getElementById('workspaceTitle').textContent = TAB_TITLES[tab] || tab;
-    };
-
-    window.backToMenu = function () {
-      document.getElementById('workspaceView').classList.remove('open');
-      document.getElementById('menuHub').style.display = 'block';
-    };
-
-    function logoutAdmin() {
-      sessionStorage.removeItem(SESSION_KEY);
-      localStorage.removeItem(SESSION_KEY);
-      location.href = 'admin-login.html';
-    }
-
-    function ensureTicketNo(r) {
-      if (!r.ticketNo) r.ticketNo = 'TPH-' + String(Math.floor(10000 + Math.random() * 90000));
-      return r.ticketNo;
-    }
-
-    function normalizeMoney(rec) {
-      const total = Math.max(0, Number(rec.total ?? rec.amountTotal ?? 0) || 0);
-      const paid = Math.max(0, Number(rec.paid ?? rec.amountPaid ?? 0) || 0);
-      const due = Math.max(0, total - paid);
-      return { total, paid, due };
-    }
-
-    function renderApprovedBadge(rec) {
-      const by = String(rec.approvedBy || rec.connectedBy || '').trim();
-      const isOk = Boolean(rec.approved || rec.connected || by);
-      if (!isOk) return '<span class="status-tag tag-warn">Pending</span>';
-      if (isSuperAdmin && by) {
-        return `<span class="status-tag tag-ok" title="Approved by ${esc(by)}">✓ ${esc(by)}</span>`;
-      }
-      return '<span class="status-tag tag-ok">✓ Connected</span>';
-    }
-
-    window.renderCustomerManagement = function () {
-      const q = (document.getElementById('cmSearchInput').value || '').trim().toLowerCase();
-      const st = document.getElementById('cmStatusFilter').value;
-
-      const filtered = allRecords.filter(r => {
-        const matchQ = !q || [r.ticketNo, r.name, r.mobile, r.service, r.approvedBy, r.connectedBy]
-          .some(v => String(v || '').toLowerCase().includes(q));
-        const matchS = !st || String(r.status || 'Submitted') === st;
-        return matchQ && matchS;
-      });
-
-      let sumTotal = 0, sumPaid = 0, sumDue = 0;
-      filtered.forEach(r => {
-        const m = normalizeMoney(r);
-        sumTotal += m.total;
-        sumPaid += m.paid;
-        sumDue += m.due;
-      });
-
-      document.getElementById('cmTotalJobs').textContent = filtered.length;
-      document.getElementById('cmTotalAmount').textContent = '৳' + sumTotal;
-      document.getElementById('cmTotalPaid').textContent = '৳' + sumPaid;
-      document.getElementById('cmTotalDue').textContent = '৳' + sumDue;
-
-      const groupBox = document.getElementById('customerGroupSummary');
-      if (q && filtered.length > 0) {
-        groupBox.style.display = 'block';
-        groupBox.innerHTML = `<strong>সার্চ ফলাফল (${esc(q)}):</strong> মোট কাজ: <strong>${filtered.length}টি</strong> | টোটাল: <strong>৳${sumTotal}</strong> | জমা: <strong>৳${sumPaid}</strong> | বাকি: <strong style="color:#b91c1c;">৳${sumDue}</strong>`;
-      } else {
-        groupBox.style.display = 'none';
-      }
-
-      const tbody = document.getElementById('cmTableBody');
-      if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="9">কোনো কাস্টমার বা কাজ পাওয়া যায়নি।</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = filtered.map(r => {
-        const realIdx = allRecords.indexOf(r);
-        const ticket = ensureTicketNo(r);
-        const { total, paid, due } = normalizeMoney(r);
-        return `
+  <!-- TAB 2: PAYMENTS & BANGLA QR -->
+  <div id="tab-payments" class="admin-tab-panel">
+    <h3 style="margin-bottom:8px;">Pending &amp; Confirmed Payments</h3>
+    <div class="table-wrap" style="margin-bottom:18px;">
+      <table>
+        <thead>
           <tr>
-            <td><strong>${esc(ticket)}</strong></td>
-            <td>
-              <div><strong>${esc(r.name || '-')}</strong></div>
-              <small style="color:var(--muted);">${esc(r.mobile || '-')}</small>
-            </td>
-            <td>${esc(r.service || '-')}</td>
-            <td><strong>৳${total}</strong></td>
-            <td style="color:var(--teal);font-weight:700;">৳${paid}</td>
-            <td style="color:${due > 0 ? '#b91c1c' : '#166534'};font-weight:700;">৳${due}</td>
-            <td>${renderApprovedBadge(r)}</td>
-            <td>
-              <select class="select" style="padding:4px 6px;" onchange="updateStatus(${realIdx}, this.value)">
-                ${['Submitted', 'প্রক্রিয়াধীন', 'সম্পূর্ণ', 'বাতিল'].map(s =>
-                  `<option value="${s}" ${(r.status || 'Submitted') === s ? 'selected' : ''}>${s}</option>`
-                ).join('')}
-              </select>
-            </td>
-            <td style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-sm btn-teal" onclick="editBillAndApprove(${realIdx})">✓ Bill / Approve</button>
-              <a class="btn btn-sm btn-outline" href="apply.html?ticket=${encodeURIComponent(ticket)}" target="_blank">Track</a>
-            </td>
+            <th>Ticket</th>
+            <th>Customer</th>
+            <th>Method</th>
+            <th>Amount</th>
+            <th>TrxID</th>
+            <th>Status</th>
+            <th>Action</th>
           </tr>
-        `;
-      }).join('');
+        </thead>
+        <tbody id="paymentsTableBody">
+          <tr><td colspan="7">পেমেন্ট তথ্য লোড হচ্ছে...</td></tr>
+        </tbody>
+      </table>
+    </div>
 
-      updateOverviewKpis();
-    };
+    <div style="border-top:1px solid var(--border);padding-top:16px;">
+      <h3 style="margin-bottom:10px;">Payment Settings &amp; Bangla QR Approval Gate</h3>
+      <div class="grid-2">
+        <div class="field"><label>bKash Number</label><input id="payBkash" placeholder="01XXXXXXXXX" /></div>
+        <div class="field"><label>Nagad Number</label><input id="payNagad" placeholder="01XXXXXXXXX" /></div>
+        <div class="field"><label>Rocket Number</label><input id="payRocket" placeholder="01XXXXXXXXX" /></div>
+        <div class="field"><label>Upay Number</label><input id="payUpay" placeholder="01XXXXXXXXX" /></div>
+      </div>
+      <div class="field">
+        <label>Bangla QR Image URL বা নিচে আপলোড করুন</label>
+        <input id="payQrUrl" placeholder="https://..." />
+      </div>
+      <div class="field">
+        <label>Upload Bangla QR Photo (প্রিভিউ)</label>
+        <input type="file" id="payQrFile" accept="image/*" onchange="handleQrFile(event)" />
+        <img id="qrPreviewImg" class="qr-preview" alt="Bangla QR Preview" />
+      </div>
+      <div class="field">
+        <label>পেমেন্ট নোট</label>
+        <input id="payNote" placeholder="অ্যাপ থেকে Bangla QR স্ক্যান করে পেমেন্ট সম্পন্ন হলে TrxID জমা দিন।" />
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin:10px 0;">
+        <label style="font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;">
+          <input type="checkbox" id="payEnabledChk" checked /> Payment Menu ON (পাবলিক সাইটে দেখাবে)
+        </label>
+        <label style="font-size:13px;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:6px;">
+          <input type="checkbox" id="qrApprovedChk" /> Admin Permission Approved (অনুমোদন ছাড়া QR পোস্ট হবে না)
+        </label>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn" id="savePayCfgBtn" onclick="savePaymentConfig(true)">Save &amp; Post Config</button>
+        <button type="button" class="btn btn-outline" onclick="savePaymentConfig(false)">Unpublish QR</button>
+      </div>
+      <div id="payCfgMsg" class="msg"></div>
+    </div>
+  </div>
 
-    window.resetCmSearch = function () {
-      document.getElementById('cmSearchInput').value = '';
-      document.getElementById('cmStatusFilter').value = '';
-      renderCustomerManagement();
-    };
+  <!-- TAB 3: ACCOUNT & PASSWORD RESET (SUPER ADMIN) -->
+  <div id="tab-staff" class="admin-tab-panel">
+    <div id="superAdminOnlyNote" style="display:none;color:var(--danger);font-weight:700;margin-bottom:10px;">
+      এই সেকশনটি শুধুমাত্র Super Admin-এর জন্য।
+    </div>
+    <div id="staffContentWrap">
+      <h3 style="margin-bottom:10px;">Create New Account</h3>
+      <form onsubmit="createNewUser(event)" style="margin-bottom:18px;">
+        <div class="grid-2">
+          <div class="field"><label>Name *</label><input id="uName" required placeholder="পূর্ণ নাম" /></div>
+          <div class="field"><label>Username *</label><input id="uUser" required placeholder="username" /></div>
+          <div class="field"><label>Email *</label><input id="uEmail" type="email" required placeholder="mail@example.com" /></div>
+          <div class="field">
+            <label>Role *</label>
+            <select id="uRole">
+              <option>Operator</option>
+              <option>Admin</option>
+              <option>Designer</option>
+              <option>e-Specialist</option>
+              <option>Accounts</option>
+              <option>Verifier</option>
+              <option>Premium Customer</option>
+              <option>Super Admin</option>
+            </select>
+          </div>
+          <div class="field"><label>Password *</label><input id="uPass" type="text" required placeholder="পাসওয়ার্ড" /></div>
+        </div>
+        <button type="submit" class="btn">Create Account</button>
+        <div id="userCreateMsg" class="msg"></div>
+      </form>
 
-    window.addManualCustomerJob = function () {
-      const name = prompt('কাস্টমারের নাম:');
-      if (!name) return;
-      const mobile = prompt('মোবাইল নম্বর:') || '';
-      const service = prompt('কাজের বিবরণ / সার্ভিস:') || 'General Service';
-      const total = Math.max(0, Number(prompt('টোটাল কত টাকার কাজ (৳):', '0')) || 0);
-      const paid = Math.max(0, Number(prompt('কাস্টমার কত টাকা দিছে (৳):', '0')) || 0);
-      const due = Math.max(0, total - paid);
+      <h3 style="margin-bottom:8px;">Active / Inactive Accounts</h3>
+      <div class="table-wrap" style="margin-bottom:18px;">
+        <table>
+          <thead><tr><th>Username</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="usersTableBody"><tr><td colspan="6">লোড হচ্ছে...</td></tr></tbody>
+        </table>
+      </div>
 
-      const rec = {
-        ticketNo: 'TPH-' + String(Math.floor(10000 + Math.random() * 90000)),
-        name, mobile, service,
-        total, paid, due,
-        status: 'Submitted',
-        approved: false,
-        approvedBy: ''
-      };
-      allRecords.unshift(rec);
-      localStorage.setItem(LOCAL_APPS_KEY, JSON.stringify(allRecords));
-      renderCustomerManagement();
-      setMsg('cmMsg', `${rec.ticketNo} যুক্ত হয়েছে — Total: ৳${total}, Paid: ৳${paid}, Due: ৳${due}`, false);
-    };
+      <h3 style="margin-bottom:8px;">Password Reset Requests</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Identifier</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="resetTableBody"><tr><td colspan="5">কোনো Pending রিকোয়েস্ট নেই।</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
 
-    window.editBillAndApprove = async function (idx) {
-      const rec = allRecords[idx];
-      if (!rec) return;
-      const cur = normalizeMoney(rec);
-      const tIn = prompt(`${rec.ticketNo} — টোটাল কত টাকার কাজ (৳):`, String(cur.total));
-      if (tIn === null) return;
-      const pIn = prompt(`${rec.ticketNo} — কাস্টমার কত টাকা দিছে (৳):`, String(cur.paid));
-      if (pIn === null) return;
+  <!-- TAB 4: HOME DESK / NOTICES -->
+  <div id="tab-home" class="admin-tab-panel">
+    <h3 style="margin-bottom:8px;">হোম পেজ নোটিশ বোর্ড (সর্বোচ্চ ৬টি)</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">প্রতি লাইনে একটি করে নোটিশ লিখুন এবং Save Notices দিন।</p>
+    <div class="field">
+      <textarea id="noticesTextarea" rows="6" placeholder="যেমন: আজকে দুপুর ২টা থেকে বিকাল ৪টা পর্যন্ত সার্ভার মেইনটেনেন্স চলবে।"></textarea>
+    </div>
+    <button type="button" class="btn" onclick="saveNotices()">Save Notices</button>
+    <div id="noticeMsg" class="msg"></div>
+  </div>
 
-      const total = Math.max(0, Number(tIn) || 0);
-      const paid = Math.max(0, Number(pIn) || 0);
-      const due = Math.max(0, total - paid);
-      const approver = (session && (session.email || session.username || session.name)) || role;
+  <!-- TAB 5: CALCULATOR -->
+  <div id="tab-calculator" class="admin-tab-panel">
+    <h3 style="margin-bottom:10px;">Quick Billing Calculator</h3>
+    <div class="grid-2" style="max-width:520px;">
+      <div class="field"><label>সংখ্যা / পরিমাণ (Qty)</label><input id="calcQty" type="number" value="1" oninput="runCalc()" /></div>
+      <div class="field"><label>দর (Rate ৳)</label><input id="calcRate" type="number" value="0" oninput="runCalc()" /></div>
+      <div class="field"><label>অতিরিক্ত চার্জ (৳)</label><input id="calcExtra" type="number" value="0" oninput="runCalc()" /></div>
+      <div class="field"><label>ছাড় / Discount (৳)</label><input id="calcDisc" type="number" value="0" oninput="runCalc()" /></div>
+    </div>
+    <div style="margin-top:10px;padding:12px;border-radius:10px;background:#f0fdfa;border:1px solid #99f6e4;max-width:520px;font-size:16px;font-weight:700;color:var(--primary);">
+      মোট হিসাব: ৳<span id="calcResult">0</span>
+    </div>
+  </div>
 
-      rec.total = total; rec.amountTotal = total;
-      rec.paid = paid; rec.amountPaid = paid;
-      rec.due = due; rec.amountDue = due;
-      rec.approved = true; rec.connected = true;
-      rec.approvedBy = approver; rec.connectedBy = approver;
-      if (!rec.status || rec.status === 'Submitted') rec.status = 'প্রক্রিয়াধীন';
+  <!-- TAB 6: LOGS -->
+  <div id="tab-logs" class="admin-tab-panel">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Time</th><th>Name</th><th>Email</th><th>Role</th><th>Action</th><th>Details</th><th>Device</th></tr></thead>
+        <tbody id="logsTableBody"><tr><td colspan="7">লগ লোড হচ্ছে...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</main>
 
-      localStorage.setItem(LOCAL_APPS_KEY, JSON.stringify(allRecords));
-      renderCustomerManagement();
-      setMsg('cmMsg', `${rec.ticketNo} আপডেট হয়েছে — Total ৳${total}, Paid ৳${paid}, Due ৳${due} (✓ ${approver})`, false);
+<!-- Floating Messenger -->
+<button type="button" class="fab-msg" onclick="toggleMessenger()">💬 Messages</button>
+<div class="msg-drawer" id="msgDrawer">
+  <div class="msg-drawer-head">
+    <span>Team Messenger</span>
+    <button type="button" style="background:none;border:none;color:#fff;font-size:16px;cursor:pointer;" onclick="toggleMessenger()">✕</button>
+  </div>
+  <div class="msg-drawer-body" id="msgFeed">
+    <div class="chat-bubble">কোনো নতুন মেসেজ নেই।</div>
+  </div>
+  <form class="msg-drawer-foot" onsubmit="sendTeamMessage(event)">
+    <input id="msgTarget" placeholder="Target (ALL বা ইমেইল)" value="ALL" />
+    <textarea id="msgText" rows="2" placeholder="মেসেজ লিখুন..." required></textarea>
+    <button type="submit" class="btn btn-sm">পাঠান</button>
+  </form>
+</div>
 
+<footer>
+  <div class="footer-inner">
+    <div>&copy; ২০২৬ Tech &amp; Print Hub (Graphic Studio)</div>
+    <div>Operated by <strong>Istiake Mahin</strong></div>
+  </div>
+</footer>
+
+<script>
+  const API_URL =
+    window.TPH_BACKEND_URL ||
+    window.TPH_API_URL ||
+    'https://script.google.com/macros/s/AKfycbzbuUO7tBoju7TOjWAI-IzoVRTnslmMvsIaucj-YJMXk5018-yJtI42oMW3K5wCMgrE/exec';
+
+  window.TPH_BACKEND_URL = API_URL;
+  window.TPH_API_URL = API_URL;
+
+  const SESSION_KEYS = ['tph_admin_session_v1', 'tph_admin_session', 'tph_user_session_v1'];
+  const PAYMENT_FLAG_KEY = 'tph_payment_menu_enabled_v1';
+  const NOTIF_READ_KEY = 'tph_notif_last_read_count_v1';
+
+  function readSession() {
+    for (const k of SESSION_KEYS) {
       try {
-        await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'update_application',
-            token: session?.token || '',
-            rowIndex: rec.rowIndex,
-            status: rec.status,
-            total, paid, due,
-            connected: true
-          })
-        });
+        const raw = sessionStorage.getItem(k) || localStorage.getItem(k);
+        if (!raw) continue;
+        const s = JSON.parse(raw);
+        if (!s) continue;
+        if (s.expiresAt && Date.now() > Number(s.expiresAt)) continue;
+        if (s.token || s.email || s.loggedIn) return s;
       } catch (_) {}
-    };
-
-    window.updateStatus = async function (idx, newStatus) {
-      const rec = allRecords[idx];
-      if (!rec) return;
-      rec.status = newStatus;
-      localStorage.setItem(LOCAL_APPS_KEY, JSON.stringify(allRecords));
-      renderCustomerManagement();
-    };
-
-    window.exportCustomerCsv = function () {
-      const header = ['TicketNo', 'Name', 'Mobile', 'Service', 'Total', 'Paid', 'Due', 'Status', 'ApprovedBy'];
-      const rows = allRecords.map(r => {
-        const m = normalizeMoney(r);
-        return [r.ticketNo, r.name, r.mobile, r.service, m.total, m.paid, m.due, r.status, r.approvedBy || '']
-          .map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',');
-      });
-      const blob = new Blob([[header.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'customer-management.csv';
-      a.click();
-    };
-
-    function updateOverviewKpis() {
-      let pending = 0, done = 0, total = 0, paid = 0, due = 0;
-      allRecords.forEach(r => {
-        if (r.status === 'সম্পূর্ণ') done++;
-        else if (r.status !== 'বাতিল') pending++;
-        const m = normalizeMoney(r);
-        total += m.total; paid += m.paid; due += m.due;
-      });
-      const rate = total > 0 ? Math.round((paid / total) * 100) : 0;
-      document.getElementById('ovPending').textContent = pending;
-      document.getElementById('ovDone').textContent = done;
-      document.getElementById('ovTotal').textContent = '৳' + total;
-      document.getElementById('ovPaid').textContent = '৳' + paid;
-      document.getElementById('ovDue').textContent = '৳' + due;
-      document.getElementById('ovRate').textContent = rate + '%';
     }
+    return null;
+  }
 
-    // Notices
-    function renderNotices() {
-      const tbody = document.getElementById('noticesBody');
-      if (!notices.length) {
-        tbody.innerHTML = '<tr><td colspan="4">কোনো নোটিশ নেই।</td></tr>';
+  const session = readSession();
+  if (!session || !session.token) {
+    location.replace('admin-login.html?next=admin.html');
+  }
+
+  const roleNorm = String(session?.category || session?.role || '').trim().toLowerCase();
+  const isSuperAdmin = roleNorm === 'super admin';
+  let allApps = [];
+  let allPayments = [];
+  let currentQrBase64 = '';
+
+  function esc(v) {
+    return String(v ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+
+  function deviceLabel() {
+    const mob = /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'Mobile' : 'Desktop';
+    return `${mob} (${navigator.platform || 'Web'})`;
+  }
+
+  async function apiPost(payload) {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ ...payload, token: session.token, device: deviceLabel() })
+    });
+    return res.json();
+  }
+
+  function setMsg(id, text, type) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.className = 'msg ' + (type || 'ok');
+    el.textContent = text;
+  }
+
+  function initHeader() {
+    document.getElementById('sessionName').textContent = session.name || session.email || 'Admin';
+    document.getElementById('sessionRole').textContent = session.category || session.role || 'Staff';
+    if (isSuperAdmin) {
+      document.getElementById('voterTopLink').style.display = 'inline-flex';
+    } else {
+      document.getElementById('staffContentWrap').style.display = 'none';
+      document.getElementById('superAdminOnlyNote').style.display = 'block';
+    }
+  }
+
+  function updateClock() {
+    const el = document.getElementById('liveClock');
+    if (el) {
+      el.textContent = new Date().toLocaleTimeString('bn-BD', {
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+      });
+    }
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+
+  /* Workspace Open / Close */
+  function openTopic(tabKey, title) {
+    const grid = document.getElementById('mainTopicsGrid');
+    const shell = document.getElementById('subInterfaceShell');
+    const body = document.getElementById('subInterfaceBody');
+    const titleEl = document.getElementById('subInterfaceTitle');
+    const panel = document.getElementById('tab-' + tabKey);
+    if (!panel) return;
+
+    document.querySelectorAll('.admin-tab-panel').forEach(p => p.style.display = 'none');
+    body.appendChild(panel);
+    panel.style.display = 'block';
+    titleEl.textContent = title;
+    grid.style.display = 'none';
+    shell.style.display = 'block';
+
+    if (tabKey === 'staff' && isSuperAdmin) loadUsersAndRequests();
+    if (tabKey === 'logs') loadLogs();
+  }
+
+  function closeTopic() {
+    const grid = document.getElementById('mainTopicsGrid');
+    const shell = document.getElementById('subInterfaceShell');
+    const body = document.getElementById('subInterfaceBody');
+    const activePanel = body.querySelector('.admin-tab-panel');
+    if (activePanel) {
+      activePanel.style.display = 'none';
+      shell.parentNode.insertBefore(activePanel, shell.nextSibling);
+    }
+    shell.style.display = 'none';
+    grid.style.display = 'grid';
+  }
+
+  /* 1. First Interface Live Search */
+  async function globalTicketSearch(e) {
+    e.preventDefault();
+    const q = document.getElementById('globalTicketInput').value.trim();
+    const box = document.getElementById('globalTrackResult');
+    const btn = document.getElementById('globalSearchBtn');
+    if (!q) return;
+
+    btn.disabled = true;
+    box.className = 'live-search-result show';
+    box.textContent = 'খোঁজা হচ্ছে...';
+
+    try {
+      const data = await apiPost({ action: 'track_ticket', query: q });
+      const r = data && data.record;
+      if (!r) {
+        box.className = 'live-search-result show err';
+        box.textContent = 'এই Ticket No বা মোবাইল নম্বরে কোনো আবেদন পাওয়া যায়নি।';
         return;
       }
-      tbody.innerHTML = notices.map((n, i) => `
+      const total = Number(r.amountTotal) || 0;
+      const paid = Number(r.amountPaid) || 0;
+      const due = Math.max(0, total - paid);
+      box.className = 'live-search-result show';
+      box.innerHTML =
+        `<strong>${esc(r.ticketNo)}</strong> — ${esc(r.name)} (${esc(r.mobile)})<br>` +
+        `সার্ভিস: ${esc(r.service)} | স্ট্যাটাস: <strong>${esc(r.status)}</strong> | ` +
+        `Total: ৳${total} | Paid: ৳${paid} | Due: <strong>৳${due}</strong>`;
+    } catch (_) {
+      box.className = 'live-search-result show err';
+      box.textContent = 'সার্ভারের সাথে সংযোগ করা যায়নি।';
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function clearGlobalSearch() {
+    document.getElementById('globalTicketInput').value = '';
+    const box = document.getElementById('globalTrackResult');
+    box.className = 'live-search-result';
+    box.textContent = '';
+  }
+
+  /* Load Dashboard */
+  async function loadDashboard() {
+    try {
+      const data = await apiPost({ action: 'get_dashboard_data' });
+      if (!data.ok) return;
+      allApps = Array.isArray(data.applications) ? data.applications : [];
+      allPayments = Array.isArray(data.payments) ? data.payments : [];
+
+      let paidSum = 0, dueSum = 0, pendingCount = 0;
+      allApps.forEach(a => {
+        paidSum += Number(a.paid) || 0;
+        dueSum += Number(a.due) || 0;
+        if (!['Completed', 'Cancelled'].includes(a.status)) pendingCount++;
+      });
+
+      document.getElementById('kpiTotal').textContent = allApps.length;
+      document.getElementById('kpiPending').textContent = pendingCount;
+      document.getElementById('kpiPaid').textContent = '৳' + paidSum;
+      document.getElementById('kpiDue').textContent = '৳' + dueSum;
+
+      renderApplicationsTable();
+      renderPaymentsTable();
+
+      if (Array.isArray(data.notices)) {
+        document.getElementById('noticesTextarea').value = data.notices.map(n => typeof n === 'string' ? n : (n.text || '')).join('\n');
+      }
+
+      if (data.paymentConfig) {
+        const p = data.paymentConfig;
+        document.getElementById('payBkash').value = p.bkash || '';
+        document.getElementById('payNagad').value = p.nagad || '';
+        document.getElementById('payRocket').value = p.rocket || '';
+        document.getElementById('payUpay').value = p.upay || '';
+        document.getElementById('payQrUrl').value = p.banglaQrUrl || '';
+        document.getElementById('payNote').value = p.note || '';
+        document.getElementById('payEnabledChk').checked = p.enabled !== false;
+        document.getElementById('qrApprovedChk').checked = Boolean(p.qrApproved);
+        if (p.banglaQrUrl) {
+          const img = document.getElementById('qrPreviewImg');
+          img.src = p.banglaQrUrl;
+          img.classList.add('show');
+        }
+        localStorage.setItem(PAYMENT_FLAG_KEY, String(p.enabled !== false));
+      }
+      loadNotifications();
+    } catch (_) {}
+  }
+
+  /* 2. Customer Management Live Filter & Update */
+  function renderApplicationsTable() {
+    const q = (document.getElementById('custSearchInput').value || '').trim().toLowerCase();
+    const stFilter = document.getElementById('custStatusFilter').value;
+    const tbody = document.getElementById('appsTableBody');
+
+    const rows = allApps.filter(a => {
+      if (stFilter && a.status !== stFilter) return false;
+      if (!q) return true;
+      return `${a.ticketNo} ${a.name} ${a.mobile} ${a.service}`.toLowerCase().includes(q);
+    });
+
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="9">কোনো আবেদন পাওয়া যায়নি।</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = rows.map(a => {
+      const cls = a.status === 'Completed' ? 'pill-ok' : a.status === 'Cancelled' ? 'pill-bad' : 'pill-warn';
+      return `
         <tr>
-          <td><strong>${esc(n.title)}</strong><br><small style="color:var(--muted);">${esc(n.body)}</small></td>
-          <td>${esc(n.type || 'Info')}</td>
-          <td><span class="status-tag ${n.active !== false ? 'tag-ok' : 'tag-warn'}">${n.active !== false ? 'Active' : 'Hidden'}</span></td>
-          <td style="display:flex;gap:6px;">
-            <button type="button" class="btn btn-sm btn-outline" onclick="toggleNotice(${i})">${n.active !== false ? 'Hide' : 'Show'}</button>
-            <button type="button" class="btn btn-sm btn-danger" onclick="deleteNotice(${i})">Delete</button>
-          </td>
+          <td><strong>${esc(a.ticketNo)}</strong></td>
+          <td>${esc(a.name)}<br><small style="color:var(--muted)">${esc(a.mobile)}</small></td>
+          <td>${esc(a.service)}</td>
+          <td><span class="pill ${cls}">${esc(a.status)}</span></td>
+          <td>৳${Number(a.total) || 0}</td>
+          <td>৳${Number(a.paid) || 0}</td>
+          <td><strong>৳${Number(a.due) || 0}</strong></td>
+          <td>${a.connected ? '✓' : '—'}${isSuperAdmin && a.connectedBy ? `<br><small>${esc(a.connectedBy)}</small>` : ''}</td>
+          <td><button type="button" class="btn btn-sm" onclick="editApplication(${a.rowIndex})">Update</button></td>
         </tr>
-      `).join('');
+      `;
+    }).join('');
+  }
+
+  async function editApplication(rowIndex) {
+    const app = allApps.find(x => x.rowIndex === rowIndex);
+    if (!app) return;
+    const status = prompt('Status লিখুন (Submitted / Processing / Completed / Cancelled):', app.status || 'Submitted');
+    if (status === null) return;
+    const total = prompt('মোট বিল (Total ৳):', String(app.total || 0));
+    if (total === null) return;
+    const paid = prompt('জমা (Paid ৳):', String(app.paid || 0));
+    if (paid === null) return;
+
+    const data = await apiPost({
+      action: 'update_application',
+      rowIndex,
+      status: status.trim() || app.status,
+      total: Number(total) || 0,
+      paid: Number(paid) || 0,
+      connected: true
+    });
+    if (data.ok) {
+      setMsg('appsMsg', `আপডেট সফল! বকেয়া (Due): ৳${data.due}`, 'ok');
+      loadDashboard();
+    } else {
+      setMsg('appsMsg', data.error || 'আপডেট ব্যর্থ হয়েছে।', 'err');
     }
+  }
 
-    window.addNotice = function () {
-      const title = document.getElementById('ntTitle').value.trim();
-      const body = document.getElementById('ntBody').value.trim();
-      const type = document.getElementById('ntType').value;
-      if (!title) return;
-      notices.unshift({ title, body, type, active: true });
-      if (notices.length > 6) notices = notices.slice(0, 6);
-      localStorage.setItem(LOCAL_NOTICES_KEY, JSON.stringify(notices));
-      document.getElementById('ntTitle').value = '';
-      document.getElementById('ntBody').value = '';
-      renderNotices();
-    };
-    window.toggleNotice = function (i) {
-      notices[i].active = notices[i].active === false;
-      localStorage.setItem(LOCAL_NOTICES_KEY, JSON.stringify(notices));
-      renderNotices();
-    };
-    window.deleteNotice = function (i) {
-      notices.splice(i, 1);
-      localStorage.setItem(LOCAL_NOTICES_KEY, JSON.stringify(notices));
-      renderNotices();
-    };
+  function exportAppsCsv() {
+    const header = ['Ticket No', 'Name', 'Mobile', 'Service', 'Status', 'Total', 'Paid', 'Due'];
+    const lines = [header.join(',')].concat(allApps.map(a => [
+      a.ticketNo, a.name, a.mobile, a.service, a.status, a.total, a.paid, a.due
+    ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')));
+    const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'tph-applications.csv';
+    a.click();
+  }
 
-    // Govt Sites
-    const DEFAULT_GOVT_SITES = [
-      { name: 'NID Server (Bangladesh)', url: 'https://services.nidw.gov.bd/' },
-      { name: 'Birth Registration (BDRIS)', url: 'https://everify.bdris.gov.bd/' },
-      { name: 'e-Passport Portal', url: 'https://www.epassport.gov.bd/' },
-      { name: 'Land Tax Portal', url: 'https://ldtax.gov.bd/' }
-    ];
-    function renderGovtSites() {
-      let custom = [];
-      try { custom = JSON.parse(localStorage.getItem(LOCAL_SITES_KEY) || '[]'); } catch (_) {}
-      const list = [...DEFAULT_GOVT_SITES, ...custom];
-      document.getElementById('govtSitesGrid').innerHTML = list.map(s =>
-        `<a class="site-card" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} ↗</a>`
-      ).join('');
+  /* Payments & Bangla QR */
+  function renderPaymentsTable() {
+    const tbody = document.getElementById('paymentsTableBody');
+    if (!allPayments.length) {
+      tbody.innerHTML = '<tr><td colspan="7">কোনো পেমেন্ট রেকর্ড নেই।</td></tr>';
+      return;
     }
-    window.addCustomGovtSite = function () {
-      const name = document.getElementById('customSiteName').value.trim();
-      const url = document.getElementById('customSiteUrl').value.trim();
-      if (!name || !url) return;
-      let custom = [];
-      try { custom = JSON.parse(localStorage.getItem(LOCAL_SITES_KEY) || '[]'); } catch (_) {}
-      custom.push({ name, url });
-      localStorage.setItem(LOCAL_SITES_KEY, JSON.stringify(custom));
-      document.getElementById('customSiteName').value = '';
-      document.getElementById('customSiteUrl').value = '';
-      renderGovtSites();
-    };
+    tbody.innerHTML = allPayments.map(p => `
+      <tr>
+        <td><strong>${esc(p.ticketNo)}</strong></td>
+        <td>${esc(p.name)}<br><small>${esc(p.mobile)}</small></td>
+        <td>${esc(p.method)}</td>
+        <td>৳${Number(p.amount) || 0}</td>
+        <td>${esc(p.trxId)}</td>
+        <td><span class="pill ${p.status === 'Confirmed' ? 'pill-ok' : 'pill-warn'}">${esc(p.status)}</span></td>
+        <td>
+          ${p.status === 'Pending' && isSuperAdmin
+            ? `<button type="button" class="btn btn-sm" onclick="confirmPayment(${p.rowIndex})">Confirm</button>`
+            : '—'}
+        </td>
+      </tr>
+    `).join('');
+  }
 
-    // Calculator
-    window.calcInput = function (v) {
-      const d = document.getElementById('calcDisplay');
-      d.value = d.value === '0' ? v : d.value + v;
-    };
-    window.calcClear = function () { document.getElementById('calcDisplay').value = '0'; };
-    window.calcEval = function () {
-      const d = document.getElementById('calcDisplay');
-      try { d.value = String(Function('"use strict";return (' + d.value + ')')()); }
-      catch (_) { d.value = 'Error'; }
-    };
+  async function confirmPayment(rowIndex) {
+    const p = allPayments.find(x => x.rowIndex === rowIndex);
+    if (!p || !confirm(`${p.ticketNo} - ৳${p.amount} পেমেন্ট কনফার্ম করবেন?`)) return;
+    const data = await apiPost({
+      action: 'confirm_payment',
+      paymentRowIndex: rowIndex,
+      ticketNo: p.ticketNo,
+      amount: p.amount,
+      trxId: p.trxId
+    });
+    if (data.ok) loadDashboard();
+    else alert(data.error || 'কনফার্ম করা যায়নি।');
+  }
 
-    // Payment Gate
-    window.savePaymentSettings = function () {
-      if (!document.getElementById('qrApprovedCheck').checked) {
-        setMsg('payMsg', 'আগে Admin Permission Approved চেকবক্সে টিক দিন।', true);
-        return;
-      }
-      setMsg('payMsg', 'Payment ও Bangla QR সেটিংস সফলভাবে সেভ হয়েছে।', false);
+  function handleQrFile(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      currentQrBase64 = reader.result;
+      const img = document.getElementById('qrPreviewImg');
+      img.src = currentQrBase64;
+      img.classList.add('show');
     };
-    window.unpublishQr = function () {
-      document.getElementById('payEnabled').value = 'false';
-      document.getElementById('qrApprovedCheck').checked = false;
-      setMsg('payMsg', 'Bangla QR ও Payment মেনু বন্ধ (Unpublish) করা হয়েছে।', false);
-    };
+    reader.readAsDataURL(file);
+  }
 
-    // Popover & Messenger
-    window.toggleNotifPopover = function () {
-      document.getElementById('notifPopover').classList.toggle('open');
-    };
-    window.toggleMsgDrawer = function () {
-      document.getElementById('msgDrawer').classList.toggle('open');
-    };
-    window.sendTeamMsg = function () {
-      const inp = document.getElementById('msgInput');
-      const txt = inp.value.trim();
-      if (!txt) return;
-      teamMsgs.push({ from: session?.name || role, text: txt, time: new Date().toLocaleTimeString('bn-BD') });
-      localStorage.setItem(LOCAL_MSGS_KEY, JSON.stringify(teamMsgs));
-      inp.value = '';
-      renderMsgs();
-    };
-    function renderMsgs() {
-      document.getElementById('msgThread').innerHTML = teamMsgs.map(m =>
-        `<div style="margin-bottom:8px;padding:8px 10px;background:#f1f5f9;border-radius:8px;font-size:0.84rem;">
-          <strong>${esc(m.from)}</strong> <small style="color:var(--muted);">(${esc(m.time)})</small>
-          <div>${esc(m.text)}</div>
-        </div>`
-      ).join('');
+  async function savePaymentConfig(publishQr) {
+    if (!isSuperAdmin) {
+      setMsg('payCfgMsg', 'শুধুমাত্র Super Admin পেমেন্ট ও QR সেটিংস পরিবর্তন করতে পারবেন।', 'err');
+      return;
     }
-
-    // Account & Form stubs
-    window.createStaffAccount = function () { setMsg('staffMsg', 'Account Create রিকোয়েস্ট ব্যাকএন্ডে পাঠানো হয়েছে।', false); };
-    window.saveFormMeta = function () { setMsg('fbMsg', 'Form Builder সেটিংস সেভ হয়েছে।', false); };
-    window.saveDeskNote = function () { localStorage.setItem('tph_home_desk_note', document.getElementById('homeDeskNote').value); };
-
-    // Sync
-    window.syncAllData = async function () {
-      try { allRecords = JSON.parse(localStorage.getItem(LOCAL_APPS_KEY) || '[]'); } catch (_) { allRecords = []; }
-      try { notices = JSON.parse(localStorage.getItem(LOCAL_NOTICES_KEY) || '[]'); } catch (_) { notices = []; }
-      try { teamMsgs = JSON.parse(localStorage.getItem(LOCAL_MSGS_KEY) || '[]'); } catch (_) { teamMsgs = []; }
-      document.getElementById('homeDeskNote').value = localStorage.getItem('tph_home_desk_note') || '';
-
-      renderCustomerManagement();
-      renderNotices();
-      renderGovtSites();
-      renderMsgs();
-
-      if (session && session.token) {
-        try {
-          const res = await fetch(API_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'get_dashboard_data', token: session.token })
-          });
-          const data = await res.json();
-          if (data && data.ok && Array.isArray(data.applications)) {
-            allRecords = data.applications;
-            localStorage.setItem(LOCAL_APPS_KEY, JSON.stringify(allRecords));
-            renderCustomerManagement();
-          }
-        } catch (_) {}
-      }
+    const qrApproved = publishQr && document.getElementById('qrApprovedChk').checked;
+    const cfg = {
+      enabled: document.getElementById('payEnabledChk').checked,
+      bkash: document.getElementById('payBkash').value.trim(),
+      nagad: document.getElementById('payNagad').value.trim(),
+      rocket: document.getElementById('payRocket').value.trim(),
+      upay: document.getElementById('payUpay').value.trim(),
+      banglaQrUrl: qrApproved ? (document.getElementById('payQrUrl').value.trim() || currentQrBase64) : '',
+      qrApproved,
+      note: document.getElementById('payNote').value.trim()
     };
+    const data = await apiPost({ action: 'save_payment_config', paymentConfig: cfg });
+    if (data.ok) {
+      localStorage.setItem(PAYMENT_FLAG_KEY, String(cfg.enabled));
+      setMsg('payCfgMsg', qrApproved ? 'পেমেন্ট সেটিংস ও Bangla QR পোস্ট হয়েছে!' : 'সেটিংস সেভ হয়েছে (QR আনপাবলিশড)।', 'ok');
+    } else {
+      setMsg('payCfgMsg', data.error || 'সেভ ব্যর্থ হয়েছে।', 'err');
+    }
+  }
 
-    syncAllData();
-  </script>
-  <script src="admin-bar.js?v=20261223"></script>
+  /* Users & Password Reset */
+  async function loadUsersAndRequests() {
+    const data = await apiPost({ action: 'get_users_and_requests' });
+    if (!data.ok) return;
+    document.getElementById('usersTableBody').innerHTML = (data.users || []).map(u => `
+      <tr>
+        <td>${esc(u.username)}</td>
+        <td>${esc(u.name)}</td>
+        <td>${esc(u.email)}</td>
+        <td>${esc(u.role)}</td>
+        <td><span class="pill ${u.status === 'Active' ? 'pill-ok' : 'pill-bad'}">${esc(u.status)}</span></td>
+        <td>
+          <button type="button" class="btn btn-sm btn-outline" onclick="toggleUser(${u.rowIndex}, '${u.status === 'Active' ? 'Inactive' : 'Active'}')">
+            ${u.status === 'Active' ? 'Disable' : 'Enable'}
+          </button>
+        </td>
+      </tr>
+    `).join('');
+
+    const reqs = data.requests || [];
+    document.getElementById('resetTableBody').innerHTML = reqs.length
+      ? reqs.map(r => `
+        <tr>
+          <td>${esc(r.id)}</td>
+          <td>${esc(r.identifier)}</td>
+          <td>${esc(r.reason)}</td>
+          <td><span class="pill pill-warn">${esc(r.status)}</span></td>
+          <td><button type="button" class="btn btn-sm" onclick="approveReset(${r.rowIndex}, '${esc(r.identifier)}')">Set Password</button></td>
+        </tr>
+      `).join('')
+      : '<tr><td colspan="5">কোনো Pending রিকোয়েস্ট নেই।</td></tr>';
+  }
+
+  async function createNewUser(e) {
+    e.preventDefault();
+    const data = await apiPost({
+      action: 'create_user',
+      name: document.getElementById('uName').value.trim(),
+      username: document.getElementById('uUser').value.trim(),
+      email: document.getElementById('uEmail').value.trim(),
+      role: document.getElementById('uRole').value,
+      password: document.getElementById('uPass').value
+    });
+    if (data.ok) {
+      setMsg('userCreateMsg', 'নতুন অ্যাকাউন্ট তৈরি হয়েছে!', 'ok');
+      e.target.reset();
+      loadUsersAndRequests();
+    } else {
+      setMsg('userCreateMsg', data.error || 'অ্যাকাউন্ট তৈরি করা যায়নি।', 'err');
+    }
+  }
+
+  async function toggleUser(rowIndex, status) {
+    await apiPost({ action: 'toggle_user_status', rowIndex, status });
+    loadUsersAndRequests();
+  }
+
+  async function approveReset(reqRowIndex, identifier) {
+    const newPass = prompt(`${identifier} এর জন্য নতুন পাসওয়ার্ড দিন:`);
+    if (!newPass) return;
+    await apiPost({ action: 'set_user_password', identifier, newPassword: newPass, requestRowIndex: reqRowIndex });
+    loadUsersAndRequests();
+  }
+
+  /* Notices */
+  async function saveNotices() {
+    const list = document.getElementById('noticesTextarea').value
+      .split('\n').map(s => s.trim()).filter(Boolean).slice(0, 6);
+    const data = await apiPost({ action: 'save_notices', notices: list });
+    setMsg('noticeMsg', data.ok ? 'নোটিশ বোর্ড আপডেট হয়েছে!' : (data.error || 'ব্যর্থ'), data.ok ? 'ok' : 'err');
+  }
+
+  /* Calculator */
+  function runCalc() {
+    const q = Number(document.getElementById('calcQty').value) || 0;
+    const r = Number(document.getElementById('calcRate').value) || 0;
+    const e = Number(document.getElementById('calcExtra').value) || 0;
+    const d = Number(document.getElementById('calcDisc').value) || 0;
+    document.getElementById('calcResult').textContent = Math.max(0, (q * r) + e - d);
+  }
+
+  /* Logs */
+  async function loadLogs() {
+    const data = await apiPost({ action: 'get_logs' });
+    const rows = data.logs || [];
+    document.getElementById('logsTableBody').innerHTML = rows.length
+      ? rows.map(l => `
+        <tr>
+          <td><small>${esc(new Date(l.timestamp).toLocaleString('bn-BD'))}</small></td>
+          <td>${esc(l.name)}</td>
+          <td>${esc(l.email)}</td>
+          <td>${esc(l.role)}</td>
+          <td><strong>${esc(l.action)}</strong></td>
+          <td>${esc(l.details)}</td>
+          <td>${esc(l.device)}</td>
+        </tr>
+      `).join('')
+      : '<tr><td colspan="7">কোনো লগ নেই।</td></tr>';
+  }
+
+  /* Notifications & Messenger */
+  async function loadNotifications() {
+    const data = await apiPost({ action: 'get_notifications' });
+    const list = data.notifications || [];
+    const seen = Number(localStorage.getItem(NOTIF_READ_KEY) || 0);
+    const unread = Math.max(0, list.length - seen);
+
+    const badge = document.getElementById('notifBadge');
+    badge.textContent = unread;
+    badge.classList.toggle('show', unread > 0);
+
+    document.getElementById('notifList').innerHTML = list.length
+      ? list.map(n => `
+        <div class="notif-item">
+          <strong>${esc(n.title)}</strong>
+          <div>${esc(n.message)}</div>
+          <small>${esc(n.target)} • ${esc(new Date(n.timestamp).toLocaleString('bn-BD'))}</small>
+        </div>
+      `).join('')
+      : '<div class="notif-item">কোনো নোটিফিকেশন নেই।</div>';
+
+    document.getElementById('msgFeed').innerHTML = list.length
+      ? list.slice(0, 15).map(n => `
+        <div class="chat-bubble">
+          <strong>${esc(n.title)}:</strong> ${esc(n.message)}
+          <small>To: ${esc(n.target)}</small>
+        </div>
+      `).join('')
+      : '<div class="chat-bubble">কোনো নতুন মেসেজ নেই।</div>';
+  }
+
+  function markAllNotifsRead() {
+    const count = document.querySelectorAll('#notifList .notif-item').length;
+    localStorage.setItem(NOTIF_READ_KEY, String(count));
+    document.getElementById('notifBadge').classList.remove('show');
+  }
+
+  document.getElementById('notifBellBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    document.getElementById('notifDropdown').classList.toggle('open');
+  });
+  document.addEventListener('click', (e) => {
+    const dd = document.getElementById('notifDropdown');
+    if (dd.classList.contains('open') && !e.target.closest('.notif-wrap')) dd.classList.remove('open');
+  });
+
+  function toggleMessenger() {
+    document.getElementById('msgDrawer').classList.toggle('open');
+  }
+
+  async function sendTeamMessage(e) {
+    e.preventDefault();
+    const target = document.getElementById('msgTarget').value.trim() || 'ALL';
+    const message = document.getElementById('msgText').value.trim();
+    if (!message) return;
+    await apiPost({ action: 'send_message', targetEmail: target, title: session.name || 'Staff', message });
+    document.getElementById('msgText').value = '';
+    loadNotifications();
+  }
+
+  initHeader();
+  loadDashboard();
+</script>
+<script src="admin-bar.js?v=20261223"></script>
 </body>
 </html>
