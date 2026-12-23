@@ -1,830 +1,251 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Digital e-Service | Tech &amp; Print Hub</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --navy: #0f172a;
-            --navy-light: #1e293b;
-            --accent: #0f766e;
-            --accent-hover: #0d9488;
-            --bg: #f8fafc;
-            --card: #ffffff;
-            --text: #0f172a;
-            --muted: #475569;
-            --border: #e2e8f0;
-            --wa: #25d366;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Inter', 'Hind Siliguri', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-            min-height: 100dvh;
-            display: flex;
-            flex-direction: column;
-            line-height: 1.45;
-            overflow-x: hidden;
-        }
-        header {
-            background: var(--navy);
-            color: #fff;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
-            flex-shrink: 0;
-        }
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 16px;
-            height: 68px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-        .brand { text-decoration: none; color: #fff; display: flex; flex-direction: column; flex-shrink: 0; }
-        .brand-title { font-size: 1.2rem; font-weight: 700; line-height: 1.15; }
-        .brand-sub { font-size: 0.74rem; color: #94a3b8; }
-        .nav-links { display: flex; align-items: center; gap: 6px; list-style: none; margin-left: auto; }
-        .nav-links a {
-            color: #cbd5e1;
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            padding: 8px 12px;
-            border-radius: 6px;
-            white-space: nowrap;
-        }
-        .nav-links a:hover { color: #fff; background: var(--navy-light); }
-        .nav-links a.active { color: #fff; background: var(--accent); }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital e-Service — Tech &amp; Print Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #64748b;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Hind Siliguri', sans-serif; }
+    body { background: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100vh; }
 
-        /* admin-bar.js order: Profile (G) first, 3-dot menu second */
-        .tph-dots-wrap {
-            display: inline-flex !important;
-            flex-direction: row !important;
-            align-items: center !important;
-            gap: 8px !important;
-            margin-left: auto !important;
-            flex-shrink: 0;
-            position: relative;
-            z-index: 1200;
-        }
-        .tph-avatar-btn {
-            order: 1 !important;
-            display: inline-flex !important;
-        }
-        .tph-dots-btn {
-            order: 2 !important;
-            display: inline-flex !important;
-        }
-        .tph-dots-menu {
-            z-index: 2500 !important;
-        }
+    header { background: var(--primary); color: #fff; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+    .nav-container { max-width: 1160px; margin: auto; padding: 0 16px; min-height: 58px; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: relative; }
+    .brand { display: flex; flex-direction: column; text-decoration: none; color: #fff; flex-shrink: 0; }
+    .brand h1 { font-size: 19px; font-weight: 700; line-height: 1.1; }
+    .brand span { font-size: 10.5px; color: #cbd5e1; margin-top: 1px; }
+    .nav-links { display: flex; gap: 6px; align-items: center; list-style: none; flex-wrap: nowrap; margin-left: auto; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 13px; padding: 5px 10px; border-radius: 6px; white-space: nowrap; }
+    .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.15); color: #fff; }
 
-        main {
-            flex: 1;
-            max-width: 1200px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 14px 16px 24px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            min-height: 0;
-        }
+    main { flex: 1; max-width: 1160px; width: 100%; margin: 20px auto 40px; padding: 0 16px; display: flex; flex-direction: column; gap: 16px; }
+    .head-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .head-card h2 { font-size: 19px; color: var(--primary); }
+    .head-card p { font-size: 13px; color: var(--muted); }
 
-        .admin-toolbar {
-            display: none;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-            background: #ecfdf5;
-            border: 1px solid #a7f3d0;
-            color: #065f46;
-            padding: 8px 12px;
-            border-radius: 10px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            flex-shrink: 0;
-        }
-        .admin-toolbar.visible { display: flex; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .srv-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .srv-card h3 { font-size: 15px; color: var(--primary); }
+    .srv-card p { font-size: 12.5px; color: var(--muted); flex: 1; }
+    .srv-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 700; color: var(--accent); }
 
-        .top-display-banner {
-            position: relative;
-            width: 100%;
-            height: 108px;
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid var(--border);
-            background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%);
-            box-shadow: 0 4px 14px rgba(15,23,42,0.06);
-            flex-shrink: 0;
-        }
-        .top-display-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .top-display-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to right, rgba(15,23,42,0.74), rgba(15,23,42,0.22));
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 12px 18px;
-            color: #fff;
-        }
-        .top-display-overlay strong { font-size: 1rem; display: block; }
-        .top-display-overlay span { font-size: 0.8rem; color: #e2e8f0; }
+    .btn { background: var(--accent); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-dark { background: var(--primary); }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--border); }
 
-        .cat-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 8px;
-            flex: 1;
-            min-height: 0;
-            align-content: stretch;
-        }
-        .cat-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 8px 10px;
-            box-shadow: 0 1px 4px rgba(15,23,42,0.04);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-            transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
-            min-height: 0;
-        }
-        .cat-card:hover { transform: translateY(-1px); border-color: var(--accent); box-shadow: 0 6px 14px rgba(15,23,42,0.08); }
-        .logo-badge {
-            width: 30px;
-            height: 30px;
-            border-radius: 8px;
-            background: linear-gradient(135deg, rgba(15,118,110,0.16), rgba(15,23,42,0.06));
-            color: var(--accent);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid rgba(15,118,110,0.22);
-            font-weight: 700;
-            font-size: 0.76rem;
-            flex-shrink: 0;
-        }
-        .cat-name {
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: var(--navy);
-            line-height: 1.2;
-            text-align: left;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
+    .order-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .order-card h3 { font-size: 16px; color: var(--primary); margin-bottom: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .field label { font-size: 12px; font-weight: 700; color: #334155; }
+    .field input, .field select, .field textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; background: #fff; }
 
-        .detail-view { display: none; flex: 1; min-height: 0; flex-direction: column; gap: 10px; }
-        .detail-view.active { display: flex; }
-        .detail-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 10px 14px;
-            flex-shrink: 0;
-        }
-        .detail-title-wrap { display: flex; align-items: center; gap: 10px; }
-        .detail-title-wrap h2 { font-size: 1.08rem; color: var(--navy); }
+    .msg-ok { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; font-size: 13px; font-weight: 600; }
+    .msg-err { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; font-size: 13px; font-weight: 600; }
 
-        .sub-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; overflow-y: auto; padding-right: 2px; }
-        .sub-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 11px 12px;
-            box-shadow: 0 1px 4px rgba(15,23,42,0.04);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 6px;
-        }
-        .sub-name { font-size: 0.9rem; font-weight: 700; color: var(--navy); }
-        .sub-price { font-size: 0.82rem; font-weight: 700; color: var(--accent); }
-        .sub-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    footer { background: var(--primary); color: #cbd5e1; padding: 11px 16px; font-size: 12.5px; margin-top: auto; }
+    .footer-inner { max-width: 1160px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .footer-inner strong { color: #2dd4bf; }
 
-        .admin-price-box { display: none; gap: 4px; align-items: center; flex-wrap: wrap; margin-top: 2px; }
-        body.is-admin .admin-price-box { display: flex; }
-        .admin-price-box input { width: 82px; padding: 4px 6px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.75rem; }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            background: var(--accent);
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            padding: 7px 12px;
-            font-size: 0.84rem;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-        }
-        .btn:hover { background: var(--accent-hover); }
-        .btn-sm { padding: 4px 9px; font-size: 0.74rem; }
-        .btn-outline { background: #fff; color: var(--navy); border: 1px solid #cbd5e1; }
-        .btn-navy { background: var(--navy); color: #fff; }
-        .btn-warn { background: #d97706; color: #fff; }
-        .btn-wa { background: var(--wa); color: #0f172a; }
-
-        .order-panel {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 12px 16px;
-            box-shadow: 0 2px 10px rgba(15,23,42,0.04);
-            flex-shrink: 0;
-        }
-        .order-toggle {
-            width: 100%;
-            background: none;
-            border: none;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            text-align: left;
-            cursor: pointer;
-            padding: 0;
-        }
-        .order-toggle-icon {
-            width: 30px;
-            height: 30px;
-            border-radius: 999px;
-            background: #ecfdf5;
-            color: var(--accent);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.95rem;
-            font-weight: 700;
-            flex-shrink: 0;
-            transition: transform 0.2s ease;
-        }
-        .order-panel.open .order-toggle-icon { transform: rotate(180deg); }
-        .order-collapse { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); max-height: 280px; overflow-y: auto; }
-        .order-panel.open .order-collapse { display: block; }
-
-        .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-        .field { display: flex; flex-direction: column; gap: 4px; }
-        .field.full { grid-column: 1 / -1; }
-        .field label { font-size: 0.82rem; font-weight: 600; color: var(--navy); }
-        .field input, .field select, .field textarea { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 0.88rem; background: #f8fafc; width: 100%; }
-
-        .apply-result { display: none; margin-top: 10px; padding: 8px 12px; border-radius: 8px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 0.84rem; font-weight: 600; }
-        .my-apps-box { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
-        .my-apps-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
-        .my-apps-list { display: grid; gap: 6px; font-size: 0.82rem; }
-        .app-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: #f8fafc; flex-wrap: wrap; }
-        .app-status { padding: 2px 8px; border-radius: 999px; background: #e0f2fe; color: #0369a1; font-size: 0.72rem; font-weight: 700; }
-
-        .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.65); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 2000; }
-        .modal-backdrop.open { display: flex; }
-        .modal-card { background: #fff; width: 100%; max-width: 520px; border-radius: 14px; padding: 18px; }
-
-        footer { background: var(--navy); color: #cbd5e1; padding: 12px 16px; flex-shrink: 0; }
-        .footer-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.82rem; }
-        .footer-right strong { color: #fff; }
-
-        .floating-wa {
-            position: fixed;
-            bottom: 18px;
-            right: 18px;
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: var(--wa);
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            box-shadow: 0 4px 14px rgba(37,211,102,0.45);
-            z-index: 999;
-            font-weight: 700;
-            font-size: 0.82rem;
-        }
-
-        @media (min-width: 1025px) { body { height: 100dvh; overflow: hidden; } }
-        @media (max-width: 1024px) and (min-width: 769px) {
-            .cat-grid { grid-template-columns: repeat(3, 1fr); }
-            .sub-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-        @media (max-width: 768px) {
-            body { height: auto; min-height: 100dvh; overflow-y: auto; }
-            .nav-links { display: none !important; }
-            main { padding: 12px 10px 28px; }
-            .top-display-banner { height: 144px; border-radius: 12px; }
-            .top-display-overlay { padding: 10px 12px; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 6px; }
-            .cat-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-            .cat-card { padding: 11px 9px; }
-            .cat-name { -webkit-line-clamp: unset; overflow: visible; }
-            .sub-grid, .form-grid { grid-template-columns: 1fr; gap: 8px; }
-            .order-collapse { max-height: none; overflow-y: visible; }
-            footer { padding: 14px 12px; }
-            .footer-container { flex-direction: column; text-align: center; font-size: 0.78rem; }
-            .floating-wa { width: 46px; height: 46px; bottom: 14px; right: 14px; }
-        }
-    </style>
+    @media (max-width: 900px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 768px) {
+      .nav-links { display: none !important; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <div class="nav-container" id="mainNavContainer">
-            <a href="index.html" class="brand">
-                <span class="brand-title">Tech &amp; Print Hub</span>
-                <span class="brand-sub">Digital e-Service</span>
-            </a>
+<header>
+  <div class="nav-container">
+    <a href="index.html" class="brand">
+      <h1>Tech &amp; Print Hub</h1>
+      <span>Graphic Studio</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="digital-eservice.html" class="active">Digital e-Service</a></li>
+      <li><a href="design-printing.html">Design &amp; Print</a></li>
+      <li><a href="tools.html">Free Tools</a></li>
+    </ul>
+  </div>
+</header>
 
-            <ul class="nav-links" id="navLinks">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="digital-eservice.html" class="active">Digital e-Service</a></li>
-                <li><a href="design-printing.html">Design &amp; Printing</a></li>
-                <li><a href="tools.html">Free Tools</a></li>
-                <li><a href="apply.html">Application/Tracking</a></li>
-            </ul>
-        </div>
-    </header>
-
-    <main>
-        <div class="admin-toolbar" id="adminToolbar">
-            <span>Admin Control (All Categories Unlocked for Admin Accounts)</span>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-sm" id="openSyncModal">Cloud Sync URL</button>
-                <a href="admin.html" class="btn btn-sm btn-navy">Admin Panel</a>
-            </div>
-        </div>
-
-        <div class="top-display-banner" id="topDisplayBanner">
-            <img
-                id="topBannerImg"
-                src="images/eservice/eservice-banner.jpg?v=20261221"
-                alt="Digital e-Service Display"
-                loading="eager"
-                data-fallbacks='["images/eservice/eservice-banner.jpg","images/eservice/eservice-banner.png","images/eservice/eservice-banner.webp","images/design-printing/poster-01.jpg"]'
-                onerror="handleBannerError(this)"
-            >
-            <div class="top-display-overlay">
-                <div>
-                    <strong>Tech &amp; Print Hub — e-Service Desk</strong>
-                    <span>NID, Passport, Land, Tax, Education ও Job Application সেবা</span>
-                </div>
-                <button type="button" class="btn btn-sm btn-wa" onclick="selectService('')">Apply Now</button>
-            </div>
-        </div>
-
-        <section class="cat-grid" id="catGrid"></section>
-
-        <section class="detail-view" id="detailView">
-            <div class="detail-head">
-                <div class="detail-title-wrap">
-                    <button type="button" class="btn btn-sm btn-outline" onclick="backToCategories()">← সব ক্যাটাগরি</button>
-                    <h2 id="detailTitle"></h2>
-                </div>
-                <a id="detailWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-wa">WhatsApp Support</a>
-            </div>
-            <div class="sub-grid" id="subGrid"></div>
-        </section>
-
-        <section class="order-panel" id="orderPanel">
-            <button type="button" class="order-toggle" id="orderToggleBtn" aria-expanded="false" aria-controls="orderCollapse">
-                <div>
-                    <h2 style="font-size:1.05rem;color:var(--navy);margin-bottom:1px;">Quick Order / Application</h2>
-                    <p style="font-size:0.8rem;color:var(--muted);">যেকোনো সেবা নির্বাচন করে সরাসরি আবেদন জমা দিন অথবা WhatsApp-এ যোগাযোগ করুন।</p>
-                </div>
-                <span class="order-toggle-icon" aria-hidden="true">▾</span>
-            </button>
-
-            <div class="order-collapse" id="orderCollapse">
-                <form class="form-grid" id="quickOrderForm">
-                    <div class="field">
-                        <label for="ordName">আবেদনকারীর নাম</label>
-                        <input type="text" id="ordName" required placeholder="নাম লিখুন">
-                    </div>
-                    <div class="field">
-                        <label for="ordMobile">মোবাইল / WhatsApp</label>
-                        <input type="text" id="ordMobile" required placeholder="01XXXXXXXXX">
-                    </div>
-                    <div class="field">
-                        <label for="ordService">সেবা নির্বাচন</label>
-                        <select id="ordService" required></select>
-                    </div>
-                    <div class="field">
-                        <label for="ordRef">NID / Birth / Application No. (ঐচ্ছিক)</label>
-                        <input type="text" id="ordRef" placeholder="রেফারেন্স নম্বর">
-                    </div>
-                    <div class="field">
-                        <label for="ordUrgency">জরুরি অবস্থা</label>
-                        <select id="ordUrgency">
-                            <option value="Normal">Normal</option>
-                            <option value="Urgent">Urgent</option>
-                        </select>
-                    </div>
-                    <div class="field">
-                        <label for="ordDelivery">ডেলিভারি মাধ্যম</label>
-                        <select id="ordDelivery">
-                            <option value="PDF / Online">PDF / Online</option>
-                            <option value="Print Copy">Print Copy</option>
-                        </select>
-                    </div>
-                    <div class="field full">
-                        <label for="ordNote">বিস্তারিত তথ্য</label>
-                        <textarea id="ordNote" rows="2" placeholder="সংশোধনের তথ্য, ভ্রমণের তারিখ বা প্রয়োজনীয় নোট..."></textarea>
-                    </div>
-                </form>
-
-                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-                    <button type="button" class="btn" onclick="submitApplication()">Submit Application</button>
-                    <button type="button" class="btn btn-wa" onclick="sendWhatsApp()">WhatsApp Inquiry</button>
-                    <button type="button" class="btn btn-outline" onclick="sendEmail()">Send via Email</button>
-                </div>
-
-                <div class="apply-result" id="applyResult"></div>
-
-                <div class="my-apps-box">
-                    <div class="my-apps-head">
-                        <strong style="font-size:0.88rem;color:var(--navy);">আমার সাম্প্রতিক আবেদন (Tracking)</strong>
-                        <a href="apply.html" class="btn btn-sm btn-outline">Full Tracking Page</a>
-                    </div>
-                    <div class="my-apps-list" id="myAppsList"></div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <div class="modal-backdrop" id="syncModal" aria-hidden="true">
-        <div class="modal-card">
-            <h3 style="color:var(--navy);margin-bottom:8px;">Google Apps Script Cloud Sync</h3>
-            <input type="url" id="gasApiInput" placeholder="Web App URL (https://script.google.com/macros/s/.../exec)" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:0.88rem;">
-            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
-                <button type="button" class="btn btn-sm btn-outline" onclick="closeSyncModal()">Cancel</button>
-                <button type="button" class="btn btn-sm" onclick="saveSyncUrl()">Save &amp; Sync</button>
-            </div>
-        </div>
+<main>
+  <section class="head-card">
+    <div>
+      <h2>Digital e-Service Portal</h2>
+      <p>সরকারি ও অনলাইন সেবার তালিকা দেখুন এবং সরাসরি আবেদন করে <strong>TPH-XXXXX</strong> টিকিট নম্বর নিন।</p>
     </div>
+    <a href="apply.html" class="btn btn-dark">পূর্ণাঙ্গ আবেদন ফর্ম →</a>
+  </section>
 
-    <footer>
-        <div class="footer-container">
-            <div>&copy; 2026 Tech &amp; Print Hub • Digital e-Service Portal</div>
-            <div class="footer-right">Operated by <strong>Istiake Mahin</strong></div>
+  <section class="grid-3" id="serviceGrid"></section>
+
+  <section class="order-card">
+    <h3>Quick e-Service Order</h3>
+    <form id="quickOrderForm">
+      <div class="grid-2">
+        <div class="field">
+          <label for="qName">আবেদনকারীর নাম *</label>
+          <input id="qName" required placeholder="পূর্ণ নাম" />
         </div>
-    </footer>
+        <div class="field">
+          <label for="qMobile">মোবাইল নম্বর *</label>
+          <input id="qMobile" required placeholder="01XXXXXXXXX" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="qEmail">ইমেইল (ঐচ্ছিক)</label>
+          <input id="qEmail" type="email" placeholder="example@mail.com" />
+        </div>
+        <div class="field">
+          <label for="qService">সার্ভিস *</label>
+          <input id="qService" required placeholder="যেমন: Birth Certificate / NID Correction" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="qIdType">পরিচয়পত্রের ধরন</label>
+          <select id="qIdType">
+            <option value="NID">NID Number</option>
+            <option value="BIRTH">Birth Certificate No</option>
+            <option value="NA">N/A (নেই)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qIdValue">পরিচয়পত্র নম্বর</label>
+          <input id="qIdValue" placeholder="সংখ্যা বা N/A" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="qNote">অতিরিক্ত নোট</label>
+        <textarea id="qNote" rows="2" placeholder="প্রয়োজনীয় তথ্য..."></textarea>
+      </div>
+      <button type="submit" class="btn" id="qSubmitBtn">আবেদন জমা দিন</button>
+      <div id="qOk" class="msg-ok"></div>
+      <div id="qErr" class="msg-err"></div>
+    </form>
+  </section>
+</main>
 
-    <a href="https://wa.me/8801781230028?text=Hello%20Tech%20%26%20Print%20Hub%2C%20I%20need%20Digital%20e-Service." class="floating-wa" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+<footer>
+  <div class="footer-inner">
+    <div>&copy; ২০২৬ Tech &amp; Print Hub (Graphic Studio)</div>
+    <div>Operated by <strong>Istiake Mahin</strong></div>
+  </div>
+</footer>
 
-    <script>
-        function handleBannerError(img) {
-            try {
-                const list = JSON.parse(img.dataset.fallbacks || '[]');
-                const idx = Number(img.dataset.fbIdx || 0);
-                if (idx < list.length) {
-                    img.dataset.fbIdx = String(idx + 1);
-                    img.src = list[idx];
-                    return;
-                }
-            } catch (_) {}
-            img.style.display = 'none';
-        }
+<script>
+  const STATE_KEY = 'tph_eservice_state_v1';
+  const APP_KEY = 'tph_applications_v1';
+  const GAS_KEY = 'tph_eservice_gas_url_v1';
+  const DEFAULT_GAS_URL =
+    window.TPH_BACKEND_URL ||
+    window.TPH_API_URL ||
+    'https://script.google.com/macros/s/AKfycbzbuUO7tBoju7TOjWAI-IzoVRTnslmMvsIaucj-YJMXk5018-yJtI42oMW3K5wCMgrE/exec';
 
-        const STATE_KEY = 'tph_eservice_state_v1';
-        const APP_KEY = 'tph_applications_v1';
-        const GAS_KEY = 'tph_eservice_gas_url_v1';
-        const DEFAULT_GAS_URL =
-            window.TPH_BACKEND_URL ||
-            window.TPH_API_URL ||
-            'https://script.google.com/macros/s/AKfycbyC51-iRw6Q1z8PVOKZxe3tqSpROBhe4GKNVwWHSxEiVZX_b2pwzWEuBtW7ggQLUlo/exec';
-        let currentCatCode = null;
+  window.TPH_BACKEND_URL = DEFAULT_GAS_URL;
+  window.TPH_API_URL = DEFAULT_GAS_URL;
+  window.TPH_DOTS_MENU_ITEMS = [
+    { label: 'Home', href: 'index.html' },
+    { label: 'Digital e-Service', href: 'digital-eservice.html' },
+    { label: 'Design & Print', href: 'design-printing.html' },
+    { label: 'Free Tools', href: 'tools.html' },
+    { label: 'Application/Tracking', href: 'apply.html' },
+    { label: 'Contact', href: 'contact.html' },
+    { label: 'Admin Login', href: 'admin-login.html' }
+  ];
 
-        const CATEGORIES = [
-            { code: '01', name: 'National ID Card (NID)', subs: ['New Voter Registration','NID Information Correction','NID Online Copy','Lost NID Re-issue','Voter Area Transfer','NID Information Verification','Smart NID Card Services'] },
-            { code: '02', name: 'Birth Certificate', subs: ['New Birth Registration','Birth Certificate Correction','Online Birth Certificate Copy','Birth Certificate Reprint','Birth Registration Verification','Birth Registration Application Status'] },
-            { code: '03', name: 'Death Certificate', subs: ['New Death Registration','Death Certificate Correction','Online Death Certificate Copy','Death Registration Verification'] },
-            { code: '04', name: 'Passport Services', subs: ['New E-Passport Application','Passport Re-issue','Passport Information Correction','Passport Application Form Fill-up','Passport Fee Payment Assistance','Passport Application Status','Passport Appointment Assistance'] },
-            { code: '05', name: 'Visa Services', subs: ['Indian Visa Application','Visa Application Form Fill-up','Visa Appointment Assistance','Visa Application Status','Visa Document Preparation Assistance'] },
-            { code: '06', name: 'Driving Licence', subs: ['Learner Driving Licence','Smart Driving Licence Application','Driving Licence Renewal','Driving Licence Information Correction','Driving Licence Application Status','Driving Licence Verification'] },
-            { code: '07', name: 'Certificate Services (প্রত্যয়নপত্র)', subs: ['Citizenship Certificate','Character Certificate','Nationality Certificate','Unmarried Certificate','Marriage Certificate / Marital Status Certificate','Family Certificate','Warish Certificate','Income Certificate','Landless Certificate','Permanent Resident Certificate','Student Certificate','Living Certificate','Same Person Certificate','Guardianship Certificate','Disability Certificate','Re-marriage Status Certificate','Death-related Certificate','Other Special Certificates'] },
-            { code: '08', name: 'Police Services', subs: ['Police Clearance Certificate','Online General Diary (GD)','Police Verification Assistance','Police Clearance Application Status'] },
-            { code: '09', name: 'Trade Licence', subs: ['New Trade Licence Application','Trade Licence Renewal','Trade Licence Information Correction','Trade Licence Fee Payment Assistance'] },
-            { code: '10', name: 'Land Services', subs: ['E-Porcha / Khatian Application','Certified Khatian Copy','Mouza Map Application','E-Mutation / Namjari','Land Development Tax Payment','Land Record Verification','Dakhila Download'] },
-            { code: '11', name: 'e-TIN & Tax Services', subs: ['New e-TIN Registration','e-TIN Certificate Download','e-TIN Information Correction','Income Tax Return Submission','Tax Return Acknowledgement','Tax Certificate Assistance'] },
-            { code: '12', name: 'e-VAT Services', subs: ['New VAT Registration','BIN Certificate','VAT Return Submission','VAT Information Update','VAT Registration Verification'] },
-            { code: '13', name: 'Education Services', subs: ['School Admission Application','College Admission Application','University Admission Application','Polytechnic Admission','Madrasa Admission','SSC Examination Services','HSC Examination Services','Education Board Result','Scholarship Application','Educational Institution Application'] },
-            { code: '14', name: 'Job Application', subs: ['Government Job Application','Private Job Application','BCS Application','Bank Job Application','Defence Job Application','Job Application Status','Exam Admit Card Download','Job Result Check'] },
-            { code: '15', name: 'CV & Biodata Services', subs: ['Professional CV','Europass CV','Job Resume','Personal Biodata','Marriage Biodata','Cover Letter Preparation'] },
-            { code: '16', name: 'Train Ticket', subs: ['Train Ticket Booking','Train Ticket Cancellation Assistance','Train Schedule Check','Train Seat Availability'] },
-            { code: '17', name: 'Bus Ticket', subs: ['Bus Ticket Booking','Bus Schedule Check','Bus Seat Selection','Bus Ticket Cancellation Assistance'] },
-            { code: '18', name: 'Air Ticket', subs: ['Domestic Air Ticket','International Air Ticket','Flight Schedule Check','Flight Booking Assistance','Flight Ticket Cancellation Assistance'] },
-            { code: '19', name: 'Online Application', subs: ['Government Online Application','Private Institution Application','Scholarship Application Assistance','Various Recruitment Applications','Online Registration Assistance','Application Status Check'] },
-            { code: '20', name: 'Digital Documentation', subs: ['Bangla Typing','English Typing','Official Letter Preparation','Application Writing','Agreement Draft Typing','Affidavit Draft Preparation','Form Fill-up Assistance','Data Entry'] }
-        ];
+  const DEFAULT_SERVICES = [
+    { name: 'Birth Certificate Application', desc: 'নতুন জন্ম নিবন্ধন বা সংশোধন আবেদন', fee: '৳১০০' },
+    { name: 'NID Card Correction / Smart Card', desc: 'ভোটার আইডি সংশোধন ও ডাউনলোড সহায়তা', fee: '৳১৫০' },
+    { name: 'e-Passport & Police Clearance', desc: 'অনলাইন ফর্ম পূরণ ও অ্যাপয়েন্টমেন্ট', fee: '৳২৫০' },
+    { name: 'Tin Certificate & Tax Return', desc: 'ই-টিন রেজিস্ট্রেশন ও সনদ প্রিন্ট', fee: '৳২০০' },
+    { name: 'University / Job Application', desc: 'অনলাইন আবেদন ও ছবি/সিগনেচার রিসাইজ', fee: '৳১২০' },
+    { name: 'Land / Utility Bill Service', desc: 'খতিয়ান/পর্চা বা বিল সংক্রান্ত সহায়তা', fee: '৳১৫০' }
+  ];
 
-        function hasValidSession() {
-            const keys = ['tph_admin_session', 'tph_admin_session_v1', 'tph_user_session_v1'];
-            return keys.some(k => {
-                try {
-                    const raw = sessionStorage.getItem(k) || localStorage.getItem(k);
-                    if (!raw) return false;
-                    const s = JSON.parse(raw);
-                    if (!s) return false;
-                    if (s.expiresAt && Date.now() > Number(s.expiresAt)) return false;
-                    return Boolean(s.token || s.loggedIn || s.email || s.user);
-                } catch (_) {
-                    return false;
-                }
-            });
-        }
+  function renderServices() {
+    const grid = document.getElementById('serviceGrid');
+    grid.innerHTML = DEFAULT_SERVICES.map(s => `
+      <div class="srv-card">
+        <h3>${s.name}</h3>
+        <p>${s.desc}</p>
+        <div class="srv-meta">
+          <span>সেবা ফি: ${s.fee}</span>
+          <button type="button" class="btn" style="padding:5px 10px;font-size:12px;" onclick="selectService('${s.name.replace(/'/g, "\\'")}')">সিলেক্ট</button>
+        </div>
+      </div>
+    `).join('');
+  }
 
-        const isAdmin = hasValidSession();
-        if (isAdmin) {
-            document.body.classList.add('is-admin');
-            document.getElementById('adminToolbar').classList.add('visible');
-        }
+  function selectService(name) {
+    document.getElementById('qService').value = name;
+    document.getElementById('quickOrderForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
 
-        function esc(v) {
-            return String(v ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-        }
-        function getStateMap() {
-            try { return JSON.parse(localStorage.getItem(STATE_KEY) || '{}') || {}; }
-            catch (_) { return {}; }
-        }
-        function getApps() {
-            try { return JSON.parse(localStorage.getItem(APP_KEY) || '[]') || []; }
-            catch (_) { return []; }
-        }
-        function getGasUrl() {
-            return (localStorage.getItem(GAS_KEY) || '').trim() || DEFAULT_GAS_URL;
-        }
+  document.getElementById('quickOrderForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const okEl = document.getElementById('qOk');
+    const errEl = document.getElementById('qErr');
+    const btn = document.getElementById('qSubmitBtn');
+    okEl.style.display = 'none';
+    errEl.style.display = 'none';
+    btn.disabled = true;
 
-        function populateDropdown(selected = '') {
-            const sel = document.getElementById('ordService');
-            if (!sel) return;
-            const frag = document.createDocumentFragment();
-            const def = document.createElement('option');
-            def.value = '';
-            def.textContent = '-- সেবা নির্বাচন করুন --';
-            frag.appendChild(def);
+    const idType = document.getElementById('qIdType').value;
+    const idVal = idType === 'NA' ? 'N/A' : (document.getElementById('qIdValue').value.trim() || 'N/A');
+    const payload = {
+      action: 'submit_application',
+      name: document.getElementById('qName').value.trim(),
+      mobile: document.getElementById('qMobile').value.trim(),
+      email: document.getElementById('qEmail').value.trim(),
+      service: document.getElementById('qService').value.trim(),
+      idValue: `${idType}: ${idVal}`,
+      note: document.getElementById('qNote').value.trim()
+    };
 
-            CATEGORIES.forEach(cat => {
-                const grp = document.createElement('optgroup');
-                grp.label = `${cat.code}. ${cat.name}`;
-                cat.subs.forEach(sub => {
-                    const opt = document.createElement('option');
-                    opt.value = `${cat.name} - ${sub}`;
-                    opt.textContent = sub;
-                    grp.appendChild(opt);
-                });
-                frag.appendChild(grp);
-            });
-            sel.innerHTML = '';
-            sel.appendChild(frag);
-            if (selected) sel.value = selected;
-        }
+    try {
+      const gasUrl = localStorage.getItem(GAS_KEY) || DEFAULT_GAS_URL;
+      const res = await fetch(gasUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || 'সাবমিট ব্যর্থ হয়েছে।');
 
-        function renderCategories() {
-            document.getElementById('catGrid').innerHTML = CATEGORIES.map(cat => `
-                <article class="cat-card" onclick="openCategory('${esc(cat.code)}')">
-                    <div class="logo-badge">${esc(cat.code)}</div>
-                    <h3 class="cat-name">${esc(cat.name)}</h3>
-                </article>
-            `).join('');
-        }
+      const localApps = JSON.parse(localStorage.getItem(APP_KEY) || '[]');
+      localApps.unshift({ ticketNo: data.ticketNo, name: payload.name, service: payload.service, status: 'Submitted' });
+      localStorage.setItem(APP_KEY, JSON.stringify(localApps.slice(0, 50)));
 
-        function openCategory(code) {
-            const cat = CATEGORIES.find(c => c.code === code);
-            if (!cat) return;
-            currentCatCode = code;
-            const stateMap = getStateMap();
+      okEl.innerHTML = `আবেদন সফল! আপনার Ticket No: <strong>${data.ticketNo}</strong> — <a href="apply.html?ticket=${encodeURIComponent(data.ticketNo)}">ট্র্যাকিং ও টিকিট দেখুন</a>`;
+      okEl.style.display = 'block';
+      e.target.reset();
+    } catch (err) {
+      errEl.textContent = err.message || 'সার্ভারে সংযোগ করা যায়নি।';
+      errEl.style.display = 'block';
+    } finally {
+      btn.disabled = false;
+    }
+  });
 
-            document.getElementById('topDisplayBanner').style.display = 'none';
-            document.getElementById('catGrid').style.display = 'none';
-            document.getElementById('detailView').classList.add('active');
-            document.getElementById('detailTitle').textContent = `${cat.code}. ${cat.name}`;
-            document.getElementById('detailWaBtn').href =
-                `https://wa.me/8801781230028?text=${encodeURIComponent('Digital e-Service: ' + cat.name)}`;
-
-            const cards = cat.subs.map(sub => {
-                const key = `${cat.code}:${sub}`;
-                const st = stateMap[key] || {};
-                const isPub = st.published !== false;
-                if (!isPub && !isAdmin) return '';
-                const priceVal = st.price || '';
-                const pricePub = Boolean(st.pricePublished) && Boolean(priceVal);
-                const fullName = `${cat.name} - ${sub}`;
-                return `
-                    <article class="sub-card">
-                        <div>
-                            <div class="sub-name">${esc(sub)}</div>
-                            ${pricePub ? `<div class="sub-price">৳ ${esc(priceVal)}</div>` : ''}
-                        </div>
-                        <div class="sub-actions">
-                            <button type="button" class="btn btn-sm" onclick="selectService('${esc(fullName)}')">Apply Now</button>
-                            ${isAdmin ? `
-                                <button type="button" class="btn btn-sm ${isPub ? 'btn-outline' : ''}" onclick="setField('${esc(key)}','published',true)">Pub</button>
-                                <button type="button" class="btn btn-sm ${!isPub ? 'btn-warn' : 'btn-outline'}" onclick="setField('${esc(key)}','published',false)">Hide</button>
-                            ` : ''}
-                        </div>
-                        ${isAdmin ? `
-                            <div class="admin-price-box">
-                                <input type="text" value="${esc(priceVal)}" placeholder="দাম" onchange="setField('${esc(key)}','price',this.value)">
-                                <button type="button" class="btn btn-sm ${pricePub ? 'btn-outline' : ''}" onclick="setField('${esc(key)}','pricePublished',true)">Price Pub</button>
-                                <button type="button" class="btn btn-sm ${!pricePub ? 'btn-warn' : 'btn-outline'}" onclick="setField('${esc(key)}','pricePublished',false)">Price Hide</button>
-                            </div>
-                        ` : ''}
-                    </article>
-                `;
-            }).filter(Boolean);
-
-            document.getElementById('subGrid').innerHTML = cards.join('');
-            if (window.innerWidth <= 768) {
-                document.getElementById('detailView').scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        }
-
-        function backToCategories() {
-            currentCatCode = null;
-            document.getElementById('detailView').classList.remove('active');
-            document.getElementById('topDisplayBanner').style.display = 'block';
-            document.getElementById('catGrid').style.display = 'grid';
-        }
-
-        const orderPanel = document.getElementById('orderPanel');
-        const orderToggleBtn = document.getElementById('orderToggleBtn');
-        function setOrderOpen(open) {
-            orderPanel?.classList.toggle('open', Boolean(open));
-            orderToggleBtn?.setAttribute('aria-expanded', String(Boolean(open)));
-        }
-        orderToggleBtn?.addEventListener('click', () => setOrderOpen(!orderPanel.classList.contains('open')));
-
-        function selectService(fullName) {
-            populateDropdown(fullName);
-            setOrderOpen(true);
-            if (window.innerWidth <= 768) orderPanel?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-
-        function renderMyApps() {
-            const box = document.getElementById('myAppsList');
-            if (!box) return;
-            const apps = getApps().slice(0, 5);
-            if (!apps.length) {
-                box.innerHTML = '<div style="color:var(--muted);">এখনো কোনো আবেদন জমা দেওয়া হয়নি।</div>';
-                return;
-            }
-            box.innerHTML = apps.map(a => `
-                <div class="app-row">
-                    <div><strong>${esc(a.trackingId)}</strong> — ${esc(a.service)} <span style="color:var(--muted);">(${esc(a.name)})</span></div>
-                    <span class="app-status">${esc(a.status || 'Submitted')}</span>
-                </div>
-            `).join('');
-        }
-
-        async function submitApplication() {
-            const name = document.getElementById('ordName').value.trim();
-            const mobile = document.getElementById('ordMobile').value.replace(/\D/g, '');
-            const service = document.getElementById('ordService').value;
-            if (!name || !mobile || !service) {
-                alert('অনুগ্রহ করে নাম, মোবাইল নম্বর এবং সেবা নির্বাচন করুন।');
-                return;
-            }
-            const refNo = document.getElementById('ordRef').value.trim() || '-';
-            const urgency = document.getElementById('ordUrgency').value;
-            const delivery = document.getElementById('ordDelivery').value;
-            const note = document.getElementById('ordNote').value.trim() || '-';
-
-            let ticketNo = 'TPH-' + Date.now().toString().slice(-8);
-            let status = 'Submitted';
-            const url = getGasUrl();
-
-            if (url) {
-                try {
-                    const res = await fetch(url, {
-                        method: 'POST',
-                        cache: 'no-store',
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({
-                            action: 'submit_application',
-                            name,
-                            mobile,
-                            priority: urgency.toUpperCase(),
-                            mainCategory: 'DIGITAL_ESERVICE',
-                            service,
-                            idValue: refNo === '-' ? '' : refNo,
-                            note: `Delivery: ${delivery} | ${note}`
-                        })
-                    });
-                    const data = await res.json();
-                    if (data?.ok && data.ticketNo) {
-                        ticketNo = data.ticketNo;
-                        status = data.status || status;
-                    }
-                } catch (_) {}
-            }
-
-            const record = {
-                trackingId: ticketNo, name, mobile, service,
-                refNo, urgency, delivery, note,
-                status,
-                createdAt: new Date().toISOString()
-            };
-            const apps = getApps();
-            apps.unshift(record);
-            localStorage.setItem(APP_KEY, JSON.stringify(apps));
-
-            const resBox = document.getElementById('applyResult');
-            resBox.style.display = 'block';
-            resBox.innerHTML = `আবেদন জমা হয়েছে! আপনার Tracking ID: <u>${esc(ticketNo)}</u>`;
-            renderMyApps();
-        }
-
-        async function setField(key, field, value) {
-            const map = getStateMap();
-            map[key] = { ...(map[key] || {}), [field]: value };
-            localStorage.setItem(STATE_KEY, JSON.stringify(map));
-            if (currentCatCode) openCategory(currentCatCode);
-            await pushCloud(map);
-        }
-        async function pushCloud(map) {
-            const url = getGasUrl();
-            if (!url) return;
-            try {
-                await fetch(url, {
-                    method: 'POST', mode: 'no-cors', cache: 'no-store',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ action: 'save_eservice_state', stateMap: map })
-                });
-            } catch (_) {}
-        }
-        async function pullCloud() {
-            const url = getGasUrl();
-            if (!url) return;
-            try {
-                const res = await fetch(`${url}?action=get_eservice_state`, { cache: 'no-store' });
-                const data = await res.json();
-                if (data?.stateMap && typeof data.stateMap === 'object') {
-                    localStorage.setItem(STATE_KEY, JSON.stringify(data.stateMap));
-                    if (currentCatCode) openCategory(currentCatCode);
-                }
-            } catch (_) {}
-        }
-
-        function buildText() {
-            return [
-                'Tech & Print Hub — Digital e-Service Inquiry',
-                'Name: ' + (document.getElementById('ordName').value.trim() || 'N/A'),
-                'Mobile: ' + (document.getElementById('ordMobile').value.trim() || 'N/A'),
-                'Service: ' + (document.getElementById('ordService').value || 'N/A'),
-                'Ref No: ' + (document.getElementById('ordRef').value.trim() || '-'),
-                'Urgency: ' + document.getElementById('ordUrgency').value,
-                'Delivery: ' + document.getElementById('ordDelivery').value,
-                'Note: ' + (document.getElementById('ordNote').value.trim() || '-')
-            ].join('\n');
-        }
-        function sendWhatsApp() { window.open('https://wa.me/8801781230028?text=' + encodeURIComponent(buildText()), '_blank', 'noopener'); }
-        function sendEmail() { location.href = 'mailto:techprinthub2022@gmail.com?subject=' + encodeURIComponent('Digital e-Service Inquiry') + '&body=' + encodeURIComponent(buildText()); }
-
-        const syncModal = document.getElementById('syncModal');
-        document.getElementById('openSyncModal')?.addEventListener('click', () => {
-            document.getElementById('gasApiInput').value = localStorage.getItem(GAS_KEY) || DEFAULT_GAS_URL;
-            syncModal.classList.add('open');
-        });
-        function closeSyncModal() { syncModal.classList.remove('open'); }
-        async function saveSyncUrl() {
-            const url = document.getElementById('gasApiInput').value.trim();
-            if (url) localStorage.setItem(GAS_KEY, url);
-            else localStorage.removeItem(GAS_KEY);
-            closeSyncModal();
-            await pushCloud(getStateMap());
-            await pullCloud();
-        }
-
-        populateDropdown();
-        renderCategories();
-        renderMyApps();
-        pullCloud();
-    </script>
-    <script src="admin-bar.js?v=20261221r"></script>
+  renderServices();
+</script>
+<script src="track-bar.js?v=20261221" defer></script>
+<script src="admin-bar.js?v=20261221r"></script>
 </body>
 </html>
