@@ -161,7 +161,7 @@
       <p class="muted">আপনার <strong>TPH-XXXXX</strong> টিকিট নম্বর দিলে নাম, মোবাইল ও ইমেইল অটো চলে আসবে।</p>
 
       <div class="lookup-row">
-        <input type="text" id="ticketLookupInput" placeholder="যেমন: TPH-12345" />
+        <input type="text" id="ticketLookupInput" placeholder="যেমন: TPH-30125" autocomplete="off" />
         <button type="button" class="btn btn-dark" onclick="lookupTicket()">তথ্য খুঁজুন</button>
       </div>
 
@@ -244,7 +244,11 @@
 </footer>
 
 <script>
-  const API_URL = window.TPH_BACKEND_URL || window.TPH_API_URL || 'https://script.google.com/macros/s/AKfycbx_1aLQGxcELfqG9gDB3FPf_QArGSlKlFnzSA30dw02hHjByXkyxVlEHjrbWG9q6YT98Q/exec';
+  const API_URL =
+    window.TPH_BACKEND_URL ||
+    window.TPH_API_URL ||
+    'https://script.google.com/macros/s/AKfycbzbuUO7tBoju7TOjWAI-IzoVRTnslmMvsIaucj-YJMXk5018-yJtI42oMW3K5wCMgrE/exec';
+
   window.TPH_DOTS_MENU_ITEMS = [
     { label: "Home", href: "index.html" },
     { label: "Digital e-Service", href: "digital-eservice.html" },
@@ -297,7 +301,7 @@
 
   async function lookupTicket() {
     const q = document.getElementById('ticketLookupInput').value.trim();
-    if (!q) return showPayMsg('অনুগ্রহ করে Ticket No (যেমন: TPH-12345) দিন।', true);
+    if (!q) return showPayMsg('অনুগ্রহ করে Ticket No (যেমন: TPH-30125) দিন।', true);
     showPayMsg('তথ্য খোঁজা হচ্ছে...', false);
 
     try {
@@ -326,6 +330,24 @@
       showPayMsg('সার্ভারে সংযোগ করা যায়নি।', true);
     }
   }
+
+  // Enter চাপলেও সার্চ হবে
+  document.getElementById('ticketLookupInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      lookupTicket();
+    }
+  });
+
+  // URL-এ ?ticket=... থাকলে অটো সার্চ হবে
+  (function autoLookupFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const t = (params.get('ticket') || params.get('track') || '').trim();
+    if (t) {
+      document.getElementById('ticketLookupInput').value = t;
+      lookupTicket();
+    }
+  })();
 
   document.getElementById('paymentSubmitForm').addEventListener('submit', async (e) => {
     e.preventDefault();
