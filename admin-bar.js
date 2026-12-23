@@ -7,11 +7,13 @@
     window.TPH_API_URL ||
     'https://script.google.com/macros/s/AKfycbx_1aLQGxcELfqG9gDB3FPf_QArGSlKlFnzSA30dw02hHjByXkyxVlEHjrbWG9q6YT98Q/exec';
 
-  const LOGIN_URL = 'admin-login.html';
+  const LOGIN_URL =
+    document.querySelector('a[href*="admin-login"]')?.getAttribute('href') || 'admin-login.html';
   const ADMIN_URL = 'admin.html';
   const PROFILE_URL = 'profile.html';
   const PAYMENT_FLAG_KEY = 'tph_payment_menu_enabled_v1';
 
+  // Prioritized session keys (matches voter-list, admin, contact, apply)
   const SESSION_KEYS = ['tph_admin_session_v1', 'tph_admin_session', 'tph_user_session_v1'];
 
   function readSession() {
@@ -33,6 +35,10 @@
       try { sessionStorage.removeItem(k); } catch (_) {}
       try { localStorage.removeItem(k); } catch (_) {}
     });
+    ['tph_admin_token'].forEach((k) => {
+      try { sessionStorage.removeItem(k); } catch (_) {}
+      try { localStorage.removeItem(k); } catch (_) {}
+    });
   }
 
   function isPaymentEnabled() {
@@ -44,18 +50,43 @@
     }
   }
 
-  async function syncPaymentFlagFromCloud() {
-    try {
-      const res = await fetch(`${API_URL}?action=form_config`, { cache: 'no-store' });
-      const data = await res.json();
-      if (data && data.paymentConfig && typeof data.paymentConfig.enabled === 'boolean') {
-        localStorage.setItem(PAYMENT_FLAG_KEY, String(data.paymentConfig.enabled));
-        renderDotsMenu();
-      }
-    } catch (_) {}
-  }
-
   const session = readSession();
+  const roleNormalized = String(session?.category || session?.role || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[_-]+/g, ' ');
+  const isSuperAdmin = roleNormalized === 'super admin';
+
+  window.TPH_SESSION = session;
+  window.TPH_IS_SUPER_ADMIN = isSuperAdmin;
+
+  // Clean up duplicate/legacy header controls before mounting
+  const nav = document.querySelector('#mainNav, .nav-links');
+  const headerContainer =
+    document.querySelector('header .nav-container') ||
+    document.querySelector('header .header-inner') ||
+    (nav ? nav.parentElement : null) ||
+    document.querySelector('header');
+  if (!headerContainer) return;
+
+  headerContainer.querySelectorAll('[data-tph-dots-wrap], .mobile-menu-btn').forEach((el) => el.remove());
+
+  if (nav) {
+    nav
+      .querySelectorAll('a[href="contact.html"], a[href="admin-login.html"], a[href="profile.html"], .nav-logout-btn')
+      .forEach((el) => el.remove());
+
+    const labelMap = {
+      'index.html': 'Home',
+      'digital-eservice.html': 'Digital e-Service',
+      'design-printing.html': 'Design & Print',
+      'tools.html': 'Free Tools'
+    };
+    nav.querySelectorAll('a').forEach((a) => {
+      const file = (a.getAttribute('href') || '').split('?')[0].split('/').pop();
+      if (labelMap[file]) a.textContent = labelMap[file];
+    });
+  }
 
   if (!document.getElementById('tphDotsStyle')) {
     const st = document.createElement('style');
@@ -81,12 +112,6 @@
     document.head.appendChild(st);
   }
 
-  const headerContainer =
-    document.querySelector('header .nav-container') ||
-    document.querySelector('header .header-inner') ||
-    document.querySelector('header');
-  if (!headerContainer) return;
-
   const wrap = document.createElement('div');
   wrap.className = 'tph-dots-wrap';
   wrap.setAttribute('data-tph-dots-wrap', '1');
@@ -96,7 +121,7 @@
     const avatar = document.createElement('a');
     avatar.href = PROFILE_URL;
     avatar.className = 'tph-avatar-btn';
-    avatar.title = `${session.email || session.user || 'Profile'}${session.category ? ` (\${session.category})` : ''}`;
+    avatar.title = `${session.email || session.user || 'Profile'}${session.category ? ` (${session.category})` : ''}`;
     avatar.textContent = label;
     wrap.appendChild(avatar);
   }
@@ -114,8 +139,6 @@
   function renderDotsMenu() {
     menu.innerHTML = '';
     const paymentOn = isPaymentEnabled();
-    const isSuperAdmin =
-      session && String(session.category || session.role || '').toLowerCase() === 'super admin';
 
     const addLink = (href, text, mobOnly) => {
       const file = String(href).split('?')[0].split('/').pop();
@@ -159,6 +182,9 @@
     } else {
       addLink(ADMIN_URL, 'Admin Panel', false);
       addLink(PROFILE_URL, 'Profile', false);
+      if (isSuperAdmin) {
+        addLink('voter-list.html', 'Voter List', false);
+      }
       const logoutBtn = document.createElement('button');
       logoutBtn.type = 'button';
       logoutBtn.className = 'logout-item';
@@ -170,6 +196,17 @@
       });
       menu.appendChild(logoutBtn);
     }
+  }
+
+  async function syncPaymentFlagFromCloud() {
+    try {
+      const res = await fetch(`${API_URL}?action=form_config`, { cache: 'no-store' });
+      const data = await res.json();
+      if (data && data.paymentConfig && typeof data.paymentConfig.enabled === 'boolean') {
+        localStorage.setItem(PAYMENT_FLAG_KEY, String(data.paymentConfig.enabled));
+        renderDotsMenu();
+      }
+    } catch (_) {}
   }
 
   renderDotsMenu();
