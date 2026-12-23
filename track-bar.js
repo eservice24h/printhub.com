@@ -9,7 +9,12 @@
   const API_URL =
     window.TPH_API_URL ||
     window.TPH_BACKEND_URL ||
-    'https://script.google.com/macros/s/AKfycbx_1aLQGxcELfqG9gDB3FPf_QArGSlKlFnzSA30dw02hHjByXkyxVlEHjrbWG9q6YT98Q/exec';
+    'https://script.google.com/macros/s/AKfycbzbuUO7tBoju7TOjWAI-IzoVRTnslmMvsIaucj-YJMXk5018-yJtI42oMW3K5wCMgrE/exec';
+
+  const fileName = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  if (fileName === 'admin.html' || fileName === 'admin-login.html' || fileName === 'profile.html') {
+    return;
+  }
 
   const style = document.createElement('style');
   style.textContent = `
