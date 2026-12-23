@@ -2,16 +2,19 @@
   if (window.__tphAdminBarLoaded) return;
   window.__tphAdminBarLoaded = true;
 
-  const SESSION_KEYS = ["tph_admin_session", "tph_admin_session_v1", "tph_user_session_v1"];
+  const API_URL =
+    window.TPH_BACKEND_URL ||
+    window.TPH_API_URL ||
+    'https://script.google.com/macros/s/AKfycbx_1aLQGxcELfqG9gDB3FPf_QArGSlKlFnzSA30dw02hHjByXkyxVlEHjrbWG9q6YT98Q/exec';
 
-  const LOGIN_URL =
-    document.querySelector('a[href*="admin-login"]')?.getAttribute("href") || "admin.html";
-  const PROFILE_URL =
-    document.querySelector('a[href*="profile"]')?.getAttribute("href") || "profile.html";
-  const ADMIN_URL =
-    document.querySelector('a[href*="admin.html"]')?.getAttribute("href") || "admin.html";
+  const LOGIN_URL = 'admin-login.html';
+  const ADMIN_URL = 'admin.html';
+  const PROFILE_URL = 'profile.html';
+  const PAYMENT_FLAG_KEY = 'tph_payment_menu_enabled_v1';
 
-  function getSession() {
+  const SESSION_KEYS = ['tph_admin_session_v1', 'tph_admin_session', 'tph_user_session_v1'];
+
+  function readSession() {
     for (const k of SESSION_KEYS) {
       try {
         const raw = sessionStorage.getItem(k) || localStorage.getItem(k);
@@ -27,58 +30,38 @@
 
   function clearSession() {
     SESSION_KEYS.forEach((k) => {
-      try {
-        sessionStorage.removeItem(k);
-        localStorage.removeItem(k);
-      } catch (_) {}
+      try { sessionStorage.removeItem(k); } catch (_) {}
+      try { localStorage.removeItem(k); } catch (_) {}
     });
+  }
+
+  function isPaymentEnabled() {
     try {
-      sessionStorage.removeItem("tph_admin_token");
-      localStorage.removeItem("tph_admin_token");
+      const v = localStorage.getItem(PAYMENT_FLAG_KEY);
+      return v === null ? true : v === 'true';
+    } catch (_) {
+      return true;
+    }
+  }
+
+  async function syncPaymentFlagFromCloud() {
+    try {
+      const res = await fetch(`${API_URL}?action=form_config`, { cache: 'no-store' });
+      const data = await res.json();
+      if (data && data.paymentConfig && typeof data.paymentConfig.enabled === 'boolean') {
+        localStorage.setItem(PAYMENT_FLAG_KEY, String(data.paymentConfig.enabled));
+        renderDotsMenu();
+      }
     } catch (_) {}
   }
 
-  const session = getSession();
-  window.TPH_SESSION = session;
-  const roleNormalized = String(session?.category || session?.role || "")
-    .trim()
-    .toLowerCase()
-    .replace(/[_-]+/g, " ");
-  window.TPH_IS_SUPER_ADMIN = roleNormalized === "super admin";
+  const session = readSession();
 
-  const nav = document.querySelector("#mainNav, .nav-links");
-  const headerContainer =
-    document.querySelector("header .nav-container") ||
-    (nav ? nav.parentElement : null) ||
-    document.querySelector("header");
-  if (!headerContainer) return;
-
-  headerContainer.querySelectorAll("[data-tph-dots-wrap], .mobile-menu-btn").forEach((el) => el.remove());
-
-  if (nav) {
-    nav
-      .querySelectorAll(
-        'a[href="contact.html"], a[href="admin-login.html"], a[href="profile.html"], .nav-logout-btn'
-      )
-      .forEach((el) => el.remove());
-
-    const labelMap = {
-      "index.html": "Home",
-      "digital-eservice.html": "Digital e-Service",
-      "design-printing.html": "Design & Print",
-      "tools.html": "Free Tools"
-    };
-    nav.querySelectorAll("a").forEach((a) => {
-      const file = (a.getAttribute("href") || "").split("?")[0].split("/").pop();
-      if (labelMap[file]) a.textContent = labelMap[file];
-    });
-  }
-
-  if (!document.getElementById("tphDotsStyle")) {
-    const st = document.createElement("style");
-    st.id = "tphDotsStyle";
+  if (!document.getElementById('tphDotsStyle')) {
+    const st = document.createElement('style');
+    st.id = 'tphDotsStyle';
     st.textContent = `
-      .tph-dots-wrap { position:relative; display:inline-flex; align-items:center; gap:8px; flex-shrink:0; }
+      .tph-dots-wrap { position:relative; display:inline-flex; align-items:center; gap:8px; flex-shrink:0; margin-left:8px; z-index:1200; }
       .tph-avatar-btn { width:34px; height:34px; border-radius:999px; background:#0f766e; color:#fff; border:2px solid #2dd4bf; font-weight:700; font-size:13px; display:inline-flex; align-items:center; justify-content:center; text-decoration:none; }
       .tph-dots-btn { width:38px; height:38px; border-radius:8px; background:rgba(255,255,255,0.14); color:#fff; border:1px solid rgba(255,255,255,0.22); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
       .tph-dots-menu { display:none; position:absolute; top:calc(100% + 8px); right:0; min-width:225px; max-width:calc(100vw - 24px); background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px; box-shadow:0 12px 28px rgba(0,0,0,0.35); z-index:2500; flex-direction:column; gap:2px; }
@@ -98,89 +81,113 @@
     document.head.appendChild(st);
   }
 
-  const wrap = document.createElement("div");
-  wrap.className = "tph-dots-wrap";
-  wrap.setAttribute("data-tph-dots-wrap", "1");
+  const headerContainer =
+    document.querySelector('header .nav-container') ||
+    document.querySelector('header .header-inner') ||
+    document.querySelector('header');
+  if (!headerContainer) return;
+
+  const wrap = document.createElement('div');
+  wrap.className = 'tph-dots-wrap';
+  wrap.setAttribute('data-tph-dots-wrap', '1');
 
   if (session) {
-    const label = String(session.email || session.user || "A").trim().charAt(0).toUpperCase() || "A";
-    const avatar = document.createElement("a");
+    const label = String(session.email || session.user || 'A').trim().charAt(0).toUpperCase() || 'A';
+    const avatar = document.createElement('a');
     avatar.href = PROFILE_URL;
-    avatar.className = "tph-avatar-btn";
-    avatar.title = `${session.email || session.user || "Profile"}${session.category ? ` (${session.category})` : session.role ? ` (${session.role})` : ""}`;
+    avatar.className = 'tph-avatar-btn';
+    avatar.title = `${session.email || session.user || 'Profile'}${session.category ? ` (\${session.category})` : ''}`;
     avatar.textContent = label;
     wrap.appendChild(avatar);
   }
 
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "tph-dots-btn";
-  btn.setAttribute("aria-label", "Menu");
-  btn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg>`;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'tph-dots-btn';
+  btn.setAttribute('aria-label', 'Menu');
+  btn.innerHTML =
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg>';
 
-  const menu = document.createElement("div");
-  menu.className = "tph-dots-menu";
+  const menu = document.createElement('div');
+  menu.className = 'tph-dots-menu';
 
-  const addLink = (href, text, mobOnly) => {
-    const a = document.createElement("a");
-    a.href = href;
-    a.textContent = text;
-    if (mobOnly) a.className = "tph-mob-only";
-    menu.appendChild(a);
-  };
+  function renderDotsMenu() {
+    menu.innerHTML = '';
+    const paymentOn = isPaymentEnabled();
+    const isSuperAdmin =
+      session && String(session.category || session.role || '').toLowerCase() === 'super admin';
 
-  if (Array.isArray(window.TPH_DOTS_MENU_ITEMS) && window.TPH_DOTS_MENU_ITEMS.length) {
-    const mobFiles = new Set(["index.html", "digital-eservice.html", "design-printing.html", "tools.html"]);
-    const authFiles = new Set(["admin.html", "admin-login.html", "profile.html"]);
+    const addLink = (href, text, mobOnly) => {
+      const file = String(href).split('?')[0].split('/').pop();
+      if (file === 'payment.html' && !paymentOn && !isSuperAdmin) return;
+      const a = document.createElement('a');
+      a.href = href;
+      a.textContent = text;
+      if (mobOnly) a.className = 'tph-mob-only';
+      menu.appendChild(a);
+    };
 
-    window.TPH_DOTS_MENU_ITEMS.forEach((item) => {
+    const mobFiles = new Set(['index.html', 'digital-eservice.html', 'design-printing.html', 'tools.html']);
+    const authFiles = new Set(['admin.html', 'admin-login.html', 'profile.html', 'voter-list.html']);
+
+    const items =
+      Array.isArray(window.TPH_DOTS_MENU_ITEMS) && window.TPH_DOTS_MENU_ITEMS.length
+        ? window.TPH_DOTS_MENU_ITEMS
+        : [
+            { label: 'Home', href: 'index.html' },
+            { label: 'Digital e-Service', href: 'digital-eservice.html' },
+            { label: 'Design & Print', href: 'design-printing.html' },
+            { label: 'Free Tools', href: 'tools.html' },
+            { label: 'Application/Tracking', href: 'apply.html' },
+            { label: 'Payment', href: 'payment.html' },
+            { label: 'Contact', href: 'contact.html' }
+          ];
+
+    items.forEach((item) => {
       if (!item || !item.href || !item.label) return;
-      const file = String(item.href).split("?")[0].split("/").pop();
+      const file = String(item.href).split('?')[0].split('/').pop();
       if (authFiles.has(file)) return;
       addLink(item.href, item.label, mobFiles.has(file));
     });
-  } else {
-    addLink("index.html", "Home", true);
-    addLink("digital-eservice.html", "Digital e-Service", true);
-    addLink("design-printing.html", "Design & Print", true);
-    addLink("tools.html", "Free Tools", true);
-    addLink("apply.html", "Application/Tracking", false);
-    addLink("contact.html", "Contact", false);
+
+    const div = document.createElement('div');
+    div.className = 'tph-divider';
+    menu.appendChild(div);
+
+    if (!session) {
+      addLink(LOGIN_URL, 'Admin Login', false);
+    } else {
+      addLink(ADMIN_URL, 'Admin Panel', false);
+      addLink(PROFILE_URL, 'Profile', false);
+      const logoutBtn = document.createElement('button');
+      logoutBtn.type = 'button';
+      logoutBtn.className = 'logout-item';
+      logoutBtn.textContent = 'Logout';
+      logoutBtn.addEventListener('click', () => {
+        clearSession();
+        menu.classList.remove('open');
+        location.replace(LOGIN_URL);
+      });
+      menu.appendChild(logoutBtn);
+    }
   }
 
-  const div = document.createElement("div");
-  div.className = "tph-divider";
-  menu.appendChild(div);
+  renderDotsMenu();
 
-  if (!session) {
-    addLink(LOGIN_URL, "Admin Login", false);
-  } else {
-    addLink(ADMIN_URL, "Admin Panel", false);
-    addLink(PROFILE_URL, "Profile", false);
-    const logoutBtn = document.createElement("button");
-    logoutBtn.type = "button";
-    logoutBtn.className = "logout-item";
-    logoutBtn.textContent = "Logout";
-    logoutBtn.addEventListener("click", () => {
-      clearSession();
-      menu.classList.remove("open");
-      location.replace(LOGIN_URL);
-    });
-    menu.appendChild(logoutBtn);
-  }
-
-  btn.addEventListener("click", (e) => {
+  btn.addEventListener('click', (e) => {
     e.stopPropagation();
-    menu.classList.toggle("open");
+    menu.classList.toggle('open');
   });
 
-  document.addEventListener("click", (e) => {
-    if (menu.classList.contains("open") && !wrap.contains(e.target)) {
-      menu.classList.remove("open");
+  document.addEventListener('click', (e) => {
+    if (menu.classList.contains('open') && !wrap.contains(e.target)) {
+      menu.classList.remove('open');
     }
   });
 
   wrap.appendChild(btn);
   wrap.appendChild(menu);
   headerContainer.appendChild(wrap);
+
+  syncPaymentFlagFromCloud();
 })();
