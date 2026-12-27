@@ -146,12 +146,13 @@
     }[m]));
   }
 
-  function formatTicket2026(raw) {
+  function formatTicketTPH(raw) {
     const s = String(raw || '').trim().toUpperCase();
-    if (!s) return 'TPH - 2026 - 0000';
-    const m = s.match(/TPH[\s-]*(\d{4})[\s-]*(\d+)/);
-    if (m) return `TPH - ${m[1]} - ${m[2]}`;
-    return s;
+    if (!s) return 'TPH-00000';
+    const m = s.match(/TPH[\s-]*(\d+)/);
+    if (m) return `TPH-${m[1]}`;
+    const digits = s.replace(/\D/g, '');
+    return digits ? `TPH-${digits}` : s;
   }
 
   function buildQrPayload(record, ticketNo) {
@@ -291,7 +292,7 @@
     if (!container || !record) return;
     injectStyles();
 
-    const ticketNo = formatTicket2026(record.ticketNo || record.ticket || '');
+    const ticketNo = formatTicketTPH(record.ticketNo || record.ticket || '');
     const name = record.name || record.nameBn || record.nameEn || '-';
     const mobile = record.mobile || '-';
     const status = record.status || 'Submitted';
