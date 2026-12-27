@@ -1,0 +1,113 @@
+/* bopp-colors-for-tph.css — Tech & Print Hub-এ ভূইয়া অফসেট প্রিন্টিং প্রেসের কালার */
+
+:root {
+  --primary: #0f172a;        /* Navy 900 */
+  --primary-dark: #090e1a;   /* Navy 950 */
+  --navy: #0f172a;
+  --navy-light: #1e293b;     /* Navy 800 */
+  --accent: #2563eb;         /* Royal 600 */
+  --accent-hover: #1d4ed8;   /* Royal 700 */
+  --gold: #f59e0b;           /* Amber 500 */
+  --gold-light: #fbbf24;     /* Amber 400 */
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --card-bg: #ffffff;
+  --border: #cbd5e1;
+  --text: #1e293b;
+  --text-main: #1e293b;
+  --muted: #475569;
+  --text-muted: #475569;
+}
+
+/* Header, Footer & Top Bars */
+header,
+footer,
+.tph-header {
+  background: var(--primary) !important;
+  color: #f8fafc !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+}
+
+footer {
+  background: var(--primary-dark) !important;
+}
+
+footer strong,
+.footer-inner strong,
+.footer-right strong,
+.tph-brand span {
+  color: var(--gold-light) !important;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background: var(--accent) !important;
+  color: #ffffff !important;
+}
+
+.tph-role-pill,
+.tph-avatar {
+  background: var(--accent) !important;
+  color: #ffffff !important;
+}
+
+/* Buttons, Badges & Highlights */
+.btn,
+.cta-btn,
+.badge {
+  background: var(--accent) !important;
+  color: #ffffff !important;
+  border-color: var(--accent) !important;
+}
+
+.btn:hover,
+.cta-btn:hover {
+  background: var(--accent-hover) !important;
+  border-color: var(--accent-hover) !important;
+}
+
+.btn-outline {
+  background: #ffffff !important;
+  color: var(--primary) !important;
+  border-color: var(--border) !important;
+}
+
+.btn-navy,
+.btn-dark {
+  background: var(--primary) !important;
+  color: #ffffff !important;
+}
+
+.tool-icon,
+.logo-badge,
+.notice-head-icon {
+  background: #eff6ff !important;
+  color: var(--accent) !important;
+  border-color: #bfdbfe !important;
+}
+
+/* Cards & Borders */
+.tool-card:hover,
+.section-card:hover,
+.photo-card:hover,
+.tph-topic-card:hover {
+  border-color: var(--accent) !important;
+}
+
+.sheet-head,
+.tph-track-bar,
+.tph-topic-card,
+.ticket-2x3 {
+  border-color: var(--primary) !important;
+}
+
+.ticket-no,
+.photo-price {
+  color: var(--accent) !important;
+}
+
+/* Payment QR Box */
+.qr-text-box {
+  border-color: var(--accent) !important;
+  background: #eff6ff !important;
+}
