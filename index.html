@@ -3,291 +3,395 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="Tech & Print Hub (Graphic Studio) — প্রয়োজনীয় সকল প্রকার ডকুমেন্ট প্রস্তুত ও সরবরাহকারী, ডিজিটাল ই-সেবা, গ্রাফিক্স ডিজাইন ও প্রিন্টিং প্ল্যাটফর্ম।" />
   <title>Tech &amp; Print Hub — Graphic Studio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/jpeg" href="apklogo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    window.TPH_BACKEND_URL =
+      'https://script.google.com/macros/s/AKfycbzbuUO7tBoju7TOjWAI-IzoVRTnslmMvsIaucj-YJMXk5018-yJtI42oMW3K5wCMgrE/exec';
+    window.TPH_API_URL = window.TPH_BACKEND_URL;
+  </script>
+
   <style>
-    :root {
-      --primary: #0f172a;
-      --accent: #0f766e;
-      --accent-hover: #115e59;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --border: #cbd5e1;
-      --text: #0f172a;
-      --muted: #64748b;
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+    body {
+      font-family: 'Hind Siliguri', 'Inter', system-ui, -apple-system, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
     }
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Hind Siliguri', sans-serif; }
-    body { background: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100dvh; }
 
-    /* Header */
-    header { background: var(--primary); color: #fff; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
-    .nav-container { max-width: 1160px; margin: auto; padding: 0 16px; min-height: 58px; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: relative; }
-    .brand { display: flex; flex-direction: column; text-decoration: none; color: #fff; flex-shrink: 0; }
-    .brand h1 { font-size: 19px; font-weight: 700; line-height: 1.1; }
-    .brand span { font-size: 10.5px; color: #cbd5e1; margin-top: 1px; }
-    .nav-links { display: flex; gap: 6px; align-items: center; list-style: none; flex-wrap: nowrap; margin-left: auto; }
-    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 13px; padding: 5px 10px; border-radius: 6px; white-space: nowrap; }
-    .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.15); color: #fff; }
+    .page-wrap {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 20px 16px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
 
-    /* Main */
-    main { flex: 1; max-width: 1160px; width: 100%; margin: 18px auto 40px; padding: 0 16px; display: flex; flex-direction: column; gap: 16px; }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
 
-    /* Live Time + Date bar right above Title/Hero */
-    .hero-wrap { display: flex; flex-direction: column; gap: 6px; }
-    .live-datetime-bar {
+    /* Hero + Clock (Light Theme, No Action Buttons) */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 18px;
+      align-items: center;
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 60%, #f8fafc 100%);
+      border-color: #dbeafe;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .hero-title {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 3.6vw, 36px);
+      line-height: 1.2;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .hero-desc {
+      margin: 0;
+      color: #475569;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .status-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .clock-label { font-size: 12px; color: #64748b; font-weight: 600; }
+    .clock-value { font-size: 28px; font-weight: 800; color: #0f766e; font-family: 'Inter', sans-serif; }
+    .date-value { font-size: 13.5px; color: #475569; }
+
+    /* Quick Services */
+    .section-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 7px 14px;
-      background: #e2e8f0;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--primary);
+      gap: 12px;
+      margin-bottom: 14px;
     }
-    .live-datetime-bar .time-badge {
-      background: var(--accent);
-      color: #fff;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-variant-numeric: tabular-nums;
+    .section-head h2 { margin: 0; font-size: 19px; color: #0f172a; }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
     }
-
-    .hero { background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%); color: #fff; border-radius: 14px; padding: 24px 22px; box-shadow: 0 8px 24px rgba(15,23,42,0.12); }
-    .hero h2 { font-size: 24px; margin-bottom: 6px; }
-    .hero p { font-size: 14px; color: #e2e8f0; max-width: 740px; line-height: 1.6; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-    .btn { background: var(--accent); color: #fff; border: none; padding: 8px 15px; border-radius: 8px; font-size: 13px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
-    .btn:hover { background: var(--accent-hover); }
-    .btn-light { background: #fff; color: var(--primary); }
-    .btn-outline { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
-
-    .notice-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px; padding: 14px 18px; display: none; }
-    .notice-box.show { display: block; }
-    .notice-box h3 { font-size: 14px; color: #92400e; margin-bottom: 6px; }
-    .notice-box ul { padding-left: 18px; font-size: 13px; color: #78350f; }
-
-    /* Showcase Gallery: home1.jpg - home4.jpg */
-    .gallery-section h3 { font-size: 16px; color: var(--primary); margin-bottom: 10px; }
-    .gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-    .gallery-item {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
+    .quick-card {
       background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      text-decoration: none;
+      color: #0f172a;
       display: flex;
       flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
     }
-    .gallery-item img {
+    .quick-card:hover {
+      background: #ffffff;
+      border-color: #2563eb;
+      transform: translateY(-2px);
+    }
+    .quick-card strong { font-size: 15.5px; color: #0f172a; }
+    .quick-card span { font-size: 13px; color: #64748b; line-height: 1.45; }
+
+    /* Showcase Gallery (No Labels) */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .gallery-item {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+    .svg-thumb {
       width: 100%;
       aspect-ratio: 4 / 3;
-      height: auto;
-      object-fit: cover;
-      display: block;
-      background: #e2e8f0;
-    }
-    .gallery-name {
-      padding: 8px 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--primary);
-      text-align: center;
-      border-top: 1px solid #e2e8f0;
-      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
     }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); display: flex; flex-direction: column; gap: 8px; }
-    .card h3 { font-size: 16px; color: var(--primary); }
-    .card p { font-size: 13px; color: var(--muted); line-height: 1.55; flex: 1; }
-    .card a { color: var(--accent); font-weight: 700; text-decoration: none; font-size: 13px; }
-
-    /* Footer */
-    footer { background: var(--primary); color: #cbd5e1; padding: 11px 16px; font-size: 12.5px; margin-top: auto; }
-    .footer-inner { max-width: 1160px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .footer-inner strong { color: #2dd4bf; }
-
-    /* Tablet Mode */
-    @media (max-width: 1024px) and (min-width: 769px) {
-      .nav-container { padding: 0 12px; gap: 8px; }
-      .brand h1 { font-size: 17.5px; }
-      .nav-links a { font-size: 12.5px; padding: 5px 8px; }
-      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    /* Notice Board */
+    .notice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
+    .notice-item {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #f59e0b;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: #1e293b;
+    }
+    .notice-empty { color: #64748b; font-size: 14px; margin: 0; }
 
-    /* Mobile Mode */
-    @media (max-width: 768px) {
-      .nav-links { display: none !important; }
-      main { margin: 12px auto 28px; padding: 0 12px; gap: 12px; }
-      .live-datetime-bar { flex-direction: column; align-items: flex-start; gap: 5px; padding: 8px 12px; }
-      .hero { padding: 18px 16px; border-radius: 12px; }
-      .hero h2 { font-size: 19px; }
-      .hero p { font-size: 13px; }
-      .hero-actions .btn { width: 100%; justify-content: center; }
-      .grid-3 { grid-template-columns: 1fr; gap: 10px; }
-      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .gallery-item img { aspect-ratio: 1 / 1; }
-      .footer-inner { flex-direction: column; text-align: center; gap: 6px; }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .quick-grid, .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 540px) {
+      .quick-grid, .gallery-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-<header>
-  <div class="nav-container">
-    <a href="index.html" class="brand">
-      <h1>Tech &amp; Print Hub</h1>
-      <span>Graphic Studio</span>
-    </a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="digital-eservice.html">Digital e-Service</a></li>
-      <li><a href="design-printing.html">Design &amp; Print</a></li>
-      <li><a href="tools.html">Free Tools</a></li>
-    </ul>
-  </div>
-</header>
+  <div id="tph-header"></div>
 
-<main>
-  <section class="hero-wrap">
-    <div class="live-datetime-bar">
-      <span id="liveDate">তারিখ লোড হচ্ছে...</span>
-      <span class="time-badge" id="liveTime">--:--:--</span>
-    </div>
-    <div class="hero">
-      <h2>ডিজিটাল ই-সেবা, গ্রাফিক্স ডিজাইন ও প্রিন্টিং — এক ঠিকানায়</h2>
-      <p>অনলাইন আবেদন, টিকিট ট্র্যাকিং, পেমেন্ট সাবমিশন, কাস্টম ডিজাইন ও অফসেট প্রিন্টিংয়ের জন্য দ্রুত ও নির্ভরযোগ্য প্ল্যাটফর্ম।</p>
-      <div class="hero-actions">
-        <a href="apply.html" class="btn btn-light">আবেদন ও ট্র্যাকিং</a>
-        <a href="payment.html" class="btn btn-outline" id="heroPaymentBtn">Payment</a>
-        <a href="contact.html" class="btn btn-outline">যোগাযোগ</a>
+  <main class="page-wrap">
+    <!-- Hero -->
+    <section class="card hero-grid">
+      <div>
+        <span class="hero-badge">Graphic Studio &amp; e-Service Desk</span>
+        <h1 class="hero-title">Tech &amp; Print Hub</h1>
+        <p class="hero-desc">
+          Tech &amp; Print Hub প্রয়োজনীয় সকল প্রকার ডকুমেন্ট প্রস্তুত ও সরবরাহকারী। অনলাইন আবেদন, লাইভ টিকিট ট্র্যাকিং, গ্রাফিক্স ডিজাইন ও প্রিন্টিং সেবা এক প্ল্যাটফর্মে।
+        </p>
       </div>
-    </div>
-  </section>
 
-  <section class="notice-box" id="noticeBox">
-    <h3>নোটিশ বোর্ড</h3>
-    <ul id="noticeList"></ul>
-  </section>
-
-  <!-- Showcase Gallery ওপরে -->
-  <section class="card gallery-section">
-    <h3>Showcase Gallery</h3>
-    <div class="gallery-grid">
-      <div class="gallery-item">
-        <img src="home1.jpg" alt="home1.jpg" onerror="this.style.opacity='0.35';" />
-        <div class="gallery-name">home1.jpg</div>
+      <div class="status-box">
+        <span class="clock-label">লাইভ সময়</span>
+        <div class="clock-value" id="liveClock">--:--:--</div>
+        <div class="date-value" id="liveDate"></div>
       </div>
-      <div class="gallery-item">
-        <img src="home2.jpg" alt="home2.jpg" onerror="this.style.opacity='0.35';" />
-        <div class="gallery-name">home2.jpg</div>
+    </section>
+
+    <!-- Quick Navigation -->
+    <section class="card">
+      <div class="section-head">
+        <h2>প্রধান সেবাসমূহ</h2>
       </div>
-      <div class="gallery-item">
-        <img src="home3.jpg" alt="home3.jpg" onerror="this.style.opacity='0.35';" />
-        <div class="gallery-name">home3.jpg</div>
+      <div class="quick-grid">
+        <a href="digital-eservice.html" class="quick-card">
+          <strong>e-services</strong>
+          <span>ডিজিটাল আবেদন ও সার্ভিস পোর্টাল</span>
+        </a>
+        <a href="design-printing.html" class="quick-card">
+          <strong>Graphic Section</strong>
+          <span>ডিজাইন, ব্যানার, কার্ড ও প্রিন্টিং</span>
+        </a>
+        <a href="tools.html" class="quick-card">
+          <strong>Tools</strong>
+          <span>ব্রাউজার ভিত্তিক ডকুমেন্ট ও ইমেজ টুলস</span>
+        </a>
+        <a href="apply.html" class="quick-card">
+          <strong>Application &amp; Tracking</strong>
+          <span>নতুন আবেদন ও টিকিট ট্র্যাকিং</span>
+        </a>
       </div>
-      <div class="gallery-item">
-        <img src="home4.jpg" alt="home4.jpg" onerror="this.style.opacity='0.35';" />
-        <div class="gallery-name">home4.jpg</div>
+    </section>
+
+    <!-- Inline SVG Showcase Gallery (No Labels) -->
+    <section class="card gallery-section">
+      <div class="gallery-grid">
+        <!-- 1. Coding with multiple interfaces -->
+        <div class="gallery-item">
+          <div class="svg-thumb" style="background:linear-gradient(135deg,#090e1a,#1e3a8a);">
+            <svg viewBox="0 0 240 180" width="100%" height="100%" aria-hidden="true">
+              <rect x="26" y="24" width="118" height="84" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-width="2.2"/>
+              <rect x="26" y="24" width="118" height="16" rx="7" fill="#1e293b"/>
+              <circle cx="37" cy="32" r="2.8" fill="#f87171"/><circle cx="46" cy="32" r="2.8" fill="#fbbf24"/><circle cx="55" cy="32" r="2.8" fill="#34d399"/>
+              <rect x="35" y="48" width="44" height="5" rx="2.5" fill="#38bdf8"/>
+              <rect x="35" y="58" width="76" height="5" rx="2.5" fill="#a78bfa"/>
+              <rect x="44" y="68" width="60" height="5" rx="2.5" fill="#34d399"/>
+              <rect x="44" y="78" width="84" height="5" rx="2.5" fill="#fbbf24"/>
+              <rect x="35" y="88" width="52" height="5" rx="2.5" fill="#94a3b8"/>
+
+              <rect x="128" y="44" width="86" height="62" rx="6" fill="#1e293b" stroke="#818cf8" stroke-width="2"/>
+              <rect x="136" y="54" width="32" height="20" rx="3" fill="#2563eb" opacity="0.7"/>
+              <rect x="173" y="54" width="33" height="8" rx="2" fill="#38bdf8" opacity="0.8"/>
+              <rect x="173" y="66" width="26" height="8" rx="2" fill="#f59e0b" opacity="0.8"/>
+              <rect x="136" y="80" width="70" height="18" rx="3" fill="#0f172a"/>
+
+              <rect x="64" y="114" width="112" height="36" rx="6" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+              <rect x="74" y="121" width="92" height="22" rx="3" fill="#020617"/>
+              <rect x="82" y="127" width="44" height="4" rx="2" fill="#22c55e"/>
+              <rect x="82" y="134" width="62" height="4" rx="2" fill="#60a5fa"/>
+              <rect x="44" y="152" width="152" height="7" rx="3.5" fill="#cbd5e1"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 2. Design -->
+        <div class="gallery-item">
+          <div class="svg-thumb" style="background:linear-gradient(135deg,#0f172a,#4338ca);">
+            <svg viewBox="0 0 240 180" width="100%" height="100%" aria-hidden="true">
+              <rect x="34" y="24" width="172" height="132" rx="10" fill="#f8fafc" stroke="#c7d2fe" stroke-width="2"/>
+              <rect x="34" y="24" width="172" height="20" rx="10" fill="#0f172a"/>
+              <circle cx="49" cy="34" r="3.5" fill="#f87171"/><circle cx="61" cy="34" r="3.5" fill="#fbbf24"/><circle cx="73" cy="34" r="3.5" fill="#34d399"/>
+              <rect x="44" y="54" width="22" height="92" rx="5" fill="#e2e8f0"/>
+              <rect x="49" y="62" width="12" height="12" rx="2" fill="#2563eb"/>
+              <circle cx="55" cy="86" r="6" fill="#f59e0b"/>
+              <polygon points="55,100 49,112 61,112" fill="#10b981"/>
+              <rect x="49" y="122" width="12" height="12" rx="6" fill="#ec4899"/>
+
+              <circle cx="114" cy="96" r="28" fill="#3b82f6" opacity="0.88"/>
+              <rect x="122" y="72" width="54" height="54" rx="10" fill="#f59e0b" opacity="0.85"/>
+              <path d="M98 134 L154 58 L166 67 L110 143 L94 148 Z" fill="#0f172a"/>
+              <circle cx="160" cy="62" r="5" fill="#fb7185"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 3. Computer Applications -->
+        <div class="gallery-item">
+          <div class="svg-thumb" style="background:linear-gradient(135deg,#0f172a,#0f766e);">
+            <svg viewBox="0 0 240 180" width="100%" height="100%" aria-hidden="true">
+              <rect x="30" y="26" width="180" height="114" rx="9" fill="#1e293b" stroke="#5eead4" stroke-width="2"/>
+              <rect x="38" y="34" width="164" height="98" rx="5" fill="#f1f5f9"/>
+
+              <rect x="48" y="44" width="44" height="36" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+              <rect x="53" y="50" width="24" height="4" rx="2" fill="#2563eb"/>
+              <rect x="53" y="58" width="34" height="3" rx="1.5" fill="#64748b"/>
+              <rect x="53" y="65" width="30" height="3" rx="1.5" fill="#64748b"/>
+
+              <rect x="100" y="44" width="44" height="36" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+              <rect x="106" y="64" width="7" height="10" rx="1" fill="#10b981"/>
+              <rect x="117" y="57" width="7" height="17" rx="1" fill="#2563eb"/>
+              <rect x="128" y="52" width="7" height="22" rx="1" fill="#f59e0b"/>
+
+              <rect x="152" y="44" width="40" height="36" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+              <circle cx="172" cy="62" r="11" fill="#0ea5e9" opacity="0.25"/>
+              <path d="M172 51 A11 11 0 0 1 183 62 L172 62 Z" fill="#0f766e"/>
+
+              <rect x="48" y="88" width="144" height="36" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+              <line x1="48" y1="100" x2="192" y2="100" stroke="#cbd5e1" stroke-width="1.5"/>
+              <line x1="48" y1="112" x2="192" y2="112" stroke="#cbd5e1" stroke-width="1.5"/>
+              <line x1="96" y1="88" x2="96" y2="124" stroke="#cbd5e1" stroke-width="1.5"/>
+              <line x1="144" y1="88" x2="144" y2="124" stroke="#cbd5e1" stroke-width="1.5"/>
+
+              <rect x="98" y="140" width="44" height="10" rx="2" fill="#94a3b8"/>
+              <rect x="76" y="150" width="88" height="6" rx="3" fill="#e2e8f0"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 4. Marketing -->
+        <div class="gallery-item">
+          <div class="svg-thumb" style="background:linear-gradient(135deg,#0f172a,#b45309);">
+            <svg viewBox="0 0 240 180" width="100%" height="100%" aria-hidden="true">
+              <rect x="34" y="28" width="172" height="124" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+              <path d="M52 104 L98 76 L98 126 L52 104 Z" fill="#fbbf24"/>
+              <rect x="98" y="80" width="16" height="42" rx="4" fill="#f59e0b"/>
+              <path d="M122 84 Q134 101 122 118" fill="none" stroke="#fde68a" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M132 74 Q150 101 132 128" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+
+              <rect x="154" y="46" width="38" height="26" rx="5" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+              <polyline points="160,65 168,58 174,62 185,52" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/>
+
+              <rect x="154" y="82" width="38" height="24" rx="5" fill="#0f172a" stroke="#60a5fa" stroke-width="1.5"/>
+              <circle cx="166" cy="94" r="5" fill="#60a5fa"/>
+              <rect x="175" y="91" width="12" height="6" rx="2" fill="#e2e8f0"/>
+
+              <circle cx="173" cy="128" r="11" fill="#f97316"/>
+              <path d="M168 128 l3.5 3.5 l7 -7" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 3-Card Grid নিচে -->
-  <section class="grid-3">
-    <div class="card">
-      <h3>Digital e-Service</h3>
-      <p>সরকারি ও বেসরকারি অনলাইন আবেদন, ডকুমেন্ট প্রস্তুতি এবং সরাসরি সার্ভিস রিকোয়েস্ট।</p>
-      <a href="digital-eservice.html">সেবাগুলো দেখুন →</a>
-    </div>
-    <div class="card">
-      <h3>Design &amp; Printing</h3>
-      <p>ভিজিটিং কার্ড, ব্যানার, ফটো ফ্রেম, কোলাজ ও অফসেট প্রিন্টিংয়ের অর্ডার দিন।</p>
-      <a href="design-printing.html">গ্যালারি দেখুন →</a>
-    </div>
-    <div class="card">
-      <h3>Free Tools</h3>
-      <p>ছবি/সিগনেচার রিসাইজার, QR/বারকোড জেনারেটর, PDF টুলস ও ক্যালকুলেটর।</p>
-      <a href="tools.html">টুলস ব্যবহার করুন →</a>
-    </div>
-  </section>
-</main>
+    <!-- Notice Board -->
+    <section class="card">
+      <div class="section-head">
+        <h2>নোটিশ বোর্ড</h2>
+      </div>
+      <div id="noticeList" class="notice-list">
+        <p class="notice-empty">নোটিশ লোড হচ্ছে...</p>
+      </div>
+    </section>
+  </main>
 
-<footer>
-  <div class="footer-inner">
-    <div>&copy; ২০২৬ Tech &amp; Print Hub (Graphic Studio)</div>
-    <div>Operated by <strong>Istiake Mahin</strong></div>
-  </div>
-</footer>
+  <div id="tph-footer"></div>
 
-<script>
-  window.TPH_BACKEND_URL = 'https://script.google.com/macros/s/AKfycbzbuUO7tBoju7TOjWAI-IzoVRTnslmMvsIaucj-YJMXk5018-yJtI42oMW3K5wCMgrE/exec';
-  window.TPH_API_URL = window.TPH_BACKEND_URL;
-  window.TPH_DOTS_MENU_ITEMS = [
-    { label: 'Home', href: 'index.html' },
-    { label: 'Digital e-Service', href: 'digital-eservice.html' },
-    { label: 'Design & Print', href: 'design-printing.html' },
-    { label: 'Free Tools', href: 'tools.html' },
-    { label: 'Application/Tracking', href: 'apply.html' },
-    { label: 'Contact', href: 'contact.html' },
-    { label: 'Admin Login', href: 'admin-login.html' }
-  ];
+  <script src="layout.js?v=20261228" defer></script>
+  <script src="admin-bar.js?v=20261228" defer></script>
+  <script src="track-bar.js?v=20261228" defer></script>
+  <script src="tph-app.js?v=20261228" defer></script>
 
-  function updateDateTime() {
-    const now = new Date();
-    const dateEl = document.getElementById('liveDate');
-    const timeEl = document.getElementById('liveTime');
-    try {
+  <script>
+    (function () {
+      const dateEl = document.getElementById('liveDate');
       if (dateEl) {
-        dateEl.textContent = now.toLocaleDateString('bn-BD', {
-          timeZone: 'Asia/Dhaka',
+        dateEl.textContent = new Date().toLocaleDateString('bn-BD', {
           weekday: 'long',
           year: 'numeric',
           month: 'long',
           day: 'numeric'
         });
       }
-      if (timeEl) {
-        timeEl.textContent = now.toLocaleTimeString('bn-BD', {
-          timeZone: 'Asia/Dhaka',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit'
-        });
-      }
-    } catch (_) {
-      if (dateEl) dateEl.textContent = now.toDateString();
-      if (timeEl) timeEl.textContent = now.toLocaleTimeString();
-    }
-  }
-  updateDateTime();
-  setInterval(updateDateTime, 1000);
 
-  (async function loadHomeConfig() {
-    try {
-      const res = await fetch(window.TPH_BACKEND_URL + '?action=form_config', { cache: 'no-store' });
-      const data = await res.json();
-      if (data && data.paymentConfig && data.paymentConfig.enabled === false) {
-        const payBtn = document.getElementById('heroPaymentBtn');
-        if (payBtn) payBtn.style.display = 'none';
-      }
-      if (data && Array.isArray(data.notices) && data.notices.length) {
-        const box = document.getElementById('noticeBox');
-        const ul = document.getElementById('noticeList');
-        ul.innerHTML = data.notices.slice(0, 6).map(n => {
-          const txt = typeof n === 'string' ? n : (n.text || n.title || '');
-          const safe = String(txt).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-          return `<li>${safe}</li>`;
+      function renderNotices(notices) {
+        const box = document.getElementById('noticeList');
+        if (!box) return;
+        const list = Array.isArray(notices) ? notices.filter(Boolean) : [];
+        if (!list.length) {
+          box.innerHTML = '<p class="notice-empty">বর্তমানে কোনো নতুন নোটিশ নেই।</p>';
+          return;
+        }
+        box.innerHTML = list.slice(0, 6).map((n) => {
+          const text = typeof n === 'string' ? n : (n.title || n.message || '');
+          const safe = String(text).replace(/[&<>"']/g, (m) => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+          }[m]));
+          return `<div class="notice-item">${safe}</div>`;
         }).join('');
-        box.classList.add('show');
       }
-    } catch (_) {}
-  })();
-</script>
-<script src="admin-bar.js?v=20261221r"></script>
+
+      function applyConfig(data) {
+        if (!data) return;
+        if (Array.isArray(data.notices)) renderNotices(data.notices);
+      }
+
+      window.addEventListener('tph:config-updated', (e) => applyConfig(e.detail));
+
+      fetch(`${window.TPH_BACKEND_URL}?action=form_config`, { cache: 'no-store' })
+        .then((r) => r.json())
+        .then(applyConfig)
+        .catch(() => renderNotices([]));
+    })();
+  </script>
 </body>
 </html>
