@@ -10,7 +10,6 @@
       --primary: #0f172a;
       --accent: #0f766e;
       --accent-hover: #115e59;
-      --teal-glow: #2dd4bf;
       --bg: #f1f5f9;
       --card: #ffffff;
       --border: #cbd5e1;
@@ -29,7 +28,7 @@
     .badge-req { font-size: 12px; background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 10px; border-radius: 999px; font-weight: 700; display: none; }
     .badge-req.active { display: inline-block; }
 
-    /* Colorful Live Ticket Search Card */
+    /* Live Ticket Search Card */
     .track-card-colorful {
       position: relative;
       overflow: hidden;
@@ -55,67 +54,53 @@
       font-weight: 800;
       color: #fff;
       background: linear-gradient(90deg, #0f766e, #2563eb);
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
     }
-    .track-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #fde047;
-      box-shadow: 0 0 8px #fde047;
-    }
+    .track-dot { width: 8px; height: 8px; border-radius: 50%; background: #fde047; }
     .track-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    .track-row input {
+    .tph-locked-input {
+      display: flex;
+      align-items: center;
       flex: 1;
       min-width: 220px;
-      padding: 11px 14px;
-      border-radius: 10px;
+      background: #ffffff;
       border: 1.5px solid #99f6e4;
-      background: rgba(255, 255, 255, 0.95);
-      font-weight: 700;
-      letter-spacing: 0.3px;
-    }
-    .track-row input:focus {
-      border-color: #2563eb;
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16);
-    }
-    .btn-track-rainbow {
-      background: linear-gradient(135deg, #0f766e 0%, #2563eb 55%, #7c3aed 100%);
-      color: #fff;
-      padding: 11px 20px;
       border-radius: 10px;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+      overflow: hidden;
     }
-    .btn-qr-scan {
-      background: linear-gradient(135deg, #ec4899 0%, #f59e0b 100%);
-      color: #fff;
-      padding: 11px 16px;
-      border-radius: 10px;
-      box-shadow: 0 6px 16px rgba(236, 72, 153, 0.24);
-    }
-    .btn-track-rainbow:hover, .btn-qr-scan:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .tph-locked-input:focus-within { border-color: #2563eb; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16); }
+    .tph-locked-prefix { padding: 11px 12px 11px 14px; background: #0f172a; color: #5eead4; font-weight: 800; user-select: none; }
+    .tph-locked-input input { border: none !important; box-shadow: none !important; border-radius: 0 !important; padding: 11px 12px; font-weight: 700; }
 
-    .qr-scanner-box {
-      display: none;
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 12px;
-      background: #0f172a;
-      color: #fff;
-      border: 2px solid #2dd4bf;
-    }
+    .btn-track-rainbow { background: linear-gradient(135deg, #0f766e 0%, #2563eb 55%, #7c3aed 100%); color: #fff; padding: 11px 20px; border-radius: 10px; }
+    .btn-qr-scan { background: linear-gradient(135deg, #ec4899 0%, #f59e0b 100%); color: #fff; padding: 11px 16px; border-radius: 10px; }
+
+    .qr-scanner-box { display: none; margin-top: 12px; padding: 12px; border-radius: 12px; background: #0f172a; color: #fff; border: 2px solid #2dd4bf; }
     .qr-scanner-box.open { display: block; }
     .qr-scanner-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13px; }
     .qr-video { width: 100%; max-height: 280px; border-radius: 10px; background: #020617; object-fit: cover; }
 
-    .track-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
-    .track-chip { font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #fff; border: 1px solid #cbd5e1; color: #334155; }
     .track-output { margin-top: 12px; font-size: 13.5px; }
     .track-summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; max-width: 470px; }
     .track-stat { padding: 8px 10px; border-radius: 9px; font-weight: 700; text-align: center; }
     .track-stat.total { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
     .track-stat.paid  { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
     .track-stat.due   { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+
+    /* Estimate Box */
+    .estimate-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1.5px solid #99f6e4;
+    }
+    .estimate-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .estimate-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .est-item { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .est-item small { display: block; color: var(--muted); font-weight: 700; font-size: 11.5px; }
+    .est-item strong { font-size: 16px; color: var(--primary); }
+    .est-item.total { background: #f0fdfa; border-color: #2dd4bf; }
+    .est-item.total strong { color: #0f766e; }
 
     .sec-title { font-size: 14.5px; font-weight: 700; color: var(--accent); margin: 16px 0 10px; padding-bottom: 4px; border-bottom: 1px dashed var(--border); }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -128,8 +113,7 @@
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(15,118,110,0.12); }
 
     .dob-wrap { display: grid; grid-template-columns: 1fr 1.2fr 1.2fr; gap: 8px; }
-
-    .btn { background: var(--accent); color: #fff; border: none; padding: 10px 16px; border-radius: 9px; font-size: 13.5px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: .15s; }
+    .btn { background: var(--accent); color: #fff; border: none; padding: 10px 16px; border-radius: 9px; font-size: 13.5px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
     .btn:hover { background: var(--accent-hover); }
     .btn-sm { padding: 6px 10px; font-size: 12px; }
     .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--border); }
@@ -138,7 +122,7 @@
     .closed-notice { display: none; margin-bottom: 14px; padding: 12px 14px; border-radius: 10px; background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; font-weight: 700; font-size: 13.5px; }
 
     @media (max-width: 768px) {
-      .grid-2, .grid-3, .track-summary-grid { grid-template-columns: 1fr; }
+      .grid-2, .grid-3, .track-summary-grid, .estimate-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -146,18 +130,21 @@
   <div id="tph-header"></div>
 
   <main>
-    <!-- ১. লাইভ টিকেট সার্চ + QR স্ক্যান -->
+    <!-- ১. লাইভ টিকেট সার্চ + QR স্ক্যান (TPH- লকড) -->
     <section class="card track-card-colorful" id="publicTrackingSection">
       <div class="card-head" style="border-bottom-color: rgba(15, 118, 110, 0.16);">
         <div>
           <h2>✨ Live Ticket Search (আবেদন ট্র্যাকিং)</h2>
-          <p style="font-size:13px;color:#334155;">টিকিটের শেষ ৪ সংখ্যা লিখুন অথবা সরাসরি QR Code স্ক্যান করে স্ট্যাটাস দেখুন।</p>
+          <p style="font-size:13px;color:#334155;">TPH- এর পর টিকিটের নম্বর (যেমন: 38808) লিখুন অথবা সরাসরি QR Code স্ক্যান করুন।</p>
         </div>
         <span class="track-badge"><span class="track-dot"></span> LIVE TRACKING</span>
       </div>
 
       <div class="track-row">
-        <input type="text" id="trackQuery" value="TPH - 2026 - " placeholder="TPH - 2026 - 3568 বা মোবাইল নম্বর" autocomplete="off" />
+        <div class="tph-locked-input">
+          <span class="tph-locked-prefix" aria-hidden="true">TPH-</span>
+          <input type="text" id="trackQuery" inputmode="numeric" maxlength="11" placeholder="38808 বা 01XXXXXXXXX" autocomplete="off" />
+        </div>
         <button type="button" class="btn btn-track-rainbow" id="trackBtn">খুঁজুন</button>
         <button type="button" class="btn btn-qr-scan" id="qrScanBtn">📷 QR স্ক্যান</button>
       </div>
@@ -177,22 +164,16 @@
         <div id="qrStatusText" style="margin-top:8px;font-size:12px;color:#5eead4;"></div>
       </div>
 
-      <div class="track-chips">
-        <span class="track-chip">🎫 Prefix: TPH - 2026 -</span>
-        <span class="track-chip">📷 Direct QR Scan</span>
-        <span class="track-chip">💰 Total / Paid / Due</span>
-      </div>
-
       <div class="track-output" id="trackOutput"></div>
       <div id="trackTicketCardArea"></div>
     </section>
 
-    <!-- ২. অনলাইন আবেদন ফর্ম -->
+    <!-- ২. অনলাইন আবেদন ফর্ম + Live Estimate -->
     <section class="card">
       <div class="card-head">
         <div>
           <h1>অনলাইন আবেদন ফর্ম (Application Form)</h1>
-          <p style="font-size:13px;color:var(--muted);">Tech &amp; Print Hub — প্রতি আবেদনে ইউনিক টিকিট (TPH - 2026 - XXXX) তৈরি হবে</p>
+          <p style="font-size:13px;color:var(--muted);">Tech &amp; Print Hub — প্রতি আবেদনে ইউনিক টিকিট (TPH-XXXXX) ও আনুমানিক এস্টিমেট</p>
         </div>
         <span class="badge-req" id="birthReqBadge">জন্ম নিবন্ধনের জন্য পিতা-মাতার তথ্য আবশ্যক</span>
       </div>
@@ -251,6 +232,18 @@
           </div>
         </div>
 
+        <div class="estimate-box" id="estimateBox">
+          <div class="estimate-head">
+            <strong style="color:#0f172a;font-size:14px;">💰 Application Estimate (আনুমানিক চার্জ)</strong>
+            <span style="font-size:12px;color:#0f766e;font-weight:700;">চূড়ান্ত বিল অ্যাডমিন/সার্ভার থেকে আপডেট হবে</span>
+          </div>
+          <div class="estimate-grid">
+            <div class="est-item"><small>Base Service Fee</small><strong id="estBase">৳0</strong></div>
+            <div class="est-item"><small>Urgent Charge</small><strong id="estUrgent">৳0</strong></div>
+            <div class="est-item total"><small>Estimated Total</small><strong id="estTotal">৳0</strong></div>
+          </div>
+        </div>
+
         <div class="sec-title">৩. পিতা-মাতার তথ্য (Optional — জন্ম নিবন্ধনের ক্ষেত্রে আবশ্যক)</div>
         <div class="grid-3">
           <div class="field">
@@ -265,7 +258,6 @@
             <label for="fatherDob">Father's Date of Birth <span class="req-star parent-star" style="display:none;">*</span></label>
             <input type="date" id="fatherDob">
           </div>
-
           <div class="field">
             <label for="motherName">Mother's Name <span class="req-star parent-star" style="display:none;">*</span></label>
             <input type="text" id="motherName" placeholder="মাতার নাম">
@@ -294,7 +286,6 @@
             <label for="upazila">উপজেলা <span class="req-star">*</span></label>
             <select id="upazila" required></select>
           </div>
-
           <div class="field">
             <label for="unionOrPourashava">পৌরসভা / ইউনিয়ন <span class="req-star">*</span></label>
             <select id="unionOrPourashava" required></select>
@@ -307,7 +298,6 @@
             <label for="village">গ্রাম <span class="req-star">*</span></label>
             <input type="text" id="village" required placeholder="গ্রামের নাম">
           </div>
-
           <div class="field full">
             <label for="holdingNo">হোল্ডিং / বাসা নং</label>
             <input type="text" id="holdingNo" placeholder="হোল্ডিং বা বাসা নম্বর (ঐচ্ছিক)">
@@ -327,94 +317,92 @@
 
   <div id="tph-footer"></div>
 
+  <script src="bd-geo-data.js?v=20261228"></script>
   <script>
     const BACKEND_URL =
       window.TPH_BACKEND_URL ||
       window.TPH_API_URL ||
       'https://script.google.com/macros/s/AKfycbzbuUO7tBoju7TOjWAI-IzoVRTnslmMvsIaucj-YJMXk5018-yJtI42oMW3K5wCMgrE/exec';
 
-    const TICKET_PREFIX = 'TPH - 2026 - ';
-    const USED_TICKETS_KEY = 'tph_used_tickets_2026_v1';
+    const TICKET_PREFIX = 'TPH-';
+    const USED_TICKETS_KEY = 'tph_used_tickets_v1';
     const APPS_CACHE_KEY = 'tph_customer_applications_v1';
 
     const SERVICE_DATA = [
-      { category: 'National ID Card (NID)', subs: ['New Voter Registration','NID Information Correction','NID Online Copy','Lost NID Re-issue','Voter Area Transfer','NID Information Verification','Smart NID Card Services'] },
-      { category: 'Birth Certificate', subs: ['New Birth Registration','Birth Certificate Correction','Online Birth Certificate Copy','Birth Certificate Reprint','Birth Registration Verification','Birth Registration Application Status'] },
-      { category: 'Death Certificate', subs: ['New Death Registration','Death Certificate Correction','Online Death Certificate Copy','Death Registration Verification'] },
-      { category: 'Passport Services', subs: ['New E-Passport Application','Passport Re-issue','Passport Information Correction','Passport Application Form Fill-up','Passport Fee Payment Assistance','Passport Application Status','Passport Appointment Assistance'] },
-      { category: 'Visa Services', subs: ['Indian Visa Application','Visa Application Form Fill-up','Visa Appointment Assistance','Visa Application Status','Visa Document Preparation Assistance'] },
-      { category: 'Driving Licence', subs: ['Learner Driving Licence','Smart Driving Licence Application','Driving Licence Renewal','Driving Licence Information Correction','Driving Licence Application Status','Driving Licence Verification'] },
-      { category: 'Certificate Services (প্রত্যয়নপত্র)', subs: ['Citizenship Certificate','Character Certificate','Nationality Certificate','Unmarried Certificate','Marriage Certificate / Marital Status Certificate','Family Certificate','Warish Certificate','Income Certificate','Landless Certificate','Permanent Resident Certificate','Student Certificate','Living Certificate','Same Person Certificate','Guardianship Certificate','Disability Certificate','Re-marriage Status Certificate','Death-related Certificate','Other Special Certificates'] },
-      { category: 'Police Services', subs: ['Police Clearance Certificate','Online General Diary (GD)','Police Verification Assistance','Police Clearance Application Status'] },
-      { category: 'Trade Licence', subs: ['New Trade Licence Application','Trade Licence Renewal','Trade Licence Information Correction','Trade Licence Fee Payment Assistance'] },
-      { category: 'Land Services', subs: ['E-Porcha / Khatian Application','Certified Khatian Copy','Mouza Map Application','E-Mutation / Namjari','Land Development Tax Payment','Land Record Verification','Dakhila Download'] },
-      { category: 'e-TIN & Tax Services', subs: ['New e-TIN Registration','e-TIN Certificate Download','e-TIN Information Correction','Income Tax Return Submission','Tax Return Acknowledgement','Tax Certificate Assistance'] },
-      { category: 'e-VAT Services', subs: ['New VAT Registration','BIN Certificate','VAT Return Submission','VAT Information Update','VAT Registration Verification'] },
-      { category: 'Education Services', subs: ['School Admission Application','College Admission Application','University Admission Application','Polytechnic Admission','Madrasa Admission','SSC Examination Services','HSC Examination Services','Education Board Result','Scholarship Application','Educational Institution Application'] },
-      { category: 'Job Application', subs: ['Government Job Application','Private Job Application','BCS Application','Bank Job Application','Defence Job Application','Job Application Status','Exam Admit Card Download','Job Result Check'] },
-      { category: 'CV & Biodata Services', subs: ['Professional CV','Europass CV','Job Resume','Personal Biodata','Marriage Biodata','Cover Letter Preparation'] },
-      { category: 'Train Ticket', subs: ['Train Ticket Booking','Train Ticket Cancellation Assistance','Train Schedule Check','Train Seat Availability'] },
-      { category: 'Bus Ticket', subs: ['Bus Ticket Booking','Bus Schedule Check','Bus Seat Selection','Bus Ticket Cancellation Assistance'] },
-      { category: 'Air Ticket', subs: ['Domestic Air Ticket','International Air Ticket','Flight Schedule Check','Flight Booking Assistance','Flight Ticket Cancellation Assistance'] },
-      { category: 'Online Application', subs: ['Government Online Application','Private Institution Application','Scholarship Application Assistance','Various Recruitment Applications','Online Registration Assistance','Application Status Check'] },
-      { category: 'Digital Documentation', subs: ['Bangla Typing','English Typing','Official Letter Preparation','Application Writing','Agreement Draft Typing','Affidavit Draft Preparation','Form Fill-up Assistance','Data Entry'] }
+      { category: 'National ID Card (NID)', base: 150, urgent: 100, subs: ['New Voter Registration','NID Information Correction','NID Online Copy','Lost NID Re-issue','Voter Area Transfer','NID Information Verification','Smart NID Card Services'] },
+      { category: 'Birth Certificate', base: 120, urgent: 80, subs: ['New Birth Registration','Birth Certificate Correction','Online Birth Certificate Copy','Birth Certificate Reprint','Birth Registration Verification','Birth Registration Application Status'] },
+      { category: 'Death Certificate', base: 120, urgent: 80, subs: ['New Death Registration','Death Certificate Correction','Online Death Certificate Copy','Death Registration Verification'] },
+      { category: 'Passport Services', base: 300, urgent: 200, subs: ['New E-Passport Application','Passport Re-issue','Passport Information Correction','Passport Application Form Fill-up','Passport Fee Payment Assistance','Passport Application Status','Passport Appointment Assistance'] },
+      { category: 'Visa Services', base: 350, urgent: 200, subs: ['Indian Visa Application','Visa Application Form Fill-up','Visa Appointment Assistance','Visa Application Status','Visa Document Preparation Assistance'] },
+      { category: 'Driving Licence', base: 250, urgent: 150, subs: ['Learner Driving Licence','Smart Driving Licence Application','Driving Licence Renewal','Driving Licence Information Correction','Driving Licence Application Status','Driving Licence Verification'] },
+      { category: 'Certificate Services (প্রত্যয়নপত্র)', base: 100, urgent: 60, subs: ['Citizenship Certificate','Character Certificate','Nationality Certificate','Unmarried Certificate','Marriage Certificate / Marital Status Certificate','Family Certificate','Warish Certificate','Income Certificate','Landless Certificate','Permanent Resident Certificate','Student Certificate','Living Certificate','Same Person Certificate','Guardianship Certificate','Disability Certificate','Re-marriage Status Certificate','Death-related Certificate','Other Special Certificates'] },
+      { category: 'Police Services', base: 200, urgent: 120, subs: ['Police Clearance Certificate','Online General Diary (GD)','Police Verification Assistance','Police Clearance Application Status'] },
+      { category: 'Trade Licence', base: 250, urgent: 150, subs: ['New Trade Licence Application','Trade Licence Renewal','Trade Licence Information Correction','Trade Licence Fee Payment Assistance'] },
+      { category: 'Land Services', base: 250, urgent: 150, subs: ['E-Porcha / Khatian Application','Certified Khatian Copy','Mouza Map Application','E-Mutation / Namjari','Land Development Tax Payment','Land Record Verification','Dakhila Download'] },
+      { category: 'e-TIN & Tax Services', base: 200, urgent: 100, subs: ['New e-TIN Registration','e-TIN Certificate Download','e-TIN Information Correction','Income Tax Return Submission','Tax Return Acknowledgement','Tax Certificate Assistance'] },
+      { category: 'e-VAT Services', base: 250, urgent: 150, subs: ['New VAT Registration','BIN Certificate','VAT Return Submission','VAT Information Update','VAT Registration Verification'] },
+      { category: 'Education Services', base: 150, urgent: 100, subs: ['School Admission Application','College Admission Application','University Admission Application','Polytechnic Admission','Madrasa Admission','SSC Examination Services','HSC Examination Services','Education Board Result','Scholarship Application','Educational Institution Application'] },
+      { category: 'Job Application', base: 150, urgent: 100, subs: ['Government Job Application','Private Job Application','BCS Application','Bank Job Application','Defence Job Application','Job Application Status','Exam Admit Card Download','Job Result Check'] },
+      { category: 'CV & Biodata Services', base: 200, urgent: 100, subs: ['Professional CV','Europass CV','Job Resume','Personal Biodata','Marriage Biodata','Cover Letter Preparation'] },
+      { category: 'Train Ticket', base: 80, urgent: 50, subs: ['Train Ticket Booking','Train Ticket Cancellation Assistance','Train Schedule Check','Train Seat Availability'] },
+      { category: 'Bus Ticket', base: 80, urgent: 50, subs: ['Bus Ticket Booking','Bus Schedule Check','Bus Seat Selection','Bus Ticket Cancellation Assistance'] },
+      { category: 'Air Ticket', base: 200, urgent: 120, subs: ['Domestic Air Ticket','International Air Ticket','Flight Schedule Check','Flight Booking Assistance','Flight Ticket Cancellation Assistance'] },
+      { category: 'Online Application', base: 120, urgent: 80, subs: ['Government Online Application','Private Institution Application','Scholarship Application Assistance','Various Recruitment Applications','Online Registration Assistance','Application Status Check'] },
+      { category: 'Digital Documentation', base: 100, urgent: 60, subs: ['Bangla Typing','English Typing','Official Letter Preparation','Application Writing','Agreement Draft Typing','Affidavit Draft Preparation','Form Fill-up Assistance','Data Entry'] }
     ];
-
-    const BD_DIVISIONS = ['ঢাকা', 'চট্টগ্রাম', 'রাজশাহী', 'খুলনা', 'সিলেট', 'রংপুর', 'বরিশাল', 'ময়মনসিংহ'];
-    const BD_GEO_SEED = {
-      'ঢাকা': {
-        'নরসিংদী': {
-          upazilas: {
-            'নরসিংদী সদর': { unions: ['নরসিংদী পৌরসভা', 'মেহেরপাড়া ইউনিয়ন', 'শিলমান্দী ইউনিয়ন', 'নজরপুর ইউনিয়ন'], posts: ['নরসিংদী সদর ১৬০০', 'মাধবদী ১৬০৪', 'শেখেরচর ১৬০৫'] },
-            'রায়পুরা': { unions: ['রায়পুরা পৌরসভা', 'আমিরগঞ্জ ইউনিয়ন', 'চান্দেরকান্দি ইউনিয়ন'], posts: ['রায়পুরা ১৬১৩', 'বাজার হাসনাবাদ ১৬১৭'] }
-          }
-        },
-        'ঢাকা': {
-          upazilas: {
-            'ঢাকা উত্তর সিটি': { unions: ['ওয়ার্ড ১–৫৪'], posts: ['গুলশান ১২১২', 'মিরপুর ১২১৬', 'উত্তরা ১২৩০'] },
-            'ঢাকা দক্ষিণ সিটি': { unions: ['ওয়ার্ড ১–৭৫'], posts: ['মতিঝিল ১০০০', 'ধানমন্ডি ১২০৫', 'যাত্রাবাড়ী ১২০৪'] }
-          }
-        }
-      }
-    };
 
     const MONTHS_3 = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
+    function calculateEstimate() {
+      const catName = document.getElementById('serviceCategory').value;
+      const appType = document.getElementById('applicationType').value;
+      const item = SERVICE_DATA.find(c => c.category === catName);
+      const base = item ? item.base : 0;
+      const urgent = (item && appType === 'Urgent') ? item.urgent : 0;
+      const total = base + urgent;
+      document.getElementById('estBase').textContent = `৳${base}`;
+      document.getElementById('estUrgent').textContent = `৳${urgent}`;
+      document.getElementById('estTotal').textContent = `৳${total}`;
+      return { base, urgent, total };
+    }
+
     function normalizeTicketQuery(raw) {
       const s = String(raw || '').trim().toUpperCase();
-      if (!s) return TICKET_PREFIX;
-      if (/^01\d{8,9}$/.test(s.replace(/\D/g, '')) && !s.includes('TPH')) return s.replace(/\D/g, '');
-      const m = s.match(/TPH[\s-]*(\d{4})[\s-]*(\d+)/);
-      if (m) return `TPH - ${m[1]} - ${m[2]}`;
-      if (/^\d{1,6}$/.test(s)) return `${TICKET_PREFIX}${s}`;
+      if (!s) return '';
+      const digitsOnly = s.replace(/\D/g, '');
+      if (/^01\d{8,9}$/.test(digitsOnly) && !s.includes('TPH')) return digitsOnly;
+      const m = s.match(/TPH[\s-]*(\d+)/);
+      if (m) return `${TICKET_PREFIX}${m[1]}`;
+      if (digitsOnly) return `${TICKET_PREFIX}${digitsOnly}`;
       return s;
     }
 
-    function generateUniqueTicket2026() {
-      const year = new Date().getFullYear();
+    function setLockedSearchValue(ticketOrMobile) {
+      const input = document.getElementById('trackQuery');
+      if (!input) return;
+      const norm = normalizeTicketQuery(ticketOrMobile);
+      if (!norm) { input.value = ''; return; }
+      input.value = norm.startsWith(TICKET_PREFIX) ? norm.slice(TICKET_PREFIX.length) : norm;
+    }
+
+    function generateUniqueTicketTPH() {
       let used = [];
       try { used = JSON.parse(localStorage.getItem(USED_TICKETS_KEY) || '[]') || []; } catch (_) {}
       const usedSet = new Set(used);
-
       let code = '';
-      for (let i = 0; i < 50; i++) {
-        const num = String(Math.floor(1000 + Math.random() * 9000));
-        const candidate = `TPH - ${year} - ${num}`;
-        if (!usedSet.has(candidate)) {
-          code = candidate;
-          break;
-        }
+      for (let i = 0; i < 60; i++) {
+        const num = String(Math.floor(10000 + Math.random() * 90000));
+        const candidate = `${TICKET_PREFIX}${num}`;
+        if (!usedSet.has(candidate)) { code = candidate; break; }
       }
-      if (!code) code = `TPH - ${year} - ${String(Date.now()).slice(-4)}`;
-
+      if (!code) code = `${TICKET_PREFIX}${String(Date.now()).slice(-5)}`;
       usedSet.add(code);
-      try { localStorage.setItem(USED_TICKETS_KEY, JSON.stringify(Array.from(usedSet).slice(-500))); } catch (_) {}
+      try { localStorage.setItem(USED_TICKETS_KEY, JSON.stringify(Array.from(usedSet).slice(-1000))); } catch (_) {}
       return code;
     }
 
     function renderCardSafe(container, record) {
-      if (!container || !record) return;
-      if (typeof window.TPHRenderTicketCard === 'function') {
+      if (container && record && typeof window.TPHRenderTicketCard === 'function') {
         window.TPHRenderTicketCard(container, record);
       }
     }
@@ -439,7 +427,9 @@
       const catSel = document.getElementById('serviceCategory');
       catSel.innerHTML = '<option value="">-- Service Category নির্বাচন করুন --</option>' +
         SERVICE_DATA.map(c => `<option value="${c.category}">${c.category}</option>`).join('');
-      catSel.addEventListener('change', () => populateSubServices());
+      catSel.addEventListener('change', () => { populateSubServices(); calculateEstimate(); });
+      document.getElementById('applicationType').addEventListener('change', calculateEstimate);
+      calculateEstimate();
     }
 
     function populateSubServices(selectedSub = '') {
@@ -457,10 +447,8 @@
       const cat = document.getElementById('serviceCategory').value.toLowerCase();
       const sub = document.getElementById('subService').value.toLowerCase();
       const isBirth = cat.includes('birth') || sub.includes('birth') || cat.includes('জন্ম');
-
       document.getElementById('birthReqBadge').classList.toggle('active', isBirth);
       document.querySelectorAll('.parent-star').forEach(el => { el.style.display = isBirth ? 'inline' : 'none'; });
-
       ['fatherName', 'fatherNid', 'fatherDob', 'motherName', 'motherNid', 'motherDob'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.required = isBirth;
@@ -468,38 +456,40 @@
     }
 
     function initGeo() {
+      const geo = window.TPH_BD_GEO;
       const divSel = document.getElementById('division');
+      const distSel = document.getElementById('district');
+      const upzSel = document.getElementById('upazila');
+      const unionSel = document.getElementById('unionOrPourashava');
+      const postSel = document.getElementById('postOffice');
+      if (!geo || !divSel) return;
+
       divSel.innerHTML = '<option value="">-- বিভাগ নির্বাচন --</option>' +
-        BD_DIVISIONS.map(d => `<option value="${d}">${d}</option>`).join('');
+        geo.divisions.map(d => `<option value="${d}">${d}</option>`).join('');
 
       divSel.addEventListener('change', () => {
-        const distObj = BD_GEO_SEED[divSel.value] || {};
-        const distSel = document.getElementById('district');
+        const districts = geo.getDistricts(divSel.value);
         distSel.innerHTML = '<option value="">-- জেলা নির্বাচন --</option>' +
-          Object.keys(distObj).map(d => `<option value="${d}">${d}</option>`).join('');
-        document.getElementById('upazila').innerHTML = '<option value="">-- উপজেলা নির্বাচন --</option>';
-        document.getElementById('unionOrPourashava').innerHTML = '<option value="">-- পৌরসভা/ইউনিয়ন --</option>';
-        document.getElementById('postOffice').innerHTML = '<option value="">-- পোস্ট অফিস --</option>';
+          districts.map(d => `<option value="${d}">${d}</option>`).join('');
+        upzSel.innerHTML = '<option value="">-- উপজেলা নির্বাচন --</option>';
+        unionSel.innerHTML = '<option value="">-- পৌরসভা/ইউনিয়ন --</option>';
+        postSel.innerHTML = '<option value="">-- পোস্ট অফিস --</option>';
       });
 
-      document.getElementById('district').addEventListener('change', function () {
-        const divVal = divSel.value;
-        const upzObj = (BD_GEO_SEED[divVal] && BD_GEO_SEED[divVal][this.value]?.upazilas) || {};
-        const upzSel = document.getElementById('upazila');
+      distSel.addEventListener('change', () => {
+        const upazilas = geo.getUpazilas(divSel.value, distSel.value);
         upzSel.innerHTML = '<option value="">-- উপজেলা নির্বাচন --</option>' +
-          Object.keys(upzObj).map(u => `<option value="${u}">${u}</option>`).join('');
-        document.getElementById('unionOrPourashava').innerHTML = '<option value="">-- পৌরসভা/ইউনিয়ন --</option>';
-        document.getElementById('postOffice').innerHTML = '<option value="">-- পোস্ট অফিস --</option>';
+          upazilas.map(u => `<option value="${u}">${u}</option>`).join('');
+        unionSel.innerHTML = '<option value="">-- পৌরসভা/ইউনিয়ন --</option>';
+        postSel.innerHTML = '<option value="">-- পোস্ট অফিস --</option>';
       });
 
-      document.getElementById('upazila').addEventListener('change', function () {
-        const divVal = divSel.value;
-        const distVal = document.getElementById('district').value;
-        const info = BD_GEO_SEED[divVal]?.[distVal]?.upazilas?.[this.value] || { unions: [], posts: [] };
-        document.getElementById('unionOrPourashava').innerHTML = '<option value="">-- পৌরসভা/ইউনিয়ন --</option>' +
-          info.unions.map(u => `<option value="${u}">${u}</option>`).join('');
-        document.getElementById('postOffice').innerHTML = '<option value="">-- পোস্ট অফিস --</option>' +
-          info.posts.map(p => `<option value="${p}">${p}</option>`).join('');
+      upzSel.addEventListener('change', () => {
+        const { unions, posts } = geo.getUnionsAndPosts(divSel.value, distSel.value, upzSel.value);
+        unionSel.innerHTML = '<option value="">-- পৌরসভা/ইউনিয়ন --</option>' +
+          unions.map(u => `<option value="${u}">${u}</option>`).join('');
+        postSel.innerHTML = '<option value="">-- পোস্ট অফিস --</option>' +
+          posts.map(p => `<option value="${p}">${p}</option>`).join('');
       });
     }
 
@@ -507,7 +497,6 @@
       const params = new URLSearchParams(location.search);
       let draft = {};
       try { draft = JSON.parse(sessionStorage.getItem('tph_apply_handoff_v1') || '{}') || {}; } catch (_) {}
-
       const combinedService = params.get('service') || draft.service || '';
       if (combinedService) {
         const parts = combinedService.split(' - ');
@@ -524,6 +513,7 @@
       if (params.get('ref') || draft.idValue) document.getElementById('nidOrBrn').value = params.get('ref') || draft.idValue;
       const pr = (params.get('priority') || draft.priority || '').toUpperCase();
       if (pr === 'URGENT') document.getElementById('applicationType').value = 'Urgent';
+      calculateEstimate();
       try { sessionStorage.removeItem('tph_apply_handoff_v1'); } catch (_) {}
     }
 
@@ -544,11 +534,11 @@
       const out = document.getElementById('trackOutput');
       const cardArea = document.getElementById('trackTicketCardArea');
       const q = normalizeTicketQuery(presetQuery ?? input.value ?? '');
-      input.value = q;
+      setLockedSearchValue(q);
       cardArea.innerHTML = '';
 
-      if (!q || q === TICKET_PREFIX) {
-        out.innerHTML = '<div style="padding:10px;border-radius:8px;background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;">TPH - 2026 - এর পর টিকিট নম্বর (যেমন: 3568) বা মোবাইল নম্বর লিখুন।</div>';
+      if (!q) {
+        out.innerHTML = '<div style="padding:10px;border-radius:8px;background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;">TPH- এর পর টিকিট নম্বর (যেমন: 38808) বা মোবাইল নম্বর লিখুন।</div>';
         return;
       }
 
@@ -576,6 +566,8 @@
             </div>
           `;
           renderCardSafe(cardArea, r);
+          btn.disabled = false;
+          btn.textContent = 'খুঁজুন';
           return;
         }
       } catch (_) {}
@@ -592,31 +584,20 @@
       btn.textContent = 'খুঁজুন';
     }
 
-    // QR Code Scanner (Camera + Image File)
-    let qrStream = null;
-    let qrRafId = null;
+    // QR Code Scanner
+    let qrStream = null, qrRafId = null;
 
     function extractTicketFromQrText(text) {
       const raw = String(text || '').trim();
-      try {
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.ticketNo) return normalizeTicketQuery(parsed.ticketNo);
-      } catch (_) {}
-      try {
-        const u = new URL(raw);
-        const param = u.searchParams.get('ticket') || u.searchParams.get('track') || '';
-        if (param) return normalizeTicketQuery(param);
-      } catch (_) {}
+      try { const p = JSON.parse(raw); if (p?.ticketNo) return normalizeTicketQuery(p.ticketNo); } catch (_) {}
+      try { const u = new URL(raw); const t = u.searchParams.get('ticket') || u.searchParams.get('track') || ''; if (t) return normalizeTicketQuery(t); } catch (_) {}
       return normalizeTicketQuery(raw);
     }
 
     function stopQrScanner() {
       if (qrRafId) cancelAnimationFrame(qrRafId);
       qrRafId = null;
-      if (qrStream) {
-        qrStream.getTracks().forEach(t => t.stop());
-        qrStream = null;
-      }
+      if (qrStream) { qrStream.getTracks().forEach(t => t.stop()); qrStream = null; }
       document.getElementById('qrScannerBox').classList.remove('open');
     }
 
@@ -625,26 +606,23 @@
       const video = document.getElementById('qrVideo');
       const status = document.getElementById('qrStatusText');
       box.classList.add('open');
-
       if (!('BarcodeDetector' in window)) {
         status.textContent = 'এই ব্রাউজারে লাইভ ক্যামেরা ডিকোডার নেই—উপরের "ছবি থেকে স্ক্যান" বাটন ব্যবহার করুন।';
         return;
       }
-
       try {
         const detector = new BarcodeDetector({ formats: ['qr_code'] });
         qrStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
         video.srcObject = qrStream;
         await video.play();
         status.textContent = 'QR Code স্ক্যান হচ্ছে...';
-
         const scanLoop = async () => {
           if (!qrStream) return;
           try {
             const codes = await detector.detect(video);
             if (codes && codes.length) {
               const ticket = extractTicketFromQrText(codes[0].rawValue);
-              document.getElementById('trackQuery').value = ticket;
+              setLockedSearchValue(ticket);
               stopQrScanner();
               runLiveTrack(ticket);
               return;
@@ -658,13 +636,10 @@
       }
     }
 
-    document.getElementById('qrFileInput').addEventListener('change', async (e) => {
+    document.getElementById('qrFileInput').addEventListener('change', (e) => {
       const file = e.target.files?.[0];
       const status = document.getElementById('qrStatusText');
-      if (!file || !('BarcodeDetector' in window)) {
-        status.textContent = 'ছবি থেকে QR পড়তে আধুনিক ব্রাউজার প্রয়োজন।';
-        return;
-      }
+      if (!file || !('BarcodeDetector' in window)) { status.textContent = 'ছবি থেকে QR পড়তে আধুনিক ব্রাউজার প্রয়োজন।'; return; }
       const img = new Image();
       img.onload = async () => {
         try {
@@ -672,15 +647,11 @@
           const codes = await detector.detect(img);
           if (codes && codes.length) {
             const ticket = extractTicketFromQrText(codes[0].rawValue);
-            document.getElementById('trackQuery').value = ticket;
+            setLockedSearchValue(ticket);
             stopQrScanner();
             runLiveTrack(ticket);
-          } else {
-            status.textContent = 'ছবিতে কোনো QR Code পাওয়া যায়নি।';
-          }
-        } catch (_) {
-          status.textContent = 'ছবি স্ক্যান করা যায়নি।';
-        }
+          } else { status.textContent = 'ছবিতে কোনো QR Code পাওয়া যায়নি।'; }
+        } catch (_) { status.textContent = 'ছবি স্ক্যান করা যায়নি।'; }
       };
       img.src = URL.createObjectURL(file);
     });
@@ -688,9 +659,7 @@
     document.getElementById('qrScanBtn').addEventListener('click', startQrScanner);
     document.getElementById('closeQrBtn').addEventListener('click', stopQrScanner);
     document.getElementById('trackBtn').addEventListener('click', () => runLiveTrack());
-    document.getElementById('trackQuery').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') { e.preventDefault(); runLiveTrack(); }
-    });
+    document.getElementById('trackQuery').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); runLiveTrack(); } });
     document.getElementById('subService').addEventListener('change', syncBirthRequirement);
 
     document.getElementById('applyForm').addEventListener('submit', async (e) => {
@@ -700,8 +669,9 @@
       submitBtn.textContent = 'জমা হচ্ছে...';
 
       const dob = `${document.getElementById('dobDay').value}-${document.getElementById('dobMonth').value}-${document.getElementById('dobYear').value}`;
-      const generatedTicket = generateUniqueTicket2026();
+      const generatedTicket = generateUniqueTicketTPH();
       const appType = document.getElementById('applicationType').value;
+      const est = calculateEstimate();
 
       const payload = {
         action: 'submit_application',
@@ -718,17 +688,12 @@
         service: `${document.getElementById('serviceCategory').value} - ${document.getElementById('subService').value}`,
         applicationType: appType,
         priority: appType.toUpperCase(),
-        note: `Type: ${appType} | DOB: ${dob}`,
-        father: {
-          name: document.getElementById('fatherName').value.trim(),
-          nid: document.getElementById('fatherNid').value.trim(),
-          dob: document.getElementById('fatherDob').value
-        },
-        mother: {
-          name: document.getElementById('motherName').value.trim(),
-          nid: document.getElementById('motherNid').value.trim(),
-          dob: document.getElementById('motherDob').value
-        },
+        amountTotal: est.total,
+        estimateBase: est.base,
+        estimateUrgent: est.urgent,
+        note: `Type: ${appType} | Est: ৳${est.total} | DOB: ${dob}`,
+        father: { name: document.getElementById('fatherName').value.trim(), nid: document.getElementById('fatherNid').value.trim(), dob: document.getElementById('fatherDob').value },
+        mother: { name: document.getElementById('motherName').value.trim(), nid: document.getElementById('motherNid').value.trim(), dob: document.getElementById('motherDob').value },
         address: {
           division: document.getElementById('division').value,
           district: document.getElementById('district').value,
@@ -749,10 +714,7 @@
           body: JSON.stringify(payload)
         });
         const data = await res.json().catch(() => null);
-        if (data?.ok) {
-          serverOk = true;
-          if (data.ticketNo) ticketNo = data.ticketNo;
-        }
+        if (data?.ok) { serverOk = true; if (data.ticketNo) ticketNo = normalizeTicketQuery(data.ticketNo); }
       } catch (_) {}
 
       const record = { ...payload, ticketNo, status: 'Submitted', createdAt: new Date().toISOString() };
@@ -760,12 +722,12 @@
       list.unshift(record);
       localStorage.setItem(APPS_CACHE_KEY, JSON.stringify(list.slice(0, 100)));
 
-      document.getElementById('trackQuery').value = ticketNo;
+      setLockedSearchValue(ticketNo);
       const box = document.getElementById('submitResult');
       box.style.display = 'block';
       box.innerHTML = serverOk
-        ? `আবেদন সফলভাবে জমা হয়েছে! <strong>Ticket No: ${ticketNo}</strong>`
-        : `আবেদন লোকালি সংরক্ষিত হয়েছে (সার্ভার সিঙ্ক পেন্ডিং)। <strong>Ticket No: ${ticketNo}</strong>`;
+        ? `আবেদন সফলভাবে জমা হয়েছে! <strong>Ticket No: ${ticketNo}</strong> | আনুমানিক চার্জ: <strong>৳${est.total}</strong>`
+        : `আবেদন লোকালি সংরক্ষিত হয়েছে (সার্ভার সিঙ্ক পেন্ডিং)। <strong>Ticket No: ${ticketNo}</strong> | আনুমানিক চার্জ: <strong>৳${est.total}</strong>`;
 
       renderCardSafe(document.getElementById('submitTicketCardArea'), record);
       submitBtn.disabled = false;
@@ -782,16 +744,16 @@
     const presetTicket = (urlParams.get('ticket') || urlParams.get('track') || '').trim();
     if (presetTicket) {
       const normalized = normalizeTicketQuery(presetTicket);
-      document.getElementById('trackQuery').value = normalized;
+      setLockedSearchValue(normalized);
       runLiveTrack(normalized);
     } else {
-      document.getElementById('trackQuery').value = TICKET_PREFIX;
+      document.getElementById('trackQuery').value = '';
     }
   </script>
 
   <script src="ticket-card.js?v=20261228" defer></script>
   <script src="layout.js?v=20261228" defer></script>
-  <script src="admin-bar.js?v=20261223" defer></script>
+  <script src="admin-bar.js?v=20261228" defer></script>
   <script src="track-bar.js?v=20261228" defer></script>
 </body>
 </html>
